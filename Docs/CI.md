@@ -13,3 +13,30 @@
 `ProjectVersion.txt` 精确锁定 `6000.7.0b11`。公开 GameCI Beta 镜像尚不可用。已验证的本机 Unity Personal 不自动授权独立 runner。
 
 在独立 runner 完成镜像和许可验收后，维护者可设置仓库变量 `UNITY_6_7_TEST_IMAGE`，然后设置 `UNITY_6_7_CI_READY=true`。镜像应固定到版本或摘要，使用同一编辑器版本，并与 GameCI action 的容器入口兼容。许可证激活方案若有变化，需要先审核工作流。缺配置时报告为 BLOCKED，不能将报告作业成功视为 Unity 通过。GitHub 纯 C# 和目录治理作业可独立运行。
+
+## Codex Cloud 的当前验收入口
+
+在任务分支的干净副本根目录，用 `UNITY_EDITOR` 指向实际安装的锁定版可执行文件。下列命令是分步运行顺序，每步单独捕获退出码，分别把标准输出与错误写到本轮目录。编译使用编辑器实际日志。出现失败时先保留原始证据，再修复并复跑相关命令。
+
+```bash
+evidence="$(mktemp -d "${TMPDIR:-/tmp}/arpg-evidence.XXXXXX")"
+git rev-parse HEAD > "$evidence/commit.txt"
+"$UNITY_EDITOR" -version > "$evidence/unity-version.log" 2>&1
+python3 Scripts/validate-layout.py > "$evidence/layout.log" 2>&1
+printf 'layout=%s\n' "$?" >> "$evidence/exit-codes.log"
+dotnet restore Dotnet/Tests --locked-mode > "$evidence/dotnet-restore.log" 2>&1
+printf 'dotnet_restore=%s\n' "$?" >> "$evidence/exit-codes.log"
+dotnet test Dotnet/Tests --no-restore -c Release --logger 'trx;LogFileName=dotnet.trx' --results-directory "$evidence" > "$evidence/dotnet.log" 2>&1
+printf 'dotnet_test=%s\n' "$?" >> "$evidence/exit-codes.log"
+"$UNITY_EDITOR" -batchmode -nographics -quit -projectPath "$PWD" -logFile "$evidence/compile.editor.log"
+printf 'unity_compile=%s\n' "$?" >> "$evidence/exit-codes.log"
+for mode in EditMode PlayMode; do
+    "$UNITY_EDITOR" -batchmode -nographics -projectPath "$PWD" -runTests -testPlatform "$mode" -testResults "$evidence/$mode.xml" -logFile "$evidence/$mode.editor.log"
+    printf '%s=%s\n' "$mode" "$?" >> "$evidence/exit-codes.log"
+done
+printf 'Evidence: %s\n' "$evidence"
+```
+
+开始前核对 `unity-version.log` 和工程版本一致。完成后核对退出码、Unity 日志中的编译结果、两份 XML 的通过／失败／跳过数与 TRX。缺报告、零用例或命令退出非零不可标记通过。按 [INF 规格](Specs/INF-001.md) 决定任务回归范围，并在交接中链接保存的证据。GitHub 制品保留期为 14 天，长期验收摘要与可公开证据随提交归档。
+
+独立 Unity CI 属于后续优化。满足同一验收标准的 Codex Cloud 编辑器证据可用于当前业务任务交付。
