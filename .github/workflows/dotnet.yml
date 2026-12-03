@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Unity directory and metadata
+        run: python3 Scripts/validate-layout.py
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json

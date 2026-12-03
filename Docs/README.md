@@ -8,3 +8,5 @@
 - [任务索引](Tasks/README.md)
 - [开发状态](Status.md)
 - [INF-001 交接](Handoffs/INF-001.md)
+
+- [候选目录治理索引](INDEX.md)
