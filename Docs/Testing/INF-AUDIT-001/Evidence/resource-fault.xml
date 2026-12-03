@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 10:18:25Z" end-time="2026-12-03 10:18:25Z" duration="0.1135427">
+  <test-suite type="TestSuite" id="1000" name="Project" fullname="Project" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-03 10:18:25Z" end-time="2026-12-03 10:18:25Z" duration="0.113543" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1008" name="Arpg.EditMode.Tests.dll" fullname="/workspace/ARPG-Audit/Governed/Project/Library/ScriptAssemblies/Arpg.EditMode.Tests.dll" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-03 10:18:25Z" end-time="2026-12-03 10:18:25Z" duration="0.098707" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14954" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1009" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-03 10:18:25Z" end-time="2026-12-03 10:18:25Z" duration="0.097721" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1010" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-03 10:18:25Z" end-time="2026-12-03 10:18:25Z" duration="0.097184" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1005" name="ResourceGovernanceTests" fullname="Arpg.Tests.ResourceGovernanceTests" classname="Arpg.Tests.ResourceGovernanceTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-03 10:18:25Z" end-time="2026-12-03 10:18:25Z" duration="0.095222" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1006" name="ProductionContentHasNoExperimentalDependencies" fullname="Arpg.Tests.ResourceGovernanceTests.ProductionContentHasNoExperimentalDependencies" methodname="ProductionContentHasNoExperimentalDependencies" classname="Arpg.Tests.ResourceGovernanceTests" runstate="Runnable" seed="1226243495" result="Failed" start-time="2026-12-03 10:18:25Z" end-time="2026-12-03 10:18:25Z" duration="0.034364" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  CONTENT_EXPERIMENT_DEPENDENCY
+  Expected: <empty>
+  But was:  < "Assets/Arpg/Content/PF_AuditFault.prefab -> Assets/Arpg/Sandbox/MAT_AuditFault.mat" >
+]]></message>
+                <stack-trace><![CDATA[at Arpg.Tests.ResourceGovernanceTests.ProductionContentHasNoExperimentalDependencies () [0x00063] in /workspace/ARPG-Audit/Governed/Project/Assets/Arpg/Tests/EditMode/ResourceGovernanceTests.cs:21
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Saving results to: /workspace/ARPG-Audit/Reports/resource-fault.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
