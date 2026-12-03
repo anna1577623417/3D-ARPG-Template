@@ -316,3 +316,5 @@ Assets/ARPG/TestAssets/           # 按需创建，测试专用 fixtures
 ## 6. 旧工程到新版的映射与落地
 
 旧源码曾出现 `2_Framework/Skill/Routes`、`3_Gameplay/Combat/ActionSystem`、`5_Presentation/Animation` 等；新方案只保留语义映射，不直接复制旧目录。先对每项做保留/重做/淘汰决策，再写批准的 Code Blueprint；按 INF → Foundation/Contracts → 输入/动作/动画等 Lab → 集成逐步创建。严禁用树中候选类名自动批量生成占位类。初始目录创建后需 Unity 导入、真实编译及 EditMode/PlayMode 回归；本文件本身不代表已经落地到仓库。
+
+Unity 工程以 [ADR 002](../ADR/002-unity-6-7.md) 批准的 Unity 6.7 与 `ProjectSettings/ProjectVersion.txt` 锁定版本为准。无需兼容 Unity 6.0。

@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
+    if: vars.UNITY_6_7_CI_READY == 'true' && vars.UNITY_6_7_TEST_IMAGE != ''
     permissions:
       contents: read
       checks: write
@@ -46,6 +47,7 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           unityVersion: auto
+          customImage: ${{ vars.UNITY_6_7_TEST_IMAGE }}
           coverageEnabled: false
           testMode: ${{ matrix.mode }}
           artifactsPath: Artifacts/unity
@@ -73,7 +75,7 @@ jobs:
           retention-days: 14
   build:
     needs: test
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'schedule' && vars.UNITY_6_7_BUILD_IMAGES != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     environment: unity-ci
@@ -83,6 +85,10 @@ jobs:
         platform: ${{ fromJSON(inputs.webgl && '["StandaloneWindows64","Android","WebGL"]' || '["StandaloneWindows64","Android"]') }}
     steps:
       - uses: actions/checkout@v4
+      - name: Require a validated image for this platform
+        env:
+          BUILD_IMAGE: ${{ fromJSON(vars.UNITY_6_7_BUILD_IMAGES)[matrix.platform] }}
+        run: test -n "$BUILD_IMAGE"
       - uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -90,6 +96,7 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           unityVersion: auto
+          customImage: ${{ fromJSON(vars.UNITY_6_7_BUILD_IMAGES)[matrix.platform] }}
           targetPlatform: ${{ matrix.platform }}
           versioning: None
           buildName: ArpgSandbox
@@ -111,6 +118,8 @@ jobs:
           BUILD_RESULT: ${{ needs.build.result }}
         run: |
           mkdir -p Artifacts
+          if [[ "$TEST_RESULT" == skipped ]]; then TEST_RESULT="BLOCKED (verified Unity 6.7 image or opt-in missing)"; fi
+          if [[ "$BUILD_RESULT" == skipped && "$GITHUB_EVENT_NAME" != schedule ]]; then BUILD_RESULT="BLOCKED (Unity tests or verified build images unavailable)"; fi
           {
             printf '# Unity CI handoff\n\n'
             printf -- '- Commit: %s\n- Trigger: %s\n- Tests: %s\n- Builds: %s\n' "$GITHUB_SHA" "$GITHUB_EVENT_NAME" "$TEST_RESULT" "$BUILD_RESULT"

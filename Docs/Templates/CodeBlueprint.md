@@ -53,3 +53,5 @@ SO 类型与实例路径、字段和默认值、运行时状态所有权、稳�
 
 ## 10. 未决问题与批准记录
 列出待验证项、影响、决策人、日期、关联 ADR。批准后固定 commit；后续变更记录 ADR 或审查记录。
+
+Unity 工程以 [ADR 002](../ADR/002-unity-6-7.md) 批准的 Unity 6.7 与 `ProjectSettings/ProjectVersion.txt` 锁定版本为准。无需兼容 Unity 6.0。

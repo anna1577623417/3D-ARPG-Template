@@ -123,3 +123,6 @@ crashlytics-build.properties
 *.ulf
 *.alf
 *.keystore
+
+# Unity generates local Package Manager policy during import
+/ProjectSettings/PackageManager.policy
