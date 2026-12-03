@@ -18,3 +18,5 @@
 两种测试用相同编辑器运行 `-batchmode -nographics -runTests -testPlatform <EditMode|PlayMode> -testResults <xml>`。纯 C# 执行 `dotnet restore Dotnet/Tests --locked-mode` 和 `dotnet test Dotnet/Tests --no-restore -c Release`。静态门禁执行 `python3 Scripts/validate-layout.py`。
 
 依赖变化由编辑器产生。Unity Test Framework 1.4.6 → 1.9.0，Unity NUnit 2.0.3 → 2.1.1 解析为内置依赖，独立 .NET NUnit 保持原版本。编辑器引入了八项 1.0.0 内置模块，如 PhysicsCore2D、Smart Strings 和 Timeline Foundation，锁文件包含其传递依赖。保持 Built-in Render Pipeline。测试覆盖当前原型；Beta 的序列化、渲染与目标平台行为不能从 EditMode/PlayMode 推及正式制品。详见 [工具链研究](../../Research/Unity67Toolchain.md)。
+
+额外验收：从 `1360328497581e009712dc17b32b0c726d9e5c53` 干净检出复跑，EditMode 5/5、PlayMode 1/1。首次打开仅在两个设置文件的空值后恢复 Unity 序列化空格，忽略行末空白后没有版本化差异。最终分支保存了编辑器生成的这两个文件原样。[复跑日志](Evidence/clean-checkout.log)
