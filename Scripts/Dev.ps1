@@ -8,6 +8,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $version = ((Get-Content (Join-Path $root 'ProjectSettings/ProjectVersion.txt') -TotalCount 1) -split ': ', 2)[1]
+if ($version -notmatch '^6000\.7\.\d+[abfp]\d+$') {
+    throw "ProjectVersion.txt must pin a Unity 6.7 editor version. Found: $version"
+}
 if (-not $UnityPath) {
     $UnityPath = Join-Path $env:ProgramFiles "Unity/Hub/Editor/$version/Editor/Unity.exe"
 }

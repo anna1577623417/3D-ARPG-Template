@@ -19,3 +19,5 @@
 | Integration | SandboxComposition.md | NotStarted |
 
 候选标题不是实际文件；在批准蓝图后再创建相应模块目录。Authoring 交互设计位于 `Docs/Blueprints/Authoring`，相关 C# 类型和执行契约通过链接回本目录模块蓝图。
+
+Unity 工程以 [ADR 002](../../ADR/002-unity-6-7.md) 批准的 Unity 6.7 与 `ProjectSettings/ProjectVersion.txt` 锁定版本为准。无需兼容 Unity 6.0。

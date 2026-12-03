@@ -1,6 +1,12 @@
-# 开发状态
+# 当前开发状态
 
-- 纯 C# 环境及生命值示例已通过 .NET 8 SDK 验证。
-- Unity 项目、Sandbox、EditMode 和 PlayMode 测试、回归及平台构建配置待首次持证运行。
-- Windows 脚本待在 Windows 与指定编辑器组合下执行。
-- 私有 GitHub 仓库待建立。创建接口返回 HTTP 403，当前 GitHub 集成无仓库创建权限。
+| 能力 | 状态 | 证据与范围 |
+| --- | --- | --- |
+| Codex Cloud 干净检出、Unity 6.7 导入、编译及自动测试 | PASS | INF-002 保留真实导入和编译日志，干净副本 EditMode 5/5、PlayMode 1/1。 |
+| 纯 C# 与静态治理 | PASS | INF-002 记录 .NET 3/3、26 个资产文件、0 违规。 |
+| 失败检出与恢复后回归 | PASS | INF-AUDIT-001 在隔离副本检出编译、业务与治理故障，清理后完整回归通过。该证据验证失败信号与复跑流程。每个新任务仍需保存本次 AI 诊断与修复证据。 |
+| 完整架构审查 | NOT RUN | 现有自动规则仅覆盖已实现的路径、程序集与资源边界；按任务核对具体蓝图与其他边界。 |
+| 独立 Unity CI | BLOCKED | Beta 镜像与独立许可未验收。属于后续优化。 |
+| 平台打包、真机体验、额外模块和付费服务 | N/A | 当前 INF 阶段范围之外。 |
+
+[INF-002 验证](Testing/INF-002/README.md) · [历史审计与故障注入](Testing/INF-AUDIT-001/README.md) · [当前验收标准](Specs/INF-001.md)
