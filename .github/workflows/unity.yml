@@ -5,11 +5,6 @@ on:
   schedule:
     - cron: '23 2 * * *'
   workflow_dispatch:
-    inputs:
-      webgl:
-        description: Build WebGL
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -73,56 +68,20 @@ jobs:
           name: unity-${{ matrix.mode }}-${{ github.run_attempt }}
           path: Artifacts/unity
           retention-days: 14
-  build:
-    needs: test
-    if: github.event_name != 'schedule' && vars.UNITY_6_7_BUILD_IMAGES != ''
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    environment: unity-ci
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: ${{ fromJSON(inputs.webgl && '["StandaloneWindows64","Android","WebGL"]' || '["StandaloneWindows64","Android"]') }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Require a validated image for this platform
-        env:
-          BUILD_IMAGE: ${{ fromJSON(vars.UNITY_6_7_BUILD_IMAGES)[matrix.platform] }}
-        run: test -n "$BUILD_IMAGE"
-      - uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          unityVersion: auto
-          customImage: ${{ fromJSON(vars.UNITY_6_7_BUILD_IMAGES)[matrix.platform] }}
-          targetPlatform: ${{ matrix.platform }}
-          versioning: None
-          buildName: ArpgSandbox
-          buildsPath: build
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: build-${{ matrix.platform }}-${{ github.run_attempt }}
-          path: build
-          retention-days: 14
   report:
     if: always()
-    needs: [test, build]
+    needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - env:
           TEST_RESULT: ${{ needs.test.result }}
-          BUILD_RESULT: ${{ needs.build.result }}
         run: |
           mkdir -p Artifacts
           if [[ "$TEST_RESULT" == skipped ]]; then TEST_RESULT="BLOCKED (verified Unity 6.7 image or opt-in missing)"; fi
-          if [[ "$BUILD_RESULT" == skipped && "$GITHUB_EVENT_NAME" != schedule ]]; then BUILD_RESULT="BLOCKED (Unity tests or verified build images unavailable)"; fi
           {
             printf '# Unity CI handoff\n\n'
-            printf -- '- Commit: %s\n- Trigger: %s\n- Tests: %s\n- Builds: %s\n' "$GITHUB_SHA" "$GITHUB_EVENT_NAME" "$TEST_RESULT" "$BUILD_RESULT"
+            printf -- '- Commit: %s\n- Trigger: %s\n- Tests: %s\n' "$GITHUB_SHA" "$GITHUB_EVENT_NAME" "$TEST_RESULT"
             printf -- '- Execution log: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
           } | tee Artifacts/handoff.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

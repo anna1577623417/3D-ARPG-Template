@@ -47,7 +47,7 @@ SO 类型与实例路径、字段和默认值、运行时状态所有权、稳�
 |---|---|---|---|
 | T-001 | EditMode | TBD | NUnit XML |
 | T-002 | PlayMode | TBD | NUnit XML |
-| T-003 | Sandbox | TBD | APK/人工体验 |
+| T-003 | Sandbox | TBD | Editor Play Mode／人工体验 |
 
 历史回归、故障注入、序列化/引用验证、性能测试及手动体验按需求补齐。不得仅凭测试数量判断覆盖率。
 
