@@ -4,21 +4,27 @@ title: 战斗系统研究归档（2026-12-03）
 type: ResearchArchive
 topic: Combat
 status: Draft
-source_agent: ChatGPT
+source_agent: Mixed
+contributors: [User, ChatGPT, Codex]
 created: 2026-12-04
 updated: 2026-12-04
-source: 用户本次提供的战斗系统归档 ZIP 与 ResearchBookSkill.md
+source: 用户上传的战斗系统归档 ZIP 与 ResearchBookSkill.md
 ---
 
-# 战斗系统研究归档 — 2026-12-03
+# 战斗系统研究归档（2026-12-03）
 
-本批次保留用户交付的研究来源快照，不代表已批准的设计或完成的研究书。
+| 文件 | 用途 | SHA-256 |
+| --- | --- | --- |
+| [CombatResearchArchive20261203.zip](CombatResearchArchive20261203.zip) | 用户原件，14,070,518 字节，56 文件；只调整外层名称 | `47a118db89286b791530263cdb4419f2eed734b73298781b732c0929930915dc` |
+| [ResearchBookSkill.md](ResearchBookSkill.md) | v2.0.0 正文快照；引用的配套包未随仓库提供 | `16c4c57e3d312533610c64a0cba655313f664b4238172df369954e7c79b6892b` |
+| [CombatResearchBook-v1.0.0.zip](CombatResearchBook-v1.0.0.zip) | Obsidian Vault，14,857,006 字节，93 文件 | `5af1545728a43e3d4d5fef0bd606c4a5c7ffd6b6481a14c5aea933e01f86e904` |
 
-| 文件 | 状态 |
-| --- | --- |
-| [ResearchBookSkill.md](ResearchBookSkill.md) | 已提交，Git blob SHA `2adf3d37ba675041f5bf7599c199590058984210` 与输入文件一致；仅为 Skill 正文快照，不是完整可安装 Skill |
-| CombatResearchArchive20261203.zip | 待上传原始二进制；原文件名 `ARPG_战斗系统研究归档_截至2026-12-03-1.zip` |
+原件由用户在基准提交 `02bfb12` 上传，文件名为 `ARPG_战斗系统研究归档_截至2026-12-03.zip`，与旧登记的摘要一致。原档包含 26 份问答整理、12 份技术稿、13 图、1 个 HTML、1 份关联 TXT 及 3 份说明。它保留已获得的研究来源，有早期聊天和交互组件缺口。
 
-ZIP 本地检查：14,070,518 字节，56 个文件，CRC 检查通过，SHA-256 `47a118db89286b791530263cdb4419f2eed734b73298781b732c0929930915dc`。内含 26 份逐轮问答整理、12 份原始技术文档、13 张图片、1 个 HTML 实验、1 份关联文本、3 份总目录/缺失/附件校验说明。其本身不是完整原始聊天导出；有明确来源缺失，不宣称无遗漏。
+## 阅读与验收
 
-当前 GitHub 接口无法从本地文件直接传输该 ZIP；待经公开范围及截图隐私审查后，使用 GitHub 文件上传或经认证的 Git 客户端上传原 ZIP（只调整外层文件名，字节不变）。上传后核对 SHA-256 并更新此状态。本次没有编修原文，也没有运行 Unity 验证。
+下载编辑版 ZIP 并解压，在 Obsidian 把 `CombatResearchBook` 作为仓库打开，从 `00_阅读入口/INDEX.md` 开始。正文 8 章，专题 3 篇，补充讨论 1 篇。另含术语、历史修订、待验证项、附件入口及原始档案。
+
+编修报告在成品 `99_编排元数据/` 中。离线审计验证 56/56 原件字节一致和分类覆盖、27 项历史附件哈希、12 个正文 UID、115 条证据映射、244 条相对链接和 53 条 Wikilink。原始图像含 7 个扩展名与实际 WebP 编码不符的文件，成品提供同字节的阅读副本。原件和成品均通过 CRC 检查，最终成品逐文件与工作区内容对照通过。
+
+本次复核以已取得的原件为准。Obsidian 宿主、Unity 和历史外部链接未实测；当前编辑版仍为研究与候选设计，既有批准状态保持原样。
