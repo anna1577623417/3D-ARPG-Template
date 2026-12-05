@@ -181,6 +181,38 @@ namespace Arpg.Tests.Animation
             AssertPoseY(4f);
         }
 
+        [Test]
+        public void SpeedBlend_WhenSpeedChanges_ReweightsWithoutRestartingClips()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 0f);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 3f);
+            AssertPoseY(2f);
+            Assert.That(_playback.GetInputWeight(1), Is.EqualTo(0.5f));
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 9f);
+            AssertPoseY(3.5f);
+            _playback.Advance(1f);
+            AssertPoseY(3.5f);
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void SpeedBlend_WhenAxisReverses_ClampsAndCanExitToPlayback()
+        {
+            _playback.SetSpeedBlend(_first, _second, -2f, 2f, 2f);
+            AssertPoseY(4f);
+            Assert.Throws<ArgumentException>(() => _playback.SetSpeedBlend(_first, _second, 2f, 2f, 0f));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _playback.SetSpeedBlend(_first, _second, -2f, 2f, float.NaN));
+            AssertPoseY(4f);
+            _playback.SetSpeedBlend(_first, _second, -2f, 2f, -3f);
+            AssertPoseY(0f);
+            _playback.CrossFade(_second, 0.5f);
+            _playback.Advance(0.5f);
+            AssertPoseY(3f);
+            Assert.That(_playback.InputCount, Is.EqualTo(1));
+        }
+
         private void AssertPoseY(float expected)
         {
             Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));
