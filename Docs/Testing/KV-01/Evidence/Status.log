@@ -1,0 +1,16 @@
+Verified clean checkout at 862d3c1b8c1d2d8bd251a057808d38592b642b0d with no Library
+generate-authorized exit=198
+generate-licensed exit=0
+Initial.EditMode exit=2
+Initial.PlayMode exit=0
+Final.Layout exit=0
+Final.EditMode exit=0
+Final.PlayMode exit=0
+Final.DotnetRestore exit=0
+Final.Dotnet exit=0
+Final.SharedSettings exit=0
+Initial.EditMode.xml: result=Failed(Child), total=12, passed=11, failed=1, skipped=0
+Initial.PlayMode.xml: result=Passed, total=6, passed=6, failed=0, skipped=0
+Final.EditMode.xml: result=Passed, total=12, passed=12, failed=0, skipped=0
+Final.PlayMode.xml: result=Passed, total=6, passed=6, failed=0, skipped=0
+Final.Dotnet.trx: total=3, passed=3, failed=0

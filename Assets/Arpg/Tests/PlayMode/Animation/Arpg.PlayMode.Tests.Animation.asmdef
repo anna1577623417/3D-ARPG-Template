@@ -1,0 +1,5 @@
+{
+  "name": "Arpg.PlayMode.Tests.Animation",
+  "references": ["Arpg.Presentation.Animation", "Arpg.Sandbox.Animation"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
