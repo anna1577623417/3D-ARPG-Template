@@ -12,3 +12,5 @@ updated: 2026-12-03
 # C# 代码蓝图
 
 按 Foundation、Input、Animation、StateMachine、Tags、Action、Ability、Motion、Movement、Character、Combat、EnemyAI、Camera、UI、Audio、VFX、Integration 等主题建目录。蓝图必须列出类型、接口、数据、依赖、生命周期、异常、测试及落位路径。
+
+- [BP-KV-001 · KineVance 单 Clip 播放施工看图](Animation/KineVancePlayback.md)
