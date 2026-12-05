@@ -692,6 +692,62 @@
       "primary": "SourceManifest",
       "title": "原始附件校验清单",
       "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D083",
+      "path": "Archive20261205/ARPG_Combat_08_3_Material_Feedback.md",
+      "bytes": 18120,
+      "sha256": "1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632",
+      "kind": "technical_doc",
+      "primary": "B08",
+      "title": "ARPG_Combat_08_3_Material_Feedback.md",
+      "historical_labels": [
+        "CH08.3"
+      ],
+      "batch": "20261205",
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-HTML083",
+      "path": "Archive20261205/ARPG_Material_Feedback_Lab.html",
+      "bytes": 12800,
+      "sha256": "da989cac6458f8ae85901e7d8d61b19f4fb6cc5c43f4ab6655a5751f1a56de75",
+      "kind": "html_experiment",
+      "primary": "B08",
+      "title": "ARPG_Material_Feedback_Lab.html",
+      "historical_labels": [
+        "CH08.3"
+      ],
+      "batch": "20261205",
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-M083",
+      "path": "Archive20261205/README.md",
+      "bytes": 1004,
+      "sha256": "1a2a9f14649d7eed4d70ae19f249301e58de1fddc1133685b310fd1b2a1bd0ff",
+      "kind": "archive_index",
+      "primary": "B08",
+      "title": "README.md",
+      "historical_labels": [
+        "CH08.3"
+      ],
+      "batch": "20261205",
+      "original_turn_id": null
+    }
+  ],
+  "additional_batches": [
+    {
+      "date": "20261205",
+      "archive": "CombatResearchArchive20261205.zip",
+      "archive_sha256": "27f2630c9a8e79fcacc944c20fb63e3f0fbb8af5fb40cfbb1bc0515c6753b2af",
+      "archive_bytes": 32424,
+      "path_prefix": "Archive20261205/",
+      "source_ids": [
+        "CMB-SRC-D083",
+        "CMB-SRC-HTML083",
+        "CMB-SRC-M083"
+      ]
     }
   ]
 }

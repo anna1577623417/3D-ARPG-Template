@@ -1,24 +1,12 @@
 {
-  "static_result": "PASS",
-  "counts": {
-    "original_files": 56,
-    "historic_attachments_verified": 27,
-    "classified_sources": 56,
-    "relative_links": 245,
-    "wiki_links": 53,
-    "sidebar": 3,
-    "chapter": 8,
-    "supplement": 1,
-    "claim_groups": 51,
-    "evidence_rows": 115,
-    "display_formula_blocks": 4,
-    "webp_reading_aliases": 7,
-    "images": 13
-  },
-  "errors": [],
-  "warnings": [],
-  "editorial_audit": "See EditorialAudit.md",
+  "static_result": "NOT RUN (incremental candidate)",
+  "previous_release": "v1.0.1 PASS (historical)",
+  "new_sources": 3,
+  "new_source_hashes": "MATCH",
+  "chapter_uid": "CMB-RB-B08",
+  "new_evidence_groups": 4,
+  "new_evidence_rows": 8,
+  "archive_validation": "Full Python audit and updated complete ZIP pending.",
   "obsidian_rendered_ui": "NOT RUN",
-  "unity_compilation_and_runtime": "NOT RUN",
-  "external_links": "Preserved from historical sources; no network checks"
+  "unity_compilation_and_runtime": "NOT RUN"
 }

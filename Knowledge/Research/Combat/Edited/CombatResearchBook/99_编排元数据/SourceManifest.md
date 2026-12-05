@@ -60,3 +60,13 @@
 | CMB-SRC-M00 | [00_总目录与阅读说明.md](../90_%E5%8E%9F%E5%A7%8B%E6%A1%A3%E6%A1%88/00_%E6%80%BB%E7%9B%AE%E5%BD%95%E4%B8%8E%E9%98%85%E8%AF%BB%E8%AF%B4%E6%98%8E.md) | 6478 | 54d24f74383c5b0ba5f45546eefbb8f4d25f77be77235b2237c9ffd1635b16a1 |
 | CMB-SRC-M06 | [06_缺失原文与来源说明.md](../90_%E5%8E%9F%E5%A7%8B%E6%A1%A3%E6%A1%88/06_%E7%BC%BA%E5%A4%B1%E5%8E%9F%E6%96%87%E4%B8%8E%E6%9D%A5%E6%BA%90%E8%AF%B4%E6%98%8E.md) | 1361 | 2e5e3c34a77ceeb5e1373f793dcd9ecfa254b548454006d0d76cb38315660046 |
 | CMB-SRC-M07 | [07_原始附件SHA256.md](../90_%E5%8E%9F%E5%A7%8B%E6%A1%A3%E6%A1%88/07_%E5%8E%9F%E5%A7%8B%E9%99%84%E4%BB%B6SHA256.md) | 3901 | 56444653f1c9c489dde56cd7e3ed23e40ef39089e3ac1e60eb9819a94048c035 |
+
+## 2026-12-05 增量批次
+
+批次 ZIP SHA-256：27f2630c9a8e79fcacc944c20fb63e3f0fbb8af5fb40cfbb1bc0515c6753b2af。
+
+| 来源 ID | 原件 | 字节 | SHA-256 |
+| --- | --- | ---: | --- |
+| CMB-SRC-D083 | [ARPG_Combat_08_3_Material_Feedback.md](../90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md) | 18120 | 1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632 |
+| CMB-SRC-HTML083 | [ARPG_Material_Feedback_Lab.html](../90_原始档案/Archive20261205/ARPG_Material_Feedback_Lab.html) | 12800 | da989cac6458f8ae85901e7d8d61b19f4fb6cc5c43f4ab6655a5751f1a56de75 |
+| CMB-SRC-M083 | [README.md](../90_原始档案/Archive20261205/README.md) | 1004 | 1a2a9f14649d7eed4d70ae19f249301e58de1fddc1133685b310fd1b2a1bd0ff |

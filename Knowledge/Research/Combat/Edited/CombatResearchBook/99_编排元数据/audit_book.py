@@ -18,6 +18,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("vault", type=Path)
 parser.add_argument("original_zip", type=Path)
 parser.add_argument("book_zip", type=Path, nargs="?")
+parser.add_argument("--additional-original", type=Path, action="append", default=[])
 args = parser.parse_args()
 vault = args.vault.resolve()
 meta = vault / "99_编排元数据"
@@ -65,25 +66,36 @@ def grouped_headings(text):
 
 orig = {row["id"]: row for row in manifest["original_files"]}
 check(len(orig) == len(manifest["original_files"]), "Duplicate source ID")
-check(sha(args.original_zip.read_bytes()) == manifest["archive_sha256"], "Original ZIP digest mismatch")
-check(args.original_zip.stat().st_size == manifest["archive_bytes"], "Original ZIP byte count mismatch")
-with ZipFile(args.original_zip) as source:
-    validate_members(source)
-    files = {p.split("/", 1)[-1]: p for p in source.namelist() if not p.endswith("/")}
-    check(set(files) == {row["path"] for row in orig.values()}, "Raw manifest coverage differs from original ZIP")
-    check(len(files) == len([p for p in source.namelist() if not p.endswith("/")]), "Ambiguous raw file paths")
-    for row in orig.values():
-        path = row["path"]
-        raw = vault / "90_原始档案" / path
-        if path not in files or not raw.is_file():
-            errors.append(f"Missing original: {path}")
-            continue
-        blob = raw.read_bytes()
-        check(blob == source.read(files[path]), f"Edited original: {path}")
-        check(sha(blob) == row["sha256"] and len(blob) == row["bytes"], f"Digest mismatch: {path}")
-        counts["original_files"] += 1
-    raw_tree = {p.relative_to(vault / "90_原始档案").as_posix() for p in (vault / "90_原始档案").rglob("*") if p.is_file()}
-    check(raw_tree == set(files), "Vault archive has extra or missing files")
+batches = [{"archive_sha256": manifest["archive_sha256"], "archive_bytes": manifest["archive_bytes"], "path_prefix": "", "source_ids": [r["id"] for r in orig.values() if not r.get("batch")]}] + manifest.get("additional_batches", [])
+zip_paths = [args.original_zip] + args.additional_original
+check(len(zip_paths) == len(batches), "Provide every original batch ZIP in manifest order")
+all_files = set()
+covered = []
+for batch, zip_path in zip(batches, zip_paths):
+    check(sha(zip_path.read_bytes()) == batch["archive_sha256"], "Original ZIP digest mismatch")
+    check(zip_path.stat().st_size == batch["archive_bytes"], "Original ZIP byte count mismatch")
+    rows = [orig[i] for i in batch["source_ids"]]
+    covered.extend(batch["source_ids"])
+    with ZipFile(zip_path) as source:
+        validate_members(source)
+        files = {batch["path_prefix"] + p.split("/", 1)[-1]: p for p in source.namelist() if not p.endswith("/")}
+        check(set(files) == {r["path"] for r in rows}, "Raw manifest coverage differs from batch ZIP")
+        check(len(files) == len([p for p in source.namelist() if not p.endswith("/")]), "Ambiguous raw file paths")
+        check(not all_files.intersection(files), "Duplicate path across batches")
+        all_files.update(files)
+        for row in rows:
+            path = row["path"]
+            raw = vault / "90_原始档案" / path
+            if path not in files or not raw.is_file():
+                errors.append(f"Missing original: {path}")
+                continue
+            blob = raw.read_bytes()
+            check(blob == source.read(files[path]), f"Edited original: {path}")
+            check(sha(blob) == row["sha256"] and len(blob) == row["bytes"], f"Digest mismatch: {path}")
+            counts["original_files"] += 1
+check(Counter(covered) == Counter(orig.keys()), "Batch source ID coverage mismatch")
+raw_tree = {p.relative_to(vault / "90_原始档案").as_posix() for p in (vault / "90_原始档案").rglob("*") if p.is_file()}
+check(raw_tree == all_files, "Vault archive has extra or missing files")
 
 original_attachment_list = next((vault / "90_原始档案").glob("07_*.md"))
 checks = re.findall(r"\| `([^`]+)` \| (\d+) \| `([a-f0-9]{64})` \|", original_attachment_list.read_text())

@@ -5,3 +5,5 @@
 - 仓库提供 ResearchBookSkill v2.0.0 正文。其引用的 references、templates、examples、reweave_archive.py、validate_vault.py、audit_book.py 未提供。使用正文内嵌约定与本次实现的 [离线审计](audit_book.py)。该工具是补充实现。
 - 公开范围复核使用图像预览、EXIF 字段检查及常见凭据/邮箱文本模式扫描。没有识别到需要排除的凭据或私人账号信息，扫描不能证明版权情况。原作者上传的 ZIP 字节独立保留。
 - 未启动 Obsidian 宿主或 Unity。原有外部链接保留，未联网重验。最终审读还需人工核对具体渲染、来源解释及候选设计。
+
+- 2026-12-05：CH08.3 技术 MD、HTML 已取得；整段 Chat 答复与内嵌交互未作为原件保存，批次 README 记录用户原句，不冒充完整聊天导出。

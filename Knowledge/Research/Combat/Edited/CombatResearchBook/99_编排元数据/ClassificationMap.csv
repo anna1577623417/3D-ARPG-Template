@@ -55,3 +55,6 @@ CMB-SRC-TXT,90_原始档案/05_附带参考资料/XZY三轴MotionProfile位移�
 CMB-SRC-M00,90_原始档案/00_总目录与阅读说明.md,archive_index,3D ARPG Template · 战斗系统长会话研究归档,,,,03_补充讨论/验证路线.md,CMB-RB-A01,,54d24f74383c5b0ba5f45546eefbb8f4d25f77be77235b2237c9ffd1635b16a1
 CMB-SRC-M06,90_原始档案/06_缺失原文与来源说明.md,archive_gap_note,缺失原文与来源说明,,,,99_编排元数据/MissingSources.md,,,2e5e3c34a77ceeb5e1373f793dcd9ecfa254b548454006d0d76cb38315660046
 CMB-SRC-M07,90_原始档案/07_原始附件SHA256.md,archive_attachment_hashes,原始附件校验清单,,,,99_编排元数据/SourceManifest.md,,,56444653f1c9c489dde56cd7e3ed23e40ef39089e3ac1e60eb9819a94048c035
+"CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","technical_doc","ARPG_Combat_08_3_Material_Feedback.md","CH08.3","","","01_研究设计书/08_打击感与时间域.md","CMB-RB-B08","","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-SRC-HTML083","90_原始档案/Archive20261205/ARPG_Material_Feedback_Lab.html","html_experiment","ARPG_Material_Feedback_Lab.html","CH08.3","","","01_研究设计书/08_打击感与时间域.md","CMB-RB-B08","","da989cac6458f8ae85901e7d8d61b19f4fb6cc5c43f4ab6655a5751f1a56de75"
+"CMB-SRC-M083","90_原始档案/Archive20261205/README.md","archive_index","README.md","CH08.3","","","01_研究设计书/08_打击感与时间域.md","CMB-RB-B08","","1a2a9f14649d7eed4d70ae19f249301e58de1fddc1133685b310fd1b2a1bd0ff"

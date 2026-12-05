@@ -114,3 +114,11 @@ CMB-RB-A01,E01,CMB-SRC-Q02,90_原始档案/01_逐轮问答/02_研究目录_32章
 CMB-RB-A01,E01,CMB-SRC-M00,90_原始档案/00_总目录与阅读说明.md,## 完整性说明（重要）,本包不是平台原始聊天导出,54d24f74383c5b0ba5f45546eefbb8f4d25f77be77235b2237c9ffd1635b16a1
 CMB-RB-A01,E02,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 11. 性能与测试,1v1、10v10,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
 CMB-RB-A01,E02,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 11. 编辑器与 Debug,Raw/Eligible/Resolved,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+"CMB-RB-B08","E07","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 2. 效果分类和实现矩阵","Base Color 纯白并不必然屏幕纯白","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E07","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 3. Shader 合同（候选）","参数是自研合同，不是 URP Lit 默认属性","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E08","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 6. 角色多材质绑定","CharacterVisualRig 维护 MaterialFeedbackBinding","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E08","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 7. 运行时材质后端与性能","MaterialPropertyBlock 适用于 per-renderer/per-material 参数覆盖，不是 SRP Batcher 兼容方案","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E09","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 8. 多效果合成","结束仅删除自身贡献","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E09","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 5. 时间域与生命周期","Shader 内建 Time 不知道自研 Actor/Action Time","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E10","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 9. ADTL 与结果驱动的两种配置入口","Result feedback 不在 TL 伪造固定 hit marker","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E10","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 12. 施工阶段与验收","Profiler CPU render thread","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
