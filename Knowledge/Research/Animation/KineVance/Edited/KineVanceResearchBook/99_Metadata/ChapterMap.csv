@@ -1,0 +1,28 @@
+﻿chapter_no,uid,book_path,primary_source,original_labels,related_qa,body_mode,editorial_status
+01.01,KV-N-0016,01_Book/01_架构起点/01-01_产品边界与历史起点.md,Animancer_v8_源码架构初审.md,第一轮总纲,KV-QA-001;KV-QA-002,edited,needs_review
+01.02,KV-N-0001,01_Book/01_架构起点/01-02_Animancerv8源码研究的边界与证据.md,Animancer_v8_核心架构深度评审_ADR001-005.md,源码初审,KV-QA-003,edited,needs_review
+01.03,KV-N-0002,01_Book/01_架构起点/01-03_动画插件架构与Graph所有权.md,Animancer_v8_核心架构深度评审_ADR001-005.md,第二轮 ADR001-005,KV-QA-002;KV-QA-003,edited,needs_review
+02.01,KV-N-0017,01_Book/02_动画Runtime与姿态/02-01_ClipAnimationPlan与PlaybackInstance.md,KineVance_第十轮_源码生命周期性能商品化与验收方案.md,状态实例与复用,KV-QA-003;KV-QA-020,edited,needs_review
+02.02,KV-N-0003,01_Book/02_动画Runtime与姿态/02-02_CrossFade权重与连续中断.md,Animancer_v8_第三轮_CrossFade_惯性过渡与中断_技术评审.md,第三轮 CrossFade,KV-QA-004;KV-QA-005,edited,needs_review
+02.03,KV-N-0018,01_Book/02_动画Runtime与姿态/02-03_InertializationRebase与姿态历史.md,Animancer_v8_第三轮_CrossFade_惯性过渡与中断_技术评审.md,惯性过渡专题,KV-QA-005,edited,needs_review
+02.04,KV-N-0007,01_Book/02_动画Runtime与姿态/02-04_1DMixer与2DBlendSpace的算法.md,ADR-019_2DBlendSpace_四角色架构评审.md,ADR-019,KV-QA-006;KV-QA-009;KV-QA-010,edited,needs_review
+02.05,KV-N-0005,01_Book/02_动画Runtime与姿态/02-05_步态相位同步停止与脚滑诊断.md,Animancer_v8_专题01_高级Locomotion与动画分层设计.md,专题01 高级Locomotion,KV-QA-007;KV-QA-011,edited,needs_review
+02.06,KV-N-0008,01_Book/02_动画Runtime与姿态/02-06_动画LayerHips与逐骨骼Mask.md,Animancer_v8_第六轮_Layer_WeightedMask_AnimationJobs_技术评审.md,第六轮 Bone Mask,KV-QA-007;KV-QA-012,edited,needs_review
+03.01,KV-N-0019,01_Book/03_动作时间与角色运动/03-01_跳跃离散起落与连续空中参数.md,Animancer_v8_专题01_高级Locomotion与动画分层设计.md,专题02 Jump,KV-QA-008,edited,needs_review
+03.02,KV-N-0009,01_Book/03_动作时间与角色运动/03-02_ActionDataAnimationBinding与外部API.md,Animancer_v8_专题03_ActionTimeline_攻速_取消与第七轮源码评审.md,专题03 / 第八轮 API,KV-QA-013;KV-QA-015,edited,needs_review
+03.03,KV-N-0010,01_Book/03_动作时间与角色运动/03-03_ActionClock积分TimeWarp与事件跨越.md,Animancer_专题04_动画速率积分归一化与事件边界.md,专题04 TimeWarp,KV-QA-014;KV-QA-015,edited,needs_review
+03.04,KV-N-0011,01_Book/03_动作时间与角色运动/03-04_MotionProfileRootMotion与PhysXKCC.md,KineVance_ADR045-049_第八轮_时间_API_MotionProfile_KCC.md,RootMotion / MP / KCC,KV-QA-012;KV-QA-015,edited,needs_review
+03.05,KV-N-0020,01_Book/03_动作时间与角色运动/03-05_Flash穿墙和地形安全落点.md,KineVance_专题05_KCC_Flash_地形安全落点_设计评审.md,专题05 Flash,KV-QA-016,edited,needs_review
+03.06,KV-N-0021,01_Book/03_动作时间与角色运动/03-06_撞墙结束冲刺与技能阶段衔接.md,KineVance_专题05_KCC_Flash_地形安全落点_设计评审.md,专题06 Kayn Q,KV-QA-017,edited,needs_review
+04.01,KV-N-0012,01_Book/04_战斗动作协作/04-01_SkillRouteSkillStage与CFG的流程权威.md,KineVance_第九轮_CFG协同与编辑器预览架构评审.md,SkillRoute/CFG,KV-QA-018,edited,needs_review
+04.02,KV-N-0022,01_Book/04_战斗动作协作/04-02_ActionTimelineCancelWindow与动画事件.md,Animancer_v8_专题03_ActionTimeline_攻速_取消与第七轮源码评审.md,第七轮 ActionTimeline,KV-QA-013;KV-QA-018,edited,needs_review
+04.03,KV-N-0023,01_Book/04_战斗动作协作/04-03_AnimationMarker脚步音效与混合去重.md,Animancer_v8_专题03_ActionTimeline_攻速_取消与第七轮源码评审.md,脚步 Marker,KV-QA-019,edited,needs_review
+05.01,KV-N-0024,01_Book/05_编辑器与可视化/05-01_编辑器技术路线UIToolkit与节点图.md,KineVance_第九轮_CFG协同与编辑器预览架构评审.md,NodeGraphProcessor vs GTK,KV-QA-018;KV-QA-019,edited,needs_review
+05.02,KV-N-0013,01_Book/05_编辑器与可视化/05-02_隔离PreviewScene手动采样与资源释放.md,KineVance_正式模块_隔离预览场景与AnimationClip采样_设计说明.md,第九轮 Preview,KV-QA-020,edited,needs_review
+05.03,KV-N-0025,01_Book/05_编辑器与可视化/05-03_动作缩略图节点与事件轨道UX.md,KineVance_第九轮_CFG协同与编辑器预览架构评审.md,缩略图节点,KV-QA-019,edited,needs_review
+05.04,KV-N-0026,01_Book/05_编辑器与可视化/05-04_AnimationTransitionLab与图预览调试.md,KineVance_第九轮_CFG协同与编辑器预览架构评审.md,第九轮预览,KV-QA-018;KV-QA-019,edited,needs_review
+06.01,KV-N-0027,01_Book/06_MotionMatching高级算法/06-01_MotionMatching解决什么问题.md,KineVance_专题07_MotionMatching与FSM统一动画架构_2026-11-29.md,专题07 Motion Matching,KV-QA-021,edited,needs_review
+06.02,KV-N-0015,01_Book/06_MotionMatching高级算法/06-02_MM特征烘焙搜索与AI施工路线.md,KineVance_专题07_MotionMatching工程技术设计_v0.2_AI执行版.md,MM AI执行版,KV-QA-022,edited,needs_review
+07.01,KV-N-0014,01_Book/07_工程化与执行/07-01_Graph生命周期池化DomainReload.md,KineVance_第十轮_源码生命周期性能商品化与验收方案.md,第十轮生命周期,KV-QA-003,edited,needs_review
+07.02,KV-N-0028,01_Book/07_工程化与执行/07-02_性能验证UPM产品化与源码许可.md,KineVance_第十轮_源码生命周期性能商品化与验收方案.md,第十轮产品化,KV-QA-003,edited,needs_review
+07.03,KV-N-0029,01_Book/07_工程化与执行/07-03_从研究书到Kernel01执行与验收.md,KineVance_第十轮_源码生命周期性能商品化与验收方案.md,开发交接,KV-QA-021;KV-QA-022,edited,needs_review
