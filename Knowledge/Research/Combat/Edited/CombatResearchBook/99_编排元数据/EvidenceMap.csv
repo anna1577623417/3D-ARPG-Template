@@ -1,0 +1,124 @@
+chapter_uid,claim,source_id,source_path,original_heading,excerpt,source_sha256
+CMB-RB-B01,E01,CMB-SRC-Q01,90_原始档案/01_逐轮问答/01_战斗系统起始_攻击盒与敌人行为.md,## AI 回答整理,玩家和敌人共享执行链,106d10cd9a2cc19dc4fd4c2bd41dcbaea8ae20377413df808c1577b7a780bb0b
+CMB-RB-B01,E01,CMB-SRC-Q03,90_原始档案/01_逐轮问答/03_插播_敌人行为图与上下文派生.md,## AI 回答整理,Action State、Tactical Stance、Combat Context,0fdd5a147b64e0501f70c703cbb50a49edf30c7da87749f7e7eb1c62e7723185
+CMB-RB-B01,E02,CMB-SRC-Q16,90_原始档案/01_逐轮问答/16_插播_60FPS编辑基准.md,## AI 回答整理,1f=1000/60≈16.6667ms,2b53d6a4debb2fe429ada68e4b2bce3de06b4e2711f8536132d124fd84e6e988
+CMB-RB-B01,E02,CMB-SRC-D035,90_原始档案/02_原始技术文档/ARPG_Contact_03_5_Timeline_Workspaces.md,## 3. 唯一时间权威,固定逻辑时长 D > 0 时,73cf7e49a75a9906b396d146a8943bb957f34300fdde2c1a335519b5efac5259
+CMB-RB-B01,E03,CMB-SRC-D036,90_原始档案/02_原始技术文档/ARPG_Contact_03_6_Timeline_Zoom_NT_Events.md,## 4. 数据与扩展,previousNT < markerNT <= currentNT,64f9f04f255883bf036258f2148e328462eb3700556f2db053311a376bb52e16
+CMB-RB-B01,E03,CMB-SRC-D036,90_原始档案/02_原始技术文档/ARPG_Contact_03_6_Timeline_Zoom_NT_Events.md,## 5. Preview 与 Seek,使用独立测试环境和模拟处理器,64f9f04f255883bf036258f2148e328462eb3700556f2db053311a376bb52e16
+CMB-RB-B01,E03,CMB-SRC-D036,90_原始档案/02_原始技术文档/ARPG_Contact_03_6_Timeline_Zoom_NT_Events.md,## 8. 验收,0.400→0.470,64f9f04f255883bf036258f2148e328462eb3700556f2db053311a376bb52e16
+CMB-RB-B01,E04,CMB-SRC-Q14,90_原始档案/01_逐轮问答/14_插播_NTEvent跨系统交互_暂缓导入.md,## 用户提问,导入问题可以先不管,2857082d8e7893813ec7082d860fc0a6ba93b725f836a52f8693549f19f4e0df
+CMB-RB-B01,E04,CMB-SRC-Q14,90_原始档案/01_逐轮问答/14_插播_NTEvent跨系统交互_暂缓导入.md,## AI 回答整理,ThrowWeaponRequest,2857082d8e7893813ec7082d860fc0a6ba93b725f836a52f8693549f19f4e0df
+CMB-RB-B01,E04,CMB-SRC-D036,90_原始档案/02_原始技术文档/ARPG_Contact_03_6_Timeline_Zoom_NT_Events.md,## 6. Animation Event 迁移,NT=time/clip.length,64f9f04f255883bf036258f2148e328462eb3700556f2db053311a376bb52e16
+CMB-RB-B02,E01,CMB-SRC-Q04,90_原始档案/01_逐轮问答/04_CH01_攻击与受击体积数据模型.md,## AI 回答整理,Geometry 不直接承担伤害或命中次数,efe098cdd5d3cb969fb4274b2a4621cbedf337e193c4b33e43889c244d6065f0
+CMB-RB-B02,E02,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,## 2. 空间模型,height >= 2*radius,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B02,E02,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,### 2.2 姿态数学,worldPosition = baseWorld.position,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B02,E02,CMB-SRC-Q05,90_原始档案/01_逐轮问答/05_CH02_空间绑定与编辑交互.md,## AI 回答整理,FollowBone 只是 Placement 的一种,e038f1a978eb717005bf880ef3ae0eceb4f6230394ca6de6ba692f1972d47125
+CMB-RB-B02,E02,CMB-SRC-Q11,90_原始档案/01_逐轮问答/11_插播_环扇形及标签文字规范.md,## AI 回答整理,底面中心作为 Pivot,d88d12e00fc21e878c631a9649e7d74a55c49658d854494b70c7253a2b91761b
+CMB-RB-B02,E02,CMB-SRC-D035,90_原始档案/02_原始技术文档/ARPG_Contact_03_5_Timeline_Workspaces.md,## 6. Attack Volume 专项页,"innerRadius >= 0, outerRadius > innerRadius",73cf7e49a75a9906b396d146a8943bb957f34300fdde2c1a335519b5efac5259
+CMB-RB-B02,E03,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,## 3. TL 语义与生命周期,Projectile Lifetime,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B02,E03,CMB-SRC-D03,90_原始档案/02_原始技术文档/ARPG_Contact_03_Editor_Authoring.md,## 10. 开发阶段与验收,1.10 施法结束,26c712c394359d429b4a9b45c59ad14de9ff0efc227adc19bd71ec293fbe63f5
+CMB-RB-B02,E04,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,## 4. 数据组织与 SO 取舍,Promote to Preset,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B02,E04,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,### 4.1 C# 结构（设计骨架，未在 Unity 编译验证）,Quaternion.identity,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B02,E04,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,## 6. Preview 编辑态与交互态,从 checkpoint 重演,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B02,E04,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,## 7. 开发与验收,建议 1e-4 m,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B03,E01,CMB-SRC-Q09,90_原始档案/01_逐轮问答/09_插播_TL的Hitbox迁移至AttackVolume.md,## 用户提问,搬到attack Volume,c65cd923c0e95f48b28d1520343ed1b6cde9ee6d32d45fa4a8d1262b0bca82ef
+CMB-RB-B03,E01,CMB-SRC-Q10,90_原始档案/01_逐轮问答/10_插播_专项标签新UI与特殊多目标攻击.md,## AI 回答整理,有两条 NT 光标,a5f09ff4152c34ca77d9e57dc08898ed350a4cc3b6131745e51b33d32dc0640d
+CMB-RB-B03,E01,CMB-SRC-Q12,90_原始档案/01_逐轮问答/12_CH03_5_Timeline专项工作区.md,## AI 回答整理,其他 Camera、Defense、Material、IK、Custom Module,9a4f87fb0433b43f57da3753531ebc9e12e3c8ab7fc17ae6adfbcbd992968b64
+CMB-RB-B03,E01,CMB-SRC-D035,90_原始档案/02_原始技术文档/ARPG_Contact_03_5_Timeline_Workspaces.md,## 2. 标签导航与工作区,窗口摘要采用区间并集,73cf7e49a75a9906b396d146a8943bb957f34300fdde2c1a335519b5efac5259
+CMB-RB-B03,E01,CMB-SRC-D035,90_原始档案/02_原始技术文档/ARPG_Contact_03_5_Timeline_Workspaces.md,## 5. 专项模块与数据权威,先使用显式列表,73cf7e49a75a9906b396d146a8943bb957f34300fdde2c1a335519b5efac5259
+CMB-RB-B03,E01,CMB-SRC-D035,90_原始档案/02_原始技术文档/ARPG_Contact_03_5_Timeline_Workspaces.md,## 7. VFX 与 SFX 专项页,命中声来自后续结算事件,73cf7e49a75a9906b396d146a8943bb957f34300fdde2c1a335519b5efac5259
+CMB-RB-B03,E02,CMB-SRC-D02,90_原始档案/02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md,## 5. SceneView 编辑交互（强制）,0.05 m,92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8
+CMB-RB-B03,E02,CMB-SRC-D03,90_原始档案/02_原始技术文档/ARPG_Contact_03_Editor_Authoring.md,## 3. 身份与编辑命令,SelectionKey,26c712c394359d429b4a9b45c59ad14de9ff0efc227adc19bd71ec293fbe63f5
+CMB-RB-B03,E02,CMB-SRC-D03,90_原始档案/02_原始技术文档/ARPG_Contact_03_Editor_Authoring.md,## 5. 原生 Scene 工具,Handles.DrawingScope(Matrix4x4.identity),26c712c394359d429b4a9b45c59ad14de9ff0efc227adc19bd71ec293fbe63f5
+CMB-RB-B03,E02,CMB-SRC-D03,90_原始档案/02_原始技术文档/ARPG_Contact_03_Editor_Authoring.md,## 7. Preview 与时间重建,PreviewRenderUtility,26c712c394359d429b4a9b45c59ad14de9ff0efc227adc19bd71ec293fbe63f5
+CMB-RB-B03,E02,CMB-SRC-D03,90_原始档案/02_原始技术文档/ARPG_Contact_03_Editor_Authoring.md,## 9. 事务与资产安全,结束一次提交,26c712c394359d429b4a9b45c59ad14de9ff0efc227adc19bd71ec293fbe63f5
+CMB-RB-B03,E03,CMB-SRC-Q06,90_原始档案/01_逐轮问答/06_插播_完整三维线框网格.md,## AI 回答整理,径向 16、纬向 10,79b9ae46489c79b271237b8d76367c245696ba7333c72beeaa04897213743538
+CMB-RB-B03,E03,CMB-SRC-Q07,90_原始档案/01_逐轮问答/07_插播_球体极轴与网格修正.md,## AI 回答整理,Sphere 极轴为局部 Y,c700d00a34791053140607b9aebd85d773f113bbe6886166c19b7786d200cbb2
+CMB-RB-B03,E03,CMB-SRC-Q08,90_原始档案/01_逐轮问答/08_CH03_ADTL攻击体积编辑器.md,## 用户提问,完整三维线框作为默认,c4c8f7707885bd04fd692b500667319ddca87386f66462354c5f7d6b3ff7b070
+CMB-RB-B03,E03,CMB-SRC-D03,90_原始档案/02_原始技术文档/ARPG_Contact_03_Editor_Authoring.md,## 6. 三维线框渲染,#53D5DB,26c712c394359d429b4a9b45c59ad14de9ff0efc227adc19bd71ec293fbe63f5
+CMB-RB-B03,E04,CMB-SRC-Q13,90_原始档案/01_逐轮问答/13_CH03_6_Timeline缩放刻度和NTEvent.md,## AI 回答整理,鼠标锚点缩放,6da471997b0394d5eda71db5f29b894fa9d44c3b78cbf5385f3c27fe7c3cc8a0
+CMB-RB-B03,E04,CMB-SRC-D036,90_原始档案/02_原始技术文档/ARPG_Contact_03_6_Timeline_Zoom_NT_Events.md,### Viewport 数学,span=(b-a)/zoomFactor,64f9f04f255883bf036258f2148e328462eb3700556f2db053311a376bb52e16
+CMB-RB-B03,E04,CMB-SRC-D036,90_原始档案/02_原始技术文档/ARPG_Contact_03_6_Timeline_Zoom_NT_Events.md,## 1. Timeline 公共视图,1/2/5×10^k,64f9f04f255883bf036258f2148e328462eb3700556f2db053311a376bb52e16
+CMB-RB-B04,E01,CMB-SRC-Q15,90_原始档案/01_逐轮问答/15_CH04_动态碰撞与高速攻击.md,## AI 回答整理,时间跨越按有效窗口剪裁,454274fbb382c27e75a42fc3542474b5b43c93b0c110f95ccd7f76c9815b73c2
+CMB-RB-B04,E01,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 3. 时间区间与窗口边界,NT 从 .28 到 .46,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E01,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 8. 推荐执行顺序,集中物理同步,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E01,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 6. 攻击、防御与登记契约,AllowNewContact / SuspendOutgoing,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B04,E02,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 2. 查询技术与选择,QueryTriggerInteraction.Collide,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E03,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 4. 旋转与自适应子步,"N=max(1,ceil(D/s))",dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E04,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 5. 形状查询策略,dXZ²+dy²≤rTarget²,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E04,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 6. 扩散圆环连续性,"[Inner(t0),Outer(t1)]",dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E05,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 7. 移动目标,"s=clamp(-dot(q,v)/dot(v,v),0,1)",dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E06,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 9. 数据/API 草案（非最终 C# 接口）,ContactQueryProfile,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B04,E06,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 11. 性能与测试,CPU P50/P95/P99,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-B05,E01,CMB-SRC-Q17,90_原始档案/01_逐轮问答/17_CH05_完整命中处理流程.md,## AI 回答整理,ContactGroup,662247f0d77cdab92dcbfd38b3445f970b41f656af75f8625b270dee57b68ab3
+CMB-RB-B05,E01,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 3. 核心数据与身份,DeliveryKind,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E01,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 4. ContactGroup 与 HitRegistry 作用域,"HitScopeId, GroupId, TargetKey",f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E02,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 5. 两层去重及代表接触选择,EarliestContact,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E03,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 11. 编辑器与 Debug,8 个 raw contacts,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E04,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 6. HitPolicy 与持续伤害,period=.25s,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E05,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 7. ConsumePolicy：接触、防御结果与额度,TryReserve -> Resolver -> Finalize,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E05,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 8. TargetFilter 与 Defense 的分工,Required/Blocked Tags,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E06,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 9. Resolver / HitResult / 同时接触,TradeAllowed,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B05,E06,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 10. Combat Event 与 AI Context,ActionOutcomeAccumulator,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-B06,E01,CMB-SRC-Q20,90_原始档案/01_逐轮问答/20_插播_AD攻击侧配置入口_第一轮.md,## 用户提问,能不能有一个地方配置,a42fa2abbb1ea6ba04f00251c089cec46c518d191a9ea8ebc6fc85daf5ac46cd
+CMB-RB-B06,E01,CMB-SRC-Q21,90_原始档案/01_逐轮问答/21_CH06_2_AD攻击侧反制配置与结果派生.md,## AI 回答整理,On Landed/Blocked/Parried,0e390a460a064df542adbfba96e8159f80152a0b8661ffaa760a78c940f9f6cf
+CMB-RB-B06,E01,CMB-SRC-D062,90_原始档案/02_原始技术文档/ARPG_Combat_06_2_Attack_Side_Interaction.md,## 1. 数据归属,Contact Groups > Interaction Profile,d95c41236a2e93f593a49f9916b2c8d5f32671966d4bd389633833819dd361ca
+CMB-RB-B06,E01,CMB-SRC-D062,90_原始档案/02_原始技术文档/ARPG_Combat_06_2_Attack_Side_Interaction.md,## 3. 示例（非原作参数）,AttackerPostureDamage: 25,d95c41236a2e93f593a49f9916b2c8d5f32671966d4bd389633833819dd361ca
+CMB-RB-B06,E02,CMB-SRC-D06,90_原始档案/02_原始技术文档/ARPG_Combat_06_Defense_Clash.md,## 2. 统一交互模型,DefenseCapability,e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e
+CMB-RB-B06,E02,CMB-SRC-D061,90_原始档案/02_原始技术文档/ARPG_Combat_06_1_Defense_Compatibility.md,## 4. 攻击方向独立配置,FacingCone 120°,0bd749fcb56ff21e464ee0e0597b1264afde1042b650db5d16d8573eb2104f2d
+CMB-RB-B06,E03,CMB-SRC-Q18,90_原始档案/01_逐轮问答/18_CH06_防御格挡弹反闪避与武器相接.md,## 用户提问,也可以参考死亡细胞弹反失败的惩罚,6c7327a3e5c36c8455ddb555b630b86ba898d2ae11d50f0d7da8f9c6408d23f0
+CMB-RB-B06,E03,CMB-SRC-D06,90_原始档案/02_原始技术文档/ARPG_Combat_06_Defense_Clash.md,## 4. 时间窗口与输入,24f/400ms,e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e
+CMB-RB-B06,E03,CMB-SRC-D06,90_原始档案/02_原始技术文档/ARPG_Combat_06_Defense_Clash.md,## 5. Anti-Spam 与连续成功,12/6/4/0f,e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e
+CMB-RB-B06,E04,CMB-SRC-Q19,90_原始档案/01_逐轮问答/19_CH06_1_攻防兼容与可配置弹反.md,## AI 回答整理,Physical,45c3931091fe649ac5f57ada8d29fa131d3580e2a610f9a069a9c07677f7c0c4
+CMB-RB-B06,E04,CMB-SRC-D061,90_原始档案/02_原始技术文档/ARPG_Combat_06_1_Defense_Compatibility.md,## 5. 伤害通道与条件效果,Physical=80,0bd749fcb56ff21e464ee0e0597b1264afde1042b650db5d16d8573eb2104f2d
+CMB-RB-B06,E04,CMB-SRC-D061,90_原始档案/02_原始技术文档/ARPG_Combat_06_1_Defense_Compatibility.md,## 6. 规则匹配与冲突,Set、Multiply、Add,0bd749fcb56ff21e464ee0e0597b1264afde1042b650db5d16d8573eb2104f2d
+CMB-RB-B06,E04,CMB-SRC-D06,90_原始档案/02_原始技术文档/ARPG_Combat_06_Defense_Clash.md,## 6. 资源、结果与优先级,BlockChipRatio .1,e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e
+CMB-RB-B06,E05,CMB-SRC-D06,90_原始档案/02_原始技术文档/ARPG_Combat_06_Defense_Clash.md,## 7. 武器相接：三个层级,BindSession,e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e
+CMB-RB-B06,E05,CMB-SRC-D06,90_原始档案/02_原始技术文档/ARPG_Combat_06_Defense_Clash.md,## 8. 派生、AI、反馈,"[5,8f)",e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e
+CMB-RB-B06,E06,CMB-SRC-D06,90_原始档案/02_原始技术文档/ARPG_Combat_06_Defense_Clash.md,## 9. Defense 编辑器,Defense Lab 双角色,e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e
+CMB-RB-B07,E01,CMB-SRC-Q22,90_原始档案/01_逐轮问答/22_CH07_受击反应硬直韧性霸体与打断.md,## AI 回答整理,伤害、稳定性、反应、位移、反馈,ec57e6e4ae5a9987f5d9e3b9daa79ebcbf39977b8f68b1249ec3f753f1eaf706
+CMB-RB-B07,E01,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 3. 攻击输出：ImpactProfile,PoiseDamage: 35,f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B07,E01,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 7. ReactionSet：目标选择自己的受击 AD,Additive/Masked,f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B07,E02,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 4. 防御侧稳定性模型,P_after=max,f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B07,E02,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 5. 霸体是能力窗口，不是角色全局 bool,12–38f,f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B07,E03,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 6. 受击求值流程,同桶默认候选优先级,f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B07,E03,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 8. 硬直、Hitstop 与 Scheduler,expectedActionInstance,f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B07,E04,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 9. 击退、击飞与倒地,C(u1)-C(u0),f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B07,E04,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 10. 连击保护与受击重复,42f,f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-B08,E01,CMB-SRC-Q24,90_原始档案/01_逐轮问答/24_CH08_0_打击感六要素与业界研究.md,### 六要素展开,战神 65/90/15/70/95/95,ab60fda56ab3deaf8cc325117c259795b5c0e1dcd81811df444fc1a97481f146
+CMB-RB-B08,E02,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 3. 时间域,deltaWorld=deltaSession*worldScale,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B08,E03,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 5. 冻结姿态与时间切分,DirectorUpdateMode.Manual,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B08,E04,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 4. HitstopProfile,7.95f,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B08,E04,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 11. 实验计划与初始参数,轻击 1–2f,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B08,E05,CMB-SRC-Q26,90_原始档案/01_逐轮问答/26_CH08_2_Hitstop局部慢动作与时间域.md,## AI 回答整理,MinimumRecovery4f,6fef0979f375dffe93877d49cc627cf0cfd006f4c6c7fddc3ee0b33689b969ae
+CMB-RB-B08,E05,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 6. 攻击、防御与登记契约,AllowNewContact / SuspendOutgoing,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B08,E05,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 7. 叠加与防止永久卡肉,3f+5f 等于5f,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B08,E05,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 8. Input、AI、Camera、VFX、SFX、UI,useUnscaledTime,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-B08,E06,CMB-SRC-Q26,90_原始档案/01_逐轮问答/26_CH08_2_Hitstop局部慢动作与时间域.md,## 本轮实验原件,ARPG_Hitstop_Lab.html,6fef0979f375dffe93877d49cc627cf0cfd006f4c6c7fddc3ee0b33689b969ae
+CMB-RB-B08,E06,CMB-SRC-D082,90_原始档案/02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md,## 9. ADTL / 编辑器归属,dual ruler,b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304
+CMB-RB-S01,E01,CMB-SRC-Q03,90_原始档案/01_逐轮问答/03_插播_敌人行为图与上下文派生.md,## AI 回答整理,Boss Phase,0fdd5a147b64e0501f70c703cbb50a49edf30c7da87749f7e7eb1c62e7723185
+CMB-RB-S01,E02,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 10. Combat Event 与 AI Context,any/all/primary target,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+CMB-RB-S01,E03,CMB-SRC-D035,90_原始档案/02_原始技术文档/ARPG_Contact_03_5_Timeline_Workspaces.md,## 8. 特殊技能：剑圣 Q 类设计,目标获取范围属于 TargetQuery,73cf7e49a75a9906b396d146a8943bb957f34300fdde2c1a335519b5efac5259
+CMB-RB-S02,E01,CMB-SRC-TXT,90_原始档案/05_附带参考资料/XZY三轴MotionProfile位移曲线.txt,# 全局切线拟合,而不是,6679d53409c38a2e3e75f57eca8ed02aa60abfae22582a9f8932665acc5a92d8
+CMB-RB-S02,E01,CMB-SRC-TXT,90_原始档案/05_附带参考资料/XZY三轴MotionProfile位移曲线.txt,# Hermite Spline,连续二阶导,6679d53409c38a2e3e75f57eca8ed02aa60abfae22582a9f8932665acc5a92d8
+CMB-RB-S02,E01,CMB-SRC-D07,90_原始档案/02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md,## 9. 击退、击飞与倒地,C(u1)-C(u0),f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e
+CMB-RB-S02,E02,CMB-SRC-Q23,90_原始档案/01_逐轮问答/23_插播_战斗空间对齐与交互演出.md,## AI 回答整理,-0.35m,1e3d3d1f382fef9c020b2d230364744ea4bb1593c91e5789a25ebba1010b6201
+CMB-RB-S03,E01,CMB-SRC-Q25,90_原始档案/01_逐轮问答/25_插播_CAM00_Cinemachine精讲与相机平行研究.md,## 用户提问,平行进行,1ca014df5878d79ec9e40d3a3198257a74acef02e3a392cb41e85e9f1b4f8532
+CMB-RB-S03,E02,CMB-SRC-DCAM,90_原始档案/02_原始技术文档/ARPG_Camera_CAM00_Research_Brief.md,## 2. 版本与资料基线,Unity.Cinemachine,3ffa94c9d44193767f8d9dd3f8ef2665cbf249d9c724e0678e71a95ddb8f7b6c
+CMB-RB-S03,E03,CMB-SRC-DCAM,90_原始档案/02_原始技术文档/ARPG_Camera_CAM00_Research_Brief.md,### 3.6 震动与打击感,Collision Impulse Source,3ffa94c9d44193767f8d9dd3f8ef2665cbf249d9c724e0678e71a95ddb8f7b6c
+CMB-RB-S03,E03,CMB-SRC-DCAM,90_原始档案/02_原始技术文档/ARPG_Camera_CAM00_Research_Brief.md,### 3.7 镜头管理与演出,最多八个子镜头,3ffa94c9d44193767f8d9dd3f8ef2665cbf249d9c724e0678e71a95ddb8f7b6c
+CMB-RB-S03,E04,CMB-SRC-DCAM,90_原始档案/02_原始技术文档/ARPG_Camera_CAM00_Research_Brief.md,## 4. 业务层与 Cinemachine 的边界,CameraRequestId,3ffa94c9d44193767f8d9dd3f8ef2665cbf249d9c724e0678e71a95ddb8f7b6c
+CMB-RB-S03,E04,CMB-SRC-DCAM,90_原始档案/02_原始技术文档/ARPG_Camera_CAM00_Research_Brief.md,## 5. 研究路线（独立会话 CAM 编号）,CAM-17,3ffa94c9d44193767f8d9dd3f8ef2665cbf249d9c724e0678e71a95ddb8f7b6c
+CMB-RB-S03,E04,CMB-SRC-DCAM,90_原始档案/02_原始技术文档/ARPG_Camera_CAM00_Research_Brief.md,## 6. 平行开发计划与合并门槛,CameraLab,3ffa94c9d44193767f8d9dd3f8ef2665cbf249d9c724e0678e71a95ddb8f7b6c
+CMB-RB-A01,E01,CMB-SRC-Q02,90_原始档案/01_逐轮问答/02_研究目录_32章规划.md,## AI 回答整理,8 篇、32 章,f3622c6d8b83182f16acbe274b4e9969aea704d83dcd9156d605ad689ec2b89f
+CMB-RB-A01,E01,CMB-SRC-M00,90_原始档案/00_总目录与阅读说明.md,## 完整性说明（重要）,本包不是平台原始聊天导出,54d24f74383c5b0ba5f45546eefbb8f4d25f77be77235b2237c9ffd1635b16a1
+CMB-RB-A01,E02,CMB-SRC-D04,90_原始档案/02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md,## 11. 性能与测试,1v1、10v10,dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb
+CMB-RB-A01,E02,CMB-SRC-D05,90_原始档案/02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md,## 11. 编辑器与 Debug,Raw/Eligible/Resolved,f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1
+"CMB-RB-B08","E07","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 2. 效果分类和实现矩阵","Base Color 纯白并不必然屏幕纯白","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E07","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 3. Shader 合同（候选）","参数是自研合同，不是 URP Lit 默认属性","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E08","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 6. 角色多材质绑定","CharacterVisualRig 维护 MaterialFeedbackBinding","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E08","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 7. 运行时材质后端与性能","MaterialPropertyBlock 适用于 per-renderer/per-material 参数覆盖，不是 SRP Batcher 兼容方案","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E09","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 8. 多效果合成","结束仅删除自身贡献","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E09","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 5. 时间域与生命周期","Shader 内建 Time 不知道自研 Actor/Action Time","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E10","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 9. ADTL 与结果驱动的两种配置入口","Result feedback 不在 TL 伪造固定 hit marker","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"
+"CMB-RB-B08","E10","CMB-SRC-D083","90_原始档案/Archive20261205/ARPG_Combat_08_3_Material_Feedback.md","## 12. 施工阶段与验收","Profiler CPU render thread","1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632"

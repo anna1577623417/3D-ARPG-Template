@@ -97,7 +97,21 @@ Knowledge/
 └── Templates/
 ```
 
-统一主题词表：Foundation、Input、Animation、StateMachine、Action、Tags、Ability、Motion、Movement、Character、Combat、EnemyAI、Camera、Authoring、UI、Audio、VFX、Integration、Infrastructure、RepositoryGovernance、LegacyAudit。跨状态与动作的研究可用 StateAndAction；原始附件放在对应主题的 Attachments 子目录，以相对链接引用。不为尚无实际文件的子主题预建目录；顶层用索引/README 承载导航和职责。
+统一主题词表：Foundation、Input、Animation、StateMachine、Action、Tags、Ability、Motion、Movement、Character、Combat、EnemyAI、Camera、Authoring、UI、Audio、VFX、Integration、Infrastructure、RepositoryGovernance、LegacyAudit。跨状态与动作的研究可用 StateAndAction；系统研究的原始附件随批次存放在对应主题的 Original 目录，以相对链接引用。不为尚无实际文件的子主题预建目录；顶层用索引/README 承载导航和职责。
+
+### 系统研究笔记分区
+
+各系统研究统一使用以下布局，从实际首批资料到位时建立：
+
+```text
+Knowledge/Research/<System>/
+├── README.md
+├── Original/
+│   └── ArchiveYYYYMMDD/  # Chat 原文、原始附件、原始 ZIP 及来源登记
+└── Edited/              # 可浏览的整理正文、来源索引和最新完整 ZIP
+```
+
+原始资料按批次追加，原文件与 ZIP 保留原字节，登记来源、时间和 SHA-256。整理区每次只处理新增资料及受影响的章节，保留稳定 UID、既有来源和历史结论。调整既有判断时记录依据和修订。最新 ZIP 与整理正文同级，包含截至该版本的全部内容。旧版用固定提交追溯。跨系统资料归主要主题，并由其他主题链接引用。
 
 研究、概念、架构、施工蓝图不得混为一份长总结；同一知识事实只维护一处权威内容，其余引用。跨主题文档按主要职责归档，通过 links/topics 建索引。代码蓝图一个可独立实现和验证的功能一份，不按类机械分割。
 

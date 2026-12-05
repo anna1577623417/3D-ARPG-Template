@@ -1,0 +1,12 @@
+{
+  "static_result": "NOT RUN (incremental candidate)",
+  "previous_release": "v1.0.1 PASS (historical)",
+  "new_sources": 3,
+  "new_source_hashes": "MATCH",
+  "chapter_uid": "CMB-RB-B08",
+  "new_evidence_groups": 4,
+  "new_evidence_rows": 8,
+  "archive_validation": "Full Python audit and updated complete ZIP pending.",
+  "obsidian_rendered_ui": "NOT RUN",
+  "unity_compilation_and_runtime": "NOT RUN"
+}

@@ -1,0 +1,753 @@
+{
+  "archive": "ARPG_战斗系统研究归档_截至2026-12-03.zip",
+  "archive_sha256": "47a118db89286b791530263cdb4419f2eed734b73298781b732c0929930915dc",
+  "archive_bytes": 14070518,
+  "archive_commit": "02bfb12",
+  "original_files": [
+    {
+      "id": "CMB-SRC-Q01",
+      "path": "01_逐轮问答/01_战斗系统起始_攻击盒与敌人行为.md",
+      "bytes": 2464,
+      "sha256": "106d10cd9a2cc19dc4fd4c2bd41dcbaea8ae20377413df808c1577b7a780bb0b",
+      "kind": "turn_summary",
+      "primary": "B01",
+      "title": "01 · 战斗系统起始_攻击盒与敌人行为",
+      "historical_labels": [],
+      "archive_order": 1,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q02",
+      "path": "01_逐轮问答/02_研究目录_32章规划.md",
+      "bytes": 1390,
+      "sha256": "f3622c6d8b83182f16acbe274b4e9969aea704d83dcd9156d605ad689ec2b89f",
+      "kind": "turn_summary",
+      "primary": "A01",
+      "title": "02 · 研究目录_32章规划",
+      "historical_labels": [],
+      "archive_order": 2,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q03",
+      "path": "01_逐轮问答/03_插播_敌人行为图与上下文派生.md",
+      "bytes": 1821,
+      "sha256": "0fdd5a147b64e0501f70c703cbb50a49edf30c7da87749f7e7eb1c62e7723185",
+      "kind": "turn_summary",
+      "primary": "S01",
+      "title": "03 · 插播_敌人行为图与上下文派生",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 3,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q04",
+      "path": "01_逐轮问答/04_CH01_攻击与受击体积数据模型.md",
+      "bytes": 1409,
+      "sha256": "efe098cdd5d3cb969fb4274b2a4621cbedf337e193c4b33e43889c244d6065f0",
+      "kind": "turn_summary",
+      "primary": "B02",
+      "title": "04 · CH01_攻击与受击体积数据模型",
+      "historical_labels": [
+        "CH01"
+      ],
+      "archive_order": 4,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q05",
+      "path": "01_逐轮问答/05_CH02_空间绑定与编辑交互.md",
+      "bytes": 19205,
+      "sha256": "e038f1a978eb717005bf880ef3ae0eceb4f6230394ca6de6ba692f1972d47125",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B02",
+      "title": "05 · CH02_空间绑定与编辑交互",
+      "historical_labels": [
+        "CH02"
+      ],
+      "archive_order": 5,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q06",
+      "path": "01_逐轮问答/06_插播_完整三维线框网格.md",
+      "bytes": 1558,
+      "sha256": "79b9ae46489c79b271237b8d76367c245696ba7333c72beeaa04897213743538",
+      "kind": "turn_summary",
+      "primary": "B03",
+      "title": "06 · 插播_完整三维线框网格",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 6,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q07",
+      "path": "01_逐轮问答/07_插播_球体极轴与网格修正.md",
+      "bytes": 1219,
+      "sha256": "c700d00a34791053140607b9aebd85d773f113bbe6886166c19b7786d200cbb2",
+      "kind": "turn_summary",
+      "primary": "B03",
+      "title": "07 · 插播_球体极轴与网格修正",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 7,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q08",
+      "path": "01_逐轮问答/08_CH03_ADTL攻击体积编辑器.md",
+      "bytes": 13626,
+      "sha256": "c4c8f7707885bd04fd692b500667319ddca87386f66462354c5f7d6b3ff7b070",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B03",
+      "title": "08 · CH03_ADTL攻击体积编辑器",
+      "historical_labels": [
+        "CH03"
+      ],
+      "archive_order": 8,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q09",
+      "path": "01_逐轮问答/09_插播_TL的Hitbox迁移至AttackVolume.md",
+      "bytes": 1169,
+      "sha256": "c65cd923c0e95f48b28d1520343ed1b6cde9ee6d32d45fa4a8d1262b0bca82ef",
+      "kind": "turn_summary",
+      "primary": "B03",
+      "title": "09 · 插播_TL的Hitbox迁移至AttackVolume",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 9,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q10",
+      "path": "01_逐轮问答/10_插播_专项标签新UI与特殊多目标攻击.md",
+      "bytes": 1910,
+      "sha256": "a5f09ff4152c34ca77d9e57dc08898ed350a4cc3b6131745e51b33d32dc0640d",
+      "kind": "turn_summary",
+      "primary": "B03",
+      "title": "10 · 插播_专项标签新UI与特殊多目标攻击",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 10,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q11",
+      "path": "01_逐轮问答/11_插播_环扇形及标签文字规范.md",
+      "bytes": 1168,
+      "sha256": "d88d12e00fc21e878c631a9649e7d74a55c49658d854494b70c7253a2b91761b",
+      "kind": "turn_summary",
+      "primary": "B02",
+      "title": "11 · 插播_环扇形及标签文字规范",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 11,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q12",
+      "path": "01_逐轮问答/12_CH03_5_Timeline专项工作区.md",
+      "bytes": 17202,
+      "sha256": "9a4f87fb0433b43f57da3753531ebc9e12e3c8ab7fc17ae6adfbcbd992968b64",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B03",
+      "title": "12 · CH03_5_Timeline专项工作区",
+      "historical_labels": [
+        "CH03"
+      ],
+      "archive_order": 12,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q13",
+      "path": "01_逐轮问答/13_CH03_6_Timeline缩放刻度和NTEvent.md",
+      "bytes": 10653,
+      "sha256": "6da471997b0394d5eda71db5f29b894fa9d44c3b78cbf5385f3c27fe7c3cc8a0",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B01",
+      "title": "13 · CH03_6_Timeline缩放刻度和NTEvent",
+      "historical_labels": [
+        "CH03"
+      ],
+      "archive_order": 13,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q14",
+      "path": "01_逐轮问答/14_插播_NTEvent跨系统交互_暂缓导入.md",
+      "bytes": 1334,
+      "sha256": "2857082d8e7893813ec7082d860fc0a6ba93b725f836a52f8693549f19f4e0df",
+      "kind": "turn_summary",
+      "primary": "B01",
+      "title": "14 · 插播_NTEvent跨系统交互_暂缓导入",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 14,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q15",
+      "path": "01_逐轮问答/15_CH04_动态碰撞与高速攻击.md",
+      "bytes": 16994,
+      "sha256": "454274fbb382c27e75a42fc3542474b5b43c93b0c110f95ccd7f76c9815b73c2",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B04",
+      "title": "15 · CH04_动态碰撞与高速攻击",
+      "historical_labels": [
+        "CH04"
+      ],
+      "archive_order": 15,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q16",
+      "path": "01_逐轮问答/16_插播_60FPS编辑基准.md",
+      "bytes": 978,
+      "sha256": "2b53d6a4debb2fe429ada68e4b2bce3de06b4e2711f8536132d124fd84e6e988",
+      "kind": "turn_summary",
+      "primary": "B01",
+      "title": "16 · 插播_60FPS编辑基准",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 16,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q17",
+      "path": "01_逐轮问答/17_CH05_完整命中处理流程.md",
+      "bytes": 24423,
+      "sha256": "662247f0d77cdab92dcbfd38b3445f970b41f656af75f8625b270dee57b68ab3",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B05",
+      "title": "17 · CH05_完整命中处理流程",
+      "historical_labels": [
+        "CH05"
+      ],
+      "archive_order": 17,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q18",
+      "path": "01_逐轮问答/18_CH06_防御格挡弹反闪避与武器相接.md",
+      "bytes": 22108,
+      "sha256": "6c7327a3e5c36c8455ddb555b630b86ba898d2ae11d50f0d7da8f9c6408d23f0",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B06",
+      "title": "18 · CH06_防御格挡弹反闪避与武器相接",
+      "historical_labels": [
+        "CH06"
+      ],
+      "archive_order": 18,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q19",
+      "path": "01_逐轮问答/19_CH06_1_攻防兼容与可配置弹反.md",
+      "bytes": 10599,
+      "sha256": "45c3931091fe649ac5f57ada8d29fa131d3580e2a610f9a069a9c07677f7c0c4",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B06",
+      "title": "19 · CH06_1_攻防兼容与可配置弹反",
+      "historical_labels": [
+        "CH06"
+      ],
+      "archive_order": 19,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q20",
+      "path": "01_逐轮问答/20_插播_AD攻击侧配置入口_第一轮.md",
+      "bytes": 945,
+      "sha256": "a42fa2abbb1ea6ba04f00251c089cec46c518d191a9ea8ebc6fc85daf5ac46cd",
+      "kind": "turn_summary",
+      "primary": "B06",
+      "title": "20 · 插播_AD攻击侧配置入口_第一轮",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 20,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q21",
+      "path": "01_逐轮问答/21_CH06_2_AD攻击侧反制配置与结果派生.md",
+      "bytes": 6905,
+      "sha256": "0e390a460a064df542adbfba96e8159f80152a0b8661ffaa760a78c940f9f6cf",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B06",
+      "title": "21 · CH06_2_AD攻击侧反制配置与结果派生",
+      "historical_labels": [
+        "CH06"
+      ],
+      "archive_order": 21,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q22",
+      "path": "01_逐轮问答/22_CH07_受击反应硬直韧性霸体与打断.md",
+      "bytes": 17323,
+      "sha256": "ec57e6e4ae5a9987f5d9e3b9daa79ebcbf39977b8f68b1249ec3f753f1eaf706",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B07",
+      "title": "22 · CH07_受击反应硬直韧性霸体与打断",
+      "historical_labels": [
+        "CH07"
+      ],
+      "archive_order": 22,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q23",
+      "path": "01_逐轮问答/23_插播_战斗空间对齐与交互演出.md",
+      "bytes": 2531,
+      "sha256": "1e3d3d1f382fef9c020b2d230364744ea4bb1593c91e5789a25ebba1010b6201",
+      "kind": "turn_summary",
+      "primary": "S02",
+      "title": "23 · 插播_战斗空间对齐与交互演出",
+      "historical_labels": [
+        "插播"
+      ],
+      "archive_order": 23,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q24",
+      "path": "01_逐轮问答/24_CH08_0_打击感六要素与业界研究.md",
+      "bytes": 5322,
+      "sha256": "ab60fda56ab3deaf8cc325117c259795b5c0e1dcd81811df444fc1a97481f146",
+      "kind": "turn_summary",
+      "primary": "B08",
+      "title": "24 · CH08_0_打击感六要素与业界研究",
+      "historical_labels": [
+        "CH08"
+      ],
+      "archive_order": 24,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q25",
+      "path": "01_逐轮问答/25_插播_CAM00_Cinemachine精讲与相机平行研究.md",
+      "bytes": 19928,
+      "sha256": "1ca014df5878d79ec9e40d3a3198257a74acef02e3a392cb41e85e9f1b4f8532",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "S03",
+      "title": "25 · 插播_CAM00_Cinemachine精讲与相机平行研究",
+      "historical_labels": [
+        "插播",
+        "CAM00"
+      ],
+      "archive_order": 25,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-Q26",
+      "path": "01_逐轮问答/26_CH08_2_Hitstop局部慢动作与时间域.md",
+      "bytes": 18966,
+      "sha256": "6fef0979f375dffe93877d49cc627cf0cfd006f4c6c7fddc3ee0b33689b969ae",
+      "kind": "turn_summary_with_technical_appendix",
+      "primary": "B08",
+      "title": "26 · CH08_2_Hitstop局部慢动作与时间域",
+      "historical_labels": [
+        "CH08"
+      ],
+      "archive_order": 26,
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-DCAM",
+      "path": "02_原始技术文档/ARPG_Camera_CAM00_Research_Brief.md",
+      "bytes": 17477,
+      "sha256": "3ffa94c9d44193767f8d9dd3f8ef2665cbf249d9c724e0678e71a95ddb8f7b6c",
+      "kind": "technical_document",
+      "primary": "S03",
+      "title": "ARPG Camera System · CAM-00 研究序章与新会话交接",
+      "historical_labels": [
+        "CAM00"
+      ]
+    },
+    {
+      "id": "CMB-SRC-D05",
+      "path": "02_原始技术文档/ARPG_Combat_05_Hit_Resolution.md",
+      "bytes": 22687,
+      "sha256": "f15434416a2c7e882a40c3865d35a7ca17089ba6c4074bd9e3c939c9354684a1",
+      "kind": "technical_document",
+      "primary": "B05",
+      "title": "ARPG Combat Resolution — 05 完整命中处理流程",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D061",
+      "path": "02_原始技术文档/ARPG_Combat_06_1_Defense_Compatibility.md",
+      "bytes": 8307,
+      "sha256": "0bd749fcb56ff21e464ee0e0597b1264afde1042b650db5d16d8573eb2104f2d",
+      "kind": "technical_document",
+      "primary": "B06",
+      "title": "06.1 攻防兼容规则与可配置弹反机制",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D062",
+      "path": "02_原始技术文档/ARPG_Combat_06_2_Attack_Side_Interaction.md",
+      "bytes": 5071,
+      "sha256": "d95c41236a2e93f593a49f9916b2c8d5f32671966d4bd389633833819dd361ca",
+      "kind": "technical_document",
+      "primary": "B06",
+      "title": "06.2 AD 攻击侧反制配置与结果派生",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D06",
+      "path": "02_原始技术文档/ARPG_Combat_06_Defense_Clash.md",
+      "bytes": 18950,
+      "sha256": "e6099b6695deb71ba1e95c4715d97d3d8971c05efd812cf0b49151063aa3679e",
+      "kind": "technical_document",
+      "primary": "B06",
+      "title": "ARPG Combat 06 — 防御、格挡、弹反、闪避与武器相接",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D07",
+      "path": "02_原始技术文档/ARPG_Combat_07_Hit_Reaction_Poise.md",
+      "bytes": 14922,
+      "sha256": "f7a6dc8c2791d2032d0a8a3c53b748c89a8c0a5a87457a5514dda087271dbd5e",
+      "kind": "technical_document",
+      "primary": "B07",
+      "title": "第 07 章：受击反应、硬直、韧性、霸体与打断机制",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D082",
+      "path": "02_原始技术文档/ARPG_Combat_08_2_Hitstop_Time_Domains.md",
+      "bytes": 16257,
+      "sha256": "b8cd988acd408fb9c5754bf81ce8728c6ee9c9ecf25806bbd254e98b5ee5b304",
+      "kind": "technical_document",
+      "primary": "B08",
+      "title": "ARPG Combat 08.2 — Hitstop、局部慢动作与时间域管理",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D02",
+      "path": "02_原始技术文档/ARPG_Contact_02_Spatial_Authoring.md",
+      "bytes": 16662,
+      "sha256": "92907bfdf4f8a989515b2b023e0a1e6b6be0f26fc1216486b493517db8bb31c8",
+      "kind": "technical_document",
+      "primary": "B02",
+      "title": "ARPG Contact System — 第 02 章：攻击体积、空间绑定与可视化编辑",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D035",
+      "path": "02_原始技术文档/ARPG_Contact_03_5_Timeline_Workspaces.md",
+      "bytes": 15523,
+      "sha256": "73cf7e49a75a9906b396d146a8943bb957f34300fdde2c1a335519b5efac5259",
+      "kind": "technical_document",
+      "primary": "B03",
+      "title": "ADTL Timeline 标签系统与专项编辑器架构",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D036",
+      "path": "02_原始技术文档/ARPG_Contact_03_6_Timeline_Zoom_NT_Events.md",
+      "bytes": 8789,
+      "sha256": "64f9f04f255883bf036258f2148e328462eb3700556f2db053311a376bb52e16",
+      "kind": "technical_document",
+      "primary": "B01",
+      "title": "ADTL 03.6 — Timeline 缩放、刻度与 NT Event",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D03",
+      "path": "02_原始技术文档/ARPG_Contact_03_Editor_Authoring.md",
+      "bytes": 11694,
+      "sha256": "26c712c394359d429b4a9b45c59ad14de9ff0efc227adc19bd71ec293fbe63f5",
+      "kind": "technical_document",
+      "primary": "B03",
+      "title": "第 03 章 · ADTL 攻击体积可视化编辑器",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D04",
+      "path": "02_原始技术文档/ARPG_Contact_04_Dynamic_Collision.md",
+      "bytes": 15371,
+      "sha256": "dc824b7323a754cced93820744a46a98b230928255b39586737e4343334300bb",
+      "kind": "technical_document",
+      "primary": "B04",
+      "title": "ARPG Contact System — 04 动态碰撞与高速攻击判定",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I01",
+      "path": "03_图片与概念图/1000037087.jpg",
+      "bytes": 54640,
+      "sha256": "c89ceb1be3b69eb4fa12f207650a39a56d01aed9d9ed4dd5bce39e7eac304379",
+      "kind": "image",
+      "primary": "B03",
+      "turn": "Q06",
+      "caption": "参考线框与地面网格一",
+      "title": "参考线框与地面网格一",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I02",
+      "path": "03_图片与概念图/1000037088.jpg",
+      "bytes": 83226,
+      "sha256": "0540ba5d27869fe390a7db43c609d0a7bfaec58ec448907d747e3137d5ed11f6",
+      "kind": "image",
+      "primary": "B03",
+      "turn": "Q06",
+      "caption": "参考线框与地面网格二",
+      "title": "参考线框与地面网格二",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I03",
+      "path": "03_图片与概念图/1000037089.jpg",
+      "bytes": 96398,
+      "sha256": "cb163baba9a7815396b8884e3868769a49248f506cb5828f25b14b21af7d6310",
+      "kind": "image",
+      "primary": "B03",
+      "turn": "Q06",
+      "caption": "参考线框与地面网格三",
+      "title": "参考线框与地面网格三",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I04",
+      "path": "03_图片与概念图/1000037752.png",
+      "bytes": 137314,
+      "sha256": "f073f3cdd7865619e6f18f80688beb56efac848beba0aa1d0ed4ad7c01e3f5d9",
+      "kind": "image",
+      "primary": "B01",
+      "turn": "Q01",
+      "caption": "动作与规则配置参考",
+      "title": "动作与规则配置参考",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I05",
+      "path": "03_图片与概念图/1000037763.png",
+      "bytes": 167126,
+      "sha256": "bf7136e7149e20c57ddcb8deb2d42ef393694dc53bc83e92cd415e7b375e59b1",
+      "kind": "image",
+      "primary": "B01",
+      "turn": "Q01",
+      "caption": "攻击体积工作区参考",
+      "title": "攻击体积工作区参考",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I06",
+      "path": "03_图片与概念图/1000037773.jpg",
+      "bytes": 86872,
+      "sha256": "ba2e4b03e090af7f040468d3cbf22cd5157f50b4264508b7c440bf3cb680c1d5",
+      "kind": "image",
+      "primary": "B03",
+      "turn": "Q07",
+      "caption": "四类形状比较截图",
+      "title": "四类形状比较截图",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I07",
+      "path": "03_图片与概念图/1000037774.jpg",
+      "bytes": 71610,
+      "sha256": "ff12b1b50f6b9c387261e18d612ed60f1c47045112996b69cfc2602efaebba9a",
+      "kind": "image",
+      "primary": "B03",
+      "turn": "Q07",
+      "caption": "球形网格示例截图",
+      "title": "球形网格示例截图",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I08",
+      "path": "03_图片与概念图/a_composite_of_two_stacked_widescreen_unity_lik.png",
+      "bytes": 2116285,
+      "sha256": "e4b0a4c41f23e7166af996280f76275a900d5c1c78f59819d0caf6dfaac8005f",
+      "kind": "image",
+      "primary": "B02",
+      "turn": "Q05",
+      "caption": "编辑／交互双视图概念一",
+      "title": "编辑／交互双视图概念一",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I09",
+      "path": "03_图片与概念图/a_highly_detailed_cinematic_ui_concept_illustrati.png",
+      "bytes": 2194018,
+      "sha256": "32315b56d347906922eead336bb2ee4917887f341deafffcb7bc4b848d818fa2",
+      "kind": "image",
+      "primary": "B03",
+      "turn": "Q08",
+      "caption": "ADTL 线框概念",
+      "title": "ADTL 线框概念",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I10",
+      "path": "03_图片与概念图/a_highly_detailed_widescreen_ui_concept_screenshot.png",
+      "bytes": 2353779,
+      "sha256": "7b7c52e3c80d095ef7aa883bd36aa56f077edbd885b40a31a59ac211824a96a0",
+      "kind": "image",
+      "primary": "B01",
+      "turn": "Q01",
+      "caption": "战斗编辑器概念",
+      "title": "战斗编辑器概念",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I11",
+      "path": "03_图片与概念图/a_wide_dark_themed_ui_concept_image_showing_two.png",
+      "bytes": 2232521,
+      "sha256": "0a9baf02518a4e5ac57eef139553f62a8d8cff0ce6388143af2792b3c56b6549",
+      "kind": "image",
+      "primary": "B02",
+      "turn": "Q05",
+      "caption": "编辑／交互双视图概念二",
+      "title": "编辑／交互双视图概念二",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I12",
+      "path": "03_图片与概念图/unity战斗体积编辑器界面.png",
+      "bytes": 2350215,
+      "sha256": "eb849b9e7947f3c7b000186d63293c174b0615ff748cd4ff6bce0f89a7245821",
+      "kind": "image",
+      "primary": "B03",
+      "turn": "Q10",
+      "caption": "专项页、多形状和离散目标序列概念",
+      "title": "专项页、多形状和离散目标序列概念",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-I13",
+      "path": "03_图片与概念图/霓虹武士boss战斗逻辑编辑器.png",
+      "bytes": 2507471,
+      "sha256": "71f2249db059e2e2b40bc4851a5b6b11edccb15c4b10d3663eef84a6bb0f6e3d",
+      "kind": "image",
+      "primary": "S01",
+      "turn": "Q03",
+      "caption": "Boss 行为工作台概念",
+      "title": "Boss 行为工作台概念",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-HTML",
+      "path": "04_交互实验/ARPG_Hitstop_Lab.html",
+      "bytes": 7476,
+      "sha256": "c5ad69240f932d4c9636078068be45598afcb2dfb83c3db40a18a20819339fc8",
+      "kind": "html_experiment",
+      "primary": "B08",
+      "title": "ARPG_Hitstop_Lab.html",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-TXT",
+      "path": "05_附带参考资料/XZY三轴MotionProfile位移曲线.txt",
+      "bytes": 4112,
+      "sha256": "6679d53409c38a2e3e75f57eca8ed02aa60abfae22582a9f8932665acc5a92d8",
+      "kind": "related_text",
+      "primary": "S02",
+      "title": "曲率（Curvature）不连续",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-M00",
+      "path": "00_总目录与阅读说明.md",
+      "bytes": 6478,
+      "sha256": "54d24f74383c5b0ba5f45546eefbb8f4d25f77be77235b2237c9ffd1635b16a1",
+      "kind": "archive_index",
+      "primary": "A01",
+      "title": "3D ARPG Template · 战斗系统长会话研究归档",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-M06",
+      "path": "06_缺失原文与来源说明.md",
+      "bytes": 1361,
+      "sha256": "2e5e3c34a77ceeb5e1373f793dcd9ecfa254b548454006d0d76cb38315660046",
+      "kind": "archive_gap_note",
+      "primary": "MissingSources",
+      "title": "缺失原文与来源说明",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-M07",
+      "path": "07_原始附件SHA256.md",
+      "bytes": 3901,
+      "sha256": "56444653f1c9c489dde56cd7e3ed23e40ef39089e3ac1e60eb9819a94048c035",
+      "kind": "archive_attachment_hashes",
+      "primary": "SourceManifest",
+      "title": "原始附件校验清单",
+      "historical_labels": []
+    },
+    {
+      "id": "CMB-SRC-D083",
+      "path": "Archive20261205/ARPG_Combat_08_3_Material_Feedback.md",
+      "bytes": 18120,
+      "sha256": "1810c55fafe2071d4ae3d9a905462bc5697c6c07eb7fb417c9d1787b929df632",
+      "kind": "technical_doc",
+      "primary": "B08",
+      "title": "ARPG_Combat_08_3_Material_Feedback.md",
+      "historical_labels": [
+        "CH08.3"
+      ],
+      "batch": "20261205",
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-HTML083",
+      "path": "Archive20261205/ARPG_Material_Feedback_Lab.html",
+      "bytes": 12800,
+      "sha256": "da989cac6458f8ae85901e7d8d61b19f4fb6cc5c43f4ab6655a5751f1a56de75",
+      "kind": "html_experiment",
+      "primary": "B08",
+      "title": "ARPG_Material_Feedback_Lab.html",
+      "historical_labels": [
+        "CH08.3"
+      ],
+      "batch": "20261205",
+      "original_turn_id": null
+    },
+    {
+      "id": "CMB-SRC-M083",
+      "path": "Archive20261205/README.md",
+      "bytes": 1004,
+      "sha256": "1a2a9f14649d7eed4d70ae19f249301e58de1fddc1133685b310fd1b2a1bd0ff",
+      "kind": "archive_index",
+      "primary": "B08",
+      "title": "README.md",
+      "historical_labels": [
+        "CH08.3"
+      ],
+      "batch": "20261205",
+      "original_turn_id": null
+    }
+  ],
+  "additional_batches": [
+    {
+      "date": "20261205",
+      "archive": "CombatResearchArchive20261205.zip",
+      "archive_sha256": "27f2630c9a8e79fcacc944c20fb63e3f0fbb8af5fb40cfbb1bc0515c6753b2af",
+      "archive_bytes": 32424,
+      "path_prefix": "Archive20261205/",
+      "source_ids": [
+        "CMB-SRC-D083",
+        "CMB-SRC-HTML083",
+        "CMB-SRC-M083"
+      ]
+    }
+  ]
+}
