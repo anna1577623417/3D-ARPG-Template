@@ -37,7 +37,7 @@ namespace Arpg.Sandbox.Animation
             if (_playback is null)
                 return;
 
-            GUILayout.BeginArea(new Rect(16, 16, 288, 272), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(16, 16, 288, 350), GUI.skin.box);
             GUILayout.Label("KineVance Animation Lab");
             GUILayout.Label($"Clip time: {_playback.TimeSeconds:F2} / {_playback.DurationSeconds:F2} s");
             GUILayout.Label($"Marker local Y: {_marker.localPosition.y:F2}");
@@ -56,6 +56,12 @@ namespace Arpg.Sandbox.Animation
 
             if (GUILayout.Button(_paused ? "Resume" : "Pause"))
                 _paused = !_paused;
+
+            if (GUILayout.Button("CrossFade Rise (1 s)"))
+                _playback.CrossFade(_rise, 1f);
+            if (GUILayout.Button("CrossFade Drop (1 s)"))
+                _playback.CrossFade(_drop, 1f);
+            GUILayout.Label($"Mixer inputs: {_playback.InputCount}");
 
             if (GUILayout.Button("Step 0.25 s"))
             {
