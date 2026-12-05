@@ -16,6 +16,7 @@ namespace Arpg.Presentation.Animation
         private readonly List<float> _startWeights = new List<float>();
         private float _fadeDuration;
         private float _elapsed;
+        private bool _speedBlend;
         private bool _disposed;
 
         public ClipPlayback(Animator animator)
@@ -43,7 +44,7 @@ namespace Arpg.Presentation.Animation
             ThrowIfDisposed();
             if (float.IsNaN(durationSeconds) || float.IsInfinity(durationSeconds) || durationSeconds < 0f)
                 throw new ArgumentOutOfRangeException(nameof(durationSeconds));
-            if (HasClip && clip && Target.GetAnimationClip() == clip)
+            if (!_speedBlend && HasClip && clip && Target.GetAnimationClip() == clip)
                 return;
             StartClip(clip, durationSeconds);
         }
@@ -51,15 +52,14 @@ namespace Arpg.Presentation.Animation
         private void StartClip(AnimationClip clip, float durationSeconds)
         {
             ThrowIfDisposed();
-            if (!clip)
-                throw new ArgumentNullException(nameof(clip));
-            if (clip.empty || clip.legacy || clip.isLooping || clip.length <= 0f)
-                throw new ArgumentException("A non-empty, non-looping, non-legacy clip with positive duration is required.", nameof(clip));
+            ValidateClip(clip, allowLoop: false);
             if (!_animator)
                 throw new InvalidOperationException("The Animator was destroyed. Dispose this playback owner.");
 
             if (!_graph.IsValid())
                 CreateGraph();
+
+            _speedBlend = false;
 
             // Compact contributors before appending the new target. A zero-time
             // interruption may otherwise retain a node that never contributed.
@@ -90,6 +90,59 @@ namespace Arpg.Presentation.Animation
             _graph.Evaluate(0);
         }
 
+        /// <summary>Blend two cyclic motions on a signed velocity axis (metres per second).</summary>
+        public void SetSpeedBlend(AnimationClip slow, AnimationClip fast, float slowSpeed, float fastSpeed, float speed)
+        {
+            ThrowIfDisposed();
+            ValidateClip(slow, allowLoop: true);
+            ValidateClip(fast, allowLoop: true);
+            if (slow == fast)
+                throw new ArgumentException("Speed samples must use distinct clips.");
+            if (!IsFinite(slowSpeed) || !IsFinite(fastSpeed) || fastSpeed <= slowSpeed)
+                throw new ArgumentException("Speed thresholds must be finite and strictly increasing.");
+            if (!IsFinite(speed))
+                throw new ArgumentOutOfRangeException(nameof(speed));
+            if (!_animator)
+                throw new InvalidOperationException("The Animator was destroyed.");
+
+            if (!_speedBlend || ((AnimationClipPlayable)_mixer.GetInput(0)).GetAnimationClip() != slow ||
+                Target.GetAnimationClip() != fast)
+            {
+                if (!_graph.IsValid())
+                    CreateGraph();
+                for (int i = 0; i < InputCount; i++)
+                    _mixer.GetInput(i).Destroy();
+                _startWeights.Clear();
+                _mixer.SetInputCount(2);
+                BindSpeedSample(0, slow);
+                BindSpeedSample(1, fast);
+                _speedBlend = true;
+            }
+
+            float weight = Mathf.Clamp01((float)(((double)speed - slowSpeed) / ((double)fastSpeed - slowSpeed)));
+            _mixer.SetInputWeight(0, 1f - weight);
+            _mixer.SetInputWeight(1, weight);
+            _graph.Evaluate(0);
+        }
+
+        private void BindSpeedSample(int index, AnimationClip clip)
+        {
+            var input = AnimationClipPlayable.Create(_graph, clip);
+            input.SetSpeed(0);
+            _graph.Connect(input, 0, _mixer, index);
+            _startWeights.Add(0f);
+        }
+
+        private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+
+        private static void ValidateClip(AnimationClip clip, bool allowLoop)
+        {
+            if (!clip)
+                throw new ArgumentNullException(nameof(clip));
+            if (clip.empty || clip.legacy || (!allowLoop && clip.isLooping) || clip.length <= 0f)
+                throw new ArgumentException("The clip is incompatible with the requested playback mode.", nameof(clip));
+        }
+
         public void Advance(float deltaSeconds)
         {
             ThrowIfDisposed();
@@ -99,6 +152,17 @@ namespace Arpg.Presentation.Animation
 
             if (!HasClip)
                 return;
+
+            if (_speedBlend)
+            {
+                for (int i = 0; i < InputCount; i++)
+                {
+                    var input = (AnimationClipPlayable)_mixer.GetInput(i);
+                    input.SetTime((input.GetTime() + deltaSeconds) % input.GetAnimationClip().length);
+                }
+                _graph.Evaluate(0);
+                return;
+            }
 
             _elapsed = Mathf.Min(_elapsed + deltaSeconds, _fadeDuration);
             float progress = _fadeDuration > 0f ? _elapsed / _fadeDuration : 1f;
@@ -132,6 +196,7 @@ namespace Arpg.Presentation.Animation
                 _graph.Destroy();
             }
 
+            _speedBlend = false;
             _graph = default;
             _output = default;
             _mixer = default;
