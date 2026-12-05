@@ -55,6 +55,6 @@ flowchart LR
 - 真实 Unity Graph 导入编译，合成曲线的初始、中间和终点局部姿态可断言。A→B 替换和同 Clip 重放归零可观测。停止、重复 Stop/Dispose、宿主禁用释放可验证。
 - AnimationLab 可直接打开并进入 Play，按钮控制两段动画、暂停、步进、停止，并显示采样时间及姿态。项目构建场景清单保持原基线。
 - 全量 EditMode、PlayMode、既有纯 C# 和静态目录回归。C# 独立套件验证原有纯逻辑，KV 的 Playables 结果依据 Unity 报告。
-- 任务卡登记上下文、授权、写入范围和回退；PR 提供 XML、退出码、SHA、测试统计及阻塞项。[任务卡](../../Tasks/Animation/KV-01.md)
+- 任务卡登记上下文、授权、写入范围和回退；PR 提供 XML、退出码、SHA、测试统计及阻塞项。[任务卡](../../../Tasks/Animation/KV-01.md)
 
-[总规划](../../Architecture/Animation/KineVanceDevelopmentPlan.md) · [研究书](https://github.com/anna1577623417/3D-ARPG-Template/tree/34971d30b4b18f55bcbd2ecb87c2680323b0250e/Knowledge/Research/Animation/KineVance/Edited/KineVanceResearchBook)
+[总规划](../../../Architecture/Animation/KineVanceDevelopmentPlan.md) · [研究书](https://github.com/anna1577623417/3D-ARPG-Template/tree/34971d30b4b18f55bcbd2ecb87c2680323b0250e/Knowledge/Research/Animation/KineVance/Edited/KineVanceResearchBook)
