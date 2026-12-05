@@ -16,3 +16,5 @@ updated: 2026-12-03
 - [BP-KV-001 · KineVance 单 Clip 播放施工看图](Animation/KineVancePlayback.md)
 
 - [BP-KV-002 · 可中断的线性 CrossFade](Animation/KineVanceCrossFade.md)
+
+- [BP-KV-003 · 单轴速度混合](Animation/KineVanceSpeedBlend.md)
