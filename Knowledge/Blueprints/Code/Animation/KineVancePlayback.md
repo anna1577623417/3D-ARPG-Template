@@ -4,7 +4,7 @@ title: KineVance 首份代码施工蓝图 · 单 Clip 播放
 type: CodeBlueprint
 topic: Animation
 status: Proposed
-implementation_status: InProgress
+implementation_status: PendingManualValidation
 source_agent: Codex
 created: 2026-12-05
 updated: 2026-12-05
@@ -42,7 +42,7 @@ flowchart LR
 | 入口或状态 | 首切片行为 |
 |---|---|
 | 创建 | 需要存在的 Animator，宿主专用且关闭 Root Motion、没有 Animator Controller 或现存 Playable 绑定。宿主调用方负责单一所有者及释放。 |
-| `Play(AnimationClip)` | 验证 Clip 存在、非 Legacy、非循环且长度大于零；首次连接自有图，替换时连接新 Clip 后释放旧节点。从零采样。同一 Clip 重新请求也从零开始。 |
+| `Play(AnimationClip)` | 验证 Clip 存在、非空、非 Legacy、非循环且长度大于零；首次连接自有图，替换时连接新 Clip 后释放旧节点。从零采样。同一 Clip 重新请求也从零开始。 |
 | `Advance(float)` | 仅主线程显式调用，单位秒。检查有限非负输入，手动求值并夹在源 Clip 时长内。无 Clip 时保持原状态，停在末姿态直到停止或替换。 |
 | `HasClip`、`TimeSeconds`、`DurationSeconds` | 只读快照。结束后仍保留绑定；停止后分别为 false、0、0。 |
 | `Stop()`、`Dispose()` | Stop 销毁自有 Graph 并允许再次播放。Dispose 是终态且可重复调用。两者不强制重置视觉姿态；Disposed 后播放/推进拒绝。 |
