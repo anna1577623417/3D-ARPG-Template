@@ -1,0 +1,20 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Initialize engine version: 6000.7.0b11 (9a8d8be46479)
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+DisplayProgressbar: Compiling Scripts
+[244/264    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.Presentation.Animation.dll (+2 others)
+[245/264    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.Sandbox.Animation.dll (+2 others)
+[247/264    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.EditMode.Tests.Animation.dll (+2 others)
+[250/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.Sandbox.Animation.dll
+[251/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.Presentation.Animation.dll
+[252/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.EditMode.Tests.Animation.pdb
+[253/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.EditMode.Tests.Animation.dll
+[254/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.Sandbox.Animation.pdb
+[255/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.Presentation.Animation.pdb
+[256/264    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.Editor.AnimationLabGenerator.dll (+2 others)
+[257/264    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.PlayMode.Tests.Animation.dll (+2 others)
+[259/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.Editor.AnimationLabGenerator.dll
+[260/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.Editor.AnimationLabGenerator.pdb
+[262/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll
+[263/264    0s] CopyFiles Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.pdb
+KV AnimationLab fixtures and scene created.
