@@ -1,0 +1,442 @@
+我明白你的意思了。
+
+你不是在说：
+
+> 曲线有锯齿
+
+而是在说：
+
+> 曲线已经是连续的，但总感觉像很多小段 EaseInOut 拼接出来的，而不是一个真正自然的整体曲线。
+
+这两个问题完全不一样。
+
+---
+
+你现在的曲线实际上类似：
+
+```text id="3b234n"
+K1 --- K2 --- K3 --- K4 --- K5
+```
+
+每两个 Key 之间：
+
+```text id="q8oabw"
+K1 -> K2
+EaseInOut
+
+K2 -> K3
+EaseInOut
+
+K3 -> K4
+EaseInOut
+```
+
+虽然视觉连续：
+
+但实际上：
+
+# 曲率（Curvature）不连续
+
+---
+
+例如你的图：
+
+```text id="4te7xn"
+上升
+↑
+↑
+↑
+最高点
+↓
+↓
+↓
+下降
+```
+
+理论上应该是：
+
+```text id="agnwmo"
+一个完整的大弧线
+```
+
+类似：
+
+```text id="q5wvlx"
+          ●
+       ／   ＼
+     ／       ＼
+   ／           ＼
+```
+
+---
+
+而你现在实际上更像：
+
+```text id="30hhnt"
+       ●
+    ／╲
+   ／  ╲
+  ╱    ╲
+ ╱      ╲
+```
+
+只是因为 Key 足够密：
+
+肉眼看不出来。
+
+---
+
+# 这其实是 AnimationCurve 的经典问题
+
+如果：
+
+```csharp id="82lxvu"
+curve.AddKey(...)
+```
+
+然后：
+
+```csharp id="a3jywm"
+AnimationUtility.SetKeyBroken(...)
+```
+
+或者：
+
+```csharp id="zk2m22"
+FreeSmooth
+```
+
+每个点独立计算切线。
+
+那么：
+
+每个 Key：
+
+只知道：
+
+```text id="dmassi"
+前一个点
+后一个点
+```
+
+不知道：
+
+```text id="1mzbmy"
+整体趋势
+```
+
+---
+
+# 真正自然的曲线
+
+应该使用：
+
+# 全局切线拟合
+
+而不是：
+
+# 局部切线拟合
+
+---
+
+例如：
+
+现在：
+
+```text id="oo8ly0"
+A
+B
+C
+D
+E
+```
+
+---
+
+Unity默认：
+
+B 的 Tangent：
+
+```text id="fyz34i"
+A-B-C
+```
+
+计算。
+
+---
+
+C 的 Tangent：
+
+```text id="3e73oe"
+B-C-D
+```
+
+计算。
+
+---
+
+这会导致：
+
+```text id="a8j8j0"
+每个点都在独立思考
+```
+
+---
+
+而真正理想的是：
+
+```text id="ky39pf"
+A-B-C-D-E
+```
+
+一起参与。
+
+---
+
+# 你这个 Motion 系统最推荐的方法
+
+实际上不是：
+
+```text id="13dpuk"
+EaseInOut
+```
+
+而是：
+
+# Catmull-Rom Spline
+
+或者：
+
+# Hermite Spline
+
+拟合。
+
+---
+
+例如：
+
+原始采样：
+
+```text id="4o1mue"
+20个点
+```
+
+---
+
+生成：
+
+```text id="34pwyw"
+5个关键控制点
+```
+
+---
+
+然后：
+
+自动生成：
+
+```text id="ef2rz4"
+连续二阶导
+```
+
+曲线。
+
+---
+
+这样：
+
+最高点：
+
+```text id="u45e1w"
+上升
+→ 平缓
+→ 下降
+```
+
+是一整个连续变化。
+
+而不是：
+
+```text id="lf9lzp"
+上升段EaseInOut
++
+下降段EaseInOut
+```
+
+拼起来。
+
+---
+
+# 从你的图来看
+
+最高点这里：
+
+```text id="up97mh"
+0.48
+0.50
+0.52
+0.54
+```
+
+附近。
+
+其实已经出现：
+
+```text id="bhw890"
+切线方向变化
+```
+
+了。
+
+只是：
+
+Key太密。
+
+看不明显。
+
+---
+
+# 其实商业项目通常怎么做
+
+Motion提取：
+
+```text id="6ktpza"
+RootMotion
+↓
+采样
+↓
+平滑
+↓
+关键点提取
+↓
+重新拟合
+↓
+AnimationCurve
+```
+
+而不是：
+
+```text id="4sulzp"
+采样
+↓
+直接AddKey
+```
+
+---
+
+# 如果是我做你的Motion提取器
+
+我会增加：
+
+## 曲线拟合等级
+
+```csharp id="rmycot"
+public enum CurveFitMode
+{
+    Raw,
+
+    Smooth,
+
+    AggressiveSmooth
+}
+```
+
+---
+
+Raw
+
+```text id="4fv55a"
+保留所有Key
+```
+
+---
+
+Smooth
+
+```text id="n72s5k"
+关键点提取
++
+Auto Tangent
+```
+
+---
+
+Aggressive Smooth
+
+```text id="o6irxw"
+关键点提取
++
+CatmullRom拟合
++
+Key Reduction
+```
+
+---
+
+对于你这种：
+
+```text id="1dy5kb"
+腾空
+上升
+下降
+```
+
+曲线。
+
+最终：
+
+可能：
+
+```text id="vrrjz7"
+30个采样点
+```
+
+变成：
+
+```text id="kpfzds"
+5~8个Key
+```
+
+反而更自然。
+
+---
+
+我甚至怀疑你现在的问题不是：
+
+```text id="ieyydz"
+曲线不平滑
+```
+
+而是：
+
+# Key太多了
+
+导致：
+
+每个 Key 都在贡献一点自己的切线。
+
+最终形成：
+
+```text id="rh3ipd"
+很多微小EaseInOut
+```
+
+而不是：
+
+```text id="l6q8fs"
+一个整体的大运动趋势
+```
+
+所以与其继续研究：
+
+```csharp id="fkm419"
+EaseInOut
+```
+
+怎么调。
+
+不如考虑：
+
+# 提取后自动 Key Reduction + 全局Spline拟合
+
+这是商业动作编辑器里更常见的做法，也是你未来 Motion Authoring 系统最值得投入的方向。

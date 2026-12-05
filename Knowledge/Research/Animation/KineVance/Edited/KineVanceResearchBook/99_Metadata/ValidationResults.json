@@ -1,0 +1,51 @@
+{
+  "input_p01_members": 110,
+  "immutable_files": 28,
+  "immutable_qa_extracts": 22,
+  "preserved_technical_detail_sections": 27,
+  "chapters": 27,
+  "sources_classified": 28,
+  "evidence_rows": 72,
+  "sidebars": 10,
+  "research_book_strict": {
+    "passed": true,
+    "strict": true,
+    "chapters": 27,
+    "edited": 27,
+    "scaffolds": 0,
+    "evidence_records": 72,
+    "source_paths_seen": 16,
+    "problems": [],
+    "warnings": [],
+    "limit": "Structure, links and recorded source hashes only; not a semantic correctness or Unity runtime test."
+  },
+  "research_book_vault": {
+    "passed": true,
+    "problems": [],
+    "chapters": 27,
+    "sidebars": 10,
+    "originalFiles": 29,
+    "renderedNotes": 27,
+    "wikilinksChecked": "book notes only (original docs unmodified)"
+  },
+  "native_vault": {
+    "ok": true,
+    "issues": [],
+    "source_files": 28,
+    "chapters": 27,
+    "sidebar_notes": 10,
+    "qa_chunks": 22,
+    "zips_checked": 4,
+    "unity_test": "not_run",
+    "obsidian_gui": "not_run"
+  },
+  "links_and_yaml": {
+    "relative_markdown_links": 33,
+    "wikilinks": 344,
+    "yaml_notes": 37
+  },
+  "unity": "NOT RUN",
+  "obsidian_gui": "NOT RUN",
+  "status": "PASS",
+  "scope": "Public P01 vault only; text and archive audit; no full historical transcript or plugin runtime certification."
+}
