@@ -34,8 +34,8 @@ namespace Arpg.Presentation.Animation
 
             if (!clip)
                 throw new ArgumentNullException(nameof(clip));
-            if (clip.legacy || clip.isLooping || clip.length <= 0f)
-                throw new ArgumentException("A non-looping, non-legacy clip with positive duration is required.", nameof(clip));
+            if (clip.empty || clip.legacy || clip.isLooping || clip.length <= 0f)
+                throw new ArgumentException("A non-empty, non-looping, non-legacy clip with positive duration is required.", nameof(clip));
             if (!_animator)
                 throw new InvalidOperationException("The Animator was destroyed. Dispose this playback owner.");
 
