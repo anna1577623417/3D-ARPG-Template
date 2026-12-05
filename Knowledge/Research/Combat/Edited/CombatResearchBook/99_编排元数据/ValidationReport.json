@@ -1,0 +1,24 @@
+{
+  "static_result": "PASS",
+  "counts": {
+    "original_files": 56,
+    "historic_attachments_verified": 27,
+    "classified_sources": 56,
+    "relative_links": 245,
+    "wiki_links": 53,
+    "sidebar": 3,
+    "chapter": 8,
+    "supplement": 1,
+    "claim_groups": 51,
+    "evidence_rows": 115,
+    "display_formula_blocks": 4,
+    "webp_reading_aliases": 7,
+    "images": 13
+  },
+  "errors": [],
+  "warnings": [],
+  "editorial_audit": "See EditorialAudit.md",
+  "obsidian_rendered_ui": "NOT RUN",
+  "unity_compilation_and_runtime": "NOT RUN",
+  "external_links": "Preserved from historical sources; no network checks"
+}

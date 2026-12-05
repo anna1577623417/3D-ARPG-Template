@@ -17,7 +17,7 @@ source: 用户上传的战斗系统归档 ZIP 与 ResearchBookSkill.md
 | --- | --- | --- |
 | [CombatResearchArchive20261203.zip](CombatResearchArchive20261203.zip) | 用户原件，14,070,518 字节，56 文件；只调整外层名称 | `47a118db89286b791530263cdb4419f2eed734b73298781b732c0929930915dc` |
 | [ResearchBookSkill.md](ResearchBookSkill.md) | v2.0.0 正文快照；引用的配套包未随仓库提供 | `16c4c57e3d312533610c64a0cba655313f664b4238172df369954e7c79b6892b` |
-| [CombatResearchBook-v1.0.0.zip](CombatResearchBook-v1.0.0.zip) | Obsidian Vault，14,857,006 字节，93 文件 | `5af1545728a43e3d4d5fef0bd606c4a5c7ffd6b6481a14c5aea933e01f86e904` |
+| [历史成品 v1.0.0](https://raw.githubusercontent.com/anna1577623417/3D-ARPG-Template/1838ddf37f2a59c4c4d0a89a38f7b620a5a4361b/Knowledge/Research/Combat/Archive20261203/CombatResearchBook-v1.0.0.zip) | Obsidian Vault，14,857,006 字节，93 文件 | `5af1545728a43e3d4d5fef0bd606c4a5c7ffd6b6481a14c5aea933e01f86e904` |
 
 原件由用户在基准提交 `02bfb12` 上传，文件名为 `ARPG_战斗系统研究归档_截至2026-12-03.zip`，与旧登记的摘要一致。原档包含 26 份问答整理、12 份技术稿、13 图、1 个 HTML、1 份关联 TXT 及 3 份说明。它保留已获得的研究来源，有早期聊天和交互组件缺口。
 

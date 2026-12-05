@@ -19,4 +19,11 @@ updated: 2026-12-04
 
 ## 2026-12-03 资料批次
 
-[归档记录](Archive20261203/README.md)登记原始研究 ZIP、ResearchBookSkill v2.0.0 和首次编辑版 Obsidian 研究书。正文按技术依赖重编，历史稿、图片和实验文件保留字节级来源与映射。
+[首批原始档案](Original/Archive20261203/README.md)登记原始研究 ZIP、ResearchBookSkill v2.0.0 和首次编辑版 Obsidian 研究书。正文按技术依赖重编，历史稿、图片和实验文件保留字节级来源与映射。
+
+## 持续整理
+
+- [原始资料](Original/README.md)按批次存放 Chat 讨论与附件，每批保留原版 ZIP。
+- [整理后资料](Edited/README.md)存放可浏览的 Obsidian Vault 和最新完整 ZIP。
+
+每次仅整理新增批次及受影响章节，保留其他正文与稳定 UID。新 ZIP 收录截至该版本的整套资料。
