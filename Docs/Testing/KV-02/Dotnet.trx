@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3cd1b78e-7321-44ec-b864-8add9f6ef066" name="@9c30525160e5 2026-12-05 17:18:18" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T17:18:18.7125600+00:00" queuing="2026-12-05T17:18:18.7125602+00:00" start="2026-12-05T17:18:17.5912675+00:00" finish="2026-12-05T17:18:18.7228175+00:00" />
+  <TestSettings name="default" id="a497f7b5-6c01-4067-a5bc-6d217897f09b">
+    <Deployment runDeploymentRoot="_9c30525160e5_2026-12-05_17_18_18" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="bf1e2308-1f43-4c5e-bee4-5915d3de5a9e" testId="db871233-5a7a-5c25-da5c-7b6fb8d5da52" testName="StartsFull" computerName="9c30525160e5" duration="00:00:00.0021610" startTime="2026-12-05T17:18:18.4878481+00:00" endTime="2026-12-05T17:18:18.4900092+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf1e2308-1f43-4c5e-bee4-5915d3de5a9e" />
+    <UnitTestResult executionId="a6c69b25-615a-42ba-b8df-58c7b9bef78b" testId="48bfa2cb-2de5-701e-447d-12f4df390145" testName="RejectsInvalidValuesWithoutChangingState" computerName="9c30525160e5" duration="00:00:00.0059750" startTime="2026-12-05T17:18:18.4687905+00:00" endTime="2026-12-05T17:18:18.4747656+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a6c69b25-615a-42ba-b8df-58c7b9bef78b" />
+    <UnitTestResult executionId="ae740173-0b85-486a-9d58-a20b009fe4e5" testId="4bfeb4ef-2760-f850-99dd-1c4f03b7b05f" testName="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" computerName="9c30525160e5" duration="00:00:00.0127700" startTime="2026-12-05T17:18:18.4479530+00:00" endTime="2026-12-05T17:18:18.4606733+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ae740173-0b85-486a-9d58-a20b009fe4e5" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="StartsFull" storage="/dev/shm/kv02-final.ujnky6/dotnet/tests/bin/debug/net8.0/tests.dll" id="db871233-5a7a-5c25-da5c-7b6fb8d5da52">
+      <Execution id="bf1e2308-1f43-4c5e-bee4-5915d3de5a9e" />
+      <TestMethod codeBase="/dev/shm/kv02-final.uJNKy6/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.HealthTests" name="StartsFull" />
+    </UnitTest>
+    <UnitTest name="RejectsInvalidValuesWithoutChangingState" storage="/dev/shm/kv02-final.ujnky6/dotnet/tests/bin/debug/net8.0/tests.dll" id="48bfa2cb-2de5-701e-447d-12f4df390145">
+      <Execution id="a6c69b25-615a-42ba-b8df-58c7b9bef78b" />
+      <TestMethod codeBase="/dev/shm/kv02-final.uJNKy6/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.HealthTests" name="RejectsInvalidValuesWithoutChangingState" />
+    </UnitTest>
+    <UnitTest name="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" storage="/dev/shm/kv02-final.ujnky6/dotnet/tests/bin/debug/net8.0/tests.dll" id="4bfeb4ef-2760-f850-99dd-1c4f03b7b05f">
+      <Execution id="ae740173-0b85-486a-9d58-a20b009fe4e5" />
+      <TestMethod codeBase="/dev/shm/kv02-final.uJNKy6/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.HealthTests" name="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="db871233-5a7a-5c25-da5c-7b6fb8d5da52" executionId="bf1e2308-1f43-4c5e-bee4-5915d3de5a9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48bfa2cb-2de5-701e-447d-12f4df390145" executionId="a6c69b25-615a-42ba-b8df-58c7b9bef78b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bfeb4ef-2760-f850-99dd-1c4f03b7b05f" executionId="ae740173-0b85-486a-9d58-a20b009fe4e5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in /dev/shm/kv02-final.uJNKy6/Dotnet/Tests/bin/Debug/net8.0/Tests.dll
+   NUnit3TestExecutor discovered 3 of 3 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.6.0.0: Test execution complete
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
