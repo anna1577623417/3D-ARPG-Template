@@ -1,17 +1,21 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 
 namespace Arpg.Presentation.Animation
 {
-    /// <summary>Owns manual, single-clip playback on a dedicated Animator.</summary>
+    /// <summary>Owns manual clip playback and interruptible linear transitions on a dedicated Animator.</summary>
     public sealed class ClipPlayback : IDisposable
     {
         private readonly Animator _animator;
         private PlayableGraph _graph;
         private AnimationPlayableOutput _output;
-        private AnimationClipPlayable _playable;
+        private AnimationMixerPlayable _mixer;
+        private readonly List<float> _startWeights = new List<float>();
+        private float _fadeDuration;
+        private float _elapsed;
         private bool _disposed;
 
         public ClipPlayback(Animator animator)
@@ -24,14 +28,29 @@ namespace Arpg.Presentation.Animation
             _animator = animator;
         }
 
-        public bool HasClip => _playable.IsValid();
-        public float TimeSeconds { get; private set; }
-        public float DurationSeconds { get; private set; }
+        public int InputCount => _startWeights.Count;
+        public bool HasClip => InputCount > 0;
+        private AnimationClipPlayable Target => (AnimationClipPlayable)_mixer.GetInput(InputCount - 1);
+        public float TimeSeconds => HasClip ? (float)Target.GetTime() : 0f;
+        public float DurationSeconds => HasClip ? Target.GetAnimationClip().length : 0f;
 
-        public void Play(AnimationClip clip)
+        public float GetInputWeight(int index) => _mixer.GetInputWeight(index);
+
+        public void Play(AnimationClip clip) => StartClip(clip, 0f);
+
+        public void CrossFade(AnimationClip clip, float durationSeconds)
         {
             ThrowIfDisposed();
+            if (float.IsNaN(durationSeconds) || float.IsInfinity(durationSeconds) || durationSeconds < 0f)
+                throw new ArgumentOutOfRangeException(nameof(durationSeconds));
+            if (HasClip && clip && Target.GetAnimationClip() == clip)
+                return;
+            StartClip(clip, durationSeconds);
+        }
 
+        private void StartClip(AnimationClip clip, float durationSeconds)
+        {
+            ThrowIfDisposed();
             if (!clip)
                 throw new ArgumentNullException(nameof(clip));
             if (clip.empty || clip.legacy || clip.isLooping || clip.length <= 0f)
@@ -42,15 +61,33 @@ namespace Arpg.Presentation.Animation
             if (!_graph.IsValid())
                 CreateGraph();
 
-            var previous = _playable;
-            _playable = AnimationClipPlayable.Create(_graph, clip);
-            _playable.SetSpeed(0);
-            _output.SetSourcePlayable(_playable);
-            if (previous.IsValid())
-                previous.Destroy();
-
-            DurationSeconds = clip.length;
-            Sample(0f);
+            // Compact contributors before appending the new target. A zero-time
+            // interruption may otherwise retain a node that never contributed.
+            int kept = 0;
+            for (int i = 0; i < InputCount; i++)
+            {
+                var source = _mixer.GetInput(i);
+                float weight = _mixer.GetInputWeight(i);
+                _graph.Disconnect(_mixer, i);
+                if (durationSeconds == 0f || weight == 0f)
+                {
+                    source.Destroy();
+                    continue;
+                }
+                _graph.Connect(source, 0, _mixer, kept);
+                _mixer.SetInputWeight(kept, weight);
+                _startWeights[kept++] = weight;
+            }
+            _startWeights.RemoveRange(kept, InputCount - kept);
+            _mixer.SetInputCount(kept + 1);
+            var target = AnimationClipPlayable.Create(_graph, clip);
+            target.SetSpeed(0);
+            _graph.Connect(target, 0, _mixer, kept);
+            _startWeights.Add(0f);
+            _mixer.SetInputWeight(kept, kept == 0 ? 1f : 0f);
+            _elapsed = 0f;
+            _fadeDuration = kept == 0 ? 0f : durationSeconds;
+            _graph.Evaluate(0);
         }
 
         public void Advance(float deltaSeconds)
@@ -60,8 +97,31 @@ namespace Arpg.Presentation.Animation
             if (float.IsNaN(deltaSeconds) || float.IsInfinity(deltaSeconds) || deltaSeconds < 0f)
                 throw new ArgumentOutOfRangeException(nameof(deltaSeconds));
 
-            if (HasClip)
-                Sample(Mathf.Min(TimeSeconds + deltaSeconds, DurationSeconds));
+            if (!HasClip)
+                return;
+
+            _elapsed = Mathf.Min(_elapsed + deltaSeconds, _fadeDuration);
+            float progress = _fadeDuration > 0f ? _elapsed / _fadeDuration : 1f;
+            int last = InputCount - 1;
+            for (int i = 0; i <= last; i++)
+            {
+                var input = (AnimationClipPlayable)_mixer.GetInput(i);
+                input.SetTime(Math.Min(input.GetTime() + deltaSeconds, input.GetAnimationClip().length));
+                _mixer.SetInputWeight(i, i == last ? progress : _startWeights[i] * (1f - progress));
+            }
+
+            if (last > 0 && progress == 1f)
+            {
+                var target = Target;
+                _graph.Disconnect(_mixer, last);
+                for (int i = 0; i < last; i++)
+                    _mixer.GetInput(i).Destroy();
+                _mixer.SetInputCount(1);
+                _graph.Connect(target, 0, _mixer, 0);
+                _mixer.SetInputWeight(0, 1f);
+                _startWeights.RemoveRange(1, last);
+            }
+            _graph.Evaluate(0);
         }
 
         public void Stop()
@@ -74,9 +134,8 @@ namespace Arpg.Presentation.Animation
 
             _graph = default;
             _output = default;
-            _playable = default;
-            TimeSeconds = 0f;
-            DurationSeconds = 0f;
+            _mixer = default;
+            _startWeights.Clear();
         }
 
         public void Dispose()
@@ -93,14 +152,9 @@ namespace Arpg.Presentation.Animation
             _graph = PlayableGraph.Create("KineVance Playback");
             _graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
             _output = AnimationPlayableOutput.Create(_graph, "KineVance Animation", _animator);
+            _mixer = AnimationMixerPlayable.Create(_graph, 0);
+            _output.SetSourcePlayable(_mixer);
             _graph.Play();
-        }
-
-        private void Sample(float timeSeconds)
-        {
-            _playable.SetTime(timeSeconds);
-            _graph.Evaluate(0);
-            TimeSeconds = timeSeconds;
         }
 
         private void ThrowIfDisposed()

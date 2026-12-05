@@ -21,6 +21,7 @@ namespace Arpg.Tests.Animation
         private Transform _marker;
         private AnimationClip _first;
         private AnimationClip _second;
+        private AnimationClip _third;
         private ClipPlayback _playback;
         private Scene _labScene;
 
@@ -42,6 +43,8 @@ namespace Arpg.Tests.Animation
         public IEnumerator TearDown()
         {
             _playback?.Dispose();
+            if (_third)
+                Object.Destroy(_third);
             if (_target)
                 Object.Destroy(_target);
             if (_labScene.IsValid() && _labScene.isLoaded)
@@ -134,6 +137,48 @@ namespace Arpg.Tests.Animation
             driver.enabled = true;
             Assert.That(marker.localPosition.y, Is.EqualTo(0f).Within(0.001f));
             Assert.That(animator.hasBoundPlayables, Is.True);
+        }
+
+        [Test]
+        public void CrossFade_WhenInterrupted_PreservesWeightsAndSampledPose()
+        {
+            _third = Object.Instantiate(_first);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 6f, 1f, 8f));
+            _playback.Play(_first);
+            _playback.CrossFade(_second, 1f);
+            _playback.Advance(0.5f);
+            AssertPoseY(2f);
+            _playback.CrossFade(_third, 1f);
+            AssertPoseY(2f);
+            Assert.That(_playback.InputCount, Is.EqualTo(3));
+            _playback.Advance(0.5f);
+            Assert.That(_playback.GetInputWeight(0), Is.EqualTo(0.25f));
+            Assert.That(_playback.GetInputWeight(1), Is.EqualTo(0.25f));
+            Assert.That(_playback.GetInputWeight(2), Is.EqualTo(0.5f));
+            AssertPoseY(4.5f);
+            _playback.Advance(0.5f);
+            Assert.That(_playback.InputCount, Is.EqualTo(1));
+            AssertPoseY(8f);
+        }
+
+        [Test]
+        public void CrossFade_WhenRapidlyRetargeted_ReleasesUnusedNodes()
+        {
+            _playback.CrossFade(_first, 1f);
+            for (int i = 0; i < 10; i++)
+            {
+                _playback.CrossFade(_second, 1f);
+                _playback.CrossFade(_first, 1f);
+            }
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            _playback.Advance(0.25f);
+            _playback.CrossFade(_first, 1f);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(0.25f));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _playback.CrossFade(_second, -1f));
+            _playback.CrossFade(_second, 0f);
+            Assert.That(_playback.InputCount, Is.EqualTo(1));
+            AssertPoseY(4f);
         }
 
         private void AssertPoseY(float expected)
