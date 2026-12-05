@@ -1,0 +1,6 @@
+{
+  "name": "Arpg.EditMode.Tests.Animation",
+  "references": ["Arpg.Presentation.Animation"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

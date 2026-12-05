@@ -1,0 +1,6 @@
+{
+  "name": "Arpg.Sandbox.Animation",
+  "rootNamespace": "Arpg.Sandbox.Animation",
+  "references": ["Arpg.Presentation.Animation"],
+  "autoReferenced": false
+}
