@@ -244,6 +244,25 @@ namespace Arpg.Tests.Animation
             AssertPoseY(4f);
         }
 
+        [Test]
+        public void SampleSpeedBlendPhase_WhenDurationsDiffer_SamplesTheSameFootStrike()
+        {
+            _third = Object.Instantiate(_second);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 4f, 2f, 2f));
+            var walk = new GaitCycle(0.10, 0.65, 0.70, 0.22);
+            var run = new GaitCycle(0.25, 0.70, 0.52, 0.92);
+            _playback.SetSpeedBlend(_first, _third, 2f, 4f, 3f);
+
+            _playback.SampleSpeedBlendPhase(walk, run, 0d);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(0.5f).Within(0.001f));
+            AssertPoseY(1.85f);
+            _playback.SampleSpeedBlendPhase(walk, run, 0.5d);
+            AssertPoseY(1.95f);
+            _playback.SampleSpeedBlendPhase(walk, run, 1d);
+            AssertPoseY(1.85f);
+        }
+
         private void AssertPoseY(float expected)
         {
             Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));
