@@ -263,6 +263,18 @@ namespace Arpg.Tests.Animation
             AssertPoseY(1.85f);
         }
 
+        [Test]
+        public void CrossFade_WhenLeavingVelocityBlend_KeepsOutgoingInputCyclic()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.Advance(0.75f);
+            _playback.CrossFade(_second, 1f);
+            AssertPoseY(1.5f);
+            _playback.Advance(0.5f);
+            AssertPoseY(1.75f);
+            Assert.That(_playback.GetInputWeight(0), Is.EqualTo(0.5f));
+        }
+
         private void AssertPoseY(float expected)
         {
             Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));
