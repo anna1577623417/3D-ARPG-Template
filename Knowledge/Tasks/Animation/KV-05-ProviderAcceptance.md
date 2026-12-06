@@ -28,3 +28,7 @@ source_agent: Codex
 可检查的 GitHub 分支尚无正式 Action 提供方。补充了两组引擎侧消费端配对用例，直接驱动实际时间映射、Marker 和 PlayableGraph。最小接线语义已写入候选蓝图，并生成提供方立项任务。供应端状态等待后续确认。
 
 [接线候选蓝图](../../Blueprints/Integration/ActionKineVanceIntegration.md) · [下一张任务卡 ACTION-00](../Action/ActionProviderBaseline.md)
+
+脚本化提供方在组合候选 `d32585e` 的干净检出中通过真实 Unity EditMode 26/26、PlayMode 17/17 和 .NET 15/15。两组新增 PlayMode 用例实际验证了暂停同帧采样、恢复后 Marker 顺序和替换后旧实例拒绝。真实提供方接线仍待 ACTION-00 的契约与候选代码。
+
+[消费端验收 PR #17](https://github.com/anna1577623417/3D-ARPG-Template/pull/17) · [测试证据](https://github.com/anna1577623417/3D-ARPG-Template/blob/606f73fb181d90780ef3fdb2ca1a97604fb32867/Docs/Testing/KV-05-Provider/Scripted/README.md)
