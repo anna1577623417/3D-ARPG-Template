@@ -4,7 +4,7 @@ title: 真实 ActionClock × KineVance 配对验收
 type: DevelopmentTask
 topic: Action
 status: Proposed
-implementation_status: NotStarted
+implementation_status: PendingManualValidation
 source_agent: Codex
 ---
 
@@ -24,3 +24,9 @@ source_agent: Codex
 Action 来自 `feature/action-lifetime@d51a36c`，KV 来自 `feature/kv-action-provider-probe@606f73f`。配对在独立测试分支组合两者。原脚本化用例保留，新增真实 ActionClock 输入用例。跨模块引用仅添加到 PlayMode 测试程序集，避免提前在 Runtime 固化尚未批准的接口。候选验收后进入 ACTION-02。
 
 [下一张任务卡 ACTION-02](ActionKineVanceRuntimeBinding.md)
+
+## 实测结果
+
+源码候选 `1dce3b6` 使用真实 ActionClock 和 Unity PlayableGraph。干净检出 EditMode 31/31、PlayMode 19/19、.NET 20/20，静态治理 0 项违规。其中特别验证末端 Marker 在完成回执之前，以及替换后旧快照不会改变新姿态。正式场景组装走 ACTION-02。
+
+[配对 PR #19](https://github.com/anna1577623417/3D-ARPG-Template/pull/19) · [测试报告与证据](https://github.com/anna1577623417/3D-ARPG-Template/blob/638456d834136e974a040447b6867c8eba1254dd/Docs/Testing/ACTION-01/README.md)
