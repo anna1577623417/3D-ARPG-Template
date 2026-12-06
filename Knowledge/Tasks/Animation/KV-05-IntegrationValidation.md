@@ -18,3 +18,9 @@ source_agent: Codex
 - 完成本次执行后，将真实证据和门禁状态回填到模块追溯表，再依据未通过项更新下一任务卡。
 
 先对独立组合候选复跑实际 Unity，并同时验证循环淡出和预览单输入 Seek。该分支已解决 Lab 与测试的交叉改动，保留原始失败与修复证据。[组合候选](https://github.com/anna1577623417/3D-ARPG-Template/tree/feature/integration-kv-playback-time) · [架构自审](../../Testing/Animation/KineVanceArchitectureReview.md)
+
+## 提供方核查
+
+在主分支 `ff8f925`、Unity 基础设施候选和已发布的 KV 候选中，尚无可联调的正式 Action 提供方或已批准的时钟、取消及完成回执契约。已用合成进度增加三项消费端测试，覆盖跨帧划分、非法更新的状态保持，以及新实例拒绝旧取消和完成。
+
+[下一张任务卡](KV-05-ProviderAcceptance.md) · [验收 PR #16](https://github.com/anna1577623417/3D-ARPG-Template/pull/16)
