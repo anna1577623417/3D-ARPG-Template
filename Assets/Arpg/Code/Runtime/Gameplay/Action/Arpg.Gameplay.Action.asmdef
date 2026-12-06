@@ -1,0 +1,6 @@
+{
+  "name": "Arpg.Gameplay.Action",
+  "rootNamespace": "Arpg.Gameplay.Action",
+  "autoReferenced": false,
+  "noEngineReferences": true
+}
