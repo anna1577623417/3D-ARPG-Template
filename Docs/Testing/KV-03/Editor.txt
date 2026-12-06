@@ -1,0 +1,11 @@
+EditMode
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+DisplayProgressbar: Compiling Scripts
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Process exit 0
+PlayMode
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+DisplayProgressbar: Compiling Scripts
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Process exit 0
