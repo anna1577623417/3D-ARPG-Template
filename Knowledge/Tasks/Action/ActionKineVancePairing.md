@@ -18,3 +18,9 @@ source_agent: Codex
 4. 运行双方独立回归及组合 Unity EditMode/PlayMode，保留实际 SHA、日志和 XML。用新的证据更新配对矩阵和下一张任务卡。
 
 [上一任务 ACTION-00](ActionProviderBaseline.md)
+
+## 候选基线
+
+Action 来自 `feature/action-lifetime@d51a36c`，KV 来自 `feature/kv-action-provider-probe@606f73f`。配对在独立测试分支组合两者。原脚本化用例保留，新增真实 ActionClock 输入用例。跨模块引用仅添加到 PlayMode 测试程序集，避免提前在 Runtime 固化尚未批准的接口。候选验收后进入 ACTION-02。
+
+[下一张任务卡 ACTION-02](ActionKineVanceRuntimeBinding.md)

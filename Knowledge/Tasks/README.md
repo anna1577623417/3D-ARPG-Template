@@ -28,3 +28,5 @@ updated: 2026-12-03
 - [ACTION-00 · 提供方基线与生命周期契约](Action/ActionProviderBaseline.md)
 
 - [ACTION-01 · 真实 ActionClock × KV 配对验收](Action/ActionKineVancePairing.md)
+
+- [ACTION-02 · Action × KV 运行时组装候选](Action/ActionKineVanceRuntimeBinding.md)
