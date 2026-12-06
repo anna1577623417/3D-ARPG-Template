@@ -213,6 +213,37 @@ namespace Arpg.Tests.Animation
             Assert.That(_playback.InputCount, Is.EqualTo(1));
         }
 
+        [Test]
+        public void DirectionalBlend_WhenVelocityTurnsAndReverses_SamplesCardinalPoses()
+        {
+            _third = Object.Instantiate(_first);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 6f, 1f, 8f));
+
+            _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, Vector2.zero);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, new Vector2(-1f, 1f));
+            Assert.That(_playback.GetInputWeight(0), Is.EqualTo(0.5f));
+            Assert.That(_playback.GetInputWeight(1), Is.EqualTo(0.25f));
+            Assert.That(_playback.GetInputWeight(3), Is.EqualTo(0.25f));
+            AssertPoseY(2.75f);
+
+            _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, new Vector2(4f, -4f));
+            Assert.That(_playback.GetInputWeight(0), Is.Zero);
+            Assert.That(_playback.GetInputWeight(1), Is.Zero);
+            Assert.That(_playback.GetInputWeight(2), Is.EqualTo(0.5f));
+            Assert.That(_playback.GetInputWeight(4), Is.EqualTo(0.5f));
+            AssertPoseY(3.5f);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() =>
+                _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, new Vector2(float.NaN, 0f)));
+            AssertPoseY(3.5f);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 4f);
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            AssertPoseY(4f);
+        }
+
         private void AssertPoseY(float expected)
         {
             Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));

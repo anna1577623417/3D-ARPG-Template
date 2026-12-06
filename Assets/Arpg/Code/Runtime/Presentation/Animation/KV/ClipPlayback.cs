@@ -16,7 +16,7 @@ namespace Arpg.Presentation.Animation
         private readonly List<float> _startWeights = new List<float>();
         private float _fadeDuration;
         private float _elapsed;
-        private bool _speedBlend;
+        private bool _velocityBlend;
         private bool _disposed;
 
         public ClipPlayback(Animator animator)
@@ -44,7 +44,7 @@ namespace Arpg.Presentation.Animation
             ThrowIfDisposed();
             if (float.IsNaN(durationSeconds) || float.IsInfinity(durationSeconds) || durationSeconds < 0f)
                 throw new ArgumentOutOfRangeException(nameof(durationSeconds));
-            if (!_speedBlend && HasClip && clip && Target.GetAnimationClip() == clip)
+            if (!_velocityBlend && HasClip && clip && Target.GetAnimationClip() == clip)
                 return;
             StartClip(clip, durationSeconds);
         }
@@ -59,7 +59,7 @@ namespace Arpg.Presentation.Animation
             if (!_graph.IsValid())
                 CreateGraph();
 
-            _speedBlend = false;
+            _velocityBlend = false;
 
             // Compact contributors before appending the new target. A zero-time
             // interruption may otherwise retain a node that never contributed.
@@ -105,18 +105,11 @@ namespace Arpg.Presentation.Animation
             if (!_animator)
                 throw new InvalidOperationException("The Animator was destroyed.");
 
-            if (!_speedBlend || ((AnimationClipPlayable)_mixer.GetInput(0)).GetAnimationClip() != slow ||
-                Target.GetAnimationClip() != fast)
+            if (!_velocityBlend || InputCount != 2 || !HasSample(0, slow) || !HasSample(1, fast))
             {
-                if (!_graph.IsValid())
-                    CreateGraph();
-                for (int i = 0; i < InputCount; i++)
-                    _mixer.GetInput(i).Destroy();
-                _startWeights.Clear();
-                _mixer.SetInputCount(2);
-                BindSpeedSample(0, slow);
-                BindSpeedSample(1, fast);
-                _speedBlend = true;
+                ResetVelocityInputs(2);
+                BindVelocitySample(0, slow);
+                BindVelocitySample(1, fast);
             }
 
             float weight = Mathf.Clamp01((float)(((double)speed - slowSpeed) / ((double)fastSpeed - slowSpeed)));
@@ -125,7 +118,65 @@ namespace Arpg.Presentation.Animation
             _graph.Evaluate(0);
         }
 
-        private void BindSpeedSample(int index, AnimationClip clip)
+        /// <summary>
+        /// Blends local X/Z velocity using idle and four cardinal samples equally spaced from idle.
+        /// Mixer input order is idle, forward, backward, left, right.
+        /// </summary>
+        public void SetDirectionalBlend(AnimationClip idle, AnimationClip forward, AnimationClip backward,
+            AnimationClip left, AnimationClip right, float sampleSpeed, Vector2 localVelocity)
+        {
+            ThrowIfDisposed();
+            ValidateClip(idle, allowLoop: true);
+            ValidateClip(forward, allowLoop: true);
+            ValidateClip(backward, allowLoop: true);
+            ValidateClip(left, allowLoop: true);
+            ValidateClip(right, allowLoop: true);
+            if (!IsFinite(sampleSpeed) || sampleSpeed <= 0f)
+                throw new ArgumentOutOfRangeException(nameof(sampleSpeed));
+            if (!IsFinite(localVelocity.x) || !IsFinite(localVelocity.y))
+                throw new ArgumentOutOfRangeException(nameof(localVelocity));
+            if (!_animator)
+                throw new InvalidOperationException("The Animator was destroyed.");
+
+            if (!_velocityBlend || InputCount != 5 || !HasSample(0, idle) || !HasSample(1, forward) ||
+                !HasSample(2, backward) || !HasSample(3, left) || !HasSample(4, right))
+            {
+                ResetVelocityInputs(5);
+                BindVelocitySample(0, idle);
+                BindVelocitySample(1, forward);
+                BindVelocitySample(2, backward);
+                BindVelocitySample(3, left);
+                BindVelocitySample(4, right);
+            }
+
+            // Project outer velocities along their heading to the edge of the sample diamond.
+            double magnitude = Math.Abs((double)localVelocity.x) + Math.Abs((double)localVelocity.y);
+            double scale = Math.Max(sampleSpeed, magnitude);
+            float x = (float)(localVelocity.x / scale);
+            float z = (float)(localVelocity.y / scale);
+            _mixer.SetInputWeight(0, (float)(1d - magnitude / scale));
+            _mixer.SetInputWeight(1, Mathf.Max(0f, z));
+            _mixer.SetInputWeight(2, Mathf.Max(0f, -z));
+            _mixer.SetInputWeight(3, Mathf.Max(0f, -x));
+            _mixer.SetInputWeight(4, Mathf.Max(0f, x));
+            _graph.Evaluate(0);
+        }
+
+        private bool HasSample(int index, AnimationClip clip) =>
+            ((AnimationClipPlayable)_mixer.GetInput(index)).GetAnimationClip() == clip;
+
+        private void ResetVelocityInputs(int count)
+        {
+            if (!_graph.IsValid())
+                CreateGraph();
+            for (int i = 0; i < InputCount; i++)
+                _mixer.GetInput(i).Destroy();
+            _startWeights.Clear();
+            _mixer.SetInputCount(count);
+            _velocityBlend = true;
+        }
+
+        private void BindVelocitySample(int index, AnimationClip clip)
         {
             var input = AnimationClipPlayable.Create(_graph, clip);
             input.SetSpeed(0);
@@ -153,7 +204,7 @@ namespace Arpg.Presentation.Animation
             if (!HasClip)
                 return;
 
-            if (_speedBlend)
+            if (_velocityBlend)
             {
                 for (int i = 0; i < InputCount; i++)
                 {
@@ -196,7 +247,7 @@ namespace Arpg.Presentation.Animation
                 _graph.Destroy();
             }
 
-            _speedBlend = false;
+            _velocityBlend = false;
             _graph = default;
             _output = default;
             _mixer = default;
