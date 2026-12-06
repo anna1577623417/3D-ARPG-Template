@@ -225,11 +225,11 @@ namespace Arpg.Sandbox.Animation
                 else
                 {
                     GUILayout.Label($"Seek without markers: {_previewProgress:F2}");
-                    float sample = GUILayout.HorizontalSlider(_previewProgress, 0f, 1f);
-                    if (sample != _previewProgress)
+                    float previewProgress = GUILayout.HorizontalSlider(_previewProgress, 0f, 1f);
+                    if (previewProgress != _previewProgress)
                     {
-                        _previewProgress = sample;
-                        _playback.Seek((float)_actionMap.SampleSeconds(sample));
+                        _previewProgress = previewProgress;
+                        _playback.Seek((float)_actionMap.SampleSeconds(previewProgress));
                     }
                     GUILayout.Label($"Action progress: {_actionProgress:F2}");
                 }
