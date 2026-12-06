@@ -20,7 +20,7 @@ source_agent: Codex
 
 ## 实现和验收
 
-配置期计算累计积分和各段斜率，采样期查找相应分段并解析求值。`ActionMarkerCursor` 按实例记录下一个 Marker 的位置，向调用者返回只读片段。ActionLab 演示时间进度、无事件拖动、低帧率跳过多个 Marker、取消和重播。
+配置期计算累计积分和归一化端点速率，采样期查找相应分段并解析求值。`ActionMarkerCursor` 按实例记录下一个 Marker 的位置，向调用者返回只读片段。ActionLab 演示时间进度、无事件拖动、低帧率跳过多个 Marker、取消和重播。
 
 先通过纯 C# 验证历史曲线样例、裁剪和非法数据、首尾事件、同刻顺序和旧实例隔离。真实 Unity 验收用已知曲线断言采样姿态和 Marker 区间，独立接线再由 Action 和 KV 的契约共同验证。
 
