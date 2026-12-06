@@ -272,8 +272,13 @@ namespace Arpg.Presentation.Animation
             ThrowIfDisposed();
             if (float.IsNaN(seconds) || float.IsInfinity(seconds))
                 throw new ArgumentOutOfRangeException(nameof(seconds));
-            if (HasClip)
-                Sample(Mathf.Clamp(seconds, 0f, DurationSeconds));
+            if (!HasClip)
+                return;
+            if (InputCount != 1)
+                throw new InvalidOperationException("Absolute seek requires a single playback input.");
+
+            Target.SetTime(Mathf.Clamp(seconds, 0f, DurationSeconds));
+            _graph.Evaluate(0);
         }
 
         public void Stop()

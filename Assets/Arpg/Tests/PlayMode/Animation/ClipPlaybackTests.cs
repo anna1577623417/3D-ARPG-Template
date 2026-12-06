@@ -291,6 +291,16 @@ namespace Arpg.Tests.Animation
             Assert.That(cursor.Advance(session, 0.7).Length, Is.Zero);
         }
 
+        [Test]
+        public void Seek_WhenVelocityInputsAreActive_PreservesTheirSampling()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 3f);
+            AssertPoseY(2f);
+            Assert.Throws<InvalidOperationException>(() => _playback.Seek(0.5f));
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            AssertPoseY(2f);
+        }
+
         private void AssertPoseY(float expected)
         {
             Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));
