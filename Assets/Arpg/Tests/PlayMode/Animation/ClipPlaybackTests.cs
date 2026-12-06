@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Arpg.Presentation.Animation;
 using Arpg.Sandbox.Animation;
 using NUnit.Framework;
@@ -299,6 +300,100 @@ namespace Arpg.Tests.Animation
             Assert.Throws<InvalidOperationException>(() => _playback.Seek(0.5f));
             Assert.That(_playback.InputCount, Is.EqualTo(2));
             AssertPoseY(2f);
+        }
+
+        [Test]
+        public void ScriptedAction_WhenPausedAndResumed_KeepsPoseAndMarkerOrder()
+        {
+            var source = new ScriptedActionSource(_playback, _first);
+            long action = source.Begin();
+            Assert.That(source.Advance(action, 0.25), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(source.Advance(action, 0.25), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue" }));
+
+            Assert.That(source.Advance(action, 0.8), Is.True);
+            AssertPoseY(1.6f);
+            Assert.That(source.Advance(action, 1), Is.True);
+            Assert.That(source.Advance(action, 1), Is.False);
+            AssertPoseY(2f);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue", "trail", "end" }));
+            Assert.That(_target.transform.position, Is.EqualTo(Vector3.zero));
+        }
+
+        [Test]
+        public void ScriptedAction_WhenReplaced_RejectsLateOldUpdatesBeforeSampling()
+        {
+            var source = new ScriptedActionSource(_playback, _first);
+            long previous = source.Begin();
+            Assert.That(source.Advance(previous, 0.75), Is.True);
+            Assert.That(source.Cancel(previous), Is.True);
+            Assert.That(source.Advance(previous, 1), Is.False);
+            AssertPoseY(1.5f);
+
+            long current = source.Begin();
+            Assert.That(source.Advance(current, 0.25), Is.True);
+            Assert.That(source.Cancel(previous), Is.False);
+            Assert.That(source.Advance(previous, 1), Is.False);
+            AssertPoseY(0.5f);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue" }));
+            Assert.That(source.Advance(current, 1), Is.True);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue", "trail", "end" }));
+            AssertPoseY(2f);
+        }
+
+        // Test-only provider model. Each test drives the actual KV mapper, cursor and PlayableGraph.
+        private sealed class ScriptedActionSource
+        {
+            private readonly ClipPlayback _playback;
+            private readonly AnimationClip _clip;
+            private readonly ActionClipTimeMap _map;
+            private readonly ActionMarkerCursor _cursor = new ActionMarkerCursor(
+                new[] { (0d, "start"), (0.25, "cue"), (0.75, "trail"), (1d, "end") });
+
+            private long _active;
+
+            public ScriptedActionSource(ClipPlayback playback, AnimationClip clip)
+            {
+                _playback = playback;
+                _clip = clip;
+                _map = new ActionClipTimeMap(clip.length, 0d, 1d, new[] { (0d, 1d), (1d, 1d) });
+            }
+
+            public List<string> Markers { get; } = new List<string>();
+
+            public long Begin()
+            {
+                _playback.Play(_clip);
+                Markers.Clear();
+                _active = _cursor.Restart();
+                return _active;
+            }
+
+            public bool Advance(long action, double progress)
+            {
+                if (_active == 0 || action != _active)
+                    return false;
+
+                double clipTime = _map.SampleSeconds(progress);
+                var markers = _cursor.Advance(action, progress);
+                _playback.Seek((float)clipTime);
+                foreach (var marker in markers)
+                    Markers.Add(marker.Id);
+
+                if (progress == 1d)
+                    _active = 0;
+                return true;
+            }
+
+            public bool Cancel(long action)
+            {
+                if (!_cursor.Cancel(action))
+                    return false;
+                _active = 0;
+                return true;
+            }
         }
 
         private void AssertPoseY(float expected)
