@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Arpg.Gameplay.Action;
 using Arpg.Presentation.Animation;
 using Arpg.Sandbox.Animation;
 using NUnit.Framework;
@@ -392,6 +393,128 @@ namespace Arpg.Tests.Animation
                 if (!_cursor.Cancel(action))
                     return false;
                 _active = 0;
+                return true;
+            }
+        }
+
+        [Test]
+        public void RealAction_WhenPausedAndCompleted_PublishesFinalMarkerBeforeCompletion()
+        {
+            var action = new ActionClock();
+            var binding = new ActionPresentationBinding(_playback, _first);
+            long id = action.Start(2d).Id;
+            Assert.That(binding.Begin(action.Current), Is.True);
+
+            Assert.That(action.TryAdvance(id, 0.5d, out var tick), Is.True);
+            Assert.That(binding.Receive(tick), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(action.TrySetPaused(id, true, out var pause), Is.True);
+            Assert.That(binding.Receive(pause), Is.True);
+            Assert.That(action.TryAdvance(id, 5d, out var held), Is.True);
+            Assert.That(binding.Receive(held), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(binding.Receipts, Is.EqualTo(new[] { "start", "marker:begin", "marker:cue" }));
+
+            Assert.That(action.TrySetPaused(id, false, out var resume), Is.True);
+            Assert.That(binding.Receive(resume), Is.True);
+            Assert.That(action.TryAdvance(id, 5d, out var completed), Is.True);
+            Assert.That(binding.Receive(completed), Is.True);
+            Assert.That(binding.Receive(completed), Is.False);
+            Assert.That(binding.Receipts, Is.EqualTo(new[]
+                { "start", "marker:begin", "marker:cue", "marker:trail", "marker:end", "complete" }));
+            AssertPoseY(2f);
+            Assert.That(_target.transform.position, Is.EqualTo(Vector3.zero));
+        }
+
+        [Test]
+        public void RealAction_WhenReplaced_RejectsOldSnapshotsBeforeTouchingTheGraph()
+        {
+            var action = new ActionClock();
+            var binding = new ActionPresentationBinding(_playback, _first);
+            long previous = action.Start(1d).Id;
+            Assert.That(binding.Begin(action.Current), Is.True);
+            Assert.That(action.TryAdvance(previous, 0.5d, out var lateTick), Is.True);
+            Assert.That(binding.Receive(lateTick), Is.True);
+            AssertPoseY(1f);
+
+            var replacement = action.Replace(previous, 2d, out var cancellation);
+            Assert.That(binding.Begin(replacement), Is.False, "An active binding must receive cancellation first.");
+            Assert.That(binding.Receive(cancellation), Is.True);
+            AssertPoseY(1f);
+            Assert.That(binding.Begin(replacement), Is.True);
+            Assert.That(action.TryAdvance(replacement.Id, 0.5d, out var current), Is.True);
+            Assert.That(binding.Receive(current), Is.True);
+            AssertPoseY(0.5f);
+
+            Assert.That(action.TryAdvance(previous, 1d, out _), Is.False);
+            Assert.That(binding.Receive(lateTick), Is.False);
+            Assert.That(binding.Receive(cancellation), Is.False);
+            Assert.That(binding.Begin(replacement), Is.False);
+            AssertPoseY(0.5f);
+            Assert.That(binding.Receipts, Is.EqualTo(new[]
+                { "start", "marker:begin", "marker:cue", "cancel", "start", "marker:begin", "marker:cue" }));
+        }
+
+        // Test-only wiring for one actor. Both endpoints use production implementations.
+        private sealed class ActionPresentationBinding
+        {
+            private readonly ClipPlayback _playback;
+            private readonly AnimationClip _clip;
+            private readonly ActionClipTimeMap _map;
+            private readonly ActionMarkerCursor _cursor = new ActionMarkerCursor(
+                new[] { (0d, "begin"), (0.25, "cue"), (0.75, "trail"), (1d, "end") });
+
+            private long _lastActionId;
+            private long _markerSession;
+            private bool _bound;
+
+            public ActionPresentationBinding(ClipPlayback playback, AnimationClip clip)
+            {
+                _playback = playback;
+                _clip = clip;
+                _map = new ActionClipTimeMap(clip.length, 0d, 1d, new[] { (0d, 1d), (1d, 1d) });
+            }
+
+            public List<string> Receipts { get; } = new List<string>();
+
+            public bool Begin(ActionClock.Snapshot snapshot)
+            {
+                if (_bound || snapshot.Id <= _lastActionId || snapshot.Status != ActionClock.State.Running ||
+                    snapshot.Progress != 0d)
+                    return false;
+
+                _playback.Play(_clip);
+                _lastActionId = snapshot.Id;
+                _markerSession = _cursor.Restart();
+                _bound = true;
+                Receipts.Add("start");
+                return Receive(snapshot);
+            }
+
+            public bool Receive(ActionClock.Snapshot snapshot)
+            {
+                if (!_bound || snapshot.Id != _lastActionId)
+                    return false;
+                if (snapshot.Status == ActionClock.State.Cancelled)
+                {
+                    _cursor.Cancel(_markerSession);
+                    _bound = false;
+                    Receipts.Add("cancel");
+                    return true;
+                }
+
+                double seconds = _map.SampleSeconds(snapshot.Progress);
+                var markers = _cursor.Advance(_markerSession, snapshot.Progress);
+                _playback.Seek((float)seconds);
+                foreach (var marker in markers)
+                    Receipts.Add("marker:" + marker.Id);
+
+                if (snapshot.Status == ActionClock.State.Completed)
+                {
+                    _bound = false;
+                    Receipts.Add("complete");
+                }
+
                 return true;
             }
         }
