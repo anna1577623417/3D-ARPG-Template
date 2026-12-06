@@ -266,6 +266,16 @@ namespace Arpg.Presentation.Animation
             input.SetTime(_inputs[index].Loops ? time % duration : Math.Min(time, duration));
         }
 
+        /// <summary>Samples the active clip at an absolute time, clamped to the clip bounds.</summary>
+        public void Seek(float seconds)
+        {
+            ThrowIfDisposed();
+            if (float.IsNaN(seconds) || float.IsInfinity(seconds))
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (HasClip)
+                Sample(Mathf.Clamp(seconds, 0f, DurationSeconds));
+        }
+
         public void Stop()
         {
             if (_graph.IsValid())

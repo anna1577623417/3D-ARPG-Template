@@ -12,6 +12,13 @@ namespace Arpg.Sandbox.Animation
 
         private ClipPlayback _playback;
         private bool _paused;
+        private ActionClipTimeMap _actionMap;
+        private ActionMarkerCursor _actionMarkers;
+        private long _actionSession;
+        private float _actionProgress;
+        private float _previewProgress;
+        private string _events;
+        private Vector2 _scroll;
         private float _speed = 3f;
         private Vector2 _localVelocity;
         private bool _directionalBlend;
@@ -35,7 +42,7 @@ namespace Arpg.Sandbox.Animation
 
         private void Update()
         {
-            if (!_paused)
+            if (!_paused && _actionMap == null)
                 Step(Time.deltaTime);
         }
 
@@ -61,6 +68,8 @@ namespace Arpg.Sandbox.Animation
 
         private void OnDisable()
         {
+            EndAction();
+            _events = null;
             _playback?.Dispose();
             _playback = null;
         }
@@ -70,6 +79,7 @@ namespace Arpg.Sandbox.Animation
             if (_playback is null)
                 return;
 
+            _scroll = GUI.BeginScrollView(new Rect(0f, 0f, Screen.width, Screen.height), _scroll, new Rect(0f, 0f, 620f, 690f));
             GUILayout.BeginArea(new Rect(16, 16, 288, 440), GUI.skin.box);
             GUILayout.Label("KineVance Animation Lab");
             GUILayout.Label($"Clip time: {_playback.TimeSeconds:F2} / {_playback.DurationSeconds:F2} s");
@@ -79,6 +89,7 @@ namespace Arpg.Sandbox.Animation
             {
                 _directionalBlend = false;
                 _sampleGait = false;
+                EndAction();
                 _playback.Play(_rise);
                 _paused = false;
             }
@@ -87,6 +98,7 @@ namespace Arpg.Sandbox.Animation
             {
                 _directionalBlend = false;
                 _sampleGait = false;
+                EndAction();
                 _playback.Play(_drop);
                 _paused = false;
             }
@@ -98,12 +110,14 @@ namespace Arpg.Sandbox.Animation
             {
                 _directionalBlend = false;
                 _sampleGait = false;
+                EndAction();
                 _playback.CrossFade(_rise, 1f);
             }
             if (GUILayout.Button("CrossFade Drop (1 s)"))
             {
                 _directionalBlend = false;
                 _sampleGait = false;
+                EndAction();
                 _playback.CrossFade(_drop, 1f);
             }
             GUILayout.Label($"Mixer inputs: {_playback.InputCount}");
@@ -111,7 +125,8 @@ namespace Arpg.Sandbox.Animation
             if (GUILayout.Button("Step 0.25 s"))
             {
                 _paused = true;
-                Step(0.25f);
+                if (_actionMap == null)
+                    Step(0.25f);
             }
 
             GUILayout.Label($"Synthetic speed: {_speed:F2} m/s");
@@ -122,6 +137,7 @@ namespace Arpg.Sandbox.Animation
                 _directionalBlend = false;
                 _sampleGait = false;
                 _speed = speed;
+                EndAction();
                 _playback.SetSpeedBlend(_rise, _drop, 2f, 4f, speed);
             }
 
@@ -130,6 +146,7 @@ namespace Arpg.Sandbox.Animation
                 _paused = true;
                 _directionalBlend = false;
                 _sampleGait = false;
+                EndAction();
                 _playback.Stop();
             }
 
@@ -145,6 +162,7 @@ namespace Arpg.Sandbox.Animation
             if (velocity != _localVelocity || sample)
             {
                 _localVelocity = velocity;
+                EndAction();
                 _playback.SetDirectionalBlend(_rise, _drop, _rise, _drop, _rise, 4f, velocity);
                 _directionalBlend = true;
                 _sampleGait = false;
@@ -163,6 +181,7 @@ namespace Arpg.Sandbox.Animation
             if (GUILayout.Button("Start shared gait clock"))
             {
                 _directionalBlend = false;
+                EndAction();
                 _sampleGait = true;
                 _gaitPhase = 0d;
                 _slipOffset = 0d;
@@ -176,6 +195,65 @@ namespace Arpg.Sandbox.Animation
                 GUILayout.Label($"Left proxy slip: {_footSlip.DistanceMetres:F3} m");
             }
             GUILayout.EndArea();
+
+            GUILayout.BeginArea(new Rect(316f, 435f, 290f, 240f), GUI.skin.box);
+            GUILayout.Label("Action Time Lab");
+            if (GUILayout.Button("Start / replay action"))
+            {
+                EndAction();
+                _paused = true;
+                _directionalBlend = false;
+                _sampleGait = false;
+                _playback.Play(_rise);
+                _actionMap = new ActionClipTimeMap(_playback.DurationSeconds, 0.1, 0.9,
+                    new[] { (0d, 0.8), (0.5, 0.8), (0.8, 1.2), (1d, 1.2) });
+                _actionMarkers = new ActionMarkerCursor(new[] { (0d, "start"), (0.2, "trail"), (0.55, "cue"), (1d, "end") });
+                _actionSession = _actionMarkers.Restart();
+                _events = string.Empty;
+                ObserveAction(0f);
+            }
+
+            if (_actionMap != null)
+            {
+                if (GUILayout.Button("Advance action by 0.65"))
+                    ObserveAction(Mathf.Min(1f, _actionProgress + 0.65f));
+                if (GUILayout.Button("Cancel action"))
+                {
+                    _events += " [cancelled]";
+                    EndAction();
+                }
+                else
+                {
+                    GUILayout.Label($"Seek without markers: {_previewProgress:F2}");
+                    float sample = GUILayout.HorizontalSlider(_previewProgress, 0f, 1f);
+                    if (sample != _previewProgress)
+                    {
+                        _previewProgress = sample;
+                        _playback.Seek((float)_actionMap.SampleSeconds(sample));
+                    }
+                    GUILayout.Label($"Action progress: {_actionProgress:F2}");
+                }
+            }
+
+            GUILayout.Label("Markers: " + _events);
+            GUILayout.EndArea();
+            GUI.EndScrollView();
+        }
+
+        private void ObserveAction(float progress)
+        {
+            _actionProgress = progress;
+            _previewProgress = progress;
+            _playback.Seek((float)_actionMap.SampleSeconds(progress));
+            foreach (var marker in _actionMarkers.Advance(_actionSession, progress))
+                _events += $" {marker.Id}";
+        }
+
+        private void EndAction()
+        {
+            _actionMarkers?.Cancel(_actionSession);
+            _actionMarkers = null;
+            _actionMap = null;
         }
     }
 }
