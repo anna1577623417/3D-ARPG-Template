@@ -22,3 +22,9 @@ source_agent: Codex
 当前测试中的固定进度序列只是消费端输入模型。真实配对通过后更新能力消费矩阵和下一任务卡。KV-06 的独立包评估属于总规划中需要另行确认的可选工作。
 
 [上一任务卡](KV-05-IntegrationValidation.md) · [施工蓝图](../../Blueprints/Code/Animation/KineVanceActionTime.md)
+
+## 本轮推进
+
+可检查的 GitHub 分支尚无正式 Action 提供方。补充了两组引擎侧消费端配对用例，直接驱动实际时间映射、Marker 和 PlayableGraph。最小接线语义已写入候选蓝图，并生成提供方立项任务。供应端状态等待后续确认。
+
+[接线候选蓝图](../../Blueprints/Integration/ActionKineVanceIntegration.md) · [下一张任务卡 ACTION-00](../Action/ActionProviderBaseline.md)

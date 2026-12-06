@@ -24,3 +24,5 @@ updated: 2026-12-03
 - [KV-05 后续 · 动作时间采样与 Action 契约复核](Animation/KV-05-IntegrationValidation.md)
 
 - [KV-05 后续 · Action × KV 提供方契约复核](Animation/KV-05-ProviderAcceptance.md)
+
+- [ACTION-00 · 提供方基线与生命周期契约](Action/ActionProviderBaseline.md)
