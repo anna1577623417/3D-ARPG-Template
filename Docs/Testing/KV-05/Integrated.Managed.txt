@@ -1,0 +1,10 @@
+Arpg.Presentation.Animation API-reference compilation exit=0
+Assets/Arpg/Sandbox/AnimationLab/AnimationLabDriver.cs(8,43): warning CS0649: Field 'AnimationLabDriver._animator' is never assigned to, and will always have its default value null
+Assets/Arpg/Sandbox/AnimationLab/AnimationLabDriver.cs(10,48): warning CS0649: Field 'AnimationLabDriver._rise' is never assigned to, and will always have its default value null
+Assets/Arpg/Sandbox/AnimationLab/AnimationLabDriver.cs(11,48): warning CS0649: Field 'AnimationLabDriver._drop' is never assigned to, and will always have its default value null
+Assets/Arpg/Sandbox/AnimationLab/AnimationLabDriver.cs(9,44): warning CS0649: Field 'AnimationLabDriver._marker' is never assigned to, and will always have its default value null
+Arpg.Sandbox.Animation API-reference compilation exit=0
+Arpg.Editor.Animation API-reference compilation exit=0
+warning CS1701: Assuming assembly reference 'netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' used by 'System.Collections.Immutable' matches identity 'netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' of 'netstandard', you may need to supply runtime policy
+Arpg.EditMode.Tests.Animation API-reference compilation exit=0
+Arpg.PlayMode.Tests.Animation API-reference compilation exit=0

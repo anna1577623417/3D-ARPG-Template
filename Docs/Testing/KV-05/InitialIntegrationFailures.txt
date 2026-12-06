@@ -1,0 +1,2 @@
+Assets/Arpg/Code/Runtime/Presentation/Animation/KV/ClipPlayback.cs(276,17): error CS0103: The name 'Sample' does not exist in the current context
+Assets/Arpg/Sandbox/AnimationLab/AnimationLabDriver.cs(228,27): error CS0136: A local or parameter named 'sample' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
