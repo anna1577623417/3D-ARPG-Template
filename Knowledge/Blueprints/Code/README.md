@@ -20,3 +20,5 @@ updated: 2026-12-03
 - [BP-KV-003 · 单轴速度混合](Animation/KineVanceSpeedBlend.md)
 
 - [KV-03 · 二维方向混合](Animation/KineVanceDirectionalBlend.md)
+
+- [KV-03 · 步态相位与滑步诊断](Animation/KineVanceGaitPhase.md)

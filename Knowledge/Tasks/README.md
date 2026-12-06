@@ -16,3 +16,5 @@ updated: 2026-12-03
 - [KV-01 · KineVance 单 Clip 与资源生命周期](Animation/KV-01.md)
 
 - [KV-03 下一次执行 · 步态接触相位与滑步诊断](Animation/KV-03-GaitPhase.md)
+
+- [KV-04 · 隔离预览最小实现](Animation/KV-04-Preview.md)
