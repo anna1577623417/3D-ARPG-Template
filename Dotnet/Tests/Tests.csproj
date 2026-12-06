@@ -6,6 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Core/Core.csproj" />
+    <Compile Include="../../Assets/Arpg/Code/Runtime/Gameplay/Action/ActionClock.cs" />
+    <Compile Include="../../Assets/Arpg/Tests/EditMode/Action/ActionClockTests.cs" />
     <Compile Include="../../Assets/Arpg/Tests/EditMode/HealthTests.cs" />
     <Compile Include="../../Assets/Arpg/Code/Runtime/Presentation/Animation/KV/GaitCycle.cs" />
     <Compile Include="../../Assets/Arpg/Code/Runtime/Presentation/Animation/KV/FootSlipAccumulator.cs" />
