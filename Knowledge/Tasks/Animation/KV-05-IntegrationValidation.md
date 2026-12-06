@@ -4,7 +4,7 @@ title: 动作时间采样验收与 Action 契约复核
 type: DevelopmentTask
 topic: Animation
 status: Proposed
-implementation_status: NotStarted
+implementation_status: PendingManualValidation
 source_agent: Codex
 ---
 
@@ -24,3 +24,9 @@ source_agent: Codex
 在主分支 `ff8f925`、Unity 基础设施候选和已发布的 KV 候选中，尚无可联调的正式 Action 提供方或已批准的时钟、取消及完成回执契约。已用合成进度增加三项消费端测试，覆盖跨帧划分、非法更新的状态保持，以及新实例拒绝旧取消和完成。
 
 [下一张任务卡](KV-05-ProviderAcceptance.md) · [验收 PR #16](https://github.com/anna1577623417/3D-ARPG-Template/pull/16)
+
+## 实测结果
+
+组合候选 `60660a8` 从干净检出执行 Unity 6000.7.0b11，EditMode 26/26、PlayMode 15/15、.NET 15/15，目录治理 0 项违规。首次隔离用例暴露 Rig 创建位置问题，现经专用 Prefab 的直接实例化修复并复跑通过。消费端按此 SHA 通过独立验证。真实 Action 提供方的验收仍由下一任务跟踪。
+
+[测试报告](https://github.com/anna1577623417/3D-ARPG-Template/blob/a4ec7dfcbdf3237de840fb2760fe771a52bb02f8/Docs/Testing/KV-05-Provider/README.md)

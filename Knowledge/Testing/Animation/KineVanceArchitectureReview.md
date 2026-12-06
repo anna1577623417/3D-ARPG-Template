@@ -50,3 +50,9 @@ source_agent: Codex
 | A6 | 已提交候选和测试证据。正式合并及验收待真实复跑与用户裁决。 |
 
 独立工作分支可逐个撤回提交。组合分支保留双方基线，供复跑和审查使用。下一次执行先恢复原生验证，再依据真实 Action 契约状态选择配对集成或未完成项。[KV-05 PR #14](https://github.com/anna1577623417/3D-ARPG-Template/pull/14) · [下一次任务卡](../../Tasks/Animation/KV-05-IntegrationValidation.md)
+
+## 后续真实复验 · 2026-12-06
+
+A4 的组合分支在 Unity Personal 恢复后已运行实际引擎用例。首次 EditMode 找到预览 Rig 进入普通场景的缺陷，已在 PR #16 修正并回填至预览分支。最终 `60660a8` 的 EditMode 26/26、PlayMode 15/15、.NET 15/15。上述时间点 A4 的独立模块验证已通过，真实 Action 配对、可视体验及独立审查仍按各自状态跟踪。
+
+[失败复现与最终测试报告](https://github.com/anna1577623417/3D-ARPG-Template/blob/a4ec7dfcbdf3237de840fb2760fe771a52bb02f8/Docs/Testing/KV-05-Provider/README.md) · [提供方验收任务](../../Tasks/Animation/KV-05-ProviderAcceptance.md)
