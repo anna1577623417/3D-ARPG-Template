@@ -1,0 +1,18 @@
+---
+id: KV-05-VERIFY
+title: 动作时间采样验收与 Action 契约复核
+type: DevelopmentTask
+topic: Animation
+status: Proposed
+implementation_status: NotStarted
+source_agent: Codex
+---
+
+# KV-05 下一次执行 · 时间采样与契约验收
+
+在已验证的 Unity 6.7 工程上基于 KV-05 候选提交复跑，再检查 Action 提供方是否已有批准的时钟、取消和完成回执契约。
+
+- 以 AnimationLab 比较恒速和分段曲线，复核实际 Clip 秒数、姿态和 Marker 顺序。保留真实 Editor 日志、NUnit XML、退出码和提交 SHA。
+- 分别验收预览 Seek、重复进度、取消后旧回执与动作重新开始。确认播放层不会驱动角色位移或结算命中。
+- 若真实提供方可用，另提最小的 Action × KV 接线切片，记录双方已批准契约与候选提交。若 Unity 或契约仍受阻，记录准确的解除条件与可继续验证的独立项。
+- 完成本次执行后，将真实证据和门禁状态回填到模块追溯表，再依据未通过项更新下一任务卡。
