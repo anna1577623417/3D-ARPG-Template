@@ -22,3 +22,5 @@ updated: 2026-12-03
 - [KV-03 · 二维方向混合](Animation/KineVanceDirectionalBlend.md)
 
 - [KV-03 · 步态相位与滑步诊断](Animation/KineVanceGaitPhase.md)
+
+- [KV-04 · 隔离 Clip 预览](Animation/KineVanceClipPreview.md)

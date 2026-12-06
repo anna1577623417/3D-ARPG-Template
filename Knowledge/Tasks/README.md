@@ -18,3 +18,5 @@ updated: 2026-12-03
 - [KV-03 下一次执行 · 步态接触相位与滑步诊断](Animation/KV-03-GaitPhase.md)
 
 - [KV-04 · 隔离预览最小实现](Animation/KV-04-Preview.md)
+
+- [KV-05 · 动作时钟与 Marker](Animation/KV-05-ActionTime.md)
