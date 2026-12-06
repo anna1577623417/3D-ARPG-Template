@@ -6,7 +6,7 @@ topic: RepositoryGovernance
 status: Draft
 source_agent: ChatGPT
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 # 共享知识库总索引
@@ -32,3 +32,9 @@ updated: 2026-12-03
 | [Templates](Templates/NoteTemplate.md) | 文档模板 |
 
 以上为初始化索引；未完成的历史文档迁移与工程验证不得视为已完成。正式规范以用户批准状态为准。
+
+
+## AI 施工工作流
+
+- [全局架构治理与设计完整性保障 Skill](Standards/GlobalArchitectureAndDesignIntegritySkill.md)：每次授权施工与审查的设计追溯、全局影响分析和验收工作流；技术方案仍以用户批准状态为准。
+- [模块化并行开发 Skill](Standards/ModularParallelDevelopmentSkill.md)：独立落位、模拟依赖、真实集成与并行协作。
