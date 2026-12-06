@@ -18,3 +18,5 @@ updated: 2026-12-03
 - [BP-KV-002 · 可中断的线性 CrossFade](Animation/KineVanceCrossFade.md)
 
 - [BP-KV-003 · 单轴速度混合](Animation/KineVanceSpeedBlend.md)
+
+- [KV-03 · 二维方向混合](Animation/KineVanceDirectionalBlend.md)

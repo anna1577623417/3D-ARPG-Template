@@ -64,6 +64,7 @@ Motion Matching 等在可重放的 Locomotion 基线后单独立项。优先验�
 - 本轮只开启 KV-01 施工线。下一轮可在播放公开边界稳定后并行推进 Locomotion 与 Preview 的独立工作包。工程版本、包、共享设置、公共场景及共享契约继续单人写入。
 - G0 记录实际基线；G1 审查路径、GUID、程序集和纯 C#；G2 运行全量 Unity EditMode/PlayMode；G3 审查生产到 Lab/Tests 的资源及代码隔离。后续真实接线单独 G4；正式场景和出包属于未来 G5。
 - 独立 Unity CI 仍为后续优化。当前使用真实 Codex Cloud Editor、退出码、NUnit XML、.NET TRX 与 Git SHA。Windows 视觉和手感留待人工验证。
+- 每次执行完成后，按本轮测试证据更新下一张任务卡，写清实际依赖、范围、验收条件和阻塞。遇到阻塞时，下一张任务卡优先记录可复现条件和需要补齐的前置。
 - 合并由用户裁决。基础设施合入之后，核对 ancestry 和 PR 差异及最终候选 SHA 的回归，再考虑将代码 PR 改投 `main`。
 
 [首份代码施工蓝图](../../Blueprints/Code/Animation/KineVancePlayback.md) · [任务卡](../../Tasks/Animation/KV-01.md)
