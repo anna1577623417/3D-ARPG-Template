@@ -4,7 +4,7 @@ title: Action 提供方基线与最小生命周期契约
 type: DevelopmentTask
 topic: Action
 status: Proposed
-implementation_status: NotStarted
+implementation_status: PendingManualValidation
 source_agent: Codex
 ---
 
@@ -24,3 +24,7 @@ source_agent: Codex
 基于 Unity 基础设施候选的独立分支，实现单角色逻辑时钟、动作实例快照与显式替换。生产 Action 程序集无 UnityEngine 引用，也没有 KV 依赖。候选接口保留待审状态。两个共享文件夹沿用 KV 的 .meta，Git 试算与 KV 候选组合无文本冲突。
 
 [生命周期施工蓝图](../../Blueprints/Code/Action/ActionLifetime.md) · [下一张任务卡 ACTION-01](ActionKineVancePairing.md)
+
+干净检出 `db83503` 已通过真实 Unity EditMode 10/10、PlayMode 1/1、.NET 8/8 和目录检查。后续在配对验收中观察真实出站快照，正式接线契约仍待审。
+
+[代码 PR #18](https://github.com/anna1577623417/3D-ARPG-Template/pull/18) · [验证证据与测试报告](https://github.com/anna1577623417/3D-ARPG-Template/blob/d51a36c0e0859b8b53376ebee2529bf0a33c723e/Docs/Testing/ACTION-00/README.md)
