@@ -4,7 +4,7 @@ title: KineVance 隔离预览最小实现
 type: DevelopmentTask
 topic: Animation
 status: Proposed
-implementation_status: Blocked
+implementation_status: PendingManualValidation
 source_agent: Codex
 created: 2026-12-06
 updated: 2026-12-06
@@ -28,3 +28,9 @@ updated: 2026-12-06
 实现已推送到 PR #12，基线为 KV-01。源码及测试通过 C# 引用程序集编译，既有 .NET 回归 3/3，静态检查通过。真实 Editor 首次因许可证退出 198，隔离效果、采样结果和可视画面等待复验。
 
 [代码 PR #12](https://github.com/anna1577623417/3D-ARPG-Template/pull/12) · [验证证据](https://github.com/anna1577623417/3D-ARPG-Template/tree/d859734302a13624c71137567a7f0217ed4bd739/Docs/Testing/KV-04) · [KV-05 任务卡](KV-05-ActionTime.md)
+
+## 后续复验
+
+Unity 6000.7.0b11 已在预览独立分支 `c899915` 复跑，EditMode 14/14、PlayMode 6/6。真实 Editor 验证确认专用预览 Prefab 与活动场景隔离。图形窗口和目标角色效果仍待人工。
+
+[原预览 PR #12](https://github.com/anna1577623417/3D-ARPG-Template/pull/12) · [组合验收证据](https://github.com/anna1577623417/3D-ARPG-Template/blob/a4ec7dfcbdf3237de840fb2760fe771a52bb02f8/Docs/Testing/KV-05-Provider/README.md)
