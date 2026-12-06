@@ -11,4 +11,9 @@
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Arpg/Code/Runtime/Presentation/Animation/KV/ActionClipTimeMap.cs" />
+    <Compile Include="../../Assets/Arpg/Code/Runtime/Presentation/Animation/KV/ActionMarkerCursor.cs" />
+    <Compile Include="../../Assets/Arpg/Tests/EditMode/Animation/ActionTimeTests.cs" />
+  </ItemGroup>
 </Project>
