@@ -136,6 +136,22 @@ namespace Arpg.Tests.Animation
             Assert.That(animator.hasBoundPlayables, Is.True);
         }
 
+        [Test]
+        public void ActionProgress_WhenWarped_SamplesActualPoseAndOnlyAdvanceConsumesMarkers()
+        {
+            var map = new ActionClipTimeMap(_first.length, 0.2, 0.8, new[] { (0d, 0d), (1d, 2d) });
+            var cursor = new ActionMarkerCursor(new[] { (0.6, "cue") });
+            long session = cursor.Restart();
+            _playback.Play(_first);
+
+            _playback.Seek((float)map.SampleSeconds(0.5));
+            AssertPoseY(0.7f);
+            _playback.Seek((float)map.SampleSeconds(0.9));
+            Assert.That(cursor.Advance(session, 0.5).Length, Is.Zero);
+            Assert.That(cursor.Advance(session, 0.7)[0].Id, Is.EqualTo("cue"));
+            Assert.That(cursor.Advance(session, 0.7).Length, Is.Zero);
+        }
+
         private void AssertPoseY(float expected)
         {
             Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));
