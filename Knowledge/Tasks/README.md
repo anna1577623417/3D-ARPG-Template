@@ -22,3 +22,5 @@ updated: 2026-12-03
 - [KV-05 · 动作时钟与 Marker](Animation/KV-05-ActionTime.md)
 
 - [KV-05 后续 · 动作时间采样与 Action 契约复核](Animation/KV-05-IntegrationValidation.md)
+
+- [KV-05 后续 · Action × KV 提供方契约复核](Animation/KV-05-ProviderAcceptance.md)
