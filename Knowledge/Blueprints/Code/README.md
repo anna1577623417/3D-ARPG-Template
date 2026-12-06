@@ -26,3 +26,5 @@ updated: 2026-12-03
 - [KV-04 · 隔离 Clip 预览](Animation/KineVanceClipPreview.md)
 
 - [KV-05 · 动作时钟映射与 Marker 越过](Animation/KineVanceActionTime.md)
+
+- [ACTION-00 · 最小动作生命周期](Action/ActionLifetime.md)
