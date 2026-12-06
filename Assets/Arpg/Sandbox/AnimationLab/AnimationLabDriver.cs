@@ -12,6 +12,7 @@ namespace Arpg.Sandbox.Animation
 
         private ClipPlayback _playback;
         private bool _paused;
+        private float _speed = 3f;
 
         private void OnEnable()
         {
@@ -37,7 +38,7 @@ namespace Arpg.Sandbox.Animation
             if (_playback is null)
                 return;
 
-            GUILayout.BeginArea(new Rect(16, 16, 288, 350), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(16, 16, 288, 440), GUI.skin.box);
             GUILayout.Label("KineVance Animation Lab");
             GUILayout.Label($"Clip time: {_playback.TimeSeconds:F2} / {_playback.DurationSeconds:F2} s");
             GUILayout.Label($"Marker local Y: {_marker.localPosition.y:F2}");
@@ -67,6 +68,15 @@ namespace Arpg.Sandbox.Animation
             {
                 _paused = true;
                 _playback.Advance(0.25f);
+            }
+
+            GUILayout.Label($"Synthetic speed: {_speed:F2} m/s");
+            float speed = GUILayout.HorizontalSlider(_speed, 0f, 5f);
+            bool applySpeed = GUILayout.Button("Sample walk / run blend");
+            if (speed != _speed || applySpeed)
+            {
+                _speed = speed;
+                _playback.SetSpeedBlend(_rise, _drop, 2f, 4f, speed);
             }
 
             if (GUILayout.Button("Stop"))
