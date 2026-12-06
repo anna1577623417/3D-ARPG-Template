@@ -1,0 +1,24 @@
+kv-contract-results/EditMode exit 2
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+DisplayProgressbar: Compiling Scripts
+Saving results to: /workspace/kv-contract-results/EditMode.xml
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+
+kv-contract-results/GenerateRig exit 0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+DisplayProgressbar: Compiling Scripts
+Batchmode quit successfully invoked - shutting down!
+
+kv-contract-final/EditMode exit 0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+DisplayProgressbar: Compiling Scripts
+Saving results to: /workspace/kv-contract-final/EditMode.xml
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+kv-contract-final/PlayMode exit 0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+DisplayProgressbar: Compiling Scripts
+Saving results to: /workspace/kv-contract-final/PlayMode.xml
+Test run completed. Exiting with code 0 (Ok). Run completed.

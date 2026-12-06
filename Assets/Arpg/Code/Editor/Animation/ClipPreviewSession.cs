@@ -11,6 +11,7 @@ namespace Arpg.Editor.Animation
     /// <summary>Owns the synthetic Marker rig, renderer and sampler used by the preview window.</summary>
     public sealed class ClipPreviewSession : IDisposable
     {
+        private const string RigAssetGuid = "eebe492e5ce3f873b9c26512630590fd";
         private PreviewRenderUtility _preview;
         private GameObject _rig;
         private Transform _marker;
@@ -18,6 +19,13 @@ namespace Arpg.Editor.Animation
 
         public ClipPreviewSession(AnimationClip clip)
         {
+            if (!clip)
+                throw new ArgumentNullException(nameof(clip));
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(RigAssetGuid));
+            if (!prefab)
+                throw new InvalidOperationException("The KineVance preview rig asset is missing.");
+
             try
             {
                 _preview = new PreviewRenderUtility();
@@ -26,14 +34,10 @@ namespace Arpg.Editor.Animation
                 if (!EditorSceneManager.IsPreviewScene(scene))
                     throw new InvalidOperationException("Expected the camera to belong to an isolated preview scene.");
 
-                _rig = ObjectFactory.CreateGameObject(scene, HideFlags.HideAndDontSave, "KineVance Preview Rig", typeof(Animator));
-                var marker = ObjectFactory.CreateGameObject(scene, HideFlags.HideAndDontSave, "Marker",
-                    typeof(MeshFilter), typeof(MeshRenderer));
-                _marker = marker.transform;
-                _marker.SetParent(_rig.transform, false);
-                marker.GetComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
-                marker.GetComponent<MeshRenderer>().sharedMaterial =
-                    AssetDatabase.GetBuiltinExtraResource<Material>("Default-Material.mat");
+                _rig = _preview.InstantiatePrefabInScene(prefab);
+                if (!_rig || _rig.scene != scene)
+                    throw new InvalidOperationException("The preview rig could not be instantiated in the preview scene.");
+                _marker = _rig.transform.Find("Marker");
 
                 var animator = _rig.GetComponent<Animator>();
                 animator.applyRootMotion = false;

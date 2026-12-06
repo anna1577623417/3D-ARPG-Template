@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Arpg.Presentation.Animation;
 using NUnit.Framework;
@@ -67,6 +68,57 @@ namespace Arpg.Tests.Animation
             Assert.That(cursor.Cancel(first), Is.False);
             Assert.That(cursor.Advance(next, 0d)[0].Id, Is.EqualTo("start"));
             Assert.That(cursor.Advance(next, 0.8)[0].Id, Is.EqualTo("later"));
+        }
+
+        [Test]
+        public void EquivalentActionProgress_WithDifferentTickPartitions_ProducesSamePoseTimeAndMarkers()
+        {
+            var map = new ActionClipTimeMap(2d, 0.2, 0.8,
+                new[] { (0d, 0.8), (0.5, 0.8), (0.8, 1.2), (1d, 1.2) });
+            var cursor = new ActionMarkerCursor(new[] { (0d, "start"), (0.25, "trail"), (0.25, "cue"), (0.8, "end-trail"), (1d, "end") });
+
+            long session = cursor.Restart();
+            var markers = new List<string>();
+            double clipTime = -1d;
+            foreach (double progress in new[] { 0d, 0.1, 0.25, 0.25, 0.75, 1d })
+            {
+                clipTime = map.SampleSeconds(progress);
+                foreach (var marker in cursor.Advance(session, progress))
+                    markers.Add(marker.Id);
+            }
+
+            long singleTick = cursor.Restart();
+            Assert.That(markers, Is.EqualTo(new[] { "start", "trail", "cue", "end-trail", "end" }));
+            Assert.That(cursor.Advance(singleTick, 1d).ToArray().Select(marker => marker.Id), Is.EqualTo(markers));
+            Assert.That(clipTime, Is.EqualTo(map.SampleSeconds(1d)));
+        }
+
+        [Test]
+        public void Advance_WhenActiveProgressIsInvalid_LeavesUnreachedMarkersAvailable()
+        {
+            var cursor = new ActionMarkerCursor(new[] { (0.4, "cue"), (0.75, "end-trail") });
+            long session = cursor.Restart();
+            Assert.That(cursor.Advance(session, 0.4)[0].Id, Is.EqualTo("cue"));
+            Assert.Throws<ArgumentOutOfRangeException>(() => { cursor.Advance(session, 0.3); });
+            Assert.Throws<ArgumentOutOfRangeException>(() => { cursor.Advance(session, double.NaN); });
+            Assert.Throws<ArgumentOutOfRangeException>(() => { cursor.Advance(session, 1.01); });
+            Assert.That(cursor.Advance(session, 0.75)[0].Id, Is.EqualTo("end-trail"));
+            Assert.That(cursor.Advance(session, 0.75).Length, Is.Zero);
+        }
+
+        [Test]
+        public void Restart_WhilePreviousRunIsActive_RejectsItsCancelAndCompletion()
+        {
+            var cursor = new ActionMarkerCursor(new[] { (0.2, "cue"), (1d, "end") });
+            long previous = cursor.Restart();
+            Assert.That(cursor.Advance(previous, 0.2)[0].Id, Is.EqualTo("cue"));
+
+            long replacement = cursor.Restart();
+            Assert.That(cursor.Cancel(previous), Is.False);
+            Assert.That(cursor.Advance(previous, 1d).Length, Is.Zero);
+            Assert.That(cursor.Advance(replacement, 0.2)[0].Id, Is.EqualTo("cue"));
+            Assert.That(cursor.Advance(replacement, 1d)[0].Id, Is.EqualTo("end"));
+            Assert.That(cursor.Cancel(replacement), Is.False);
         }
     }
 }
