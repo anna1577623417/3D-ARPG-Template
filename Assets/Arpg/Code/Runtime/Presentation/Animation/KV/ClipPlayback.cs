@@ -13,7 +13,7 @@ namespace Arpg.Presentation.Animation
         private PlayableGraph _graph;
         private AnimationPlayableOutput _output;
         private AnimationMixerPlayable _mixer;
-        private readonly List<float> _startWeights = new List<float>();
+        private readonly List<(float StartWeight, bool Loops)> _inputs = new List<(float, bool)>();
         private float _fadeDuration;
         private float _elapsed;
         private bool _velocityBlend;
@@ -29,7 +29,7 @@ namespace Arpg.Presentation.Animation
             _animator = animator;
         }
 
-        public int InputCount => _startWeights.Count;
+        public int InputCount => _inputs.Count;
         public bool HasClip => InputCount > 0;
         private AnimationClipPlayable Target => (AnimationClipPlayable)_mixer.GetInput(InputCount - 1);
         public float TimeSeconds => HasClip ? (float)Target.GetTime() : 0f;
@@ -76,14 +76,14 @@ namespace Arpg.Presentation.Animation
                 }
                 _graph.Connect(source, 0, _mixer, kept);
                 _mixer.SetInputWeight(kept, weight);
-                _startWeights[kept++] = weight;
+                _inputs[kept++] = (weight, _inputs[i].Loops);
             }
-            _startWeights.RemoveRange(kept, InputCount - kept);
+            _inputs.RemoveRange(kept, InputCount - kept);
             _mixer.SetInputCount(kept + 1);
             var target = AnimationClipPlayable.Create(_graph, clip);
             target.SetSpeed(0);
             _graph.Connect(target, 0, _mixer, kept);
-            _startWeights.Add(0f);
+            _inputs.Add((0f, false));
             _mixer.SetInputWeight(kept, kept == 0 ? 1f : 0f);
             _elapsed = 0f;
             _fadeDuration = kept == 0 ? 0f : durationSeconds;
@@ -191,7 +191,7 @@ namespace Arpg.Presentation.Animation
                 CreateGraph();
             for (int i = 0; i < InputCount; i++)
                 _mixer.GetInput(i).Destroy();
-            _startWeights.Clear();
+            _inputs.Clear();
             _mixer.SetInputCount(count);
             _velocityBlend = true;
         }
@@ -201,7 +201,7 @@ namespace Arpg.Presentation.Animation
             var input = AnimationClipPlayable.Create(_graph, clip);
             input.SetSpeed(0);
             _graph.Connect(input, 0, _mixer, index);
-            _startWeights.Add(0f);
+            _inputs.Add((0f, true));
         }
 
         private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
@@ -228,8 +228,7 @@ namespace Arpg.Presentation.Animation
             {
                 for (int i = 0; i < InputCount; i++)
                 {
-                    var input = (AnimationClipPlayable)_mixer.GetInput(i);
-                    input.SetTime((input.GetTime() + deltaSeconds) % input.GetAnimationClip().length);
+                    AdvanceInput(i, deltaSeconds);
                 }
                 _graph.Evaluate(0);
                 return;
@@ -240,9 +239,8 @@ namespace Arpg.Presentation.Animation
             int last = InputCount - 1;
             for (int i = 0; i <= last; i++)
             {
-                var input = (AnimationClipPlayable)_mixer.GetInput(i);
-                input.SetTime(Math.Min(input.GetTime() + deltaSeconds, input.GetAnimationClip().length));
-                _mixer.SetInputWeight(i, i == last ? progress : _startWeights[i] * (1f - progress));
+                AdvanceInput(i, deltaSeconds);
+                _mixer.SetInputWeight(i, i == last ? progress : _inputs[i].StartWeight * (1f - progress));
             }
 
             if (last > 0 && progress == 1f)
@@ -254,9 +252,18 @@ namespace Arpg.Presentation.Animation
                 _mixer.SetInputCount(1);
                 _graph.Connect(target, 0, _mixer, 0);
                 _mixer.SetInputWeight(0, 1f);
-                _startWeights.RemoveRange(1, last);
+                _inputs[0] = _inputs[last];
+                _inputs.RemoveRange(1, last);
             }
             _graph.Evaluate(0);
+        }
+
+        private void AdvanceInput(int index, float deltaSeconds)
+        {
+            var input = (AnimationClipPlayable)_mixer.GetInput(index);
+            double time = input.GetTime() + deltaSeconds;
+            double duration = input.GetAnimationClip().length;
+            input.SetTime(_inputs[index].Loops ? time % duration : Math.Min(time, duration));
         }
 
         public void Stop()
@@ -271,7 +278,7 @@ namespace Arpg.Presentation.Animation
             _graph = default;
             _output = default;
             _mixer = default;
-            _startWeights.Clear();
+            _inputs.Clear();
         }
 
         public void Dispose()
