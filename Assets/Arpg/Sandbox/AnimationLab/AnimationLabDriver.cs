@@ -34,6 +34,8 @@ namespace Arpg.Sandbox.Animation
 
         private void OnDisable()
         {
+            EndAction();
+            _events = null;
             _playback?.Dispose();
             _playback = null;
         }
@@ -102,7 +104,6 @@ namespace Arpg.Sandbox.Animation
                     ObserveAction(Mathf.Min(1f, _actionProgress + 0.65f));
                 if (GUILayout.Button("Cancel action"))
                 {
-                    _actionMarkers.Cancel(_actionSession);
                     _events += " [cancelled]";
                     EndAction();
                 }
