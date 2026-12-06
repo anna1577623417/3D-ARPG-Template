@@ -162,6 +162,26 @@ namespace Arpg.Presentation.Animation
             _graph.Evaluate(0);
         }
 
+        /// <summary>Samples both clips of an active speed blend on the caller's shared gait clock.</summary>
+        public void SampleSpeedBlendPhase(GaitCycle slow, GaitCycle fast, double phase)
+        {
+            ThrowIfDisposed();
+            if (!_velocityBlend || InputCount != 2)
+                throw new InvalidOperationException("A two-clip speed blend must be active.");
+            if (slow == null)
+                throw new ArgumentNullException(nameof(slow));
+            if (fast == null)
+                throw new ArgumentNullException(nameof(fast));
+
+            double slowTime = slow.ToClipTime(phase);
+            double fastTime = fast.ToClipTime(phase);
+            var slowInput = (AnimationClipPlayable)_mixer.GetInput(0);
+            var fastInput = (AnimationClipPlayable)_mixer.GetInput(1);
+            slowInput.SetTime(slowTime * slowInput.GetAnimationClip().length);
+            fastInput.SetTime(fastTime * fastInput.GetAnimationClip().length);
+            _graph.Evaluate(0);
+        }
+
         private bool HasSample(int index, AnimationClip clip) =>
             ((AnimationClipPlayable)_mixer.GetInput(index)).GetAnimationClip() == clip;
 

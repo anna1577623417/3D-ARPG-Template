@@ -15,19 +15,48 @@ namespace Arpg.Sandbox.Animation
         private float _speed = 3f;
         private Vector2 _localVelocity;
         private bool _directionalBlend;
+        private bool _sampleGait;
+        private bool _injectSlip;
+        private double _gaitPhase;
+        private double _slipOffset;
+        private FootSlipAccumulator _footSlip;
+
+        private static readonly GaitCycle WalkCycle = new GaitCycle(0.10, 0.65, 0.70, 0.22);
+        private static readonly GaitCycle RunCycle = new GaitCycle(0.25, 0.70, 0.52, 0.92);
 
         private void OnEnable()
         {
             _playback = new ClipPlayback(_animator);
             _paused = true;
             _directionalBlend = false;
+            _sampleGait = false;
             _playback.Play(_rise);
         }
 
         private void Update()
         {
             if (!_paused)
-                _playback.Advance(Time.deltaTime);
+                Step(Time.deltaTime);
+        }
+
+        private void Step(float deltaSeconds)
+        {
+            if (!_sampleGait)
+            {
+                _playback.Advance(deltaSeconds);
+                return;
+            }
+
+            if (_speed > 0f)
+            {
+                _gaitPhase = (_gaitPhase + deltaSeconds) % 1d;
+                _slipOffset += _injectSlip ? deltaSeconds * 0.2d : 0d;
+            }
+
+            _playback.SampleSpeedBlendPhase(WalkCycle, RunCycle, _gaitPhase);
+            Vector3 position = _marker.position;
+            _footSlip.Observe(position.x + _slipOffset, position.z,
+                _speed > 0f && WalkCycle.IsLeftSupporting(_gaitPhase));
         }
 
         private void OnDisable()
@@ -49,6 +78,7 @@ namespace Arpg.Sandbox.Animation
             if (GUILayout.Button("Play Rise"))
             {
                 _directionalBlend = false;
+                _sampleGait = false;
                 _playback.Play(_rise);
                 _paused = false;
             }
@@ -56,6 +86,7 @@ namespace Arpg.Sandbox.Animation
             if (GUILayout.Button("Play Drop"))
             {
                 _directionalBlend = false;
+                _sampleGait = false;
                 _playback.Play(_drop);
                 _paused = false;
             }
@@ -66,11 +97,13 @@ namespace Arpg.Sandbox.Animation
             if (GUILayout.Button("CrossFade Rise (1 s)"))
             {
                 _directionalBlend = false;
+                _sampleGait = false;
                 _playback.CrossFade(_rise, 1f);
             }
             if (GUILayout.Button("CrossFade Drop (1 s)"))
             {
                 _directionalBlend = false;
+                _sampleGait = false;
                 _playback.CrossFade(_drop, 1f);
             }
             GUILayout.Label($"Mixer inputs: {_playback.InputCount}");
@@ -78,7 +111,7 @@ namespace Arpg.Sandbox.Animation
             if (GUILayout.Button("Step 0.25 s"))
             {
                 _paused = true;
-                _playback.Advance(0.25f);
+                Step(0.25f);
             }
 
             GUILayout.Label($"Synthetic speed: {_speed:F2} m/s");
@@ -87,6 +120,7 @@ namespace Arpg.Sandbox.Animation
             if (speed != _speed || applySpeed)
             {
                 _directionalBlend = false;
+                _sampleGait = false;
                 _speed = speed;
                 _playback.SetSpeedBlend(_rise, _drop, 2f, 4f, speed);
             }
@@ -95,6 +129,7 @@ namespace Arpg.Sandbox.Animation
             {
                 _paused = true;
                 _directionalBlend = false;
+                _sampleGait = false;
                 _playback.Stop();
             }
 
@@ -112,12 +147,33 @@ namespace Arpg.Sandbox.Animation
                 _localVelocity = velocity;
                 _playback.SetDirectionalBlend(_rise, _drop, _rise, _drop, _rise, 4f, velocity);
                 _directionalBlend = true;
+                _sampleGait = false;
             }
             if (_directionalBlend)
             {
                 GUILayout.Label($"Idle {_playback.GetInputWeight(0):F2}");
                 GUILayout.Label($"Forward {_playback.GetInputWeight(1):F2}  Back {_playback.GetInputWeight(2):F2}");
                 GUILayout.Label($"Left {_playback.GetInputWeight(3):F2}  Right {_playback.GetInputWeight(4):F2}");
+            }
+            GUILayout.EndArea();
+
+            GUILayout.BeginArea(new Rect(316, 264, 255, 160), GUI.skin.box);
+            GUILayout.Label("Gait Phase Lab");
+            _injectSlip = GUILayout.Toggle(_injectSlip, "Inject 0.20 m/s of proxy slip");
+            if (GUILayout.Button("Start shared gait clock"))
+            {
+                _directionalBlend = false;
+                _sampleGait = true;
+                _gaitPhase = 0d;
+                _slipOffset = 0d;
+                _footSlip = default;
+                _playback.SetSpeedBlend(_rise, _drop, 2f, 4f, _speed);
+                Step(0f);
+            }
+            if (_sampleGait)
+            {
+                GUILayout.Label($"Phase: {_gaitPhase:F2}");
+                GUILayout.Label($"Left proxy slip: {_footSlip.DistanceMetres:F3} m");
             }
             GUILayout.EndArea();
         }
