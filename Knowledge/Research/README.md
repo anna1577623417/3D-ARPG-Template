@@ -6,7 +6,7 @@ topic: RepositoryGovernance
 status: Draft
 source_agent: ChatGPT
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-06
 ---
 
 # 技术研究索引
@@ -16,6 +16,7 @@ updated: 2026-12-03
 ## 研究主题入口
 
 - [Combat · 战斗系统](Combat/README.md)
+- [Audio · 游戏声音系统](Audio/README.md)
 - [Animation · 动画系统](Animation/README.md)
 - [KineVance · 独立动画插件](Animation/KineVance/README.md)
 
