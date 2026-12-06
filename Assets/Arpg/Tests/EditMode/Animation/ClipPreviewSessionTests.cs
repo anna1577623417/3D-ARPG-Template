@@ -58,6 +58,15 @@ namespace Arpg.Tests.Animation
             }
 
             Assert.Throws<ArgumentNullException>(() => new ClipPreviewSession(null));
+            var emptyClip = new AnimationClip();
+            try
+            {
+                Assert.Throws<ArgumentException>(() => new ClipPreviewSession(emptyClip));
+            }
+            finally
+            {
+                Object.DestroyImmediate(emptyClip);
+            }
             Assert.That(EditorSceneManager.previewSceneCount, Is.EqualTo(previewCount));
             Assert.That(SceneManager.GetActiveScene(), Is.EqualTo(active));
             Assert.That(active.rootCount, Is.EqualTo(rootCount));
