@@ -1,0 +1,4 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+No valid Unity Editor license found. Please activate your license.
+EditMode exit 198
+NUnit XML unavailable
