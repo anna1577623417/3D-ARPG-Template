@@ -18,3 +18,9 @@ source_agent: Codex
 - 契约通过审核且提供方具有真实回归证据后，使用双方明确 SHA 替换 KV 测试中的脚本化输入，再更新下一张任务卡。
 
 [Action × KineVance 接线候选](../../Blueprints/Integration/ActionKineVanceIntegration.md) · [提供方验收跟踪](../Animation/KV-05-ProviderAcceptance.md)
+
+## 本轮落位
+
+基于 Unity 基础设施候选的独立分支，实现单角色逻辑时钟、动作实例快照与显式替换。生产 Action 程序集无 UnityEngine 引用，也没有 KV 依赖。候选接口保留待审状态。两个共享文件夹沿用 KV 的 .meta，Git 试算与 KV 候选组合无文本冲突。
+
+[生命周期施工蓝图](../../Blueprints/Code/Action/ActionLifetime.md) · [下一张任务卡 ACTION-01](ActionKineVancePairing.md)
