@@ -1,0 +1,6 @@
+{
+  "name": "Arpg.Integration.ActionAnimation",
+  "rootNamespace": "Arpg.Integration.ActionAnimation",
+  "references": ["Arpg.Gameplay.Action", "Arpg.Presentation.Animation"],
+  "autoReferenced": false
+}

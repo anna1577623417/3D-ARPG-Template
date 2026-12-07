@@ -1,5 +1,5 @@
 {
   "name": "Arpg.PlayMode.Tests.Animation",
-  "references": ["Arpg.Presentation.Animation", "Arpg.Sandbox.Animation", "Arpg.Gameplay.Action"],
+  "references": ["Arpg.Presentation.Animation", "Arpg.Sandbox.Animation", "Arpg.Gameplay.Action", "Arpg.Integration.ActionAnimation"],
   "optionalUnityReferences": ["TestAssemblies"]
 }
