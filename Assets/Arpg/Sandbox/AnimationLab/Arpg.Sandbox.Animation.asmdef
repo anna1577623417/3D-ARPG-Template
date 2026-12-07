@@ -1,6 +1,6 @@
 {
   "name": "Arpg.Sandbox.Animation",
   "rootNamespace": "Arpg.Sandbox.Animation",
-  "references": ["Arpg.Presentation.Animation"],
+  "references": ["Arpg.Presentation.Animation", "Arpg.Gameplay.Action", "Arpg.Integration.ActionAnimation"],
   "autoReferenced": false
 }

@@ -11,6 +11,7 @@ namespace Arpg.Sandbox.Animation
         [SerializeField] private AnimationClip _drop;
 
         private ClipPlayback _playback;
+        private ActionBindingLab _runtimeLab;
         private bool _paused;
         private ActionClipTimeMap _actionMap;
         private ActionMarkerCursor _actionMarkers;
@@ -66,8 +67,17 @@ namespace Arpg.Sandbox.Animation
                 _speed > 0f && WalkCycle.IsLeftSupporting(_gaitPhase));
         }
 
+        public ActionBindingLab OpenRuntimeBindingLab()
+        {
+            if (!isActiveAndEnabled)
+                throw new System.InvalidOperationException("The Animation Lab must be active.");
+            return _runtimeLab ??= new ActionBindingLab(transform, _marker, _rise, _drop);
+        }
+
         private void OnDisable()
         {
+            _runtimeLab?.Dispose();
+            _runtimeLab = null;
             EndAction();
             _events = null;
             _playback?.Dispose();
@@ -79,7 +89,7 @@ namespace Arpg.Sandbox.Animation
             if (_playback is null)
                 return;
 
-            _scroll = GUI.BeginScrollView(new Rect(0f, 0f, Screen.width, Screen.height), _scroll, new Rect(0f, 0f, 620f, 690f));
+            _scroll = GUI.BeginScrollView(new Rect(0f, 0f, Screen.width, Screen.height), _scroll, new Rect(0f, 0f, 620f, 1160f));
             GUILayout.BeginArea(new Rect(16, 16, 288, 440), GUI.skin.box);
             GUILayout.Label("KineVance Animation Lab");
             GUILayout.Label($"Clip time: {_playback.TimeSeconds:F2} / {_playback.DurationSeconds:F2} s");
@@ -236,6 +246,22 @@ namespace Arpg.Sandbox.Animation
             }
 
             GUILayout.Label("Markers: " + _events);
+            GUILayout.EndArea();
+            GUILayout.BeginArea(new Rect(316f, 685f, 290f, 450f), GUI.skin.box);
+            if (_runtimeLab == null)
+            {
+                if (GUILayout.Button("Open Action × KV runtime lab"))
+                    OpenRuntimeBindingLab();
+            }
+            else
+            {
+                _runtimeLab.Draw();
+                if (GUILayout.Button("Close runtime lab"))
+                {
+                    _runtimeLab.Dispose();
+                    _runtimeLab = null;
+                }
+            }
             GUILayout.EndArea();
             GUI.EndScrollView();
         }
