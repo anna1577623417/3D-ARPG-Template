@@ -142,6 +142,59 @@ namespace Arpg.Tests.Animation
             Assert.That(animator.hasBoundPlayables, Is.True);
         }
 
+        [UnityTest]
+        public IEnumerator LabRuntimeBinding_KeepsRegularGraphAndExercisesActionLifecycle()
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            Assert.That(root, Is.Not.Null);
+            var driver = root.GetComponent<AnimationLabDriver>();
+            var regularAnimator = driver.GetComponentInChildren<Animator>();
+            var regularMarker = regularAnimator.transform.Find("Marker");
+            var lab = driver.OpenRuntimeBindingLab();
+            Assert.That(driver.OpenRuntimeBindingLab(), Is.SameAs(lab));
+            lab.StartRise();
+            long first = lab.Current.Id;
+            Assert.That(lab.Step(first, 0.25), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(0.5f).Within(0.001f));
+
+            Assert.That(lab.SetPaused(true), Is.True);
+            Assert.That(lab.Step(first, 0.25), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(0.5f).Within(0.001f));
+            Assert.That(lab.SetPaused(false), Is.True);
+            lab.TryClipWithAnimationEvent();
+            Assert.That(lab.Current.Id, Is.EqualTo(first));
+            Assert.That(lab.Receipts, Does.Contain("native AnimationEvent rejected"));
+
+            lab.StartDrop();
+            long second = lab.Current.Id;
+            Assert.That(lab.Step(first, 1), Is.False);
+            Assert.That(lab.MarkerY, Is.EqualTo(4f).Within(0.001f));
+            Assert.That(lab.Step(second, 1), Is.True);
+            Assert.That(lab.Receipts[lab.Receipts.Count - 2], Is.EqualTo($"{second}: marker end"));
+            Assert.That(lab.Receipts[lab.Receipts.Count - 1], Is.EqualTo($"{second}: complete"));
+            Assert.That(lab.MarkerY, Is.EqualTo(2f).Within(0.001f));
+            Assert.That(regularMarker.localPosition.y, Is.Zero.Within(0.001f));
+            Assert.That(regularAnimator.hasBoundPlayables, Is.True);
+
+            lab.StartRise();
+            long disabled = lab.Current.Id;
+            lab.SetEnabled(false);
+            yield return null;
+            Assert.That(lab.IsBound, Is.False);
+            lab.SetEnabled(true);
+            lab.StartDrop();
+            Assert.That(lab.Current.Id, Is.GreaterThan(disabled));
+            Assert.That(lab.Step(disabled, 1), Is.False);
+            driver.enabled = false;
+            yield return null;
+            Assert.That(lab.IsBound, Is.False);
+            Assert.That(regularAnimator.hasBoundPlayables, Is.False);
+        }
+
         [Test]
         public void CrossFade_WhenInterrupted_PreservesWeightsAndSampledPose()
         {
