@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Arpg.Gameplay.Action;
+using Arpg.Integration.ActionAnimation;
 using Arpg.Presentation.Animation;
 using Arpg.Sandbox.Animation;
 using NUnit.Framework;
@@ -518,6 +519,76 @@ namespace Arpg.Tests.Animation
                 return true;
             }
         }
+
+        [Test]
+        public void RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long id = StartBoundAction(binding, _first).Snapshot.Id;
+            Assert.That(binding.TryAdvance(id, 0.25, out _), Is.True);
+            AssertPoseY(0.5f);
+
+            Assert.Throws<ArgumentException>(() => binding.StartOrReplace(_second, 1, 0, 1,
+                new[] { (0d, 0d), (1d, 0d) }, Array.Empty<(double, string)>()));
+            Assert.Throws<ArgumentException>(() => binding.StartOrReplace(_second, 1, 0, 1,
+                new[] { (0d, 1d), (1d, 1d) }, new[] { (0.9, "late"), (0.2, "early") }));
+
+            _third = Object.Instantiate(_second);
+            _third.AddEvent(new AnimationEvent { time = 0.25f, functionName = "LegacyCue" });
+            Assert.Throws<ArgumentException>(() => StartBoundAction(binding, _third));
+            Assert.That(binding.Current.Id, Is.EqualTo(id));
+            AssertPoseY(0.5f);
+            Assert.That(binding.TryAdvance(id, 0.25, out _), Is.True);
+            AssertPoseY(1f);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenReplacedAndCompleted_ReturnsScopedReceipts()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            var start = StartBoundAction(binding, _first);
+            Assert.That(start.Markers[0].Id, Is.EqualTo("begin"));
+            long old = start.Snapshot.Id;
+            Assert.That(binding.TryAdvance(old, 0.25, out _), Is.True);
+
+            var replacement = StartBoundAction(binding, _second);
+            long next = replacement.Snapshot.Id;
+            Assert.That(replacement.Replaced.Id, Is.EqualTo(old));
+            Assert.That(replacement.Replaced.Status, Is.EqualTo(ActionClock.State.Cancelled));
+            Assert.That(replacement.Snapshot.Status, Is.EqualTo(ActionClock.State.Running));
+            Assert.That(replacement.Markers[0].Id, Is.EqualTo("begin"));
+            Assert.That(binding.TryAdvance(old, 2, out _), Is.False);
+            Assert.That(binding.TryCancel(old, out _), Is.False);
+            AssertPoseY(4f);
+            Assert.That(binding.TryAdvance(next, 1, out var completed), Is.True);
+            Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+            Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            Assert.That(binding.TryAdvance(next, 1, out _), Is.False);
+            AssertPoseY(2f);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenDisabled_ReleasesGraphAndRejectsPriorIdAfterEnable()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long old = StartBoundAction(binding, _first).Snapshot.Id;
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            binding.enabled = false;
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+            Assert.That(binding.Current.Status, Is.EqualTo(ActionClock.State.Cancelled));
+
+            binding.enabled = true;
+            long next = StartBoundAction(binding, _second).Snapshot.Id;
+            Assert.That(next, Is.GreaterThan(old));
+            Assert.That(binding.TryAdvance(old, 1, out _), Is.False);
+            AssertPoseY(4f);
+            Object.DestroyImmediate(binding);
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
+        private static ActionKineVanceBinding.Update StartBoundAction(ActionKineVanceBinding binding, AnimationClip clip) =>
+            binding.StartOrReplace(clip, 1d, 0d, 1d, new[] { (0d, 1d), (1d, 1d) },
+                new[] { (0d, "begin"), (1d, "end") });
 
         private void AssertPoseY(float expected)
         {
