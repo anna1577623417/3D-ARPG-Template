@@ -21,3 +21,9 @@ source_agent: Codex
 新增原生 PlayMode 用例覆盖配置失败后继续旧动作、替换与终点回执、禁用后重新绑定，并观察实际姿态与图连接。格式错误和角色生命周期纳入本轮范围。项目正式 AnimationEvent 迁移和角色装配仍需审核。
 
 [执行任务](../../Tasks/Action/ActionKineVanceRuntimeBinding.md)
+
+## 调用入口
+
+在扩展 Lab 或测试的 Animator 对象上添加 `ActionKineVanceBinding`。调用 `StartOrReplace` 提供非循环 Clip、动作总时长、归一化裁剪范围、速率点和 Marker。出站结果先处理 `Replaced`，再处理 `Snapshot` 的开始状态，最后消费起点 Marker。推进时用当前绑定分配的 ID 调用 `TryAdvance`，当状态为 Completed 时先消费返回的 Marker 再发布完成。返回的 Span 在本次同步调用内读取。
+
+暂停与取消由 `TrySetPaused`、`TryCancel` 显式控制。取消停止播放图，正常完成保留末端姿态，禁用或销毁释放图。候选的配置预检保持旧动作，底层引擎故障回滚及跨角色 ID 路由留待后续契约与测试。
