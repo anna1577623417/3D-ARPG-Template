@@ -17,3 +17,7 @@
 启动命令在此任务的干净 Unity 工作树上执行，以官方安装的 Editor 使用 `-batchmode -nographics -projectPath <worktree> -runTests -testPlatform EditMode -testResults <results.xml> -logFile <editor.log>`。测试正常进入框架后再执行 PlayMode，按 NUnit XML 与进程退出码核验完成情况。
 
 [测试草稿 PR #22](https://github.com/anna1577623417/3D-ARPG-Template/pull/22)
+
+## 官方 CLI 授权复查
+
+本轮使用官方 Unity CLI 1.2.0 和会话内系统密钥环发起手机授权。等待上限 240 秒，CLI 返回 `Sign-in cancelled.`，超时包装命令退出 124。登录、Personal 激活和激活后状态检查未完成；此后没有再启动 Editor。授权链接与日志中的授权参数保留在会话外的临时目录，仓库仅记录退出结果。云端清理了闲置工程中的生成缓存，运行验证前约有 134 MiB 可用磁盘空间，完整导入的空间需求仍待实测。
