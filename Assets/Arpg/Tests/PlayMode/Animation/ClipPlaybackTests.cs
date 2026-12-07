@@ -639,6 +639,38 @@ namespace Arpg.Tests.Animation
             Assert.That(_animator.hasBoundPlayables, Is.False);
         }
 
+        [Test]
+        public void RuntimeBinding_WhenTwoActorsShareAnActionId_UpdatesOnlyTheTargetBinding()
+        {
+            var otherActor = new GameObject("Other Test Animator", typeof(Animator));
+            try
+            {
+                var otherMarker = new GameObject("Marker").transform;
+                otherMarker.SetParent(otherActor.transform, false);
+                var binding = _target.AddComponent<ActionKineVanceBinding>();
+                var otherBinding = otherActor.AddComponent<ActionKineVanceBinding>();
+                long actionId = StartBoundAction(binding, _first).Snapshot.Id;
+                long otherActionId = StartBoundAction(otherBinding, _second).Snapshot.Id;
+                Assert.That(otherActionId, Is.EqualTo(actionId));
+
+                Assert.That(binding.TryAdvance(actionId, 0.25d, out _), Is.True);
+                AssertPoseY(0.5f);
+                Assert.That(otherBinding.Current.Progress, Is.Zero);
+                Assert.That(otherMarker.localPosition.y, Is.EqualTo(4f).Within(0.001f));
+
+                Assert.That(binding.TryCancel(actionId, out _), Is.True);
+                Assert.That(otherBinding.Current.Status, Is.EqualTo(ActionClock.State.Running));
+                Assert.That(otherBinding.TryAdvance(otherActionId, 1d, out var completed), Is.True);
+                Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+                Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+                Assert.That(otherMarker.localPosition.y, Is.EqualTo(2f).Within(0.001f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(otherActor);
+            }
+        }
+
         private static ActionKineVanceBinding.Update StartBoundAction(ActionKineVanceBinding binding, AnimationClip clip) =>
             binding.StartOrReplace(clip, 1d, 0d, 1d, new[] { (0d, 1d), (1d, 1d) },
                 new[] { (0d, "begin"), (1d, "end") });
