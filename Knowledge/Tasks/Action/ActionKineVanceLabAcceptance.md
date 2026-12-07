@@ -18,3 +18,14 @@ source_agent: Codex
 - 记录可复现的 Lab 操作、实际 Editor/PlayMode、待人工项和 SHA，再更新下一张任务卡。
 
 [上一任务 ACTION-02](ActionKineVanceRuntimeBinding.md)
+
+## Lab 操作
+
+打开 `Assets/Arpg/Sandbox/AnimationLab/SC_AnimationLab.unity` 并进入 Play，滚动到 **Open Action × KV runtime lab**。开启后创建右侧独立 Rig，旧动画、Locomotion 和 Editor 预览各自使用原有图。
+
+1. 选 **Start Rise**，执行 **Step 0.25 s**，再 **Pause** 并步进。观察相同 ID 和保持的 Marker Y。
+2. 选 **Start Drop**，观察旧取消先于新开始和起点 Marker。用 **Send last old tick** 发送旧 ID，观察拒绝和当前 Marker Y。
+3. 连续步进到末端。观察末端 Marker 先于完成结果。使用 **Try native AnimationEvent** 检查拒绝时的 ID 保持。
+4. 在动作进行中 **Disable binding**，随后 **Enable binding** 并重新开始。确认新实例 ID 以及旧实例拒绝。关闭 Lab 后原普通播放继续可用。
+
+[下一张任务卡 ACTION-04](ActionKineVanceAdmission.md)

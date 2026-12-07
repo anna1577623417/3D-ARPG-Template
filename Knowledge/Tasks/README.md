@@ -32,3 +32,5 @@ updated: 2026-12-03
 - [ACTION-02 · Action × KV 运行时组装候选](Action/ActionKineVanceRuntimeBinding.md)
 
 - [ACTION-03 · Action × KV Lab 组装与验收](Action/ActionKineVanceLabAcceptance.md)
+
+- [ACTION-04 · 正式接线前审核](Action/ActionKineVanceAdmission.md)
