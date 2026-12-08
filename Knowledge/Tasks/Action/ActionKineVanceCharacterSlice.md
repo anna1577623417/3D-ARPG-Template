@@ -65,3 +65,5 @@ source_agent: Codex
 | AnimationEvent 与合规范围 | 枚举首个 Action Clip 的实际事件和已有消费者。确认 Clip 资源可用于此项目，决定原生事件的保留或迁移。 |
 
 本批仅推进 Lab 和自动化回归。既有测试使用的 Sandbox Clip 无正式角色 Avatar，其姿态结果不可用于给正式资产判定混合手感。
+
+[草稿 PR #26](https://github.com/anna1577623417/3D-ARPG-Template/pull/26) 已落位可操作接线演练。全量 Unity 结果为 EditMode 31/31、PlayMode 28/28，.NET 20/20。下一次从上表核对正式资产和契约。若条件仍缺，按批次协议从路线图中选择有就绪输入的工作。[演练步骤与实际证据](https://github.com/anna1577623417/3D-ARPG-Template/blob/d220331380311c94333edc2568caf81f651183b8/Docs/Testing/ActionKineVanceHandoffLab/README.md)
