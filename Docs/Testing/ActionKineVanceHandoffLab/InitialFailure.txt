@@ -1,0 +1,3 @@
+source=5c8dd6d845a6f006d08e6fcde3fbc787c0c2a65c exit=1
+Assets/Arpg/Sandbox/AnimationLab/ActionBindingLab.cs(14,33): error CS0246: The type or namespace name 'GaitCycle' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Arpg/Sandbox/AnimationLab/ActionBindingLab.cs(18,26): error CS0246: The type or namespace name 'ClipPlayback' could not be found (are you missing a using directive or an assembly reference?)

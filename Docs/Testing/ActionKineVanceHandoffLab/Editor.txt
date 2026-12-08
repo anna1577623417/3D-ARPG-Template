@@ -1,0 +1,18 @@
+LabTargetedRetry source=fa50e0a4a005b6ca2ff67bffa75d25918eed3dcf exit=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Asset Pipeline Refresh (id=52be6273113d115bfad883c98cdd2f7d): Total: 8.662 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 3497.091ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+HandoffLabEdit source=fa50e0a4a005b6ca2ff67bffa75d25918eed3dcf exit=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+[Package Manager] Done resolving packages in 2.09 seconds
+Asset Pipeline Refresh (id=f8a40d8344f4827c5bdfcc398278995a): Total: 20.942 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 14005.008ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+HandoffLabPlay source=fa50e0a4a005b6ca2ff67bffa75d25918eed3dcf exit=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Asset Pipeline Refresh (id=46e7ce0115acbe3d981f97c68e8040fb): Total: 3.930 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 1091.333ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
