@@ -1,0 +1,15 @@
+test_complete_reports (__main__.RegressionReportAudit.test_complete_reports) ... ok
+test_missing_file (__main__.RegressionReportAudit.test_missing_file) ... ok
+test_same_count_replaced_case (__main__.RegressionReportAudit.test_same_count_replaced_case) ... ok
+test_targeted_green_run (__main__.RegressionReportAudit.test_targeted_green_run) ... ok
+test_truncated_file (__main__.RegressionReportAudit.test_truncated_file) ... ok
+test_trx_failed_leaf_under_green_summary (__main__.RegressionReportAudit.test_trx_failed_leaf_under_green_summary) ... ok
+test_trx_inconsistent_count (__main__.RegressionReportAudit.test_trx_inconsistent_count) ... ok
+test_unity_count_mismatch (__main__.RegressionReportAudit.test_unity_count_mismatch) ... ok
+test_unity_skipped_leaf_under_green_summary (__main__.RegressionReportAudit.test_unity_skipped_leaf_under_green_summary) ... ok
+test_wrong_mode (__main__.RegressionReportAudit.test_wrong_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.550s
+
+OK
