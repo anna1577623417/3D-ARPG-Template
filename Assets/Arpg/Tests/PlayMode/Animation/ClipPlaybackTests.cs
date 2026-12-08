@@ -195,6 +195,55 @@ namespace Arpg.Tests.Animation
             Assert.That(regularAnimator.hasBoundPlayables, Is.False);
         }
 
+        [UnityTest]
+        public IEnumerator LabRuntimeBinding_WhenAnimatorChangesOwner_RecoversLocomotionPhase()
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            Assert.That(root, Is.Not.Null);
+            var driver = root.GetComponent<AnimationLabDriver>();
+            var lab = driver.OpenRuntimeBindingLab();
+
+            Assert.That(lab.ResumeLocomotion(), Is.True);
+            float initialPose = lab.MarkerY;
+            Assert.That(lab.StepLocomotion(), Is.True);
+            float savedPose = lab.MarkerY;
+            Assert.That(savedPose, Is.GreaterThan(initialPose));
+            lab.TryClipWithAnimationEvent();
+            Assert.That(lab.IsLocomotionActive, Is.True);
+            Assert.That(lab.IsBound, Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            Assert.That(lab.Current.Id, Is.Zero);
+            Assert.That(lab.Receipts, Does.Contain("native AnimationEvent rejected"));
+
+            lab.StartDrop();
+            long id = lab.Current.Id;
+            Assert.That(lab.IsLocomotionActive, Is.False);
+            Assert.That(lab.ResumeLocomotion(), Is.False);
+            Assert.That(lab.StepLocomotion(), Is.False);
+            Assert.That(lab.Step(id, 1d), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(2f).Within(0.001f));
+
+            Assert.That(lab.ResumeLocomotion(), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            Assert.That(lab.Step(id, 1d), Is.False);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            CollectionAssert.AreEqual(new[] { $"{id}: marker end", $"{id}: complete",
+                "locomotion resumed", $"{id}: rejected" },
+                new List<string>(lab.Receipts).GetRange(lab.Receipts.Count - 4, 4));
+
+            lab.StartRise();
+            lab.Cancel();
+            Assert.That(lab.ResumeLocomotion(), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            driver.enabled = false;
+            Assert.That(lab.IsBound, Is.False);
+            Assert.That(lab.IsLocomotionActive, Is.False);
+        }
+
         [Test]
         public void CrossFade_WhenInterrupted_PreservesWeightsAndSampledPose()
         {
