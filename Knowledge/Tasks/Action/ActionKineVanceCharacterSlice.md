@@ -42,3 +42,7 @@ source_agent: Codex
 | 取消、停用及销毁 | 已运行的 Action 正常取消时必须只交付一次终态。主动关闭流程应在禁用组件之前交付回执。外部停用、销毁与迟到命令分别验证，覆盖解绑后重新装配可能复用数值 ID 的情况。 |
 
 以上顺序是候选验收输入。Prep/Release 入口的签名、终态过渡与失败恢复仍待审定。候选分支当前仅包含编辑器预览 Prefab、Sandbox 场景和两段无原生事件的 Sandbox Clip。正式验收需要目标 Prefab 和 Clip 的仓库路径，再用 Unity 导入确认 Animator、Avatar、根运动和事件。
+
+## 原生回归完成
+
+2026-12-08，Unity Personal 在 Codex Cloud 成功激活，Unity `6000.7.0b11` 真实干净导入及脚本编译通过。EditMode 31/31、PlayMode 24/24、.NET 20/20。PR #22 的双角色同 ID 以及 ACTION-02、ACTION-03 的关键用例均在 NUnit 中通过。正式装配继续标记 Blocked，当前阻塞为目标 Prefab、Clip 与交接契约的确认。[候选 SHA、退出码及测试报告](https://github.com/anna1577623417/3D-ARPG-Template/blob/f52333b1dee3bc7906158d6dd4ff6661b11b9c99/Docs/Testing/ACTION-05/Personal20261208/README.md)
