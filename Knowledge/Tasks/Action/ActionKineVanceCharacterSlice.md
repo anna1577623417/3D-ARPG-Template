@@ -52,3 +52,16 @@ source_agent: Codex
 在 PR #22 基线 `f52333b` 的跟踪文件中，Prefab 仅有 `Assets/Arpg/Code/Editor/Animation/PF_KineVancePreviewRig.prefab`。该预览对象与 `SC_AnimationLab` 的 Animator 均无 Avatar、无运行时 Controller，根运动关闭。两份 Sandbox Clip 的序列化事件列表为空。当前未找到生产 Content、正式角色 Prefab、FBX 或 Animator Controller。仅据跟踪路径和序列化数据得出此结论。
 
 开始正式接线需要可用的 Prefab 与 Clip 路径、目标骨架或 Avatar、实际 Animator Controller 与根运动策略，以及审批过的终态回执和图交接契约。现有实验可先验证单 Animator 守卫和接力顺序。
+
+## 正式角色输入单
+
+使用 `SC_AnimationLab` 单 Animator 交接演练确认第一份装配的操作顺序。正式推进时在任务卡登记以下输入，字段以实际导入资产和批准记录填写。
+
+| 输入 | 核实方式 |
+| --- | --- |
+| 目标角色 Prefab、Locomotion Clips、首个 Action Clip | 给出仓库路径、分支或提交。Unity 导入后核对 Animator、Avatar、Rig 绑定、Clip 长度和循环状态。 |
+| Animator 写入权 | 确定由哪个角色装配入口接管。记录 Locomotion 释放、Action 接管、自然完成或取消、以及恢复 Locomotion 的顺序。 |
+| 时间、根位移与回执归属 | 确认逻辑推进来源、唯一根位移写入方及终态发布者。明确角色禁用和销毁时怎样只交付一次终态，并拒绝旧绑定的命令。 |
+| AnimationEvent 与合规范围 | 枚举首个 Action Clip 的实际事件和已有消费者。确认 Clip 资源可用于此项目，决定原生事件的保留或迁移。 |
+
+本批仅推进 Lab 和自动化回归。既有测试使用的 Sandbox Clip 无正式角色 Avatar，其姿态结果不可用于给正式资产判定混合手感。
