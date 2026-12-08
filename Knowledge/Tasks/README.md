@@ -34,3 +34,9 @@ updated: 2026-12-03
 - [ACTION-03 · Action × KV Lab 组装与验收](Action/ActionKineVanceLabAcceptance.md)
 
 - [ACTION-04 · 正式接线前审核](Action/ActionKineVanceAdmission.md)
+
+- [ACTION-05 · 单角色正式装配切片](Action/ActionKineVanceCharacterSlice.md)
+
+- [ACTION · 单角色接线五周期队列](Action/ActionCharacterDevelopmentBatch.md)
+
+- [AI 批次开发执行协议](../Standards/BatchedDevelopmentWorkflow.md)
