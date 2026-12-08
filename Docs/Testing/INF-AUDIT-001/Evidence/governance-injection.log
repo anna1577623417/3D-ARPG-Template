@@ -1,0 +1,14 @@
+4d7bfe4eaa2825d47c590650e1691e0091f60a9a
+Layout: 26 asset files, 0 violations
+MISSING_META: Assets/Arpg/Core/bad name.cs: track the file or folder metadata
+ASSET_NAME: Assets/Arpg/Core/bad name.cs: use an ASCII name without spaces or punctuation
+Layout: 27 asset files, 2 violations
+name_exit=1
+DUPLICATE_GUID: Assets/Arpg/Core/HealthCopy.cs.meta: Assets/Arpg/Core/Health.cs
+Layout: 28 asset files, 1 violations
+guid_exit=1
+ASSEMBLY_DEPENDENCY: Assets/Arpg/Core/Arpg.Core.asmdef: production assembly references Assets/Arpg/Sandbox/Arpg.Sandbox.asmdef
+Layout: 26 asset files, 1 violations
+assembly_exit=1
+Layout: 26 asset files, 0 violations
+restored_exit=0

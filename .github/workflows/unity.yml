@@ -1,0 +1,123 @@
+name: Unity
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+    inputs:
+      webgl:
+        description: Build WebGL
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: unity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    permissions:
+      contents: read
+      checks: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: unity-ci
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [editmode, playmode]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check licensing configuration
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [[ -z "$UNITY_LICENSE" || -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" ]]; then
+            echo "::error::Configure the Unity license and credentials in the unity-ci GitHub Environment."
+            exit 1
+          fi
+      - uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: auto
+          coverageEnabled: false
+          testMode: ${{ matrix.mode }}
+          artifactsPath: Artifacts/unity
+          checkName: Unity ${{ matrix.mode }}
+      - name: Verify test evidence
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          suites = [
+              tree for file in Path("Artifacts/unity").rglob("*.xml")
+              if (tree := ElementTree.parse(file).getroot()).tag == "test-run"
+          ]
+          if not suites or any(
+              suite.get("result") != "Passed" or int(suite.get("passed", "0")) < 1
+              for suite in suites
+          ):
+              raise SystemExit("Unity did not produce a nonempty passing NUnit report")
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unity-${{ matrix.mode }}-${{ github.run_attempt }}
+          path: Artifacts/unity
+          retention-days: 14
+  build:
+    needs: test
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: unity-ci
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(inputs.webgl && '["StandaloneWindows64","Android","WebGL"]' || '["StandaloneWindows64","Android"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: auto
+          targetPlatform: ${{ matrix.platform }}
+          versioning: None
+          buildName: ArpgSandbox
+          buildsPath: build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-${{ matrix.platform }}-${{ github.run_attempt }}
+          path: build
+          retention-days: 14
+  report:
+    if: always()
+    needs: [test, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          TEST_RESULT: ${{ needs.test.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: |
+          mkdir -p Artifacts
+          {
+            printf '# Unity CI handoff\n\n'
+            printf -- '- Commit: %s\n- Trigger: %s\n- Tests: %s\n- Builds: %s\n' "$GITHUB_SHA" "$GITHUB_EVENT_NAME" "$TEST_RESULT" "$BUILD_RESULT"
+            printf -- '- Execution log: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } | tee Artifacts/handoff.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handoff-${{ github.run_attempt }}
+          path: Artifacts/handoff.md
+          retention-days: 14

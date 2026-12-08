@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 10:16:19Z" end-time="2026-12-03 10:16:20Z" duration="0.1820147">
+  <test-suite type="TestSuite" id="1000" name="Project" fullname="Project" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 10:16:19Z" end-time="2026-12-03 10:16:20Z" duration="0.182015" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1005" name="Arpg.EditMode.Tests.dll" fullname="/workspace/ARPG-Audit/Beta/Project/Library/ScriptAssemblies/Arpg.EditMode.Tests.dll" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 10:16:20Z" end-time="2026-12-03 10:16:20Z" duration="0.115558" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11418" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1006" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 10:16:20Z" end-time="2026-12-03 10:16:20Z" duration="0.114893" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1007" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 10:16:20Z" end-time="2026-12-03 10:16:20Z" duration="0.114603" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="HealthTests" fullname="Arpg.Tests.HealthTests" classname="Arpg.Tests.HealthTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 10:16:20Z" end-time="2026-12-03 10:16:20Z" duration="0.112398" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1003" name="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" fullname="Arpg.Tests.HealthTests.DamageFloorsAtZeroAndHealingCapsWithoutOverflow" methodname="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" classname="Arpg.Tests.HealthTests" runstate="Runnable" seed="40545698" result="Passed" start-time="2026-12-03 10:16:20Z" end-time="2026-12-03 10:16:20Z" duration="0.062330" asserts="0">
+              <properties>
+                <property name="Category" value="Regression" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="RejectsInvalidValuesWithoutChangingState" fullname="Arpg.Tests.HealthTests.RejectsInvalidValuesWithoutChangingState" methodname="RejectsInvalidValuesWithoutChangingState" classname="Arpg.Tests.HealthTests" runstate="Runnable" seed="1648915948" result="Failed" start-time="2026-12-03 10:16:20Z" end-time="2026-12-03 10:16:20Z" duration="0.017124" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: 75
+  But was:  88
+]]></message>
+                <stack-trace><![CDATA[at Arpg.Tests.HealthTests.RejectsInvalidValuesWithoutChangingState () [0x00068] in /workspace/ARPG-Audit/Beta/Project/Assets/Arpg/Tests/EditMode/HealthTests.cs:35
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1002" name="StartsFull" fullname="Arpg.Tests.HealthTests.StartsFull" methodname="StartsFull" classname="Arpg.Tests.HealthTests" runstate="Runnable" seed="1614939847" result="Passed" start-time="2026-12-03 10:16:20Z" end-time="2026-12-03 10:16:20Z" duration="0.000687" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /workspace/ARPG-Audit/Beta/Reports/20261203T101557Z-11407/EditMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

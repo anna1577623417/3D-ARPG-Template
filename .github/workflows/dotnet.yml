@@ -1,0 +1,37 @@
+name: Pure CSharp
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dotnet-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Unity directory and metadata
+        run: python3 Scripts/validate-layout.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Run NUnit
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p Artifacts/dotnet
+          dotnet restore Dotnet/Tests --locked-mode 2>&1 | tee Artifacts/dotnet/restore.log
+          dotnet test Dotnet/Tests --no-restore -c Release --logger 'trx;LogFileName=tests.trx' --results-directory Artifacts/dotnet 2>&1 | tee Artifacts/dotnet/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dotnet-${{ github.run_attempt }}
+          path: Artifacts/dotnet
+          retention-days: 14
