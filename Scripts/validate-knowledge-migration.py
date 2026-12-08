@@ -119,15 +119,18 @@ def validate(audit, candidate_ref):
                 errors.append(f"STALE_REFERENCE_TARGET: {row['resolved_path']}")
 
     if candidate_ref:
-        candidate = git_files(candidate_ref)
+        candidate_tree = subprocess.run(
+            ["git", "rev-parse", "--verify", "--end-of-options", candidate_ref + "^{tree}"],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ).stdout.decode("ascii").strip()
+        candidate = git_files(candidate_tree, "Knowledge")
         for path in sorted(destinations):
             if path not in candidate:
                 errors.append(f"MISSING_TARGET: {path}")
         for selections in active.values():
             for row in selections:
                 old, new = row["source_path"], row["target_path"]
-                if (row["disposition"] == "preserve_evidence"
-                        and PurePosixPath(old).suffix.lower() != ".md"
+                if (old.startswith("Docs/Testing/") and PurePosixPath(old).suffix.lower() != ".md"
                         and new in candidate and candidate[new] != row["source_blob"]):
                     errors.append(f"EVIDENCE_BLOB_CHANGED: {new}")
 
