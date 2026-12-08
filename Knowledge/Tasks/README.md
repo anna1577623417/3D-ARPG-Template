@@ -40,3 +40,5 @@ updated: 2026-12-03
 - [ACTION · 单角色接线五周期队列](Action/ActionCharacterDevelopmentBatch.md)
 
 - [AI 批次开发执行协议](../Standards/BatchedDevelopmentWorkflow.md)
+
+- [KNOW-001 · Knowledge 与 Unity 基础设施集成](Infrastructure/KnowledgeIntegration.md)

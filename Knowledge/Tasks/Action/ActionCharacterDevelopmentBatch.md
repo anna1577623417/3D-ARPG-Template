@@ -4,7 +4,7 @@ title: Action × KV 单角色接线五周期队列
 type: DevelopmentTask
 topic: Action
 status: Proposed
-implementation_status: NotStarted
+implementation_status: Blocked
 source_agent: Codex
 created: 2026-12-08
 ---
@@ -22,3 +22,11 @@ created: 2026-12-08
 | 5 · 批次验收与交接 | 对最终可交付候选跑全量受影响回归，校验发现数与关键用例，归档日志、NUnit XML、TRX 和退出码，并更新草稿 PR。 | 依赖本批实际提交。正式施工受阻时，对已交付的实验切片验收，记录未完成的正式装配与下一批。 |
 
 周期 1、2 和替代项限现有测试或 Sandbox。周期 3 的资料归入现有 ACTION-05 任务与证据。一个已验证候选可作为下一项基线。生产资产及接线改动等到周期 3 条件满足后进入独立施工分支。批次执行时按协议追加实际状态和证据。
+
+## 批次交接（2026-12-08）
+
+草稿 [PR #23](https://github.com/anna1577623417/3D-ARPG-Template/pull/23) 以 PR #22 为 base。周期 1、2、4 的三个定向 PlayMode 均通过。周期 3 完成资源审查，未发现正式角色 Prefab 或 Clip，故周期 4 使用事先规划的隔离替代项。周期 5 真机之外的原生自动化证据齐全，Unity 干净导入和编译通过，EditMode 31/31、PlayMode 27/27、.NET 20/20、99 个资产文件无违规。正式角色施工继续等待 [ACTION-05 的资源和接线契约](ActionKineVanceCharacterSlice.md)。[批次验证证据](https://github.com/anna1577623417/3D-ARPG-Template/blob/d7e15d3aacc9f91e012a5d80a3cbf4f867badc79/Docs/Testing/ActionKineVanceHandoff/README.md)
+
+## 下一批候选
+
+若正式角色资源与契约已确认，重排最小角色装配及其回归。若仍缺输入，按路线图从 [KNOW-001](../Infrastructure/KnowledgeIntegration.md) 选择可独立执行的连续周期：核对基础设施 PR 基线 → 盘点旧 Docs 与证据 → 对照 Knowledge 生成路径映射 → 检查 Agent 入口及工具引用 → 提交迁移审核计划。迁移施工沿用 KNOW-001 的审批边界。
