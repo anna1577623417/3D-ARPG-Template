@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "PR1": "60602f5c8da58b50fcabc94a35786e68f9238124",
+    "PR2": "6aa8754442b000503a06b6abe09bb378d43e2270",
+    "PR3": "d838733dda28ff4109142ed3a6aee5175c1ac6c4",
+    "PR23": "d7e15d3aacc9f91e012a5d80a3cbf4f867badc79"
+  },
+  "collision_refs": {
+    "exists_main": "ff8f9255550600b119d6cf04c9dd3f4cadb6b221",
+    "exists_pr6": "6306312653780d3540351a7d48977036189f263c"
+  },
+  "consolidations": {
+    "Knowledge/INDEX.md": ["Docs/INDEX.md", "Docs/README.md"]
+  }
+}

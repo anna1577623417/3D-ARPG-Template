@@ -1,0 +1,14 @@
+Immutable manifest | exit=0 | 164 rows, 150 targets, 0 errors; manifest only
+Missing source | exit=1 | MISSING_SOURCE
+Replaced source SHA | exit=1 | SOURCE_BLOB_CHANGED
+Unexpected shared destination | exit=1 | UNREVIEWED_CONSOLIDATION
+Case-only collision | exit=1 | CASE_COLLISION
+Stale inbound reference | exit=1 | STALE_REFERENCE_TARGET
+Destination outside scope | exit=1 | INVALID_PATH
+Unmigrated baseline | exit=1 | MISSING_TARGET
+Missing candidate object | exit=2
+Isolated complete candidate tree | exit=0 | 164 rows, 150 targets, 0 errors; candidate objects checked
+Changed XML evidence blob | exit=1 | EVIDENCE_BLOB_CHANGED
+Missing Unity ADR in candidate | exit=1 | MISSING_TARGET
+Clean GitHub sparse checkout | source=bfd3435911fb7322faa96d15f666b85012671224 | exit=0 | 164 rows, 150 targets, 0 errors
+Clean checkout used six pinned Git objects and materialized zero ZIP archives. Working tree was clean before validation.
