@@ -1,0 +1,30 @@
+Cycle1 source=7777a6dbcad0b4046a98943a0e5752c61d49339e exit=0 result=1/1 skipped=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Asset Pipeline Refresh (id=0d4d4fcf580b6328fad8921af757a0f3): Total: 6.481 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 3037.546ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+Cycle2 source=1abd87eea636f1202c917019622e298003719e97 exit=0 result=1/1 skipped=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Asset Pipeline Refresh (id=5ae6e00fab4d552da903e786d372e0e8): Total: 8.521 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 2752.791ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+Cycle4 source=24ad05defd75e83ed2a31f3d1732098e891007e2 exit=0 result=1/1 skipped=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Asset Pipeline Refresh (id=d18c7397aa0f68b70a401e0581517fdb): Total: 6.769 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 3036.485ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+FinalEdit source=24ad05defd75e83ed2a31f3d1732098e891007e2 exit=0 result=31/31 skipped=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+[Package Manager] Done resolving packages in 5.30 seconds
+Asset Pipeline Refresh (id=4c763f2b78c6c93ac8426f80a4dfe073): Total: 28.202 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 16494.947ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+FinalPlay source=24ad05defd75e83ed2a31f3d1732098e891007e2 exit=0 result=27/27 skipped=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Asset Pipeline Refresh (id=ffe135ebc2f8ba93bb91542c16cd1b03): Total: 3.432 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 1008.146ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

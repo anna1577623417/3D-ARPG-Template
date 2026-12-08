@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.2100531">
+  <test-suite type="TestSuite" id="1037" name="Project" fullname="Project" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.210053" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1069" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/workspace/action-kv-character-isolation/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.183214" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6077" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1070" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.182033" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1071" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.181390" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1072" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.180481" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1043" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.178097" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1064" name="RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator" methodname="RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1078950759" result="Passed" start-time="2026-12-08 05:31:10Z" end-time="2026-12-08 05:31:10Z" duration="0.118514" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /workspace/action-handoff-results/Cycle2.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
