@@ -11,11 +11,11 @@ updated: 2026-12-08
 
 # AI 批次开发执行协议
 
-在一次 Codex 或 Claude Code 会话里连续推进同一研发主线的最多五个可验收小周期。调用句式为 `执行 <模块> 下一批 5 个小周期`。已有批次继续使用 `继续 <模块> 上一批`。支持在命令中指定目标、周期数和批准范围。
+在一次 Codex 或 Claude Code 会话里连续推进已规划的最多五个可验收小周期。直接发送 `执行规划中的下一批 5 个小周期`，由 AI 选择当前依赖具备的连续任务。已有批次用 `继续上一批` 恢复。也可指定模块、目标、周期数和批准范围。
 
 ## 启动与排程
 
-1. 从 [任务索引](../Tasks/README.md) 找到模块当前队列和上次交接。核对远端 PR、实际工作树、上次证据对应的源码与当前候选基线。按实际分支读取 Agent 入口、批准的 ADR、蓝图和对应 [模块化并行开发规范](ModularParallelDevelopmentSkill.md) 与 [全局架构 Skill](https://github.com/anna1577623417/3D-ARPG-Template/blob/8845da7a1aefc809be5fd99826db721779c6856f/Knowledge/Standards/GlobalArchitectureAndDesignIntegritySkill.md)。
+1. 同时读取 [路线图](../Roadmap.md) 与 [任务索引](../Tasks/README.md)，找出当前队列和上次交接。优先选择能共同完成一个阶段目标且已有前置证据的任务。依赖链可跨多个模块。核对远端 PR、实际工作树、上次证据对应的源码与当前候选基线。按实际分支读取 Agent 入口、批准的 ADR、蓝图和对应 [模块化并行开发规范](ModularParallelDevelopmentSkill.md) 与 [全局架构 Skill](https://github.com/anna1577623417/3D-ARPG-Template/blob/8845da7a1aefc809be5fd99826db721779c6856f/Knowledge/Standards/GlobalArchitectureAndDesignIntegritySkill.md)。
 2. 一次排出 1–5 个周期，按依赖顺序。为每项写明任务 ID、目标、允许写入路径、依赖、验收方式和交付物。一个周期应能独立审查及回退。启动时发一条简短排程进度，直接开始已具备条件的首项。
 3. 目标和约束明确时直接推进已获授权的施工、测试、提交、推送与草稿 PR。涉及正式跨模块接口、架构、共享资产迁移、对外费用或主线合并时，按既有授权边界处理。批准状态来自用户决定或仓库已批准记录。
 
@@ -34,4 +34,4 @@ updated: 2026-12-08
 | --- | --- | --- | --- | --- |
 | 每周期一行 | 填实际值 | 填实际值 | 填实际值 | 填实际值 |
 
-从手机使用时，直接发送 `执行 ACTION 下一批 5 个小周期`。已知 ACTION 队列见 [单角色接线批次](../Tasks/Action/ActionCharacterDevelopmentBatch.md)。
+如需限定本轮模块，手机可发送 `执行 ACTION 下一批 5 个小周期`。[单角色接线批次](../Tasks/Action/ActionCharacterDevelopmentBatch.md) 是一份具体队列。

@@ -46,3 +46,9 @@ source_agent: Codex
 ## 原生回归完成
 
 2026-12-08，Unity Personal 在 Codex Cloud 成功激活，Unity `6000.7.0b11` 真实干净导入及脚本编译通过。EditMode 31/31、PlayMode 24/24、.NET 20/20。PR #22 的双角色同 ID 以及 ACTION-02、ACTION-03 的关键用例均在 NUnit 中通过。正式装配继续标记 Blocked，当前阻塞为目标 Prefab、Clip 与交接契约的确认。[候选 SHA、退出码及测试报告](https://github.com/anna1577623417/3D-ARPG-Template/blob/f52333b1dee3bc7906158d6dd4ff6661b11b9c99/Docs/Testing/ACTION-05/Personal20261208/README.md)
+
+## 正式资产前置核对
+
+在 PR #22 基线 `f52333b` 的跟踪文件中，Prefab 仅有 `Assets/Arpg/Code/Editor/Animation/PF_KineVancePreviewRig.prefab`。该预览对象与 `SC_AnimationLab` 的 Animator 均无 Avatar、无运行时 Controller，根运动关闭。两份 Sandbox Clip 的序列化事件列表为空。当前未找到生产 Content、正式角色 Prefab、FBX 或 Animator Controller。仅据跟踪路径和序列化数据得出此结论。
+
+开始正式接线需要可用的 Prefab 与 Clip 路径、目标骨架或 Avatar、实际 Animator Controller 与根运动策略，以及审批过的终态回执和图交接契约。现有实验可先验证单 Animator 守卫和接力顺序。
