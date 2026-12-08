@@ -574,6 +574,26 @@ namespace Arpg.Tests.Animation
         }
 
         [Test]
+        public void RuntimeBinding_WhenAnimatorHasLocomotionGraph_RejectsStartWithoutChangingPoseOrActionId()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+
+            Assert.Throws<InvalidOperationException>(() => StartBoundAction(binding, _second));
+            Assert.That(binding.Current.Id, Is.Zero);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            AssertPoseY(0.5f);
+            _playback.Advance(0.25f);
+            AssertPoseY(1f);
+
+            _playback.Stop();
+            Assert.That(StartBoundAction(binding, _second).Snapshot.Id, Is.EqualTo(1L));
+            AssertPoseY(4f);
+        }
+
+        [Test]
         public void RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose()
         {
             var binding = _target.AddComponent<ActionKineVanceBinding>();
