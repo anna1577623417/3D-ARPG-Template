@@ -37,3 +37,5 @@ implementation_status: Blocked
 ## 迁移前审查完成
 
 2026-12-08 完成五周期审查，覆盖 151 个旧路径、164 组路径与 Blob 以及 4 项已有索引或状态冲突。实际迁移等待负责人审批文件映射、索引合并及公开范围。[审查报告、迁移清单与静态验证](../../DevLogs/Infrastructure/KNOW-001/README.md)
+
+迁移前只读校验器已落位。正式候选生成后，使用其实际 Git SHA 复验路径及原始测试证据。[校验器说明与故障验证](../../DevLogs/Infrastructure/KNOW-001/Validator.md)
