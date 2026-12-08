@@ -11,13 +11,16 @@ namespace Arpg.Sandbox.Animation
     {
         private static readonly (double, double)[] Rate = { (0d, 1d), (1d, 1d) };
         private static readonly (double, string)[] Markers = { (0d, "start"), (0.5d, "cue"), (1d, "end") };
+        private static readonly GaitCycle Gait = new GaitCycle(0.10, 0.65, 0.70, 0.22);
         private readonly List<string> _receipts = new List<string>();
         private readonly GameObject _rig;
         private readonly ActionKineVanceBinding _binding;
+        private readonly ClipPlayback _locomotion;
         private readonly Transform _marker;
         private readonly AnimationClip _rise;
         private readonly AnimationClip _drop;
         private long _lastOldId;
+        private double _gaitPhase;
         private bool _disposed;
 
         internal ActionBindingLab(Transform owner, Transform source, AnimationClip rise, AnimationClip drop)
@@ -32,6 +35,7 @@ namespace Arpg.Sandbox.Animation
             _rig.transform.SetParent(owner, false);
             _rig.transform.localPosition = new Vector3(2f, 0f, 0f);
             _binding = _rig.GetComponent<ActionKineVanceBinding>();
+            _locomotion = new ClipPlayback(_rig.GetComponent<Animator>());
 
             var marker = new GameObject("Marker", typeof(MeshFilter), typeof(MeshRenderer));
             _marker = marker.transform;
@@ -43,6 +47,7 @@ namespace Arpg.Sandbox.Animation
         public ActionClock.Snapshot Current => _binding.Current;
         public float MarkerY => _marker.localPosition.y;
         public bool IsBound => !_disposed && _rig.GetComponent<Animator>().hasBoundPlayables;
+        public bool IsLocomotionActive => _locomotion.HasClip;
         public IReadOnlyList<string> Receipts => _receipts;
 
         public void StartRise() => Start(_rise);
@@ -50,7 +55,21 @@ namespace Arpg.Sandbox.Animation
 
         private void Start(AnimationClip clip)
         {
-            var result = _binding.StartOrReplace(clip, 1d, 0d, 1d, Rate, Markers);
+            bool wasMoving = IsLocomotionActive;
+            if (wasMoving)
+                _locomotion.Stop();
+
+            ActionKineVanceBinding.Update result;
+            try
+            {
+                result = _binding.StartOrReplace(clip, 1d, 0d, 1d, Rate, Markers);
+            }
+            catch
+            {
+                if (wasMoving)
+                    SampleLocomotion();
+                throw;
+            }
             if (result.Replaced.Id != 0)
             {
                 _lastOldId = result.Replaced.Id;
@@ -59,6 +78,38 @@ namespace Arpg.Sandbox.Animation
 
             Record($"{result.Snapshot.Id}: start");
             RecordMarkers(result);
+        }
+
+        public bool ResumeLocomotion()
+        {
+            if (!_binding.enabled || Current.Status == ActionClock.State.Running
+                || Current.Status == ActionClock.State.Paused)
+                return false;
+
+            if (!IsLocomotionActive && IsBound)
+            {
+                // Release the completed Action graph before reusing the same Animator.
+                _binding.enabled = false;
+                _binding.enabled = true;
+            }
+            SampleLocomotion();
+            Record("locomotion resumed");
+            return true;
+        }
+
+        public bool StepLocomotion()
+        {
+            if (!IsLocomotionActive)
+                return false;
+            _gaitPhase = (_gaitPhase + 0.25d) % 1d;
+            SampleLocomotion();
+            return true;
+        }
+
+        private void SampleLocomotion()
+        {
+            _locomotion.SetSpeedBlend(_rise, _drop, 2f, 4f, 2f);
+            _locomotion.SampleSpeedBlendPhase(Gait, Gait, _gaitPhase);
         }
 
         public bool Step(long id, double seconds)
@@ -100,7 +151,10 @@ namespace Arpg.Sandbox.Animation
                 return;
 
             if (!enabled)
+            {
                 Cancel();
+                _locomotion.Stop();
+            }
             _binding.enabled = enabled;
             Record(enabled ? "binding enabled" : "binding disabled");
         }
@@ -130,6 +184,14 @@ namespace Arpg.Sandbox.Animation
             GUILayout.Label("Action × KV Runtime Lab");
             GUILayout.Label($"Action {Current.Id} · {Current.Status} · {Current.Progress:P0}");
             GUILayout.Label($"Marker Y: {MarkerY:F2}");
+            GUILayout.Label($"Locomotion: {(IsLocomotionActive ? "active" : "stopped")} · Gait phase: {_gaitPhase:P0}");
+            using (new GUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Start / restore locomotion"))
+                    ResumeLocomotion();
+                if (GUILayout.Button("Step gait 25%"))
+                    StepLocomotion();
+            }
             using (new GUILayout.HorizontalScope())
             {
                 if (GUILayout.Button("Start Rise") && _binding.enabled)
@@ -176,6 +238,7 @@ namespace Arpg.Sandbox.Animation
             if (_disposed)
                 return;
             _disposed = true;
+            _locomotion.Dispose();
             _rig.SetActive(false);
             Object.Destroy(_rig);
         }
