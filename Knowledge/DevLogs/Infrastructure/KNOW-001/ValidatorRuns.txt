@@ -10,3 +10,5 @@ Missing candidate object | exit=2
 Isolated complete candidate tree | exit=0 | 164 rows, 150 targets, 0 errors; candidate objects checked
 Changed XML evidence blob | exit=1 | EVIDENCE_BLOB_CHANGED
 Missing Unity ADR in candidate | exit=1 | MISSING_TARGET
+Clean GitHub sparse checkout | source=bfd3435911fb7322faa96d15f666b85012671224 | exit=0 | 164 rows, 150 targets, 0 errors
+Clean checkout used six pinned Git objects and materialized zero ZIP archives. Working tree was clean before validation.

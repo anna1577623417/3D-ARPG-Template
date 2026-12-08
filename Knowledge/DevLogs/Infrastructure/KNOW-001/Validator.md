@@ -33,4 +33,4 @@ python3 Scripts/validate-knowledge-migration.py --candidate-ref <迁移候选提
 
 [实际执行记录](ValidatorRuns.txt) · [逐路径清单](MigrationMap.csv) · [迁移前审查](README.md)
 
-临时树验证覆盖路径存在性及不可变证据的 Blob。正式 Markdown 重写、锚点、Wikilinks、Codex/Claude 新会话加载及 Unity 测试尚未执行。下一批先复核文件映射、索引冲突解决方式与公开范围，批准后建立实际迁移候选并运行本校验器。
+临时树验证覆盖路径存在性及不可变证据的 Blob。正式 Markdown 重写、锚点、Wikilinks、Codex/Claude 新会话加载尚未执行。Unity 测试对本批静态工具为 N/A。下一批先复核文件映射、索引冲突解决方式与公开范围，批准后建立实际迁移候选并运行本校验器。
