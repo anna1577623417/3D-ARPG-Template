@@ -632,6 +632,34 @@ namespace Arpg.Tests.Animation
         }
 
         [Test]
+        public void RuntimeBinding_WhenCompletedAndRecreated_HoldsPoseUntilReleaseAndScopesIdToNewBinding()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long id = StartBoundAction(binding, _second).Snapshot.Id;
+            Assert.That(binding.TryAdvance(id, 1d, out var completed), Is.True);
+            Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+
+            Assert.That(binding.TryAdvance(id, 1d, out var ignored), Is.False);
+            Assert.That(ignored.Markers.IsEmpty, Is.True);
+            Assert.That(binding.TryCancel(id, out _), Is.False);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            AssertPoseY(2f);
+
+            Object.DestroyImmediate(binding);
+            Assert.That(binding == null, Is.True);
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+
+            var nextBinding = _target.AddComponent<ActionKineVanceBinding>();
+            var next = StartBoundAction(nextBinding, _first);
+            Assert.That(next.Snapshot.Id, Is.EqualTo(id));
+            Assert.That(next.Markers[0].Id, Is.EqualTo("begin"));
+            AssertPoseY(0f);
+            Assert.That(nextBinding.TryAdvance(next.Snapshot.Id, 0.25d, out _), Is.True);
+            AssertPoseY(0.5f);
+        }
+
+        [Test]
         public void RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose()
         {
             var binding = _target.AddComponent<ActionKineVanceBinding>();
