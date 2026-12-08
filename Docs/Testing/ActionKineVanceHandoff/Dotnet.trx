@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6f8dca08-31f3-4820-9abe-62de9b7ba0a5" name="@a9735b1ad93e 2026-12-08 05:32:42" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T05:32:43.0107576+00:00" queuing="2026-12-08T05:32:43.0107576+00:00" start="2026-12-08T05:32:40.0706334+00:00" finish="2026-12-08T05:32:43.2810454+00:00" />
+  <TestSettings name="default" id="5edfd5c6-f2f7-4740-9004-a54bd15e491b">
+    <Deployment runDeploymentRoot="_a9735b1ad93e_2026-12-08_05_32_42" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="fb3b6ac6-73e0-498d-aaa8-a330a10bdc21" testId="e38686cd-02cd-3fec-a68c-c824434ff0ed" testName="Restart_WhilePreviousRunIsActive_RejectsItsCancelAndCompletion" computerName="a9735b1ad93e" duration="00:00:00.0005940" startTime="2026-12-08T05:32:42.5137665+00:00" endTime="2026-12-08T05:32:42.5143607+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb3b6ac6-73e0-498d-aaa8-a330a10bdc21" />
+    <UnitTestResult executionId="eafb84a3-7f75-420e-bc18-b9f2bc358ee1" testId="a8e9b132-fee5-9dd0-3590-f5451652aac2" testName="Support_WhenContactWrapsAcrossClipEnd_TracksBothFeet" computerName="a9735b1ad93e" duration="00:00:00.0420350" startTime="2026-12-08T05:32:42.5857427+00:00" endTime="2026-12-08T05:32:42.6277775+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eafb84a3-7f75-420e-bc18-b9f2bc358ee1" />
+    <UnitTestResult executionId="54801c9f-e030-409f-9738-7824f259b772" testId="ac9b8052-9743-0a72-7cae-76e251595383" testName="InvalidConfig_RejectsZeroCurveDuplicateKnotsAndUnorderedMarkers" computerName="a9735b1ad93e" duration="00:00:00.0012310" startTime="2026-12-08T05:32:42.5097493+00:00" endTime="2026-12-08T05:32:42.5109810+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54801c9f-e030-409f-9738-7824f259b772" />
+    <UnitTestResult executionId="96216cd0-8ca3-40da-bf90-f1d6e40b5e9a" testId="0262b0e2-d467-f41c-c57f-b0bac4aa12a0" testName="InvalidRequests_LeaveTheActiveSnapshotUnchanged" computerName="a9735b1ad93e" duration="00:00:00.0492550" startTime="2026-12-08T05:32:42.4099089+00:00" endTime="2026-12-08T05:32:42.4591638+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="96216cd0-8ca3-40da-bf90-f1d6e40b5e9a" />
+    <UnitTestResult executionId="8ed777b6-2fb2-4486-9589-184ed92a47a6" testId="4bfeb4ef-2760-f850-99dd-1c4f03b7b05f" testName="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" computerName="a9735b1ad93e" duration="00:00:00.0011080" startTime="2026-12-08T05:32:42.6577541+00:00" endTime="2026-12-08T05:32:42.6588618+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ed777b6-2fb2-4486-9589-184ed92a47a6" />
+    <UnitTestResult executionId="ebe6b432-15c0-4795-9f28-d6b5b83759bc" testId="1ea1264e-19e0-b3e6-c576-43822989682b" testName="Advance_DifferentTickPartitions_ProduceTheSameProgress" computerName="a9735b1ad93e" duration="00:00:00.0173320" startTime="2026-12-08T05:32:42.3533733+00:00" endTime="2026-12-08T05:32:42.3706272+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ebe6b432-15c0-4795-9f28-d6b5b83759bc" />
+    <UnitTestResult executionId="cb2a9c05-7fae-45e6-8169-c6b062a7fd6f" testId="231229f4-2e49-6682-5654-3ba10676e3bb" testName="Advance_WhenActiveProgressIsInvalid_LeavesUnreachedMarkersAvailable" computerName="a9735b1ad93e" duration="00:00:00.0027500" startTime="2026-12-08T05:32:42.4908571+00:00" endTime="2026-12-08T05:32:42.4936074+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb2a9c05-7fae-45e6-8169-c6b062a7fd6f" />
+    <UnitTestResult executionId="92ec0165-dfe7-4195-8dff-21e21b2fb315" testId="383c9c0f-92f1-0c24-b45e-dfddcf02a282" testName="Observe_WhenFootDrifts_AccumulatesOnlyWithinSupport" computerName="a9735b1ad93e" duration="00:00:00.0009020" startTime="2026-12-08T05:32:42.5777760+00:00" endTime="2026-12-08T05:32:42.5786782+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="92ec0165-dfe7-4195-8dff-21e21b2fb315" />
+    <UnitTestResult executionId="eba9c2cc-d7f6-4c76-84ed-0eb474400306" testId="5cbf0d8a-2aaf-7ee1-779e-3fdef77c94db" testName="Cancel_WhilePaused_PreservesTimeAndRejectsLateCompletion" computerName="a9735b1ad93e" duration="00:00:00.0030380" startTime="2026-12-08T05:32:42.4018321+00:00" endTime="2026-12-08T05:32:42.4048701+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eba9c2cc-d7f6-4c76-84ed-0eb474400306" />
+    <UnitTestResult executionId="ecde4a7a-a2cc-40b6-880a-f7fd42553e18" testId="94db5e3d-407d-74ce-419f-d408cb2f1d86" testName="Advance_PausesAndClampsExactlyAtCompletion" computerName="a9735b1ad93e" duration="00:00:00.0174640" startTime="2026-12-08T05:32:42.3817691+00:00" endTime="2026-12-08T05:32:42.3992333+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ecde4a7a-a2cc-40b6-880a-f7fd42553e18" />
+    <UnitTestResult executionId="67024ff1-cff9-4b4a-808d-8ccfaa31b1db" testId="9f90625f-5a0c-2662-8f35-adf04852db7c" testName="Replace_ReturnsOldAndNewSnapshotsAndRejectsStaleRequests" computerName="a9735b1ad93e" duration="00:00:00.0009610" startTime="2026-12-08T05:32:42.4615842+00:00" endTime="2026-12-08T05:32:42.4625452+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67024ff1-cff9-4b4a-808d-8ccfaa31b1db" />
+    <UnitTestResult executionId="319c96e8-0701-4ee8-be6f-c4a12fd967c5" testId="c38d9e72-4992-b3f9-8c36-dd77a6b8fcc7" testName="ToClipTime_WhenCyclesDiffer_AlignsStrikesAndWraps" computerName="a9735b1ad93e" duration="00:00:00.0004530" startTime="2026-12-08T05:32:42.6278524+00:00" endTime="2026-12-08T05:32:42.6283048+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="319c96e8-0701-4ee8-be6f-c4a12fd967c5" />
+    <UnitTestResult executionId="c6e39ab8-fc25-4e77-93e5-da1e0004f598" testId="db871233-5a7a-5c25-da5c-7b6fb8d5da52" testName="StartsFull" computerName="a9735b1ad93e" duration="00:00:00.0002250" startTime="2026-12-08T05:32:42.6657707+00:00" endTime="2026-12-08T05:32:42.6659952+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6e39ab8-fc25-4e77-93e5-da1e0004f598" />
+    <UnitTestResult executionId="9d109509-c80b-471a-8867-4d6afefba76d" testId="e5a3f568-ce01-d91b-24dc-e11c727d3cb4" testName="Advance_WhenSkippingFrames_EmitsStableOccurrencesExactlyOnce" computerName="a9735b1ad93e" duration="00:00:00.0054500" startTime="2026-12-08T05:32:42.4969448+00:00" endTime="2026-12-08T05:32:42.5023946+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d109509-c80b-471a-8867-4d6afefba76d" />
+    <UnitTestResult executionId="0cd56b01-2e21-4765-869d-34151fb86902" testId="68ee338c-fbf8-93ed-527e-647a506d71e0" testName="EquivalentActionProgress_WithDifferentTickPartitions_ProducesSamePoseTimeAndMarkers" computerName="a9735b1ad93e" duration="00:00:00.0011400" startTime="2026-12-08T05:32:42.5033505+00:00" endTime="2026-12-08T05:32:42.5044905+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0cd56b01-2e21-4765-869d-34151fb86902" />
+    <UnitTestResult executionId="16a1574b-4484-49c4-9181-718db0c49f24" testId="55b2bca7-c4d5-245b-e254-831049923ba1" testName="SampleSeconds_AcceptsConstantRateAndHoldsThroughZeroRateSegment" computerName="a9735b1ad93e" duration="00:00:00.0004990" startTime="2026-12-08T05:32:42.5537448+00:00" endTime="2026-12-08T05:32:42.5542443+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16a1574b-4484-49c4-9181-718db0c49f24" />
+    <UnitTestResult executionId="0494227c-fb83-45c2-b3ae-739142c202c1" testId="4b668308-8aeb-d4a4-0f2f-aa2048999e84" testName="SampleSeconds_IntegratesResearchCurveAndFitsClipRange" computerName="a9735b1ad93e" duration="00:00:00.0007339" startTime="2026-12-08T05:32:42.5577817+00:00" endTime="2026-12-08T05:32:42.5585158+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0494227c-fb83-45c2-b3ae-739142c202c1" />
+    <UnitTestResult executionId="cb946f28-daf6-40d7-afcf-658af994bc61" testId="5b32f51f-626a-9141-03fb-7fa7351cc7f2" testName="Advance_AfterCancellationOrReplay_IgnoresOldSessionAndSeek" computerName="a9735b1ad93e" duration="00:00:00.0172350" startTime="2026-12-08T05:32:42.4714100+00:00" endTime="2026-12-08T05:32:42.4886448+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb946f28-daf6-40d7-afcf-658af994bc61" />
+    <UnitTestResult executionId="8477f843-6318-4b0e-ac48-58e6f6d11f53" testId="0df97f74-b3f1-c577-611a-b2c201739974" testName="Markers_WhenCoincidentOrNonFinite_AreRejected" computerName="a9735b1ad93e" duration="00:00:00.0016180" startTime="2026-12-08T05:32:42.5697346+00:00" endTime="2026-12-08T05:32:42.5713524+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8477f843-6318-4b0e-ac48-58e6f6d11f53" />
+    <UnitTestResult executionId="232df0a9-1ecd-42d0-948f-dd5db4b1d067" testId="48bfa2cb-2de5-701e-447d-12f4df390145" testName="RejectsInvalidValuesWithoutChangingState" computerName="a9735b1ad93e" duration="00:00:00.0010630" startTime="2026-12-08T05:32:42.6617687+00:00" endTime="2026-12-08T05:32:42.6628325+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="232df0a9-1ecd-42d0-948f-dd5db4b1d067" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Markers_WhenCoincidentOrNonFinite_AreRejected" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="0df97f74-b3f1-c577-611a-b2c201739974">
+      <Execution id="8477f843-6318-4b0e-ac48-58e6f6d11f53" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.GaitCycleTests" name="Markers_WhenCoincidentOrNonFinite_AreRejected" />
+    </UnitTest>
+    <UnitTest name="EquivalentActionProgress_WithDifferentTickPartitions_ProducesSamePoseTimeAndMarkers" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="68ee338c-fbf8-93ed-527e-647a506d71e0">
+      <Execution id="0cd56b01-2e21-4765-869d-34151fb86902" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="EquivalentActionProgress_WithDifferentTickPartitions_ProducesSamePoseTimeAndMarkers" />
+    </UnitTest>
+    <UnitTest name="SampleSeconds_AcceptsConstantRateAndHoldsThroughZeroRateSegment" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="55b2bca7-c4d5-245b-e254-831049923ba1">
+      <Execution id="16a1574b-4484-49c4-9181-718db0c49f24" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="SampleSeconds_AcceptsConstantRateAndHoldsThroughZeroRateSegment" />
+    </UnitTest>
+    <UnitTest name="Restart_WhilePreviousRunIsActive_RejectsItsCancelAndCompletion" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="e38686cd-02cd-3fec-a68c-c824434ff0ed">
+      <Execution id="fb3b6ac6-73e0-498d-aaa8-a330a10bdc21" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="Restart_WhilePreviousRunIsActive_RejectsItsCancelAndCompletion" />
+    </UnitTest>
+    <UnitTest name="Support_WhenContactWrapsAcrossClipEnd_TracksBothFeet" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="a8e9b132-fee5-9dd0-3590-f5451652aac2">
+      <Execution id="eafb84a3-7f75-420e-bc18-b9f2bc358ee1" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.GaitCycleTests" name="Support_WhenContactWrapsAcrossClipEnd_TracksBothFeet" />
+    </UnitTest>
+    <UnitTest name="Advance_AfterCancellationOrReplay_IgnoresOldSessionAndSeek" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="5b32f51f-626a-9141-03fb-7fa7351cc7f2">
+      <Execution id="cb946f28-daf6-40d7-afcf-658af994bc61" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="Advance_AfterCancellationOrReplay_IgnoresOldSessionAndSeek" />
+    </UnitTest>
+    <UnitTest name="Observe_WhenFootDrifts_AccumulatesOnlyWithinSupport" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="383c9c0f-92f1-0c24-b45e-dfddcf02a282">
+      <Execution id="92ec0165-dfe7-4195-8dff-21e21b2fb315" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.GaitCycleTests" name="Observe_WhenFootDrifts_AccumulatesOnlyWithinSupport" />
+    </UnitTest>
+    <UnitTest name="StartsFull" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="db871233-5a7a-5c25-da5c-7b6fb8d5da52">
+      <Execution id="c6e39ab8-fc25-4e77-93e5-da1e0004f598" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.HealthTests" name="StartsFull" />
+    </UnitTest>
+    <UnitTest name="InvalidRequests_LeaveTheActiveSnapshotUnchanged" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="0262b0e2-d467-f41c-c57f-b0bac4aa12a0">
+      <Execution id="96216cd0-8ca3-40da-bf90-f1d6e40b5e9a" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Gameplay.Action.Tests.ActionClockTests" name="InvalidRequests_LeaveTheActiveSnapshotUnchanged" />
+    </UnitTest>
+    <UnitTest name="Advance_DifferentTickPartitions_ProduceTheSameProgress" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="1ea1264e-19e0-b3e6-c576-43822989682b">
+      <Execution id="ebe6b432-15c0-4795-9f28-d6b5b83759bc" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Gameplay.Action.Tests.ActionClockTests" name="Advance_DifferentTickPartitions_ProduceTheSameProgress" />
+    </UnitTest>
+    <UnitTest name="Advance_WhenActiveProgressIsInvalid_LeavesUnreachedMarkersAvailable" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="231229f4-2e49-6682-5654-3ba10676e3bb">
+      <Execution id="cb2a9c05-7fae-45e6-8169-c6b062a7fd6f" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="Advance_WhenActiveProgressIsInvalid_LeavesUnreachedMarkersAvailable" />
+    </UnitTest>
+    <UnitTest name="Advance_PausesAndClampsExactlyAtCompletion" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="94db5e3d-407d-74ce-419f-d408cb2f1d86">
+      <Execution id="ecde4a7a-a2cc-40b6-880a-f7fd42553e18" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Gameplay.Action.Tests.ActionClockTests" name="Advance_PausesAndClampsExactlyAtCompletion" />
+    </UnitTest>
+    <UnitTest name="Cancel_WhilePaused_PreservesTimeAndRejectsLateCompletion" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="5cbf0d8a-2aaf-7ee1-779e-3fdef77c94db">
+      <Execution id="eba9c2cc-d7f6-4c76-84ed-0eb474400306" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Gameplay.Action.Tests.ActionClockTests" name="Cancel_WhilePaused_PreservesTimeAndRejectsLateCompletion" />
+    </UnitTest>
+    <UnitTest name="SampleSeconds_IntegratesResearchCurveAndFitsClipRange" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="4b668308-8aeb-d4a4-0f2f-aa2048999e84">
+      <Execution id="0494227c-fb83-45c2-b3ae-739142c202c1" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="SampleSeconds_IntegratesResearchCurveAndFitsClipRange" />
+    </UnitTest>
+    <UnitTest name="Replace_ReturnsOldAndNewSnapshotsAndRejectsStaleRequests" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="9f90625f-5a0c-2662-8f35-adf04852db7c">
+      <Execution id="67024ff1-cff9-4b4a-808d-8ccfaa31b1db" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Gameplay.Action.Tests.ActionClockTests" name="Replace_ReturnsOldAndNewSnapshotsAndRejectsStaleRequests" />
+    </UnitTest>
+    <UnitTest name="RejectsInvalidValuesWithoutChangingState" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="48bfa2cb-2de5-701e-447d-12f4df390145">
+      <Execution id="232df0a9-1ecd-42d0-948f-dd5db4b1d067" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.HealthTests" name="RejectsInvalidValuesWithoutChangingState" />
+    </UnitTest>
+    <UnitTest name="Advance_WhenSkippingFrames_EmitsStableOccurrencesExactlyOnce" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="e5a3f568-ce01-d91b-24dc-e11c727d3cb4">
+      <Execution id="9d109509-c80b-471a-8867-4d6afefba76d" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="Advance_WhenSkippingFrames_EmitsStableOccurrencesExactlyOnce" />
+    </UnitTest>
+    <UnitTest name="ToClipTime_WhenCyclesDiffer_AlignsStrikesAndWraps" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="c38d9e72-4992-b3f9-8c36-dd77a6b8fcc7">
+      <Execution id="319c96e8-0701-4ee8-be6f-c4a12fd967c5" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.GaitCycleTests" name="ToClipTime_WhenCyclesDiffer_AlignsStrikesAndWraps" />
+    </UnitTest>
+    <UnitTest name="InvalidConfig_RejectsZeroCurveDuplicateKnotsAndUnorderedMarkers" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="ac9b8052-9743-0a72-7cae-76e251595383">
+      <Execution id="54801c9f-e030-409f-9738-7824f259b772" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.Animation.ActionTimeTests" name="InvalidConfig_RejectsZeroCurveDuplicateKnotsAndUnorderedMarkers" />
+    </UnitTest>
+    <UnitTest name="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" storage="/workspace/action-kv-character-isolation/dotnet/tests/bin/debug/net8.0/tests.dll" id="4bfeb4ef-2760-f850-99dd-1c4f03b7b05f">
+      <Execution id="8ed777b6-2fb2-4486-9589-184ed92a47a6" />
+      <TestMethod codeBase="/workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Arpg.Tests.HealthTests" name="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e38686cd-02cd-3fec-a68c-c824434ff0ed" executionId="fb3b6ac6-73e0-498d-aaa8-a330a10bdc21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8e9b132-fee5-9dd0-3590-f5451652aac2" executionId="eafb84a3-7f75-420e-bc18-b9f2bc358ee1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac9b8052-9743-0a72-7cae-76e251595383" executionId="54801c9f-e030-409f-9738-7824f259b772" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0262b0e2-d467-f41c-c57f-b0bac4aa12a0" executionId="96216cd0-8ca3-40da-bf90-f1d6e40b5e9a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bfeb4ef-2760-f850-99dd-1c4f03b7b05f" executionId="8ed777b6-2fb2-4486-9589-184ed92a47a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ea1264e-19e0-b3e6-c576-43822989682b" executionId="ebe6b432-15c0-4795-9f28-d6b5b83759bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="231229f4-2e49-6682-5654-3ba10676e3bb" executionId="cb2a9c05-7fae-45e6-8169-c6b062a7fd6f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="383c9c0f-92f1-0c24-b45e-dfddcf02a282" executionId="92ec0165-dfe7-4195-8dff-21e21b2fb315" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cbf0d8a-2aaf-7ee1-779e-3fdef77c94db" executionId="eba9c2cc-d7f6-4c76-84ed-0eb474400306" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94db5e3d-407d-74ce-419f-d408cb2f1d86" executionId="ecde4a7a-a2cc-40b6-880a-f7fd42553e18" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f90625f-5a0c-2662-8f35-adf04852db7c" executionId="67024ff1-cff9-4b4a-808d-8ccfaa31b1db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c38d9e72-4992-b3f9-8c36-dd77a6b8fcc7" executionId="319c96e8-0701-4ee8-be6f-c4a12fd967c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db871233-5a7a-5c25-da5c-7b6fb8d5da52" executionId="c6e39ab8-fc25-4e77-93e5-da1e0004f598" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5a3f568-ce01-d91b-24dc-e11c727d3cb4" executionId="9d109509-c80b-471a-8867-4d6afefba76d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="68ee338c-fbf8-93ed-527e-647a506d71e0" executionId="0cd56b01-2e21-4765-869d-34151fb86902" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55b2bca7-c4d5-245b-e254-831049923ba1" executionId="16a1574b-4484-49c4-9181-718db0c49f24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4b668308-8aeb-d4a4-0f2f-aa2048999e84" executionId="0494227c-fb83-45c2-b3ae-739142c202c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b32f51f-626a-9141-03fb-7fa7351cc7f2" executionId="cb946f28-daf6-40d7-afcf-658af994bc61" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0df97f74-b3f1-c577-611a-b2c201739974" executionId="8477f843-6318-4b0e-ac48-58e6f6d11f53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48bfa2cb-2de5-701e-447d-12f4df390145" executionId="232df0a9-1ecd-42d0-948f-dd5db4b1d067" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="20" executed="20" passed="20" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started
+Running all tests in /workspace/action-kv-character-isolation/Dotnet/Tests/bin/Debug/net8.0/Tests.dll
+   NUnit3TestExecutor discovered 20 of 20 NUnit test cases using Current Discovery mode, Non-Explicit run
+NUnit Adapter 4.6.0.0: Test execution complete
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

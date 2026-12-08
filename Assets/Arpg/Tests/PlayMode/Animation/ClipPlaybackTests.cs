@@ -574,6 +574,92 @@ namespace Arpg.Tests.Animation
         }
 
         [Test]
+        public void RuntimeBinding_WhenAnimatorHasLocomotionGraph_RejectsStartWithoutChangingPoseOrActionId()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+
+            Assert.Throws<InvalidOperationException>(() => StartBoundAction(binding, _second));
+            Assert.That(binding.Current.Id, Is.Zero);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            AssertPoseY(0.5f);
+            _playback.Advance(0.25f);
+            AssertPoseY(1f);
+
+            _playback.Stop();
+            Assert.That(StartBoundAction(binding, _second).Snapshot.Id, Is.EqualTo(1L));
+            AssertPoseY(4f);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator()
+        {
+            var gait = new GaitCycle(0.10, 0.65, 0.70, 0.22);
+            const double phase = 0.25d;
+            _playback.Play(_first);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.SampleSpeedBlendPhase(gait, gait, phase);
+            float locomotionPose = _marker.localPosition.y;
+            float locomotionTime = _playback.TimeSeconds;
+
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            _playback.Stop();
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+            var start = StartBoundAction(binding, _second);
+            Assert.That(start.Markers[0].Id, Is.EqualTo("begin"));
+            AssertPoseY(4f);
+
+            Assert.That(binding.TryAdvance(start.Snapshot.Id, 0.5d, out var running), Is.True);
+            Assert.That(running.Markers.IsEmpty, Is.True);
+            AssertPoseY(3f);
+            Assert.That(binding.TryAdvance(start.Snapshot.Id, 0.5d, out var completed), Is.True);
+            Assert.That(completed.Markers.Length, Is.EqualTo(1));
+            Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+            Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            AssertPoseY(2f);
+
+            binding.enabled = false;
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.SampleSpeedBlendPhase(gait, gait, phase);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(locomotionTime).Within(0.001f));
+            AssertPoseY(locomotionPose);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenCompletedAndRecreated_HoldsPoseUntilReleaseAndScopesIdToNewBinding()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long id = StartBoundAction(binding, _second).Snapshot.Id;
+            Assert.That(binding.TryAdvance(id, 1d, out var completed), Is.True);
+            Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+
+            Assert.That(binding.TryAdvance(id, 1d, out var ignored), Is.False);
+            Assert.That(ignored.Markers.IsEmpty, Is.True);
+            Assert.That(binding.TryCancel(id, out _), Is.False);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            AssertPoseY(2f);
+
+            Object.DestroyImmediate(binding);
+            Assert.That(binding == null, Is.True);
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+
+            var nextBinding = _target.AddComponent<ActionKineVanceBinding>();
+            var next = StartBoundAction(nextBinding, _first);
+            Assert.That(next.Snapshot.Id, Is.EqualTo(id));
+            Assert.That(next.Markers[0].Id, Is.EqualTo("begin"));
+            AssertPoseY(0f);
+            Assert.That(nextBinding.TryAdvance(next.Snapshot.Id, 0.25d, out _), Is.True);
+            AssertPoseY(0.5f);
+        }
+
+        [Test]
         public void RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose()
         {
             var binding = _target.AddComponent<ActionKineVanceBinding>();
