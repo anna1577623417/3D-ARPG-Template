@@ -15,7 +15,7 @@ review_mode: SelfReview
 
 | 项目 | 已核对的实现与现有覆盖 | 正式准入缺口 |
 | --- | --- | --- |
-| ACTION-02-OWNER | `ActionKineVanceBinding` 对单对象禁用重复组件，并拒绝有运行时 Animator Controller 或 Root Motion 的 Animator。Lab 给绑定创建独立 Animator。 | `ClipPlayback` 本身可在同一 Animator 创建多个输出。组件约束只管同类组件，无法保证 Locomotion 和直接 Playables 调用者交出写入权。 |
+| ACTION-02-OWNER | `ActionKineVanceBinding` 对单对象禁用重复组件，并拒绝有运行时 Animator Controller 或 Root Motion 的 Animator。Lab 给绑定创建独立 Animator。 | `ClipPlayback.CreateGraph` 已检查 `Animator.hasBoundPlayables`，因此本组件拒绝接管已有图。该检查不负责调度 Locomotion 的释放与恢复，也不能约束后续绕开 `ClipPlayback` 直接写入 Animator 的调用者。 |
 | ACTION-02-START | 绑定预校验时长、Clip、映射及 Marker。`RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose` 覆盖非法输入。 | 已有用例针对配置错误。图创建或采样发生引擎异常时，组件没有事务回滚保证。正式配置导入及引擎异常策略待确认。 |
 | ACTION-02-ORDER | 替换携带旧取消、新开始及起点 Marker。推进携带末端 Marker 与完成快照。Lab 调用者同步按顺序消费。 | `OnDisable` 调用 `TryCancel(..., out _)`，外部禁用、销毁时订阅方拿不到该回执。Lab 按钮显式先调 `Cancel()`，绕过了正式调用方将遇到的路径。 |
 | ACTION-00-INST / TERM | `ActionClock` 对单实例递增并拒绝迟到 ID。`RuntimeBinding_WhenDisabled_ReleasesGraphAndRejectsPriorIdAfterEnable` 覆盖同组件禁用、重启和释放图。 | 独立角色及重建绑定的数值 ID 可以重复。命令必须路由到原绑定实例或有生命周期标识的对象，不能用裸 ID 全局分发。 |

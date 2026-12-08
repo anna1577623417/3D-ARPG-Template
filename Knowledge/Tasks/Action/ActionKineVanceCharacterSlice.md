@@ -29,3 +29,16 @@ source_agent: Codex
 | AnimationEvent | 第一切片选择可公开且无原生 AnimationEvent 的实际 Clip。遇到原生事件时报告资源路径与事件名，迁移规则在确认实际资产后另审。 | 实际导入后通过编辑器检查，拒绝带事件的输入且保留原 Locomotion 姿态。 |
 
 下一轮先完成 Personal 授权与原生回归，依据测试结果处理失败。正式装配前确认上述候选契约，以及要使用的角色 Prefab 和 Clip 路径。首轮施工只进入选定角色的装配入口和对应测试。
+
+## 单 Animator 接线复核（2026-12-08）
+
+复核 PR #22 候选源码 `d21dadc7ddf8b58e504f92d530d59bfa6db46751` 时确认，`ClipPlayback.CreateGraph` 已拒绝绑定到 `hasBoundPlayables == true` 的 Animator。需要施工的是写入权交接。这个守卫可以拦下把 Action 直接叠加到还在运行的 KV Locomotion 上的误用。
+
+| 场景 | 必须验证的顺序和观测 |
+| --- | --- |
+| Action 准备失败 | Clip 缺失、空、Legacy、循环或含 AnimationEvent，或时间映射、Marker 配置非法时，Locomotion 保持写入权、速度参数与相位，且无新动作开始回执。现有 `StartOrReplace` 没有独立的只读预检入口，设计审核时明确由谁调用或共享预检。 |
+| Locomotion → Action | 先完成只读准备并保存 Locomotion 的参数及相位，再解除其输出，最后让 Action 绑定同一 Animator。确认已有图时绑定拒绝且原姿态保持。若释放后引擎图创建失败，必须验证能恢复原 Locomotion 或明确进入可观测故障态。 |
+| 自然完成 → Locomotion | 先消费末端 Marker，再交付一次完成回执，随后释放 Action 输出并在同一 Animator 恢复 Locomotion。当前绑定的自然完成保留最后姿态，完成后 `TryCancel` 不再受理，必须显式定义完成后的释放点。 |
+| 取消、停用及销毁 | 已运行的 Action 正常取消时必须只交付一次终态。主动关闭流程应在禁用组件之前交付回执。外部停用、销毁与迟到命令分别验证，覆盖解绑后重新装配可能复用数值 ID 的情况。 |
+
+以上顺序是候选验收输入。Prep/Release 入口的签名、终态过渡与失败恢复仍待审定。候选分支当前仅包含编辑器预览 Prefab、Sandbox 场景和两段无原生事件的 Sandbox Clip。正式验收需要目标 Prefab 和 Clip 的仓库路径，再用 Unity 导入确认 Animator、Avatar、根运动和事件。
