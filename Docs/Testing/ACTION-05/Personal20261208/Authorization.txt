@@ -1,0 +1,13 @@
+Candidate aafc23cc32b502720b46efbd3e23c52b4378248d
+Unity official CLI 1.2.0
+Authentication attempt 1 exit=3
+Unity Hub account database was read-only.
+Authentication attempt 2 exit=3
+Unity CLI could not store tokens in the Secret Service keyring.
+Authentication attempt 3 exit=0
+Authentication status exit=0
+Pre-activation license status exit=4
+Personal activation exit=0
+Post-activation license status exit=0
+Separate-shell license status exit=0
+Unity Personal
