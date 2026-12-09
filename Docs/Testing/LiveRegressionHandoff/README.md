@@ -12,3 +12,15 @@
 | 不完整交接 | PASS | python3 Scripts/audit-regression-reports.py Docs/Testing/ActionKineVanceHandoffLab Docs/Testing/LiveRegressionHandoff，退出 1；仅承认本批 .NET 结果，两份缺失的 XML 均被识别。[输出](BeforeAuthorization.txt) |
 
 恢复后按 EditMode、PlayMode 顺序使用 -batchmode -nographics -runTests -testPlatform 和独立 -testResults、-logFile 运行，再比对同一历史基线。每次 Editor 运行预算 12 分钟。会话授权信息仅保留在私有临时目录。
+
+## 手机重新授权后的实际结果
+
+Editor 实测提交 9123c27c6584dbdbd9ba7168f595c4345c72fcea。官方 CLI 登录、账户状态检查、Personal 激活与许可证状态检查均退出 0。两次 Editor 进程均退出 0。纯 C# 使用本批先前从 cc533d5 生成的 TRX，两提交之间仅追加交接证据。
+
+三套报告比对退出 0。
+
+PASS EditMode: 31 cases, 0 added
+PASS PlayMode: 28 cases, 0 added
+PASS Dotnet: 20 cases, 0 added
+
+[EditMode](EditMode.xml) · [PlayMode](PlayMode.xml) · [Editor 版本与编译节选](EditorRetry.txt) · [报告比对](AfterAuthorization.txt)
