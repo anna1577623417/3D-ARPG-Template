@@ -6,8 +6,8 @@ topic: Infrastructure
 status: Proposed
 source_agent: ChatGPT
 created: 2026-12-03
-updated: 2026-12-03
-implementation_status: NotStarted
+updated: 2026-12-09
+implementation_status: InProgress
 ---
 
 # KNOW-001 · Knowledge 知识库与 Unity 基础设施集成
@@ -34,4 +34,6 @@ implementation_status: NotStarted
 - 代码变更按需执行真实 Unity 6.7 回归；仅知识变更记录实际知识检查结果，Unity 不适用时说明。
 - 独立 PR，真实提交、验证报告、阻塞与用户审批事项。不得自动合并 main、升级引擎、改仓库可见性或安全策略。
 
-此任务尚未执行。无需等待所有基础设施问题关闭才开始只读盘点。
+## 分项进展
+
+已完成[迁移前盘点（PR #24）](https://github.com/anna1577623417/3D-ARPG-Template/pull/24)、[映射校验与故障注入（PR #25）](https://github.com/anna1577623417/3D-ARPG-Template/pull/25)及[新环境双检出与操作交接](../../Handoffs/CloudRecovery.md)。Linux 干净恢复已验证；Windows 和手机界面操作待人工验证。源文件公开范围、四处目标冲突和正式迁移范围仍需批准。新 Codex、Claude 会话的独立发现与执行仍待验证。

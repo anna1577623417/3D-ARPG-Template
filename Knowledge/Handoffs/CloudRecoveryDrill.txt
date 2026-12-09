@@ -1,0 +1,27 @@
+git version 2.56.1
+KnowledgeCheckout
+a629165576d150a2fc1911ff72d6c1fa961c18f5
+UnityCheckout
+21bd5cb39b2cc366682b39e0407ee62239dbeb8b
+Knowledge/Blueprints
+Knowledge/Standards
+Knowledge/Tasks
+readable Knowledge/INDEX.md
+readable Knowledge/Standards/RepositoryAndKnowledgeGovernance.md
+readable Knowledge/Tasks/Action/ActionKineVanceCharacterSlice.md
+readable Knowledge/Blueprints/INDEX.md
+PASS planning tree rejects Unity-project assumption
+PASS recovered tracked handoff directory by expanding sparse selection
+m_EditorVersion: 6000.7.0b11
+m_EditorVersionWithRevision: 6000.7.0b11 (9a8d8be46479)
+Assets/Arpg/Code/Editor/Animation/PF_KineVancePreviewRig.prefab
+Assets/Arpg/Sandbox/AnimationLab/ANIM_MarkerDrop.anim
+Assets/Arpg/Sandbox/AnimationLab/ANIM_MarkerRise.anim
+Layout: 99 asset files, 0 violations
+PASS EditMode: 31 cases, 0 added
+PASS PlayMode: 28 cases, 0 added
+PASS Dotnet: 20 cases, 0 added
+ef605d5a21eb80814bb073bb550588c2e20cb72d5452ba42912943625f2d2ced  Docs/Testing/LiveRegressionHandoff/EditMode.xml
+a343e73a2e33ec121a49a3280ea3bf469b862cb1d7e745dbf18ca47b8470ad47  Docs/Testing/LiveRegressionHandoff/PlayMode.xml
+7b84bdd073cf992db65bf18cc5304d9a63ce654fac5365dbc10841f4b25d0117  Docs/Testing/LiveRegressionHandoff/Dotnet.trx
+PASS clean Unity working tree after evidence inspection
