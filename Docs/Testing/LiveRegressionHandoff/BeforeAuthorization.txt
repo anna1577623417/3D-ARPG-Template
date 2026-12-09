@@ -1,0 +1,4 @@
+FAIL EditMode: [Errno 2] No such file or directory: 'Docs/Testing/LiveRegressionHandoff/EditMode.xml'
+FAIL PlayMode: [Errno 2] No such file or directory: 'Docs/Testing/LiveRegressionHandoff/PlayMode.xml'
+PASS Dotnet: 20 cases, 0 added
+exit=1
