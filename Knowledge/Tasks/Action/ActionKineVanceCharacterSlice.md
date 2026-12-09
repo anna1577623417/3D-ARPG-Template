@@ -69,3 +69,5 @@ source_agent: Codex
 [草稿 PR #26](https://github.com/anna1577623417/3D-ARPG-Template/pull/26) 已落位可操作接线演练。全量 Unity 结果为 EditMode 31/31、PlayMode 28/28，.NET 20/20。下一次从上表核对正式资产和契约。若条件仍缺，按批次协议从路线图中选择有就绪输入的工作。[演练步骤与实际证据](https://github.com/anna1577623417/3D-ARPG-Template/blob/d220331380311c94333edc2568caf81f651183b8/Docs/Testing/ActionKineVanceHandoffLab/README.md)
 
 下一批使用[单角色正式交接施工计划](../../Blueprints/Integration/ActionCharacterDelivery.md)，先审终态与 Animator 责任分工，并行核对角色素材。
+
+周期 1 的八条交接路径已写入[待批时序表及周期 2 素材盘点](../../Blueprints/Integration/ActionCharacterDelivery.md)。当前等待负责人确认发布者与生命周期语义；角色素材准入为 BLOCKED。后续从正式素材导入检查开始。
