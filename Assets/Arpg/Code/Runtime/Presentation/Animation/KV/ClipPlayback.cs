@@ -49,10 +49,10 @@ namespace Arpg.Presentation.Animation
             StartClip(clip, durationSeconds);
         }
 
-        private void StartClip(AnimationClip clip, float durationSeconds)
+        internal void StartClip(AnimationClip clip, float durationSeconds, bool allowLoop = false)
         {
             ThrowIfDisposed();
-            ValidateClip(clip, allowLoop: false);
+            ValidateClip(clip, allowLoop);
             if (!_animator)
                 throw new InvalidOperationException("The Animator was destroyed. Dispose this playback owner.");
 
@@ -83,7 +83,7 @@ namespace Arpg.Presentation.Animation
             var target = AnimationClipPlayable.Create(_graph, clip);
             target.SetSpeed(0);
             _graph.Connect(target, 0, _mixer, kept);
-            _inputs.Add((0f, false));
+            _inputs.Add((0f, allowLoop && clip.isLooping));
             _mixer.SetInputWeight(kept, kept == 0 ? 1f : 0f);
             _elapsed = 0f;
             _fadeDuration = kept == 0 ? 0f : durationSeconds;
@@ -277,6 +277,11 @@ namespace Arpg.Presentation.Animation
             if (InputCount != 1)
                 throw new InvalidOperationException("Absolute seek requires a single playback input.");
 
+            SeekTarget(seconds);
+        }
+
+        internal void SeekTarget(float seconds)
+        {
             Target.SetTime(Mathf.Clamp(seconds, 0f, DurationSeconds));
             _graph.Evaluate(0);
         }

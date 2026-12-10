@@ -1,0 +1,12 @@
+EditMode
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 3645.065ms
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+EditRetry
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 3665.607ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+FinalPlay
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 1457.847ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

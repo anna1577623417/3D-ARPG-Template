@@ -17,12 +17,12 @@ namespace Arpg.Editor.Animation
         private Transform _marker;
         private ClipPlayback _playback;
 
-        public ClipPreviewSession(AnimationClip clip)
+        public ClipPreviewSession(AnimationClip clip, GameObject model = null)
         {
             if (!clip)
                 throw new ArgumentNullException(nameof(clip));
 
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(RigAssetGuid));
+            var prefab = model ? model : AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(RigAssetGuid));
             if (!prefab)
                 throw new InvalidOperationException("The KineVance preview rig asset is missing.");
 
@@ -37,10 +37,11 @@ namespace Arpg.Editor.Animation
                 _rig = _preview.InstantiatePrefabInScene(prefab);
                 if (!_rig || _rig.scene != scene)
                     throw new InvalidOperationException("The preview rig could not be instantiated in the preview scene.");
-                _marker = _rig.transform.Find("Marker");
+                _marker = model ? _rig.transform : _rig.transform.Find("Marker");
 
                 var animator = _rig.GetComponent<Animator>();
                 animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 animator.fireEvents = false;
                 _playback = new ClipPlayback(animator);
                 _playback.Play(clip);

@@ -56,6 +56,71 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        private const string CharacterFolder = "Assets/Arpg/Content/Characters/RobotExpressive/";
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(bool cancel)
+        {
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab"));
+            try
+            {
+                actor.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                var arm = actor.GetComponentsInChildren<Transform>().Single(t => t.name == "UpperArm.R");
+                var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_Punch.asset");
+                var jab = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_QuickJab.asset");
+                Assert.That(player.SampleLocomotion(.6f, .25), Is.True);
+                var pose = arm.localRotation;
+                long second = 0;
+                var cues = new System.Collections.Generic.List<string>();
+                player.Marker += (_, cue) => cues.Add(cue);
+                long first = player.StartAction(punch);
+                player.Finished += result => { if (result.Id == first) second = player.StartAction(jab); };
+                Assert.That(player.Advance(first, punch.Duration), Is.True);
+                Assert.That(second, Is.GreaterThan(first));
+                Assert.That(player.Advance(first, 1), Is.False);
+                Assert.That(player.SampleLocomotion(.1f, 0), Is.False);
+                Assert.That(player.Advance(second, jab.Duration * .6), Is.True);
+                Assert.That(Quaternion.Angle(pose, arm.localRotation), Is.GreaterThan(1));
+                CollectionAssert.AreEqual(new[] { "punch", "jab" }, cues);
+                Assert.That(cancel ? player.Cancel(second) : player.Advance(second, jab.Duration), Is.True);
+                Assert.That(Quaternion.Angle(pose, arm.localRotation), Is.LessThan(.1f));
+            }
+            finally { Object.DestroyImmediate(actor); }
+        }
+
+        [Test]
+        public void MarkedClips_WhenLoopingSeekingAndInterrupted_OnlyCurrentTargetEmits()
+        {
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Model));
+            try
+            {
+                var animator = actor.GetComponent<Animator>();
+                animator.applyRootMotion = false;
+                var clips = AssetDatabase.LoadAllAssetsAtPath(Model).OfType<AnimationClip>();
+                var walk = clips.Single(c => c.name == "Walking");
+                var punch = clips.Single(c => c.name == "Punch");
+                using var playback = new MarkedClipPlayer(animator);
+                var cues = new System.Collections.Generic.List<string>();
+                var old = playback.Play(walk, 0, new[] { (.5d,"step"), (1d,"wrap") });
+                Assert.That(playback.Advance(old, walk.length * 2.25f, cues), Is.True);
+                CollectionAssert.AreEqual(new[] { "step","wrap","step","wrap" }, cues);
+                cues.Clear();
+                Assert.That(playback.Seek(old, .8), Is.True);
+                Assert.That(playback.Advance(old, walk.length * .3f, cues), Is.True);
+                CollectionAssert.AreEqual(new[] { "wrap" }, cues);
+                var replay = playback.Play(walk, 1, new[] { (.1d,"replay") });
+                Assert.That(playback.Advance(old, 1, cues), Is.False);
+                Assert.That(playback.Advance(replay, walk.length * .2f, cues), Is.True);
+                var attack = playback.Play(punch, 1, new[] { (.2d,"strike") });
+                Assert.That(playback.Seek(replay, .9), Is.False);
+                Assert.That(playback.Advance(attack, punch.length, cues), Is.True);
+                CollectionAssert.AreEqual(new[] { "wrap","replay","strike" }, cues);
+            }
+            finally { Object.DestroyImmediate(actor); }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose(bool deactivateActor)
