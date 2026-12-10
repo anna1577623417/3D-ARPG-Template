@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using Arpg.Presentation.Animation;
 using Arpg.Editor.Animation;
 using NUnit.Framework;
 using UnityEditor;
@@ -23,6 +25,26 @@ namespace Arpg.Tests.Animation
 
         [TearDown]
         public void TearDown() => Object.DestroyImmediate(_clip);
+
+        [Test]
+        public void QuickJab_WhenPreviewed_SamplesCroppedWarpedPoseInIsolatedScene()
+        {
+            const string path = "Assets/Arpg/Content/Characters/RobotExpressive/SO_QuickJab.asset";
+            var action = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(path);
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GetAssetPath(action.Clip));
+            var map = action.CreatePreviewMap();
+            Assert.That(map.SampleSeconds(0), Is.EqualTo(.1 * action.Clip.length).Within(.0001));
+            Assert.That(map.SampleSeconds(1), Is.EqualTo(.65 * action.Clip.length).Within(.0001));
+            using var session = new ClipPreviewSession(action.Clip, model);
+            var arm = session.Scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<Transform>())
+                .Single(t => t.name == "UpperArm.R");
+            session.Seek((float)map.SampleSeconds(0));
+            var first = arm.localRotation;
+            session.Seek((float)map.SampleSeconds(.5));
+            Assert.That(Quaternion.Angle(first, arm.localRotation), Is.GreaterThan(1));
+            session.Seek((float)map.SampleSeconds(0));
+            Assert.That(Quaternion.Angle(first, arm.localRotation), Is.LessThan(.1f));
+        }
 
         [Test]
         public void Seek_WhenDraggedForwardAndBackward_SamplesActualMarkerPose()

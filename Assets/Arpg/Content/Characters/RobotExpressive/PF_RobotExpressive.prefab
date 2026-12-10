@@ -92,3 +92,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e85a421f5527e339c8f87e435d0e35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Arpg.Integration.ActionAnimation::Arpg.Integration.ActionAnimation.CharacterActionPlayer
+  _walk: {fileID: 8775798727279558378, guid: c5db79dfe93337168a2ad9d9a5f80569, type: 3}
+  _run: {fileID: -3935697523693296707, guid: c5db79dfe93337168a2ad9d9a5f80569, type: 3}
