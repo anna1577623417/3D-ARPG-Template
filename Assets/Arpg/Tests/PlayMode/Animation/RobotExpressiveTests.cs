@@ -13,6 +13,59 @@ namespace Arpg.Tests.Animation
     {
         private const string Model = "Assets/ThirdParty/Quaternius/RobotExpressive/MDL_RobotExpressive.fbx";
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose(bool deactivateActor)
+        {
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Model));
+            try
+            {
+                var animator = actor.GetComponent<Animator>();
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var arm = actor.GetComponentsInChildren<Transform>().Single(t => t.name == "UpperArm.R");
+                var binding = actor.AddComponent<ActionKineVanceBinding>();
+                var punch = AssetDatabase.LoadAllAssetsAtPath(Model).OfType<AnimationClip>()
+                    .Single(c => c.name == "Punch");
+                var rates = new[] { (0d, 1d), (1d, 1d) };
+                var markers = new[] { (1d, "end") };
+                long oldId = binding.StartOrReplace(punch, punch.length, 0, 1, rates, markers).Snapshot.Id;
+                Assert.That(binding.TryAdvance(oldId, punch.length / 4d, out var partial), Is.True);
+                Assert.That(partial.Markers.IsEmpty, Is.True);
+                if (deactivateActor)
+                    actor.SetActive(false);
+                else
+                {
+                    Assert.That(binding.TryCancel(oldId, out var cancelled), Is.True);
+                    Assert.That(cancelled.Id, Is.EqualTo(oldId));
+                }
+                Assert.That(binding.Current.Status, Is.EqualTo(ActionClock.State.Cancelled));
+                Assert.That(animator.hasBoundPlayables, Is.False);
+                Assert.That(binding.TryCancel(oldId, out _), Is.False);
+
+                if (deactivateActor)
+                    actor.SetActive(true);
+                long nextId = binding.StartOrReplace(punch, punch.length, 0, 1, rates, markers).Snapshot.Id;
+                Assert.That(nextId, Is.GreaterThan(oldId));
+                Assert.That(binding.TryAdvance(nextId, punch.length / 2d, out _), Is.True);
+                var pose = arm.localRotation;
+                Assert.That(binding.TryAdvance(oldId, punch.length, out var stale), Is.False);
+                Assert.That(stale.Markers.IsEmpty, Is.True);
+                Assert.That(binding.TryCancel(oldId, out _), Is.False);
+                Assert.That(binding.Current.Id, Is.EqualTo(nextId));
+                Assert.That(binding.Current.Progress, Is.EqualTo(0.5d).Within(1e-6));
+                Assert.That(Quaternion.Angle(pose, arm.localRotation), Is.LessThan(0.1f));
+                Assert.That(binding.TryAdvance(nextId, punch.length, out var completed), Is.True);
+                Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+                Assert.That(completed.Markers.Length, Is.EqualTo(1));
+                Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+            }
+            finally
+            {
+                Object.DestroyImmediate(actor);
+            }
+        }
+
         [Test]
         public void ImportedRig_WhenLocomotionYieldsToPunch_SamplesBonesAndCompletesOnce()
         {
