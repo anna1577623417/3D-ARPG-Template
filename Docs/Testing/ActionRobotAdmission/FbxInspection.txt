@@ -1,0 +1,4 @@
+RIG RobotArmature bones 43
+TAKE RobotArmature|Punch_RobotArmature frames (1.0, 21.0) varying bone curves 45
+TAKE RobotArmature|Running_RobotArmature frames (1.0, 24.0) varying bone curves 52
+TAKE RobotArmature|Walking_RobotArmature frames (1.0, 24.0) varying bone curves 50
