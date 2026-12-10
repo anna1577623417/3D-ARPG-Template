@@ -16,3 +16,5 @@ updated: 2026-12-03
 - [Action × KineVance 最小接线候选](ActionKineVanceIntegration.md)
 
 - [ACTION-02 · Action × KV 独立运行时组装](ActionKineVanceRuntimeBinding.md)
+
+- [ACTION-05 · 单角色正式交接施工计划](ActionCharacterDelivery.md)
