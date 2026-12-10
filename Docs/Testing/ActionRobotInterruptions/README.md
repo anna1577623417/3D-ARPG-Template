@@ -7,3 +7,7 @@
 [定向 PlayMode](Target.xml) · [EditMode](EditMode.xml) · [全量 PlayMode](PlayMode.xml) · [.NET](Dotnet.trx) · [与上批报告比对](Compare.txt) · [目录治理](Layout.txt) · [Editor 版本与退出记录](Editor.txt)
 
 Unity 6000.7.0b11 定向 3/3、全量 EditMode 31/31、全量 PlayMode 31/31；三个 Editor 进程均退出 0，无跳过。.NET 20/20，退出 0。上批基线用例全部保留，新增 2 个 PlayMode 参数化用例。复用原工程的本地导入缓存。
+
+## Punch 双视角预览
+
+[连续骨骼动图](PunchMotion.gif) · [第 8 帧静态图](PunchPose.png)。Blender 从本工程 FBX 的 Punch 动作按 24 fps 采样首尾共 21 个姿态，时间跨度 0.833 秒。正面与侧面共享同一采样时间。图中为可读性选取主要关节，左右颜色按角色自身定义。Unity 行为与回执的证据见上方测试报告。
