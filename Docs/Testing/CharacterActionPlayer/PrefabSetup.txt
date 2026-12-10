@@ -1,0 +1,2 @@
+Assets/Editor/BuildRobotPrefab.cs(3,12): error CS0234: The type or namespace name 'Integration' does not exist in the namespace 'Arpg' (are you missing an assembly reference?)
+Exiting batchmode successfully now!

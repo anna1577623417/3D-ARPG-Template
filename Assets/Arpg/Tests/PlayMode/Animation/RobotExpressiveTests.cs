@@ -13,6 +13,49 @@ namespace Arpg.Tests.Animation
     {
         private const string Model = "Assets/ThirdParty/Quaternius/RobotExpressive/MDL_RobotExpressive.fbx";
 
+        [Test]
+        public void CharacterPlayer_WhenCompletionStartsNextPunch_DisableAndDestroyPublishOnce()
+        {
+            const string prefab = "Assets/Arpg/Content/Characters/RobotExpressive/PF_RobotExpressive.prefab";
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(prefab));
+            try
+            {
+                var animator = actor.GetComponent<Animator>();
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                Assert.That(player, Is.Not.Null);
+                var punch = AssetDatabase.LoadAllAssetsAtPath(Model).OfType<AnimationClip>()
+                    .Single(c => c.name == "Punch");
+                var sequence = new System.Collections.Generic.List<string>();
+                long Play() => player.StartClip(punch, punch.length, 0, 1,
+                    new[] { (0d, 1d), (1d, 1d) }, new[] { (1d, "end") });
+                long second = 0;
+                player.Marker += (id, marker) => sequence.Add(marker);
+                player.Finished += snapshot =>
+                {
+                    sequence.Add(snapshot.Status.ToString());
+                    if (snapshot.Status == ActionClock.State.Completed)
+                        second = Play();
+                };
+                long first = Play();
+                Assert.That(player.Advance(first, punch.length), Is.True);
+                Assert.That(second, Is.GreaterThan(first));
+                Assert.That(animator.hasBoundPlayables, Is.True);
+                Assert.That(player.Advance(first, 1), Is.False);
+                Assert.That(player.Advance(second, punch.length / 2d), Is.True);
+                actor.SetActive(false);
+                Assert.That(animator.hasBoundPlayables, Is.False);
+                Object.DestroyImmediate(actor);
+                CollectionAssert.AreEqual(new[] { "end", "Completed", "Cancelled" }, sequence);
+            }
+            finally
+            {
+                if (actor)
+                    Object.DestroyImmediate(actor);
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose(bool deactivateActor)
