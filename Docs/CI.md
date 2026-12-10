@@ -10,7 +10,7 @@
 
 ## Unity 6.7 独立流水线
 
-`ProjectVersion.txt` 精确锁定 `6000.7.0b11`。公开 GameCI Beta 镜像尚不可用。已验证的本机 Unity Personal 不自动授权独立 runner。
+`ProjectVersion.txt` 精确锁定 `6000.7.0f1`。本次 LTS 候选的独立 GameCI 验证待执行。已验证的本机 Unity Personal 不自动授权独立 runner。
 
 在独立 runner 完成镜像和许可验收后，维护者可设置仓库变量 `UNITY_6_7_TEST_IMAGE`，然后设置 `UNITY_6_7_CI_READY=true`。镜像应固定到版本或摘要，使用同一编辑器版本，并与 GameCI action 的容器入口兼容。许可证激活方案若有变化，需要先审核工作流。缺配置时报告为 BLOCKED，不能将报告作业成功视为 Unity 通过。GitHub 纯 C# 和目录治理作业可独立运行。
 
