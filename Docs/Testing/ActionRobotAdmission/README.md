@@ -9,3 +9,11 @@ Blender 回读导出的 FBX，确认 43 根骨骼及 3 段具有变化曲线的�
 ## 干净环境恢复
 
 已生成的 FBX 在 Assets/ThirdParty/Quaternius/RobotExpressive 下。若需要从原件重新生成，以 Blender 后台模式执行 ConvertRobot.py，在 -- 后依次传入原件 GLB 和输出 FBX。一次性 Unity 配置脚本见 RobotImportSetup.cs.txt：必要时临时放入 Assets/Editor 并去掉 .txt，调用 -executeMethod RobotImportSetup.Configure。它配置 Generic Avatar，Walking 与 Running 循环、Punch 单次播放。完成后移出临时脚本，保留模型 importer 的 .meta。可用 PlayMode 过滤 Arpg.Tests.Animation.RobotExpressiveTests 单独重跑。纯 C# 本批运行 20/20 通过，退出 0，见 Dotnet.trx。
+
+## Unity 授权后验证
+
+实测源码 803c952c0a6e98d852ae3a84423a1e1729d208c2。导入设置已写入 FBX 的 .meta，真实角色用例已通过。
+PASS EditMode: 31 cases, 0 added
+PASS PlayMode: 29 cases, 1 added
+PASS Dotnet: 20 cases, 0 added
+Layout: 106 asset files, 0 violations
