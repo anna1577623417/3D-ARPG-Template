@@ -41,6 +41,7 @@ namespace Arpg.Editor.Animation
 
                 var animator = _rig.GetComponent<Animator>();
                 animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 animator.fireEvents = false;
                 _playback = new ClipPlayback(animator);
                 _playback.Play(clip);
