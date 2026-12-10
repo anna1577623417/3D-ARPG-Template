@@ -113,6 +113,14 @@ namespace Arpg.Integration.ActionAnimation
             return true;
         }
 
+        internal event Action BindingDisabled;
+
+        internal void ReleaseCompleted(long id)
+        {
+            if (Current.Id == id && Current.Status == ActionClock.State.Completed)
+                _playback?.Stop();
+        }
+
         private void OnDisable()
         {
             TryCancel(_clock.Current.Id, out _);
@@ -120,6 +128,7 @@ namespace Arpg.Integration.ActionAnimation
             _playback = null;
             _timeMap = null;
             _markers = null;
+            BindingDisabled?.Invoke();
         }
     }
 }
