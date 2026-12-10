@@ -71,3 +71,9 @@ source_agent: Codex
 下一批使用[单角色正式交接施工计划](../../Blueprints/Integration/ActionCharacterDelivery.md)，先审终态与 Animator 责任分工，并行核对角色素材。
 
 周期 1 的八条交接路径已写入[待批时序表及周期 2 素材盘点](../../Blueprints/Integration/ActionCharacterDelivery.md)。当前等待负责人确认发布者与生命周期语义；角色素材准入为 BLOCKED。后续从正式素材导入检查开始。
+
+## 2026-12-10 · 周期 2 角色准入通过
+
+使用可公开再分发的 CC0 RobotExpressive。Unity 6000.7.0b11 实测提交 803c952，导入的 FBX Model Prefab 带有效 Generic Avatar；Walking/Running 循环，Punch 单次且无原生事件。测试实例化角色，添加已有绑定，验证出拳时真实骨骼姿态变化、末端 Marker、完成后拒绝旧推进和原步态相位的姿态恢复。EditMode 31/31，PlayMode 29/29（新增角色用例），两种模式均退出 0，失败与跳过均为 0。关联 .NET TRX 20/20，静态治理 106 个资产文件、0 违规。[许可及完整验证证据](https://github.com/anna1577623417/3D-ARPG-Template/tree/257377db2f2dceb8bfa52246f35975c8260982f6/Docs/Testing/ActionRobotAdmission) · [角色分支 PR #31](https://github.com/anna1577623417/3D-ARPG-Template/pull/31)
+
+下一周期可沿用该角色。待确认 090f810 中有关终态唯一发布方及外部停用、销毁、回调重入的契约，再实现正式入口。当前由测试夹具驱动交接；画面、步态接触相位与手感待人工验证。
