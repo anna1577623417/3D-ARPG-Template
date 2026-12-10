@@ -77,3 +77,9 @@ source_agent: Codex
 使用可公开再分发的 CC0 RobotExpressive。Unity 6000.7.0b11 实测提交 803c952，导入的 FBX Model Prefab 带有效 Generic Avatar；Walking/Running 循环，Punch 单次且无原生事件。测试实例化角色，添加已有绑定，验证出拳时真实骨骼姿态变化、末端 Marker、完成后拒绝旧推进和原步态相位的姿态恢复。EditMode 31/31，PlayMode 29/29（新增角色用例），两种模式均退出 0，失败与跳过均为 0。关联 .NET TRX 20/20，静态治理 106 个资产文件、0 违规。[许可及完整验证证据](https://github.com/anna1577623417/3D-ARPG-Template/tree/257377db2f2dceb8bfa52246f35975c8260982f6/Docs/Testing/ActionRobotAdmission) · [角色分支 PR #31](https://github.com/anna1577623417/3D-ARPG-Template/pull/31)
 
 下一周期可沿用该角色。待确认 090f810 中有关终态唯一发布方及外部停用、销毁、回调重入的契约，再实现正式入口。当前由测试夹具驱动交接；画面、步态接触相位与手感待人工验证。
+
+## 角色终态入口与 KV 能力基线
+
+[PR #33](https://github.com/anna1577623417/3D-ARPG-Template/pull/33) 已在 CC0 机器人角色 Prefab 上挂接 CharacterActionPlayer。实测源码 0b9c438，新增真实角色回调中启动下一拳、停用并销毁只取消一次的回归。EditMode 31/31、PlayMode 32/32、.NET 20/20。[验证报告](https://github.com/anna1577623417/3D-ARPG-Template/blob/644a520c04475152a4305da9a75f2190b846682c/Docs/Testing/CharacterActionPlayer/README.md)
+
+[动画系统基础与高级能力矩阵](https://github.com/anna1577623417/3D-ARPG-Template/blob/644a520c04475152a4305da9a75f2190b846682c/Docs/Testing/CharacterActionPlayer/KineVanceCapabilityAudit.md) 对照用户提供的 Animancer Pro 8.0.0 与整理版 KV 研究书。下一切片将正式入口接回移动输出，通过角色入口验证恢复与重入，然后为第二个动作建立可复用配置资产。
