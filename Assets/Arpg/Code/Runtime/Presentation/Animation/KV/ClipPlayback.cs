@@ -112,11 +112,57 @@ namespace Arpg.Presentation.Animation
                 BindVelocitySample(1, fast);
             }
 
-            float weight = Mathf.Clamp01((float)(((double)speed - slowSpeed) / ((double)fastSpeed - slowSpeed)));
+            float weight = SpeedWeight(slowSpeed, fastSpeed, speed);
             _mixer.SetInputWeight(0, 1f - weight);
             _mixer.SetInputWeight(1, weight);
             _graph.Evaluate(0);
         }
+
+        /// <summary>Interpolate adjacent samples on an ordered, signed speed axis in metres per second.</summary>
+        public void SetSpeedBlend(ReadOnlySpan<(float Speed, AnimationClip Clip)> samples, float speed)
+        {
+            ThrowIfDisposed();
+            if (!IsFinite(speed))
+                throw new ArgumentOutOfRangeException(nameof(speed));
+            if (samples.Length < 2)
+                throw new ArgumentException("At least two speed samples are required.", nameof(samples));
+            if (!_animator)
+                throw new InvalidOperationException("The Animator was destroyed.");
+
+            bool reuse = _velocityBlend && InputCount == samples.Length;
+            int upper = 1;
+            for (int i = 0; i < samples.Length; i++)
+            {
+                var sample = samples[i];
+                ValidateClip(sample.Clip, allowLoop: true);
+                if (!IsFinite(sample.Speed) || (i > 0 && sample.Speed <= samples[i - 1].Speed))
+                    throw new ArgumentException("Speed thresholds must be finite and strictly increasing.", nameof(samples));
+                reuse = reuse && HasSample(i, sample.Clip);
+                if (i > 0 && speed > sample.Speed && i + 1 < samples.Length)
+                    upper = i + 1;
+            }
+
+            for (int i = 1; i < samples.Length; i++)
+                for (int j = 0; j < i; j++)
+                    if (samples[i].Clip == samples[j].Clip)
+                        throw new ArgumentException("Speed samples must use distinct clips.", nameof(samples));
+
+            if (!reuse)
+            {
+                ResetVelocityInputs(samples.Length);
+                for (int i = 0; i < samples.Length; i++)
+                    BindVelocitySample(i, samples[i].Clip);
+            }
+
+            int lower = upper - 1;
+            float weight = SpeedWeight(samples[lower].Speed, samples[upper].Speed, speed);
+            for (int i = 0; i < samples.Length; i++)
+                _mixer.SetInputWeight(i, i == lower ? 1f - weight : i == upper ? weight : 0f);
+            _graph.Evaluate(0);
+        }
+
+        private static float SpeedWeight(float low, float high, float speed) =>
+            Mathf.Clamp01((float)(((double)speed - low) / ((double)high - low)));
 
         /// <summary>
         /// Blends local X/Z velocity using idle and four cardinal samples equally spaced from idle.

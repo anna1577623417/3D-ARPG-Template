@@ -316,6 +316,43 @@ namespace Arpg.Tests.Animation
         }
 
         [Test]
+        public void MultiSampleBlend_CrossesUnevenThresholdsWithoutRestartingSilentClips()
+        {
+            _third = Object.Instantiate(_first);
+            var binding = AnimationUtility.GetCurveBindings(_third)[0];
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 6f, 1f, 8f));
+            var samples = new[] { (-2f, _first), (0f, _second), (6f, _third) };
+            _playback.SetSpeedBlend(samples, -10f);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetSpeedBlend(samples, -1f);
+            AssertPoseY(2f);
+            _playback.SetSpeedBlend(samples, 0f);
+            AssertPoseY(3.5f);
+            _playback.SetSpeedBlend(samples, 2f);
+            AssertPoseY(4.5f);
+            Assert.That(_playback.GetInputWeight(0), Is.Zero);
+            _playback.SetSpeedBlend(samples, 10f);
+            AssertPoseY(6.5f);
+            _playback.CrossFade(_first, 0.5f);
+            AssertPoseY(6.5f);
+        }
+
+        [Test]
+        public void MultiSampleBlend_InvalidFinalSamplePreservesPlayingGraph()
+        {
+            _playback.SetSpeedBlend(_first, _second, 0f, 2f, 1f);
+            _playback.Advance(0.25f);
+            var duplicate = new[] { (0f, _first), (2f, _second), (4f, _first) };
+            Assert.Throws<ArgumentException>(() => _playback.SetSpeedBlend(duplicate, 0f));
+            var unordered = new[] { (2f, _first), (1f, _second) };
+            Assert.Throws<ArgumentException>(() => _playback.SetSpeedBlend(unordered, 0f));
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            AssertPoseY(2f);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(0.25f).Within(0.0001f));
+        }
+
+        [Test]
         public void SpeedBlend_WhenSpeedChanges_ReweightsWithoutRestartingClips()
         {
             _playback.SetSpeedBlend(_first, _second, 2f, 4f, 0f);
