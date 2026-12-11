@@ -56,6 +56,35 @@ namespace Arpg.Tests.Animation
         }
 
         [Test]
+        public void MarkedPlayback_WhenSpeedChanges_ScalesPoseAndMarkerTimeTogether()
+        {
+            using var player = new MarkedClipPlayer(_animator);
+            var markers = new[] { (.5d, "middle"), (1d, "end") };
+            var cues = new List<string>();
+            var handle = player.Play(_first, 0, markers);
+            Assert.That(player.SetSpeed(handle, 0.5f), Is.True);
+            Assert.That(player.Advance(handle, 0.5f, cues), Is.True);
+            AssertPoseY(.5f);
+            Assert.That(player.SetSpeed(handle, 0), Is.True);
+            player.Advance(handle, 10, cues);
+            AssertPoseY(.5f);
+            Assert.That(cues, Is.Empty);
+            Assert.That(player.SetSpeed(handle, 2), Is.True);
+            Assert.Throws<ArgumentOutOfRangeException>(() => player.SetSpeed(handle, -1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => player.Advance(handle, float.MaxValue, cues));
+            player.Advance(handle, .125f, cues);
+            AssertPoseY(1);
+            CollectionAssert.AreEqual(new[] { "middle" }, cues);
+
+            var next = player.Play(_first, 0, markers);
+            Assert.That(player.SetSpeed(handle, 0), Is.False);
+            player.Advance(next, .25f, cues);
+            AssertPoseY(.5f);
+            player.Advance(next, .75f, cues);
+            CollectionAssert.AreEqual(new[] { "middle", "middle", "end" }, cues);
+        }
+
+        [Test]
         public void Advance_WhenClipIsBound_SamplesAndHoldsEndPose()
         {
             _playback.Play(_first);
