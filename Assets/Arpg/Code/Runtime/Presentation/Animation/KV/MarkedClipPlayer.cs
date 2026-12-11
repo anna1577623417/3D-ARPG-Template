@@ -17,6 +17,7 @@ namespace Arpg.Presentation.Animation
         private (double Progress, string Id)[] _markers;
         private bool _loops;
         private double _phase;
+        private float _speed = 1f;
 
         public MarkedClipPlayer(Animator animator) => _playback = new ClipPlayback(animator);
 
@@ -40,8 +41,20 @@ namespace Arpg.Presentation.Animation
             _current = new Handle();
             _markers = copy;
             _loops = clip.isLooping;
+            _speed = 1f;
             _phase = 0;
             return _current;
+        }
+
+        /// <summary>Scale the current playback clock. Zero freezes the pose, fade and marker cursor.</summary>
+        public bool SetSpeed(Handle handle, float multiplier)
+        {
+            if (handle == null || handle != _current)
+                return false;
+            if (!(multiplier >= 0f) || float.IsInfinity(multiplier))
+                throw new ArgumentOutOfRangeException(nameof(multiplier));
+            _speed = multiplier;
+            return true;
         }
 
         public bool Seek(Handle handle, double phase)
@@ -63,13 +76,18 @@ namespace Arpg.Presentation.Animation
                 throw new ArgumentNullException(nameof(crossed));
             if (!(seconds >= 0) || float.IsInfinity(seconds))
                 throw new ArgumentOutOfRangeException(nameof(seconds));
-            double end = _phase + (double)seconds / _playback.DurationSeconds;
+            float delta = seconds * _speed;
+            if (float.IsInfinity(delta))
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (delta == 0)
+                return true;
+            double end = _phase + (double)delta / _playback.DurationSeconds;
             if (!_loops)
                 end = Math.Min(1, end);
             double cycles = Math.Floor(end);
             if (_markers.Length > 0 && cycles * _markers.Length > int.MaxValue - crossed.Count)
                 throw new ArgumentOutOfRangeException(nameof(seconds));
-            _playback.Advance(seconds);
+            _playback.Advance(delta);
             if (_markers.Length > 0)
                 for (long cycle = 0; cycle <= cycles; cycle++)
                     foreach (var marker in _markers)
