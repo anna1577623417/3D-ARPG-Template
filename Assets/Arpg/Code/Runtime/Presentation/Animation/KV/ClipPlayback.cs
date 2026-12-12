@@ -228,6 +228,25 @@ namespace Arpg.Presentation.Animation
             _graph.Evaluate(0);
         }
 
+        /// <summary>Sample every bound velocity input at the same logical gait phase.</summary>
+        public void SampleSpeedBlendPhase(ReadOnlySpan<GaitCycle> cycles, double phase)
+        {
+            ThrowIfDisposed();
+            if (!_velocityBlend || cycles.Length != InputCount)
+                throw new InvalidOperationException("Provide one gait cycle for every active velocity input.");
+            if (double.IsNaN(phase) || double.IsInfinity(phase))
+                throw new ArgumentOutOfRangeException(nameof(phase));
+            for (int i = 0; i < cycles.Length; i++)
+                if (cycles[i] == null)
+                    throw new ArgumentException("A gait cycle is missing.", nameof(cycles));
+            for (int i = 0; i < cycles.Length; i++)
+            {
+                var input = (AnimationClipPlayable)_mixer.GetInput(i);
+                input.SetTime(cycles[i].ToClipTime(phase) * input.GetAnimationClip().length);
+            }
+            _graph.Evaluate(0);
+        }
+
         private bool HasSample(int index, AnimationClip clip) =>
             ((AnimationClipPlayable)_mixer.GetInput(index)).GetAnimationClip() == clip;
 

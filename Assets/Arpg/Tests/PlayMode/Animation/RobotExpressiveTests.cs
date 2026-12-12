@@ -60,7 +60,16 @@ namespace Arpg.Tests.Animation
 
         [TestCase(false)]
         [TestCase(true)]
-        public void AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(bool cancel)
+        public void AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(bool cancel) =>
+            AssertChainedActionRestores(cancel, -1f);
+
+
+        [TestCase(false, 1f)]
+        [TestCase(true, 3f)]
+        public void SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction(bool cancel, float speed) =>
+            AssertChainedActionRestores(cancel, speed);
+
+        private static void AssertChainedActionRestores(bool cancel, float speed)
         {
             var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab"));
             try
@@ -70,7 +79,7 @@ namespace Arpg.Tests.Animation
                 var arm = actor.GetComponentsInChildren<Transform>().Single(t => t.name == "UpperArm.R");
                 var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_Punch.asset");
                 var jab = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_QuickJab.asset");
-                Assert.That(player.SampleLocomotion(.6f, .25), Is.True);
+                Assert.That(speed < 0 ? player.SampleLocomotion(.6f, .25) : player.SampleLocomotionSpeed(speed, .25), Is.True);
                 var pose = arm.localRotation;
                 long second = 0;
                 var cues = new System.Collections.Generic.List<string>();

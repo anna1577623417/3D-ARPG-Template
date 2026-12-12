@@ -14,10 +14,22 @@ namespace Arpg.Integration.ActionAnimation
         private ActionKineVanceBinding _binding;
         [SerializeField] private AnimationClip _walk;
         [SerializeField] private AnimationClip _run;
+        [Serializable]
+        private struct GaitSample
+        {
+            public float Speed;
+            public AnimationClip Clip;
+            [Range(0, 1)] public float LeftStrike, RightStrike, LeftToeOff, RightToeOff;
+        }
+
+        [SerializeField] private GaitSample[] _gaitSamples;
+        private (float Speed, AnimationClip Clip)[] _samples;
+        private GaitCycle[] _cycles;
+        private bool _usingSpeed;
         private static readonly GaitCycle NormalizedCycle = new GaitCycle(0, 0.5, 0.6, 0.1);
         private ClipPlayback _movement;
         private double _phase;
-        private float _blend;
+        private float _movementInput;
         private bool _resumeMovement;
         private long _activeId;
         private bool _deliveringCompletion;
@@ -31,7 +43,14 @@ namespace Arpg.Integration.ActionAnimation
             _binding.BindingDisabled += HandleShutdown;
         }
 
-        public bool SampleLocomotion(float blend, double phase)
+        private void OnValidate() => _samples = null;
+
+        public bool SampleLocomotion(float blend, double phase) => SampleMovement(blend, phase, false);
+
+        public bool SampleLocomotionSpeed(float metresPerSecond, double phase) =>
+            SampleMovement(metresPerSecond, phase, true);
+
+        private bool SampleMovement(float value, double phase, bool useSpeed)
         {
             if (!isActiveAndEnabled || !_binding.isActiveAndEnabled || _activeId != 0)
                 return false;
@@ -39,10 +58,34 @@ namespace Arpg.Integration.ActionAnimation
                 throw new ArgumentOutOfRangeException(nameof(phase));
             if (_movement == null)
                 _movement = new ClipPlayback(GetComponent<Animator>());
-            _movement.SetSpeedBlend(_walk, _run, 0, 1, blend);
-            _movement.SampleSpeedBlendPhase(NormalizedCycle, NormalizedCycle, phase);
+            if (useSpeed)
+            {
+                if (_samples == null)
+                {
+                    if (_gaitSamples == null || _gaitSamples.Length < 2)
+                        throw new InvalidOperationException("Configure at least two locomotion samples.");
+                    var samples = new (float, AnimationClip)[_gaitSamples.Length];
+                    var cycles = new GaitCycle[samples.Length];
+                    for (int i = 0; i < samples.Length; i++)
+                    {
+                        var sample = _gaitSamples[i];
+                        samples[i] = (sample.Speed, sample.Clip);
+                        cycles[i] = new GaitCycle(sample.LeftStrike, sample.RightStrike, sample.LeftToeOff, sample.RightToeOff);
+                    }
+                    _cycles = cycles;
+                    _samples = samples;
+                }
+                _movement.SetSpeedBlend(_samples, value);
+                _movement.SampleSpeedBlendPhase(_cycles, phase);
+            }
+            else
+            {
+                _movement.SetSpeedBlend(_walk, _run, 0, 1, value);
+                _movement.SampleSpeedBlendPhase(NormalizedCycle, NormalizedCycle, phase);
+            }
+            _usingSpeed = useSpeed;
             _phase = phase;
-            _blend = blend;
+            _movementInput = value;
             _resumeMovement = true;
             return true;
         }
@@ -69,7 +112,7 @@ namespace Arpg.Integration.ActionAnimation
             catch
             {
                 if (moving)
-                    SampleLocomotion(_blend, _phase);
+                    SampleMovement(_movementInput, _phase, _usingSpeed);
                 throw;
             }
             _activeId = result.Snapshot.Id;
@@ -126,7 +169,7 @@ namespace Arpg.Integration.ActionAnimation
                     _binding.ReleaseCompleted(snapshot.Id);
                 if (this && isActiveAndEnabled && _binding && _binding.isActiveAndEnabled &&
                     _activeId == 0 && _resumeMovement && !_movement.HasClip)
-                    SampleLocomotion(_blend, _phase);
+                    SampleMovement(_movementInput, _phase, _usingSpeed);
             }
         }
 
