@@ -94,3 +94,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Arpg.Integration.ActionAnimation::Arpg.Integration.ActionAnimation.CharacterActionPlayer
   _walk: {fileID: 8775798727279558378, guid: c5db79dfe93337168a2ad9d9a5f80569, type: 3}
   _run: {fileID: -3935697523693296707, guid: c5db79dfe93337168a2ad9d9a5f80569, type: 3}
+  _gaitSamples:
+  - Speed: 0
+    Clip: {fileID: 7400004, guid: c5db79dfe93337168a2ad9d9a5f80569, type: 3}
+    LeftStrike: 0
+    RightStrike: 0.5
+    LeftToeOff: 0.6
+    RightToeOff: 0.1
+  - Speed: 2
+    Clip: {fileID: 8775798727279558378, guid: c5db79dfe93337168a2ad9d9a5f80569, type: 3}
+    LeftStrike: 0.00000000
+    RightStrike: 0.47826087
+    LeftToeOff: 0.47826087
+    RightToeOff: 0.82608696
+  - Speed: 4
+    Clip: {fileID: -3935697523693296707, guid: c5db79dfe93337168a2ad9d9a5f80569, type: 3}
+    LeftStrike: 0.30434783
+    RightStrike: 0.82608696
+    LeftToeOff: 0.39130435
+    RightToeOff: 0.86956522

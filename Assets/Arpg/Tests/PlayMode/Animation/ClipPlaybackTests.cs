@@ -416,6 +416,23 @@ namespace Arpg.Tests.Animation
         }
 
         [Test]
+        public void ThreeCycles_DifferentContactsAndLengths_SampleEachLogicalStrike()
+        {
+            _third = Object.Instantiate(_second);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 4f, 2f, 2f));
+            var samples = new[] { (0f, _first), (2f, _second), (4f, _third) };
+            var cycles = new[] { new GaitCycle(0, .5, .6, .1), new GaitCycle(.1, .65, .7, .22),
+                new GaitCycle(.25, .7, .52, .92) };
+            _playback.SetSpeedBlend(samples, 3f);
+            _playback.SampleSpeedBlendPhase(cycles, .5);
+            AssertPoseY((2.7f + 2.6f) * .5f);
+            _playback.SetSpeedBlend(samples, 1f);
+            _playback.SampleSpeedBlendPhase(cycles, 1);
+            AssertPoseY(1.9f);
+        }
+
+        [Test]
         public void SampleSpeedBlendPhase_WhenDurationsDiffer_SamplesTheSameFootStrike()
         {
             _third = Object.Instantiate(_second);
