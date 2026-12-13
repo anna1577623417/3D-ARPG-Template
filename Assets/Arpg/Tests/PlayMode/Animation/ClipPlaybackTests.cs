@@ -186,6 +186,15 @@ namespace Arpg.Tests.Animation
                 Capture(frame);
             }
 
+            Vector3[] ReadPose() => Array.ConvertAll(bones, bone => actor.InverseTransformPoint(bone.position));
+            void AssertRestored(Vector3[] saved)
+            {
+                var current = ReadPose();
+                for (int i = 0; i < bones.Length; i++)
+                    Assert.That(Vector3.Distance(current[i], saved[i]), Is.LessThan(.0001f), bones[i].name);
+            }
+
+            var runNodes = ReadPose();
             var runPose = arm.localRotation;
             Assert.That(preview.Punch(true), Is.True);
             Assert.That(preview.Sample(0, 0), Is.False);
@@ -207,10 +216,14 @@ namespace Arpg.Tests.Animation
                 {
                     Assert.That(preview.Motion, Is.EqualTo("Gait"));
                     Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.LessThan(.1f));
+                    AssertRestored(runNodes);
                 }
-                preview.Step(step);
+                // Start the next action from the last recorded pose.
+                if (frame < 137)
+                    preview.Step(step);
             }
 
+            var cancelNodes = ReadPose();
             var beforeCancel = arm.localRotation;
             Assert.That(preview.Punch(true), Is.True);
             for (int frame = 138; frame < 168; frame++)
@@ -220,6 +233,7 @@ namespace Arpg.Tests.Animation
                     Assert.That(preview.Cancel(), Is.True);
                     Assert.That(preview.Motion, Is.EqualTo("Gait"));
                     Assert.That(Quaternion.Angle(beforeCancel, arm.localRotation), Is.LessThan(.1f));
+                    AssertRestored(cancelNodes);
                 }
                 Capture(frame);
                 preview.Step(step);
