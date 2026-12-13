@@ -1,0 +1,10 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 4542.557ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 3216.720ms
+Crystal length=0.8083074 humanScale=1.010384
+Crystal length=0.8083074 humanScale=1.010384
+Crystal length=0.8083074 humanScale=1.010384
+ThreeViews Prop length=0.8000001 legError=0 armError=0 armsVsA=102.4684 legsVsB=129.4202
+Test run completed. Exiting with code 0 (Ok). Run completed.
