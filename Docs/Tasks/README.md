@@ -6,3 +6,4 @@
 | [INF-002](INF-002.md) | Unity 6.7 引擎基线与工具链 | 云端升级验证，Codex Cloud 已验证；独立 Unity 测试 CI 为后续优化 |
 | [KV LAYER-01～05](../Testing/UpperBodyLayer/README.md) | RobotExpressive 上身动作与下身步态独立播放，Codex 开发 | 云端回归通过，网格观感待验收 |
 | [KV HUM-01～06](../Testing/HumanoidStride/README.md) | Codex · Starter Armature 人形重定向与网格预览 | 8 向独立跑步与上身挥击验证，连续转向及实机观感待验收 |
+| [KV 三排混合测试](../Testing/ThreeViewBlends/README.md) | Codex · 前跑、后跑、跳跃与同一挥击逐帧对照 | 3 个 PlayMode 用例通过，MOVE 批次未启动 |
