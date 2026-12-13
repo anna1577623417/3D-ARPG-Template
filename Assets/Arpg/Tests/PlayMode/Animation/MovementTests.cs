@@ -190,7 +190,7 @@ namespace Arpg.Tests.Animation
             if (mode == 2)
             {
                 int octant = (int)(angle / 45);
-                int index = new[] { 1, 5, 4, 6, 2, 7, 3, 8 }[octant];
+                int index = Compass[octant];
                 p.SetSpeedBlend(clips[0], clips[index], 0, 1, .5f);
                 p.SampleSpeedBlendPhase(cycles[0], cycles[index], phase);
             }
@@ -204,14 +204,89 @@ namespace Arpg.Tests.Animation
             return idle;
         }
 
+        private static readonly int[] Compass = { 1, 5, 4, 6, 2, 7, 3, 8 };
+
+        // Full speed only. Compare nearest clip and adjacent octants without adding graph ports.
+        private static void SampleOctants(ClipPlayback p, AnimationClip[] clips, GaitCycle[] cycles,
+            double degrees, double phase, bool nearest)
+        {
+            double sector = degrees / 45;
+            int k = (int)Math.Floor(sector);
+            int a = Compass[k % 8], b = Compass[(k + 1) % 8];
+            float t = (float)(sector - k);
+            if (nearest) t = t < .5f ? 0 : 1;
+            p.SetSpeedBlend(clips[a], clips[b], 0, 1, t);
+            p.SampleSpeedBlendPhase(cycles[a], cycles[b], phase);
+            Assert.That(p.GetInputWeight(1), Is.EqualTo(t).Within(.00001));
+        }
+
+        [Test]
+        public void Move_EachOctantMatchesAuthoredCycle()
+        {
+            var actor = NewActor();
+            var reference = NewActor();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                using var p = new ClipPlayback(actor);
+                using var direct = new ClipPlayback(reference);
+                using var log = Table("Octants", "degrees,frame,foot,referenceHeight,fourHeight,eightHeight,fourErrorM,eightErrorM");
+                for (int k = 0; k < 8; k++)
+                {
+                    int j = Compass[k];
+                    direct.SetSpeedBlend(clips[j], clips[0], 0, 1, 0);
+                    for (int i = 0; i < 24; i++)
+                    {
+                        double phase = i / 24d;
+                        direct.SampleSpeedBlendPhase(cycles[j], cycles[0], phase);
+                        Drive(p, clips, cycles, Heading(45 * k), phase);
+                        var left = actor.GetBoneTransform(HumanBodyBones.LeftFoot).position;
+                        var right = actor.GetBoneTransform(HumanBodyBones.RightFoot).position;
+                        SampleOctants(p, clips, cycles, 45 * k, phase, false);
+                        foreach (var bone in new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot })
+                        {
+                            var expected = reference.GetBoneTransform(bone).position;
+                            var four = bone == HumanBodyBones.LeftFoot ? left : right;
+                            var eight = actor.GetBoneTransform(bone).position;
+                            float err = Vector3.Distance(eight, expected);
+                            Assert.That(err, Is.LessThan(.001f));
+                            if (k % 2 == 0) Assert.That(Vector3.Distance(four, expected), Is.LessThan(.001f));
+                            log?.WriteLine(FormattableString.Invariant($"{45*k},{i},{bone},{expected.y},{four.y},{eight.y},{Vector3.Distance(four,expected)},{err}"));
+                        }
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); Object.DestroyImmediate(reference.gameObject); }
+        }
+
+        [TestCase("Brake")]
+        [TestCase("Taps")]
+        [TestCase("Orbit")]
+        public void Move_IntegratedDirection(string path)
+        {
+            if (path == "Orbit")
+            {
+                for (int m = 0; m < 3; m++) RunMotion(path, 30, m);
+                return;
+            }
+            foreach (int ms in new[] { 0, 80, 120 })
+                foreach (int hz in new[] { 30, 60, 120 })
+                    RunMotion(path, hz, ms);
+        }
+
+        private static float BrakeInput(int frame) =>
+            frame < 5 || frame >= 80 || (frame >= 36 && frame < 46) ? 0 :
+            frame < 18 || frame >= 58 ? 1 : .5f;
+
         private static void RunMotion(string path, int hz, int mode)
         {
             bool study = mode >= 0;
             bool half = path == "Half";
             bool interrupt = path == "Interrupt";
-            bool restart = path == "Restart" || interrupt;
+            bool taps = path == "Taps", brake = path == "Brake", orbit = path == "Orbit";
+            bool restart = path == "Restart" || interrupt || taps;
             string label = study ? $"{path}-{mode}-{hz}" : path;
-            bool record = !study || (hz == 30 && (half || mode == 0 || mode == 120 ||
+            bool record = !study || (hz == 30 && (orbit || half || mode == 0 || mode == 120 ||
                 mode == (interrupt ? 160 : 80)));
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
@@ -256,27 +331,51 @@ namespace Arpg.Tests.Animation
                 Vector3 previousLeft = default, previousRight = default;
                 float from = 0, target = 0;
                 int changedAt = 0;
+                double stride = 0;
+                float previousSpeed = 0;
                 for (int i = 0; i < 96 * ratio; i++)
                 {
                     int frame = i / ratio;
-                    bool back = interrupt ? (frame >= 4 && frame < 7) || (frame >= 22 && frame < 25) ||
+                    bool back = taps ? (frame >= 2 && frame < 3) || (frame >= 11 && frame < 13) ||
+                        (frame >= 21 && frame < 24) || (frame >= 34 && frame < 50) || (frame >= 66 && frame < 83)
+                        : interrupt ? (frame >= 4 && frame < 7) || (frame >= 22 && frame < 25) ||
                         (frame >= 37 && frame < 62) : frame >= 26 && frame < 62;
-                    double angle = half ? 45 * (frame / 12) : (study || path == "Reverse")
+                    double angle = orbit ? 360d * frame / 95 : brake ? (frame < 46 ? 45 : 225) : half ? 45 * (frame / 12) : (study || path == "Reverse")
                         ? (back ? 180 : 0) : 360d * frame / 95;
                     double phase = i / (24d * ratio) * (half ? .5 : 1);
                     float Blend(int tick) => mode <= 0 ? target :
                         Mathf.Lerp(from, target, (tick - changedAt) * 1000f / (hz * mode));
-                    if (back != (target == 1))
+                    float requested = brake ? BrakeInput(frame) : back ? 1 : 0;
+                    if (requested != target)
                     {
                         from = Blend(i);
                         changedAt = i;
-                        target = back ? 1 : 0;
+                        target = requested;
+                    }
+                    float speed = Blend(i);
+                    if (brake)
+                    {
+                        // Integrate linear ramps exactly, including a ramp ending between ticks.
+                        double tail = mode == 0 ? 0 : Math.Max(0, Math.Min(delta, (i - changedAt) * delta - mode / 1000d));
+                        stride += ((previousSpeed + speed) * .5 * (delta - tail) + speed * tail) / .8;
+                        if (mode == 0) stride += (previousSpeed - speed) * .5 * delta / .8;
+                        previousSpeed = speed;
+                        phase = stride;
                     }
                     float idle = 0, weight = 0;
                     foreach (int j in new[] { 0, 2 })
                     {
                         var p = players[j];
-                        if (half) idle = SampleHalf(p, clips, cycles, angle, mode, phase);
+                        if (brake)
+                        {
+                            var h = Heading(angle);
+                            Drive(p, clips, cycles, h * (speed / (Mathf.Abs(h.x) + Mathf.Abs(h.y))), phase);
+                            idle = p.GetInputWeight(0);
+                            Assert.That(idle, Is.EqualTo(1 - speed).Within(.00001));
+                            if (frame == 45 || frame == 95) Assert.That(idle, Is.EqualTo(1));
+                        }
+                        else if (orbit && mode != 0) SampleOctants(p, clips, cycles, angle, phase, mode == 1);
+                        else if (half) idle = SampleHalf(p, clips, cycles, angle, mode, phase);
                         else if (mode > 0)
                         {
                             p.SetSpeedBlend(clips[1], clips[2], 0, 1, Blend(i));

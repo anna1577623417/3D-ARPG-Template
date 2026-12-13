@@ -27,3 +27,7 @@
 
 ### MOVE-06～10 · 实验完成
 [响应与斜向对照](../Testing/TurnResponse/README.md) · [MOVE-11～15 候选任务](KV-MOVE.md)。保持正式运行时不变。
+
+### KV MOVE-11～15 · Codex
+基于 #49 的 3429a04。仅扩展 MovementTests 的私有素材实验、KV-MOVE 和 Docs/Testing/MotionIntegration。验证起停、八向、点按和分层回归。正式接口与序列化不动，通过独立提交回退。
+已完成[三组原地实验与回归](../Testing/MotionIntegration/README.md)，[MOVE-16～20](KV-MOVE.md) 待执行。
