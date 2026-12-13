@@ -20,3 +20,4 @@
 
 ### KV MOVE-01～05
 按 [计划](KV-MOVE.md) 在 #47 上执行真实角色方向与打断验证，所有源素材留在忽略目录，回退点 3461612。
+验证完成，见 [MOVE 实测](../Testing/ContinuousMove/README.md)。急反向姿态突变列为 P1，[MOVE-06～10](KV-MOVE.md) 待执行。
