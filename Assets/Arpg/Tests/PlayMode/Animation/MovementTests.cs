@@ -298,7 +298,7 @@ namespace Arpg.Tests.Animation
                     {
                         var old = clock.Current;
                         long previous = session;
-                        action = restart && i == 38 ? release : light;
+                        action = restart && i == 38 * ratio ? release : light;
                         if (old.Status == ActionClock.State.Running)
                         {
                             clock.Replace(old.Id, action.length, out var cancelled);
@@ -353,6 +353,8 @@ namespace Arpg.Tests.Animation
                     if (i == 96 * ratio - 1) Assert.That(Angle(HumanBodyBones.RightUpperArm, 0), Is.LessThan(.1f));
                     var l = Foot(actors[2], true);
                     var r = Foot(actors[2], false);
+                    if (restart)
+                        Assert.That(action, Is.EqualTo(clock.Current.Id == 4 ? release : light));
                     string key = action == light ? "K125" : "K103";
                     float step = i == 0 ? 0 : Mathf.Max(Vector3.Distance(l, previousLeft), Vector3.Distance(r, previousRight));
                     previousLeft = l;
