@@ -16,3 +16,5 @@
 每批 KV 动画开发通过测试后，使用该批次实测提交的 Unity 姿态或诊断数据生成手机可播放的 H.264 MP4，随报告存入 `Docs/Testing/<批次>/` 并推送 GitHub。记录采样来源、帧率、回放倍率和未验证的表现项。检查视频可解码，回读已推送文件并核对 SHA-256，向负责人提供固定到提交的 MP4 直链和报告链接。若导出或上传受阻，单独标明原因与测试状态。
 
 MP4 文件名概括动作和观察重点，例如 `KV-RunningPunch-UpperBodyAndStride.mp4`。避免通用名 Comparison、Conparasion、Demo、Video。报告给出关键时间点、对照条件和观察结论。验证分层时，主画面尽早呈现动作重叠，给出同相位纯步态对照，并同时展示手和脚。注明实际网格、骨骼投影或离线渲染，以及是否存在世界位移。
+
+KV 可见动作优先使用真实角色 Prefab 或模型做 PlayMode 验收，默认选 Starter Armature，保留 RobotExpressive 既有回归。视频以实际变形网格为主体，骨线为辅助。动作分层提供同相位参考、正常采样速度和慢放，注明重定时及原地或世界移动。私有输入不随报告发布，缺素材时分开标注模型验证与纯逻辑测试。复现见 [HumanoidStride](Testing/HumanoidStride/README.md)。

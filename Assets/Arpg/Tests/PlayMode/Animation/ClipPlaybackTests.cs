@@ -181,6 +181,125 @@ namespace Arpg.Tests.Animation
         [UnityTest]
         public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
 
+#if KV_HUMANOID_PREVIEW
+        // Opt-in dataset. See Docs/Testing/HumanoidStride for required local assets.
+        [Test]
+        public void HumanoidPreview_RetargetAndKeepStrideDuringUpperBodyAction()
+        {
+            const string folder = "Assets/KvLocalHumanoid/";
+            AnimationClip Load(string name)
+            {
+                var clip = System.Linq.Enumerable.Single(
+                    System.Linq.Enumerable.OfType<AnimationClip>(AssetDatabase.LoadAllAssetsAtPath(folder + name + ".fbx")),
+                    c => !c.name.StartsWith("__preview__"));
+                Assert.That(clip.humanMotion, Is.True, name);
+                return clip;
+            }
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            Assert.That(model, Is.Not.Null);
+            var actor = Object.Instantiate(model);
+            var control = Object.Instantiate(model);
+            var mask = new AvatarMask();
+            try
+            {
+                Animator Prepare(GameObject obj)
+                {
+                    var animator = obj.GetComponent<Animator>();
+                    Assert.That(animator.isHuman && animator.avatar.isValid, Is.True);
+                    animator.applyRootMotion = false;
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    return animator;
+                }
+                var a = Prepare(actor);
+                var b = Prepare(control);
+                using var layered = new ClipPlayback(a);
+                using var runner = new ClipPlayback(b);
+                var cycle = new GaitCycle(0, .5, .25, .75);
+                var run = Load("core_main_run_F_01");
+                var side = Load("core_main_run_R_01");
+                var action = Load("straight_sword_main_light_attack_01");
+                foreach (var direction in new[] { "F", "FR", "R", "BR", "B", "BL", "L", "FL" })
+                {
+                    var clip = Load("core_main_run_" + direction + "_01");
+                    Assert.That(clip.isLooping, Is.True);
+                    runner.SetSpeedBlend(clip, clip == side ? run : side, 0, 1, 0);
+                    runner.SampleSpeedBlendPhase(cycle, cycle, 0);
+                    var knee = b.GetBoneTransform(HumanBodyBones.RightLowerLeg);
+                    var start = knee.localRotation;
+                    runner.SampleSpeedBlendPhase(cycle, cycle, .5);
+                    Assert.That(Quaternion.Angle(start, knee.localRotation), Is.GreaterThan(1), direction);
+                }
+                for (var part = AvatarMaskBodyPart.Root; part < AvatarMaskBodyPart.LastBodyPart; part++)
+                    mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.LeftArm ||
+                        part == AvatarMaskBodyPart.RightArm || part == AvatarMaskBodyPart.LeftFingers ||
+                        part == AvatarMaskBodyPart.RightFingers || part == AvatarMaskBodyPart.Head ||
+                        part == AvatarMaskBodyPart.Body);
+
+                layered.SetSpeedBlend(run, side, 0, 1, 0);
+                runner.SetSpeedBlend(run, side, 0, 1, 0);
+                var path = Environment.GetEnvironmentVariable("KV_HUMANOID_GEOMETRY");
+                using var output = string.IsNullOrEmpty(path) ? null :
+                    new System.IO.BinaryWriter(System.IO.File.Open(path, System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+                using var reference = output == null ? null :
+                    new System.IO.BinaryWriter(System.IO.File.Open(path + ".runner", System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+                float peak = 0, legError = 0, minStride = float.MaxValue, maxStride = float.MinValue;
+                var legs = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                    HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+                const double dt = 1d / 30;
+                Debug.Log($"Humanoid run={run.length} action={action.length}");
+                for (int i = 0; i < 96; i++)
+                {
+                    double phase = i * dt / run.length;
+                    runner.SampleSpeedBlendPhase(cycle, cycle, phase);
+                    layered.SampleSpeedBlendPhase(cycle, cycle, phase);
+                    if (i == 15)
+                        layered.PlayMasked(action, mask, 1, .1f, 0);
+                    if (i >= 15 && i < 75)
+                        layered.SampleMasked((i - 15) / 60f * action.length, dt);
+                    if (i == 75)
+                        layered.ReleaseMasked(.2f);
+                    if (i >= 75)
+                        layered.AdvanceLayer(dt);
+                    foreach (var leg in legs)
+                        legError = Mathf.Max(legError, Quaternion.Angle(a.GetBoneTransform(leg).localRotation,
+                            b.GetBoneTransform(leg).localRotation));
+                    var hand = HumanBodyBones.RightHand;
+                    float delta = Vector3.Distance(a.GetBoneTransform(hand).position, b.GetBoneTransform(hand).position);
+                    if (i >= 20 && i < 75)
+                    {
+                        Assert.That(layered.LayerWeight, Is.EqualTo(1));
+                        peak = Mathf.Max(peak, delta);
+                        float stride = a.GetBoneTransform(HumanBodyBones.RightFoot).position.z -
+                            a.GetBoneTransform(HumanBodyBones.LeftFoot).position.z;
+                        minStride = Mathf.Min(minStride, stride);
+                        maxStride = Mathf.Max(maxStride, stride);
+                    }
+                    if (i >= 84)
+                        Assert.That(delta, Is.LessThan(.001f));
+                    if (output != null)
+                    {
+                        CaptureGeometry(actor.transform, i + 72, output);
+                        if (i < 24)
+                            CaptureGeometry(control.transform, i + 72, reference);
+                    }
+                }
+                Debug.Log($"Humanoid hand={peak} stride={minStride}..{maxStride} legError={legError}");
+                Assert.That(peak, Is.GreaterThan(.25f));
+                Assert.That(minStride, Is.LessThan(-.15f));
+                Assert.That(maxStride, Is.GreaterThan(.15f));
+                Assert.That(legError, Is.LessThan(.1f));
+                Assert.That(layered.LayerWeight, Is.Zero);
+            }
+            finally
+            {
+                Object.DestroyImmediate(mask);
+                Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(control);
+            }
+        }
+
+#endif
+
         // Optional editor-only diagnostic. Keep mesh data out of the project and player.
         private static void CaptureGeometry(Transform actor, int frame, System.IO.BinaryWriter output)
         {
@@ -222,7 +341,7 @@ namespace Arpg.Tests.Animation
                     {
                         using var indices = new Unity.Collections.NativeArray<int>(source.GetSubMesh(i).indexCount, Unity.Collections.Allocator.Temp);
                         source.GetIndices(indices, i);
-                        output.Write(materials[i].name);
+                        output.Write(i < materials.Length && materials[i] ? materials[i].name : "Unassigned");
                         output.Write(indices.Length);
                         foreach (var index in indices)
                             output.Write(index);

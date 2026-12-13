@@ -126,3 +126,7 @@ crashlytics-build.properties
 
 # Unity generates local Package Manager policy during import
 /ProjectSettings/PackageManager.policy
+
+# Local-only humanoid retargeting fixtures (see Docs/Testing/HumanoidStride)
+/Assets/KvLocalHumanoid/
+/Assets/KvLocalHumanoid.meta
