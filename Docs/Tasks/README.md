@@ -42,3 +42,4 @@
 
 ### MOVE-26～30 · Codex
 基于 #52 f71f37f，限定在现有 MovementTests、任务文档和 Docs/Testing/IndependentGait。验证独立图、权重、反复变向、多角色与释放，正式 API、Prefab、主线不变，按独立提交回退。
+完成[独立图验证](../Testing/IndependentGait/README.md)，[MOVE-31～35](KV-MOVE.md) 已规划。
