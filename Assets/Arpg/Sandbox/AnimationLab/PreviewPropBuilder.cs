@@ -9,6 +9,7 @@ namespace Arpg.Sandbox.Animation
     {
         const string Folder = "Assets/KvLocalHumanoid/";
         public const string Prefab = Folder + "PF_KnightPreview.prefab";
+        public const string DefaultAttack = "straight_sword_main_light_attack_01";
         public const string Release = "straight_sword_main_charged_attack_01_release";
 
         // Run before creating the live graph. Sample once, then keep a rigid local socket.

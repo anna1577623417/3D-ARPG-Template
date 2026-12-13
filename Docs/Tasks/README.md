@@ -13,3 +13,7 @@
 ### KV-K103 · 道具预览
 基于 #45 在 AnimationLab 生成私有预制体，保留原轻击回归。默认头颈随移动，验证 K103 三种组合及右手槽位。回退至 b1e7c8e，移走本地输入即可。
 完成 51c7d7f 的 [三组 K103 验证](../Testing/KnightRelease/README.md)。沿用 MASK-02，当前模型握姿冻结，MOVE 保持暂停。
+
+### KV-K125 · 默认演示
+基于 #46，将三组默认演示改为 K125，冻结既有槽位与 MASK-02。K103 独立回归，MOVE 仅规划。
+[默认轻击验证](../Testing/DefaultLight/README.md) · [下一批 MOVE-01～05 计划](KV-MOVE.md)，待恢复。
