@@ -34,3 +34,4 @@
 
 ### KV MOVE-16～20 · Codex
 基于 #50 的 f70fa88，仅扩展 MovementTests 与任务记录、Docs/Testing/ResidentGait。验证边界重建、半速八向、长停与点按。保持运行时和资产不变，独立提交回退。
+已完成[九输入与待机验证](../Testing/ResidentGait/README.md)，[MOVE-21～25](KV-MOVE.md) 已规划。
