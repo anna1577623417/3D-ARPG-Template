@@ -8,3 +8,4 @@
 | [KV HUM-01～06](../Testing/HumanoidStride/README.md) | Codex · Starter Armature 人形重定向与网格预览 | 8 向独立跑步与上身挥击验证，连续转向及实机观感待验收 |
 | [KV 三排混合测试](../Testing/ThreeViewBlends/README.md) | Codex · 前跑、后跑、跳跃与同一挥击逐帧对照 | 3 个 PlayMode 用例通过，MOVE 批次未启动 |
 | [KV 临时右手道具](../Testing/CrystalHandProp/README.md) | Codex · Starter 水晶杖挂点、替换及网格对照 | 沙盒验证，正式道具层待设计 |
+| [MASK-01～05](../Testing/HumanoidMasks/README.md) | Codex · 头颈归属、世界旋转对照、217 个动作编号 | 道具预览默认 02，04 仅实验，MOVE 暂停 |

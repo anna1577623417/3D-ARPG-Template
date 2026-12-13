@@ -182,6 +182,121 @@ namespace Arpg.Tests.Animation
         public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
 
 #if KV_HUMANOID_PREVIEW
+        [TestCase("F")]
+        [TestCase("B")]
+        [TestCase("Jump")]
+        public void MaskStudy_CompareHeadAndChest(string motion)
+        {
+            const string folder = "Assets/KvLocalHumanoid/";
+            AnimationClip Clip(string name) => System.Linq.Enumerable.Single(
+                System.Linq.Enumerable.OfType<AnimationClip>(AssetDatabase.LoadAllAssetsAtPath(folder + name + ".fbx")),
+                c => !c.name.StartsWith("__preview__"));
+            bool jump = motion == "Jump";
+            var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{motion}_01");
+            var action = Clip("straight_sword_main_light_attack_01");
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            string dir = Environment.GetEnvironmentVariable("KV_MASK_CAPTURE");
+            var cycle = new GaitCycle(0, .5, .25, .75);
+            using var log = string.IsNullOrEmpty(dir) ? null : System.IO.File.CreateText(System.IO.Path.Combine(dir, motion + ".csv"));
+            log?.WriteLine("mode,frame,weight,headAngle,chestAngle,headStep,neckLocal,headLocal,headYaw,chestYaw");
+            var target = new Quaternion[72];
+            var chest = new Quaternion[72];
+            var legs = new Quaternion[72, 6];
+            var joints = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+            for (int mode = 0; mode <= 4; mode++)
+            {
+                var obj = Object.Instantiate(model);
+                var mask = mode == 0 ? null : HumanoidMaskPreview.Create((MaskMode)mode);
+                try
+                {
+                    var actor = obj.GetComponent<Animator>();
+                    actor.applyRootMotion = false;
+                    actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    using var player = new ClipPlayback(actor);
+                    if (jump) player.Play(source);
+                    else player.SetSpeedBlend(source, Clip("core_main_run_R_01"), 0, 1, 0);
+                    obj.AddComponent<PreviewHandProp>().Mount();
+                    using var file = mode == 0 || log == null ? null : new System.IO.BinaryWriter(
+                        System.IO.File.Create(System.IO.Path.Combine(dir, motion + mode + ".bin")));
+                    if (mode == 0 && motion == "F" && log != null)
+                        WriteRegions(actor, dir);
+                    var head = actor.GetBoneTransform(HumanBodyBones.Head);
+                    var neck = actor.GetBoneTransform(HumanBodyBones.Neck);
+                    var torso = actor.GetBoneTransform(HumanBodyBones.Chest);
+                    Quaternion last = Quaternion.identity;
+                    float peakHead = 0, peakChest = 0;
+                    for (int i = 0; i < 72; i++)
+                    {
+                        float time = i / 30f;
+                        if (jump) player.Seek(Mathf.Max(0, time - .3f));
+                        else player.SampleSpeedBlendPhase(cycle, cycle, time / source.length);
+                        if (mode == 0)
+                        {
+                            target[i] = head.rotation;
+                            chest[i] = torso.rotation;
+                            for (int k = 0; k < joints.Length; k++)
+                                legs[i, k] = actor.GetBoneTransform(joints[k]).localRotation;
+                        }
+                        else
+                        {
+                            if (i == 12) player.PlayMasked(action, mask, 1, .1f, 0);
+                            if (i >= 12 && i <= 55) player.SampleMasked(Mathf.Clamp(time - .4f, 0, action.length), 1d / 30);
+                            if (i == 56) player.ReleaseMasked(.2f);
+                            if (i >= 56) player.AdvanceLayer(1d / 30);
+                            if (mode == 4 && player.LayerWeight > 0) HumanoidMaskPreview.Stabilize(actor, target[i]);
+                            for (int k = 0; k < joints.Length; k++)
+                                Assert.That(Quaternion.Angle(legs[i, k], actor.GetBoneTransform(joints[k]).localRotation), Is.LessThan(.1f));
+                        }
+                        float h = Quaternion.Angle(head.rotation, target[i]);
+                        float c = Quaternion.Angle(torso.rotation, chest[i]);
+                        float step = i == 0 ? 0 : Quaternion.Angle(last, head.rotation);
+                        last = head.rotation;
+                        peakHead = Mathf.Max(peakHead, h);
+                        peakChest = Mathf.Max(peakChest, c);
+                        log?.WriteLine(FormattableString.Invariant($"{mode},{i},{player.LayerWeight:R},{h:R},{c:R},{step:R},{Quaternion.Angle(neck.localRotation, Quaternion.identity):R},{Quaternion.Angle(head.localRotation, Quaternion.identity):R},{Mathf.DeltaAngle(0, head.eulerAngles.y):R},{Mathf.DeltaAngle(0, torso.eulerAngles.y):R}"));
+                        if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                    }
+                    Debug.Log($"MaskStudy {motion} mode={mode} head={peakHead} chest={peakChest}");
+                    if (mode == 4) Assert.That(peakHead, Is.LessThan(.1f));
+                    if (mode == 3) Assert.That(peakChest, Is.LessThan(.1f));
+                    if (mode == 2 || mode == 4) Assert.That(peakChest, Is.GreaterThan(1f));
+                }
+                finally
+                {
+                    Object.DestroyImmediate(obj);
+                    if (mask) Object.DestroyImmediate(mask);
+                }
+            }
+        }
+
+        private static void WriteRegions(Animator actor, string directory)
+        {
+            var skin = actor.GetComponentInChildren<SkinnedMeshRenderer>();
+            var bones = skin.bones;
+            var regions = new Dictionary<Transform, byte>();
+            void Map(HumanBodyBones bone, byte region)
+            {
+                var t = actor.GetBoneTransform(bone);
+                if (t) regions[t] = region;
+            }
+            Map(HumanBodyBones.Hips, 0);
+            Map(HumanBodyBones.Spine, 1);
+            Map(HumanBodyBones.Neck, 2);
+            Map(HumanBodyBones.Head, 2);
+            Map(HumanBodyBones.LeftShoulder, 3);
+            Map(HumanBodyBones.RightShoulder, 3);
+            Map(HumanBodyBones.LeftUpperArm, 3);
+            Map(HumanBodyBones.RightUpperArm, 3);
+            using var stream = System.IO.File.Create(System.IO.Path.Combine(directory, "regions.bin"));
+            foreach (var weight in skin.sharedMesh.boneWeights)
+            {
+                var t = bones[weight.boneIndex0];
+                while (t && !regions.ContainsKey(t)) t = t.parent;
+                stream.WriteByte(t ? regions[t] : (byte)0);
+            }
+        }
+
         [Test]
         public void PreviewProp_FollowsHandAndLeavesPoseUnchanged() =>
             ThreeViews_CompareBaseActionAndMaskedOutput("Prop");
@@ -203,7 +318,7 @@ namespace Arpg.Tests.Animation
             Assert.That(source.humanMotion && action.humanMotion, Is.True);
             Assert.That(source.isLooping, Is.EqualTo(!jump));
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
-            var mask = new AvatarMask();
+            var mask = withProp ? HumanoidMaskPreview.Create() : HumanoidMaskPreview.Create(MaskMode.Original);
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
             var files = new System.IO.BinaryWriter[3];
@@ -211,10 +326,6 @@ namespace Arpg.Tests.Animation
             var props = new PreviewHandProp[3];
             try
             {
-                for (var part = AvatarMaskBodyPart.Root; part < AvatarMaskBodyPart.LastBodyPart; part++)
-                    mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.Head || part == AvatarMaskBodyPart.Body ||
-                        part == AvatarMaskBodyPart.LeftArm || part == AvatarMaskBodyPart.RightArm ||
-                        part == AvatarMaskBodyPart.LeftFingers || part == AvatarMaskBodyPart.RightFingers);
                 for (int j = 0; j < 3; j++)
                 {
                     var actor = actors[j] = Object.Instantiate(model).GetComponent<Animator>();
