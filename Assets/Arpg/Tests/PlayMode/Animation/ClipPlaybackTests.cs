@@ -181,6 +181,60 @@ namespace Arpg.Tests.Animation
         [UnityTest]
         public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
 
+        // Optional editor-only diagnostic. Keep mesh data out of the project and player.
+        private static void CaptureGeometry(Transform actor, int frame, System.IO.BinaryWriter output)
+        {
+            var renderers = actor.GetComponentsInChildren<Renderer>();
+            output.Write(frame);
+            output.Write(renderers.Length);
+            var baked = new Mesh();
+            try
+            {
+                foreach (var renderer in renderers)
+                {
+                    Mesh mesh;
+                    if (renderer is SkinnedMeshRenderer skin)
+                    {
+                        skin.BakeMesh(baked, true);
+                        mesh = baked;
+                    }
+                    else
+                        mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+                    using var data = UnityEditor.MeshUtility.AcquireReadOnlyMeshData(mesh);
+                    var source = data[0];
+                    using var points = new Unity.Collections.NativeArray<Vector3>(source.vertexCount, Unity.Collections.Allocator.Temp);
+                    source.GetVertices(points);
+                    var matrix = actor.worldToLocalMatrix * renderer.localToWorldMatrix;
+                    output.Write(renderer.name);
+                    output.Write(points.Length);
+                    foreach (var point in points)
+                    {
+                        var p = matrix.MultiplyPoint3x4(point);
+                        output.Write(p.x);
+                        output.Write(p.y);
+                        output.Write(p.z);
+                    }
+                    if (frame != 72)
+                        continue;
+                    var materials = renderer.sharedMaterials;
+                    output.Write(source.subMeshCount);
+                    for (int i = 0; i < source.subMeshCount; ++i)
+                    {
+                        using var indices = new Unity.Collections.NativeArray<int>(source.GetSubMesh(i).indexCount, Unity.Collections.Allocator.Temp);
+                        source.GetIndices(indices, i);
+                        output.Write(materials[i].name);
+                        output.Write(indices.Length);
+                        foreach (var index in indices)
+                            output.Write(index);
+                    }
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(baked);
+            }
+        }
+
         private IEnumerator RunPreview(bool smooth, bool layered = false)
         {
             _labScene = EditorSceneManager.LoadSceneInPlayMode(
@@ -207,12 +261,23 @@ namespace Arpg.Tests.Animation
             }
             var reference = new Vector3[24, tracked.Length];
             var armReference = new Quaternion[24];
+            var handReference = new Vector3[24];
+            var palm = Array.Find(bones, t => t.name == "Palm2.R");
+            var rightFoot = Array.Find(tracked, t => t.name == "Foot.R");
+            var leftFoot = Array.Find(tracked, t => t.name == "Foot.L");
+            Vector3 Local(Transform joint) => actor.InverseTransformPoint(joint.position);
             int phaseFrame = 0;
             using var output = string.IsNullOrEmpty(path) ? null : new System.IO.StreamWriter(path);
             output?.WriteLine("frame,motion,speed,phase,marker,bone,x,y,z");
 
+            var geometry = layered ? Environment.GetEnvironmentVariable("KV_LAYER_GEOMETRY") : null;
+            using var binary = string.IsNullOrEmpty(geometry) ? null :
+                new System.IO.BinaryWriter(System.IO.File.Open(geometry, System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+
             void Capture(int frame)
             {
+                if (binary != null && frame >= 72)
+                    CaptureGeometry(actor, frame, binary);
                 if (output == null)
                     return;
                 foreach (var bone in bones)
@@ -234,6 +299,8 @@ namespace Arpg.Tests.Animation
                 if (frame >= 72)
                 {
                     phaseFrame = frame - 72;
+                    if (layered)
+                        handReference[phaseFrame] = Local(palm);
                     armReference[phaseFrame] = Quaternion.Inverse(actor.rotation) * arm.rotation;
                     for (int j = 0; j < tracked.Length; j++)
                         reference[phaseFrame, j] = actor.InverseTransformPoint(tracked[j].position);
@@ -271,6 +338,22 @@ namespace Arpg.Tests.Animation
             {
                 AssertLegs();
                 Capture(frame);
+                // One continuous punch must span a change of leading foot.
+                // Compare the palm to the pure running pose at the same gait phase.
+                if (layered && frame >= 102 && frame <= 104)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Punch"));
+                    Assert.That(player.ActionLayerWeight, Is.EqualTo(1));
+                    Assert.That(handReference[phaseFrame].z, Is.LessThan(-1f));
+                    Assert.That(Local(palm).z, Is.GreaterThan(1f));
+                    Assert.That(Local(rightFoot).z - Local(leftFoot).z, Is.GreaterThan(1f));
+                }
+                if (layered && frame == 115)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Punch"));
+                    Assert.That(player.ActionLayerWeight, Is.EqualTo(1));
+                    Assert.That(Local(leftFoot).z - Local(rightFoot).z, Is.GreaterThan(1f));
+                }
                 if (frame == 110)
                 {
                     Assert.That(preview.LastMarker, Is.EqualTo("punch"));
