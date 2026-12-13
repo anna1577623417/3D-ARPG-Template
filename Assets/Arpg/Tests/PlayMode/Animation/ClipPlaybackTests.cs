@@ -16,7 +16,7 @@ using Object = UnityEngine.Object;
 
 namespace Arpg.Tests.Animation
 {
-    public class ClipPlaybackTests
+    public partial class ClipPlaybackTests
     {
         private const string LabPath = "Assets/Arpg/Sandbox/AnimationLab/";
         private GameObject _target;
