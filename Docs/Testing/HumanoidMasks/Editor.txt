@@ -1,0 +1,21 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 5494.345ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 5298.227ms
+MaskStudy F mode=0 head=0 chest=0
+MaskStudy F mode=1 head=73.14737 chest=45.3353
+MaskStudy F mode=2 head=46.74532 chest=45.3353
+MaskStudy F mode=3 head=0 chest=0
+MaskStudy F mode=4 head=0 chest=45.3353
+MaskStudy B mode=0 head=0 chest=0
+MaskStudy B mode=1 head=87.19408 chest=49.32571
+MaskStudy B mode=2 head=41.84719 chest=49.32571
+MaskStudy B mode=3 head=0 chest=0
+MaskStudy B mode=4 head=0 chest=49.32571
+MaskStudy Jump mode=0 head=0 chest=0
+MaskStudy Jump mode=1 head=76.72447 chest=43.50613
+MaskStudy Jump mode=2 head=38.00565 chest=43.50613
+MaskStudy Jump mode=3 head=0 chest=0
+MaskStudy Jump mode=4 head=0 chest=43.50613
+Test run completed. Exiting with code 0 (Ok). Run completed.
