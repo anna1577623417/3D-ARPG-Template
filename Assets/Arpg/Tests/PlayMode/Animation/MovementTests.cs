@@ -8,6 +8,8 @@ using Arpg.Sandbox.Animation;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 using Object = UnityEngine.Object;
 
 namespace Arpg.Tests.Animation
@@ -278,15 +280,99 @@ namespace Arpg.Tests.Animation
             frame < 5 || frame >= 80 || (frame >= 36 && frame < 46) ? 0 :
             frame < 18 || frame >= 58 ? 1 : .5f;
 
+        // Probe the existing graph in the opt-in fixture only. No public graph access in Runtime.
+        private static AnimationMixerPlayable InspectMixer(ClipPlayback p) =>
+            (AnimationMixerPlayable)typeof(ClipPlayback).GetField("_mixer",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(p);
+
+        private sealed class ResidentGait
+        {
+            private readonly AnimationMixerPlayable _mixer;
+            private readonly Playable[] _inputs;
+            private readonly GaitCycle[] _cycles;
+
+            internal ResidentGait(ClipPlayback p, AnimationClip[] clips, GaitCycle[] cycles)
+            {
+                p.SetSpeedBlend(clips.Select((clip, index) => ((float)index, clip)).ToArray(), 0);
+                _mixer = InspectMixer(p);
+                _inputs = Enumerable.Range(0, 9).Select(i => _mixer.GetInput(i)).ToArray();
+                _cycles = cycles;
+            }
+
+            internal void Sample(double angle, float magnitude, double phase, double idleSeconds, bool nearest)
+            {
+                double sector = ((angle % 360 + 360) % 360) / 45;
+                int k = (int)sector;
+                float t = (float)(sector - k);
+                if (nearest) t = t < .5f ? 0 : 1;
+                float total = 0;
+                for (int j = 0; j < _inputs.Length; j++)
+                {
+                    Assert.That(_mixer.GetInput(j).Equals(_inputs[j]), Is.True);
+                    float w = j == 0 ? 1 - magnitude : j == Compass[k] ? magnitude * (1 - t) :
+                        j == Compass[(k + 1) % 8] ? magnitude * t : 0;
+                    Assert.That(w, Is.InRange(0f, 1f));
+                    total += w;
+                    _mixer.SetInputWeight(j, w);
+                    double length = ((AnimationClipPlayable)_inputs[j]).GetAnimationClip().length;
+                    _inputs[j].SetTime(j == 0 ? idleSeconds % length : _cycles[j].ToClipTime(phase) * length);
+                }
+                Assert.That(total, Is.EqualTo(1).Within(.00001));
+                _mixer.GetGraph().Evaluate(0);
+            }
+        }
+
+        [Test]
+        public void Move_BoundaryChatterKeepsResidentInputs()
+        {
+            var actor = NewActor();
+            var other = NewActor();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                using var fixedPlayer = new ClipPlayback(actor);
+                using var pair = new ClipPlayback(other);
+                var bank = new ResidentGait(fixedPlayer, clips, cycles);
+                int changes = 0;
+                Playable prior = Playable.Null;
+                for (int i = 0; i < 96; i++)
+                {
+                    double angle = (i / 12 * 45 + (i % 2 == 0 ? 359 : 1)) % 360;
+                    double phase = i / 24d;
+                    bank.Sample(angle, 1, phase, 0, false);
+                    SampleOctants(pair, clips, cycles, angle, phase, false);
+                    var current = InspectMixer(pair).GetInput(0);
+                    if (i > 0 && !current.Equals(prior)) changes++;
+                    prior = current;
+                    foreach (bool left in new[] { true, false })
+                        Assert.That(Vector3.Distance(Foot(actor, left), Foot(other, left)), Is.LessThan(.001f));
+                }
+                Debug.Log($"MOVE boundary pair replacements={changes} resident=0");
+                Assert.That(changes, Is.EqualTo(88));
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); Object.DestroyImmediate(other.gameObject); }
+        }
+
+        [TestCase("Edge")]
+        [TestCase("Rest")]
+        [TestCase("Pulse")]
+        public void Move_ResidentStudy(string path)
+        {
+            foreach (int hz in new[] { 30, 60, 120 })
+                foreach (int mode in new[] { 0, 1, 2 })
+                    RunMotion(path, hz, mode);
+        }
+
         private static void RunMotion(string path, int hz, int mode)
         {
             bool study = mode >= 0;
             bool half = path == "Half";
             bool interrupt = path == "Interrupt";
-            bool taps = path == "Taps", brake = path == "Brake", orbit = path == "Orbit";
+            bool edge = path == "Edge", rest = path == "Rest", pulse = path == "Pulse";
+            bool taps = pulse || path == "Taps", brake = path == "Brake", orbit = path == "Orbit";
             bool restart = path == "Restart" || interrupt || taps;
             string label = study ? $"{path}-{mode}-{hz}" : path;
-            bool record = !study || (hz == 30 && (orbit || half || mode == 0 || mode == 120 ||
+            bool record = !study || (hz == 30 && (edge || rest || pulse || orbit || half || mode == 0 || mode == 120 ||
                 mode == (interrupt ? 160 : 80)));
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
@@ -316,6 +402,11 @@ namespace Arpg.Tests.Animation
                     }
                 }
 
+                var banks = new ResidentGait[3];
+                if (rest || (edge && mode != 0))
+                    foreach (int j in new[] { 0, 2 }) banks[j] = new ResidentGait(players[j], clips, cycles);
+                Quaternion restingSpine = default;
+                float breathing = 0;
                 var lower = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
                     HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
                 var clock = new ActionClock();
@@ -343,8 +434,14 @@ namespace Arpg.Tests.Animation
                     double angle = orbit ? 360d * frame / 95 : brake ? (frame < 46 ? 45 : 225) : half ? 45 * (frame / 12) : (study || path == "Reverse")
                         ? (back ? 180 : 0) : 360d * frame / 95;
                     double phase = i / (24d * ratio) * (half ? .5 : 1);
-                    float Blend(int tick) => mode <= 0 ? target :
-                        Mathf.Lerp(from, target, (tick - changedAt) * 1000f / (hz * mode));
+                    if (edge)
+                    {
+                        angle = (359 + i * 360d / (96 * ratio)) % 360;
+                        phase *= .5;
+                    }
+                    int ramp = pulse ? (mode == 0 || (mode == 2 && target == 1) ? 80 : 120) : mode;
+                    float Blend(int tick) => ramp <= 0 ? target :
+                        Mathf.Lerp(from, target, (tick - changedAt) * 1000f / (hz * ramp));
                     float requested = brake ? BrakeInput(frame) : back ? 1 : 0;
                     if (requested != target)
                     {
@@ -352,7 +449,17 @@ namespace Arpg.Tests.Animation
                         changedAt = i;
                         target = requested;
                     }
+                    if (pulse && mode == 2) ramp = target == 1 ? 80 : 120;
                     float speed = Blend(i);
+                    if (rest)
+                    {
+                        angle = 45;
+                        double tick = i / (double)ratio;
+                        speed = Mathf.Clamp01((float)Math.Max((12 - tick) / 4, (tick - 76) / (mode == 2 ? 8 : 4)));
+                        if (i > 0) stride += (previousSpeed + speed) * .5 * delta / .8;
+                        previousSpeed = speed;
+                        phase = stride;
+                    }
                     if (brake)
                     {
                         // Integrate linear ramps exactly, including a ramp ending between ticks.
@@ -366,7 +473,15 @@ namespace Arpg.Tests.Animation
                     foreach (int j in new[] { 0, 2 })
                     {
                         var p = players[j];
-                        if (brake)
+                        if (banks[j] != null)
+                        {
+                            double seconds = rest && mode == 0 ? phase * clips[0].length : i * delta;
+                            banks[j].Sample(angle, edge ? .5f : speed, phase, seconds, edge && mode == 1);
+                            idle = p.GetInputWeight(0);
+                            Assert.That(idle, Is.EqualTo(edge ? .5f : 1 - speed).Within(.00001));
+                        }
+                        else if (edge) idle = SampleHalf(p, clips, cycles, angle, 1, phase);
+                        else if (brake)
                         {
                             var h = Heading(angle);
                             Drive(p, clips, cycles, h * (speed / (Mathf.Abs(h.x) + Mathf.Abs(h.y))), phase);
@@ -376,7 +491,7 @@ namespace Arpg.Tests.Animation
                         }
                         else if (orbit && mode != 0) SampleOctants(p, clips, cycles, angle, phase, mode == 1);
                         else if (half) idle = SampleHalf(p, clips, cycles, angle, mode, phase);
-                        else if (mode > 0)
+                        else if (pulse || mode > 0)
                         {
                             p.SetSpeedBlend(clips[1], clips[2], 0, 1, Blend(i));
                             p.SampleSpeedBlendPhase(cycles[1], cycles[2], phase);
@@ -390,6 +505,13 @@ namespace Arpg.Tests.Animation
                             weight = p.GetInputWeight(2);
                             idle = p.GetInputWeight(0);
                         }
+                    }
+                    if (rest && frame >= 13 && frame < 76)
+                    {
+                        var spine = actors[0].GetBoneTransform(HumanBodyBones.Spine).localRotation;
+                        if (i == 13 * ratio) restingSpine = spine;
+                        breathing = Mathf.Max(breathing, Quaternion.Angle(restingSpine, spine));
+                        Assert.That(phase, Is.EqualTo(10d / 24).Within(.00001));
                     }
                     bool start = restart ? i == 3 * ratio || i == 12 * ratio || i == 24 * ratio || i == 38 * ratio : i == 9 * ratio;
                     string stage = "base";
@@ -471,6 +593,12 @@ namespace Arpg.Tests.Animation
                     log?.WriteLine(FormattableString.Invariant($"{i},{angle},{phase % 1},{channels},{mixed.LayerWeight},{key},{clock.Current.Id},{hits},{l.x},{l.y},{l.z},{r.x},{r.y},{r.z},{error},{stage},{idle},{weight},{step},{turn}"));
                     for (int j = 0; j < 3; j++)
                         if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
+                }
+                if (rest)
+                {
+                    Debug.Log($"MOVE {label} idle spine range={breathing}");
+                    if (mode == 0) Assert.That(breathing, Is.LessThan(.1f));
+                    else Assert.That(breathing, Is.GreaterThan(.1f));
                 }
                 Assert.That(full, Is.GreaterThan(20));
                 Assert.That(hits, Is.EqualTo(restart ? 4 : 2));
