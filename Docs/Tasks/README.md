@@ -9,3 +9,7 @@
 | [KV 三排混合测试](../Testing/ThreeViewBlends/README.md) | Codex · 前跑、后跑、跳跃与同一挥击逐帧对照 | 3 个 PlayMode 用例通过，MOVE 批次未启动 |
 | [KV 临时右手道具](../Testing/CrystalHandProp/README.md) | Codex · Starter 水晶杖挂点、替换及网格对照 | 沙盒验证，正式道具层待设计 |
 | [MASK-01～05](../Testing/HumanoidMasks/README.md) | Codex · 头颈归属、世界旋转对照、217 个动作编号 | 道具预览默认 02，04 仅实验，MOVE 暂停 |
+
+### KV-K103 · 道具预览
+基于 #45 在 AnimationLab 生成私有预制体，保留原轻击回归。默认头颈随移动，验证 K103 三种组合及右手槽位。回退至 b1e7c8e，移走本地输入即可。
+完成 51c7d7f 的 [三组 K103 验证](../Testing/KnightRelease/README.md)。沿用 MASK-02，当前模型握姿冻结，MOVE 保持暂停。
