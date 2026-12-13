@@ -1,10 +1,37 @@
 # KV 分层动画 · 跑步中出拳
 
-[手机 MP4](Comparison.mp4) · [两组逐帧坐标](PoseSamples.zip) · [文件校验](SHA256SUMS)
+[跑步中出拳 · 手机竖屏](KV-RunningPunch-UpperBodyAndStride.mp4) · [第 103 帧](KV-RunningPunch-Frame103.png) · [两组逐帧坐标](PoseSamples.zip) · [文件校验](SHA256SUMS)
 
-Codex 在 PR #40 的 d36928c 上开发，实测代码为 `9a1179346bb3db5784c1c3fa8791cd6362fcc91e`。沿用 Unity 6000.7.0b11 和 RobotExpressive，未切换引擎或新增外部素材。
+Codex 在 PR #40 的 d36928c 上开发，原始实测代码为 `9a1179346bb3db5784c1c3fa8791cd6362fcc91e`。沿用 Unity 6000.7.0b11 和 RobotExpressive，未切换引擎或新增外部素材。
 
-## 视频读法
+## 跑步时是否同时出拳
+
+本次实测提交 `8db2203ab87f9b651d5566a51cfb17318701d937`。更新 PlayMode 断言与可选网格采集，运行时、遮罩和动画未变。原斜视骨架图把向前、向外两个方向投到相反的屏幕方向，遮掉部分手臂运动。新版上方展示分层角色，下方用同角色第 72–95 帧的纯跑步周期按相位逐帧配对。橙圈追踪右手 Palm2.R，蓝线连接腿脚。两组均为原地跑步，4 m/s 是步态输入。
+
+| 播放时间 | 观察方法 |
+| --- | --- |
+| 0–6 秒 | 第 90–161 帧半速回放。0.50 秒出拳，2.25 秒接快拳，4 秒再次出拳，4.92 秒取消。 |
+| 6–15 秒 | 第 96–131 帧侧视四分之一速。约 7.33、9.33、11.33 秒分别定格第 103、109、115 帧各一秒。 |
+
+| 采样帧 | 出拳右手 Z | 纯跑右手 Z | 右脚 Z | 左脚 Z |
+| ---: | ---: | ---: | ---: | ---: |
+| 103 | +1.96 | −1.76 | +0.99 | −1.12 |
+| 109 | +1.24 | +0.80 | −0.14 | −0.14 |
+| 115 | +1.33 | +1.79 | −1.38 | +0.82 |
+
+Z 为角色局部前向坐标。第 102–104 帧出拳右手在前、纯跑右手在后，右脚领先。第 115 帧仍处于同一次 Punch 且覆盖层权重为 1，此时左脚领先。新增断言同时检查这些条件和原有的同相位下半身位置。逐帧核对第 96–167 帧双侧 Leg、LowerLeg、Foot 的网格顶点与纯跑步参考，最大位置差为 0。Torso 外壳也与纯跑一致，上身差异主要在肩臂、手和头。当前证据支持手臂出拳和跑步同步，腰胯发力、落脚接触和角色世界移动尚未验收。
+
+### 本轮复验与视频来源
+
+[PlayMode 48/48](StrideVerification/PlayMode.xml) · [EditMode 32/32](StrideVerification/EditMode.xml) · [.NET 20/20](StrideVerification/Dotnet.trx) · [编译与退出码](StrideVerification/Editor.txt) · [127 个资源零违规](StrideVerification/Layout.txt) · [用例无缺失](StrideVerification/Regression.txt)。全部命令退出 0。复用云端工作区，Unity 6000.7.0b11。新导出 Stride.csv 与 PoseSamples.zip 内 Layer.csv 按字节相同。
+
+使用下方复现命令，在运行 PlayMode 前设置 `export KV_LAYER_GEOMETRY="$out/Stride.bin" KV_LAYER_CSV="$out/Stride.csv"`，要求输出文件尚不存在。测试通过 Unity 读取网格并用 BakeMesh 采集蒙皮顶点，首轮诊断发现手部节点缩放为 10000，使用带缩放补偿的 BakeMesh(mesh, true) 后再转入角色局部空间。视频采用 [RobotExpressive](../ActionRobotAdmission/README.md) 的实测顶点离线着色，叠加关节标记，排除原点的 Icosphere 辅助几何。没有重画动作或手工调整关节。画面使用诊断色，不代表 Unity 相机、材质或光照的最终效果。
+
+[复现脚本](RunningPunchRenderer.zip) 解压到含 Stride.bin 和 Stride.csv 的临时目录。Linux 环境使用 Python 3、NumPy、Pillow、Noto Sans CJK、g++、FFmpeg/libx264。执行 `g++ -O3 -shared -fPIC render.cpp -o render.so`，然后执行 `python3 stats.py` 与 `python3 film.py movie`。成片 H.264，900×1440，24 fps，360 帧，15 秒，FFmpeg 完整解码通过。检查文件用 `sha256sum -c SHA256SUMS`。
+
+## 原始骨架演示
+
+[全身出拳与上身覆盖的交接及取消](KV-FullBodyVsUpperBody-PunchAndCancel.mp4) 保留最初的两组实验，以下时间轴仅适用于该片。
 
 左侧 A 以原全身动作接管姿态，移动时钟暂停。右侧 B 在移动层之上从腹部开始覆盖出拳，移动时钟继续走。两组使用相同动作指令、速度和交接淡变。绿线表示 B 的右脚局部高度，橙线表示 A。出拳结束后两组步态相位可以不同。
 

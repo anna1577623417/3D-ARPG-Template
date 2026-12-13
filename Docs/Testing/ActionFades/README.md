@@ -1,6 +1,6 @@
 # KV 动作交接与研究范围盘点
 
-[48 项功能核算](Coverage.md) · [同输入半速视频](Comparison.mp4) · [两组 168 帧原始坐标](PoseSamples.zip)
+[48 项功能核算](Coverage.md) · [同输入半速视频](KV-PunchChain-InstantVsBlendedRecovery.mp4) · [两组 168 帧原始坐标](PoseSamples.zip)
 
 基于 PR #39，实际测试代码 c41767cc65cab077be3f8ef0eb4cc058a6ef2ece。使用现有 RobotExpressive 与 Unity 6000.7.0b11。48 项中完整 22，部分 6，待做 20。完整且有本轮验收记录 21 项，另 1 项 Inspector 交互待人工测试。按 0、0.5、1 折算为 52.1%，严格完整率 45.8%，测试覆盖且通过率 43.8%。这是本轮建立的等权估算，和此前分组不同的 21 项能力审计不可直接相减。
 
