@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="1.1187061">
+  <test-suite type="TestSuite" id="1062" name="Project" fullname="Project" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="1.118706" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1119" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/workspace/live-regression-handoff/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="1.034246" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9495" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1120" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="1.031140" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1121" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="1.029929" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1122" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="1.029226" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1068" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="0.994387" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1077" name="CharacterPreview_UpperBodyLeavesGaitUnchanged" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_UpperBodyLeavesGaitUnchanged" methodname="CharacterPreview_UpperBodyLeavesGaitUnchanged" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="410555201" result="Passed" start-time="2026-12-13 07:52:57Z" end-time="2026-12-13 07:52:58Z" duration="0.865778" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1104" name="RobotExpressiveTests" fullname="Arpg.Tests.Animation.RobotExpressiveTests" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-13 07:52:58Z" end-time="2026-12-13 07:52:58Z" duration="0.026435" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1106" name="MaskedPunch_InterpolatesShoulderAndPreservesBaseWhenInterrupted" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MaskedPunch_InterpolatesShoulderAndPreservesBaseWhenInterrupted" methodname="MaskedPunch_InterpolatesShoulderAndPreservesBaseWhenInterrupted" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="830834559" result="Passed" start-time="2026-12-13 07:52:58Z" end-time="2026-12-13 07:52:58Z" duration="0.022013" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /workspace/kv-layer.SJXS/Check.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

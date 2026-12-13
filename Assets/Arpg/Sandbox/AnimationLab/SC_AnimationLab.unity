@@ -155,6 +155,7 @@ MonoBehaviour:
   _character: {fileID: 1388785702153918510, guid: 8e204f6be67960477a82614d1bb6c997, type: 3}
   _punch: {fileID: 11400000, guid: 6bde763bb4a533ab3b6e2406baf3f4a8, type: 2}
   _jab: {fileID: 11400000, guid: 85e36b44ef112de6ca990588a410c62a, type: 2}
+  _upperBody: {fileID: 31900000, guid: 87add62f3f483787394ba9ceee372836, type: 2}
 --- !u!4 &186617403
 Transform:
   m_ObjectHideFlags: 0

@@ -14,6 +14,7 @@ namespace Arpg.Sandbox.Animation
         [SerializeField] private CharacterActionPlayer _character;
         [SerializeField] private ActionClipDefinition _punch;
         [SerializeField] private ActionClipDefinition _jab;
+        [SerializeField] private AvatarMask _upperBody;
         private CharacterPreview _preview;
         private ClipPlayback _playback;
         private ActionBindingLab _runtimeLab;
@@ -92,7 +93,7 @@ namespace Arpg.Sandbox.Animation
                 return _preview;
             _runtimeLab?.Dispose();
             _runtimeLab = null;
-            _preview = new CharacterPreview(transform, _character, _punch, _jab);
+            _preview = new CharacterPreview(transform, _character, _punch, _jab, _upperBody);
             _marker.gameObject.SetActive(false);
             return _preview;
         }
@@ -125,7 +126,7 @@ namespace Arpg.Sandbox.Animation
 
             if (_preview != null)
             {
-                GUILayout.BeginArea(new Rect(16, 16, 270, 308), GUI.skin.box);
+                GUILayout.BeginArea(new Rect(16, 16, 270, 404), GUI.skin.box);
                 _preview.Draw();
                 if (GUILayout.Button("Back to marker lab"))
                     CloseCharacterPreview();

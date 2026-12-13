@@ -59,6 +59,111 @@ namespace Arpg.Tests.Animation
         private const string CharacterFolder = "Assets/Arpg/Content/Characters/RobotExpressive/";
 
         [Test]
+        public void MaskedAction_ChangingSpeedMatchesIndependentRunnerAndKeepsSingleCue()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab");
+            var actor = Object.Instantiate(prefab);
+            var runner = Object.Instantiate(prefab);
+            try
+            {
+                actor.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                runner.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                var control = runner.GetComponent<CharacterActionPlayer>();
+                var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_Punch.asset");
+                var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(CharacterFolder + "MASK_UpperBody.mask");
+                var cues = new System.Collections.Generic.List<string>();
+                player.Marker += (_, cue) => cues.Add(cue);
+                var lower = actor.GetComponentsInChildren<Transform>().Where(t => !t.GetComponent<Renderer>() &&
+                    (t.name == "Hips" || t.name.StartsWith("Foot.") || t.name.Contains("Leg."))).ToArray();
+                var targets = lower.Select(t => runner.transform.Find(AnimationUtility.CalculateTransformPath(t, actor.transform))).ToArray();
+                Assert.That(lower.Length, Is.GreaterThanOrEqualTo(7));
+                player.ConfigureTransitions(.1f, .2f, .15f);
+                Assert.That(player.SampleLocomotionSpeed(1, 0), Is.True);
+                long id = player.StartMaskedAction(punch, mask);
+                for (int i = 0; i < 36; i++)
+                {
+                    float speed = Mathf.Min(4f, 1 + i * .2f);
+                    double phase = i / 24d;
+                    Assert.That(control.SampleLocomotionSpeed(speed, phase), Is.True);
+                    Assert.That(player.SampleLocomotionSpeed(speed, phase, 1d / 24), Is.True);
+                    if (player.Advance(id, 1d / 24))
+                        Assert.That(i, Is.LessThanOrEqualTo(20));
+                    for (int j = 0; j < lower.Length; j++)
+                    {
+                        Assert.That(Vector3.Distance(targets[j].position, lower[j].position), Is.LessThan(.0001f), lower[j].name);
+                        Assert.That(Quaternion.Angle(targets[j].rotation, lower[j].rotation), Is.LessThan(.1f), lower[j].name);
+                    }
+                }
+                CollectionAssert.AreEqual(new[] { "punch" }, cues);
+                Assert.That(player.ActionLayerWeight, Is.Zero);
+            }
+            finally
+            {
+                Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(runner);
+            }
+        }
+
+        [Test]
+        public void MaskedPunch_InterpolatesShoulderAndPreservesBaseWhenInterrupted()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab");
+            var actor = Object.Instantiate(prefab);
+            var control = Object.Instantiate(prefab);
+            try
+            {
+                var animator = actor.GetComponent<Animator>();
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                control.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                var reference = control.GetComponent<CharacterActionPlayer>();
+                var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_Punch.asset");
+                var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(CharacterFolder + "MASK_UpperBody.mask");
+                Transform Bone(GameObject root, string name) =>
+                    root.GetComponentsInChildren<Transform>().Single(t => t.name == name && !t.GetComponent<Renderer>());
+                var shoulder = Bone(actor, "Shoulder.R");
+                var foot = Bone(actor, "Foot.R");
+                Assert.Throws<System.InvalidOperationException>(() => player.StartMaskedAction(punch, mask));
+                Assert.That(player.SampleLocomotionSpeed(4, .25), Is.True);
+                var gait = shoulder.localRotation;
+                var footPose = foot.position;
+                Assert.Throws<System.ArgumentOutOfRangeException>(() => player.StartMaskedAction(punch, mask, 1.1f));
+                long full = reference.StartAction(punch);
+                Assert.That(reference.Advance(full, .25), Is.True);
+                var target = Bone(control, "Shoulder.R").localRotation;
+                Assert.That(Quaternion.Angle(gait, target), Is.GreaterThan(10));
+                player.ConfigureTransitions(.125f, .125f, .25f);
+                long first = player.StartMaskedAction(punch, mask);
+                Assert.That(player.Advance(first, .0625), Is.True);
+                Assert.That(player.ActionLayerWeight, Is.EqualTo(.5f).Within(.001f));
+                Assert.That(player.Advance(first, .1875), Is.True);
+                foreach (string name in new[] { "Shoulder.R", "UpperArm.R", "LowerArm.R" })
+                    Assert.That(Quaternion.Angle(Bone(actor, name).localRotation, Bone(control, name).localRotation),
+                        Is.LessThan(.1f), name);
+                Assert.That(player.Cancel(first), Is.True);
+                Assert.That(player.SampleLocomotionSpeed(4, .25, .125), Is.True);
+                Assert.That(player.ActionLayerWeight, Is.EqualTo(.5f).Within(.001f));
+                var mid = shoulder.localRotation;
+                Assert.That(Quaternion.Angle(gait, mid), Is.GreaterThan(1));
+                Assert.That(Quaternion.Angle(target, mid), Is.GreaterThan(1));
+                long next = player.StartMaskedAction(punch, mask, .75f);
+                Assert.That(Quaternion.Angle(mid, shoulder.localRotation), Is.LessThan(.1f));
+                Assert.That(player.Advance(first, 1), Is.False);
+                Assert.That(player.Advance(next, .125), Is.True);
+                Assert.That(player.ActionLayerWeight, Is.EqualTo(.75f).Within(.001f));
+                Assert.That(Vector3.Distance(footPose, foot.position), Is.LessThan(.0001f));
+                player.enabled = false;
+                Assert.That(animator.hasBoundPlayables, Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(control);
+            }
+        }
+
+        [Test]
         public void CharacterFades_ReenterDuringRecoveryAndRejectStaleTicks()
         {
             var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab"));

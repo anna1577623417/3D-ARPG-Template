@@ -29,6 +29,7 @@ namespace Arpg.Integration.ActionAnimation
         private float _completeSeconds;
         private float _cancelSeconds;
         private bool _moving;
+        private bool _masked;
         private bool _usingSpeed;
         private static readonly GaitCycle NormalizedCycle = new GaitCycle(0, 0.5, 0.6, 0.1);
         private ClipPlayback _playback;
@@ -38,6 +39,7 @@ namespace Arpg.Integration.ActionAnimation
         private long _activeId;
         private bool _deliveringCompletion;
 
+        public float ActionLayerWeight => _playback?.LayerWeight ?? 0;
         public event Action<long, string> Marker;
         public event Action<ActionClock.Snapshot> Finished;
 
@@ -74,7 +76,7 @@ namespace Arpg.Integration.ActionAnimation
 
         private bool SampleMovement(float value, double phase, bool useSpeed, double? deltaSeconds)
         {
-            if (!isActiveAndEnabled || !_binding.isActiveAndEnabled || _activeId != 0)
+            if (!isActiveAndEnabled || !_binding.isActiveAndEnabled || (_activeId != 0 && !_masked))
                 return false;
             if (deltaSeconds.HasValue && (!(deltaSeconds.Value >= 0) || double.IsInfinity(deltaSeconds.Value)))
                 throw new ArgumentOutOfRangeException(nameof(deltaSeconds));
@@ -110,6 +112,13 @@ namespace Arpg.Integration.ActionAnimation
                 _playback.AdvancePoseFade(deltaSeconds.Value);
             else
                 _playback.CompletePoseFade();
+            if (!_masked)
+            {
+                if (deltaSeconds.HasValue)
+                    _playback.AdvanceLayer(deltaSeconds.Value);
+                else
+                    _playback.ReleaseMasked(0);
+            }
             _moving = true;
             _usingSpeed = useSpeed;
             _phase = phase;
@@ -126,15 +135,33 @@ namespace Arpg.Integration.ActionAnimation
                 definition.ReadRates(), definition.ReadMarkers());
         }
 
+        public long StartMaskedAction(ActionClipDefinition definition, AvatarMask mask, float weight = 1)
+        {
+            if (!definition)
+                throw new ArgumentNullException(nameof(definition));
+            if (!mask)
+                throw new ArgumentNullException(nameof(mask));
+            if (!_moving)
+                throw new InvalidOperationException("Sample locomotion before starting an upper-body action.");
+            return StartClip(definition.Clip, definition.Duration, definition.From, definition.To,
+                definition.ReadRates(), definition.ReadMarkers(), mask, weight);
+        }
+
         public long StartClip(AnimationClip clip, double duration, double from, double to,
             IReadOnlyList<(double Progress, double Rate)> rate,
-            IReadOnlyList<(double Progress, string Id)> markers)
+            IReadOnlyList<(double Progress, string Id)> markers) =>
+            StartClip(clip, duration, from, to, rate, markers, null, 1);
+
+        private long StartClip(AnimationClip clip, double duration, double from, double to,
+            IReadOnlyList<(double Progress, double Rate)> rate,
+            IReadOnlyList<(double Progress, string Id)> markers, AvatarMask mask, float weight)
         {
             if (!isActiveAndEnabled || _activeId != 0)
                 throw new InvalidOperationException("A new action requires an enabled, idle character player.");
             _playback ??= new ClipPlayback(GetComponent<Animator>());
-            var result = _binding.StartOrReplace(clip, duration, from, to, rate, markers, _playback, _enterSeconds);
-            _moving = false;
+            var result = _binding.StartOrReplace(clip, duration, from, to, rate, markers, _playback, _enterSeconds, mask, weight);
+            _masked = mask != null;
+            _moving = _masked;
             _activeId = result.Snapshot.Id;
             PublishMarkers(result);
             return result.Snapshot.Id;
@@ -180,6 +207,8 @@ namespace Arpg.Integration.ActionAnimation
 
         private void Finish(ActionClock.Snapshot snapshot)
         {
+            bool masked = _masked;
+            _masked = false;
             _activeId = 0;
             if (_binding)
                 _binding.ReleaseTerminal(snapshot.Id, _resumeMovement ? _playback : null);
@@ -188,11 +217,16 @@ namespace Arpg.Integration.ActionAnimation
             {
                 // A subscriber can start another clip or destroy the actor during delivery.
                 if (this && isActiveAndEnabled && _binding && _binding.isActiveAndEnabled &&
-                    _activeId == 0 && _resumeMovement && !_moving)
+                    _activeId == 0 && _resumeMovement)
                 {
-                    _playback.BeginPoseFade(snapshot.Status == ActionClock.State.Cancelled
-                        ? _cancelSeconds : _completeSeconds);
-                    SampleMovement(_movementInput, _phase, _usingSpeed, 0);
+                    float fade = snapshot.Status == ActionClock.State.Cancelled ? _cancelSeconds : _completeSeconds;
+                    if (masked)
+                        _playback.ReleaseMasked(fade);
+                    else if (!_moving)
+                    {
+                        _playback.BeginPoseFade(fade);
+                        SampleMovement(_movementInput, _phase, _usingSpeed, 0);
+                    }
                 }
             }
         }

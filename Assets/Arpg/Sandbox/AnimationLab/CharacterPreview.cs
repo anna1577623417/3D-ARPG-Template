@@ -12,6 +12,9 @@ namespace Arpg.Sandbox.Animation
         private readonly CharacterActionPlayer _player;
         private readonly ActionClipDefinition _punch;
         private readonly ActionClipDefinition _jab;
+        private readonly AvatarMask _upperBody;
+        private bool _layered;
+        private float _weight = 1;
         private long _active;
         private bool _queueJab;
         private bool _playing;
@@ -33,8 +36,9 @@ namespace Arpg.Sandbox.Animation
         public string LastMarker { get; private set; } = "";
 
         internal CharacterPreview(Transform parent, CharacterActionPlayer prefab,
-            ActionClipDefinition punch, ActionClipDefinition jab)
+            ActionClipDefinition punch, ActionClipDefinition jab, AvatarMask upperBody)
         {
+            _upperBody = upperBody;
             _punch = punch;
             _jab = jab;
             _player = Object.Instantiate(prefab, parent, false);
@@ -55,13 +59,27 @@ namespace Arpg.Sandbox.Animation
             return true;
         }
 
+        public void ConfigureUpperBody(bool enabled, float weight)
+        {
+            if (_active != 0)
+                throw new InvalidOperationException("Configure the layer before starting an action.");
+            if (!(weight >= 0 && weight <= 1))
+                throw new ArgumentOutOfRangeException(nameof(weight));
+            _layered = enabled;
+            _weight = weight;
+        }
+
+        private long Start(ActionClipDefinition action) => _layered
+            ? _player.StartMaskedAction(action, _upperBody, _weight)
+            : _player.StartAction(action);
+
         public bool Punch(bool followUp)
         {
             if (_active != 0)
                 return false;
             LastMarker = "";
             SetSmoothTransitions(_smooth);
-            _active = _player.StartAction(_punch);
+            _active = Start(_punch);
             Motion = "Punch";
             _queueJab = followUp;
             return true;
@@ -79,7 +97,7 @@ namespace Arpg.Sandbox.Animation
                 // Reach full weight before the short jab accelerates.
                 if (_smooth)
                     _player.ConfigureTransitions(.07f, .167f, .20f);
-                _active = _player.StartAction(_jab);
+                _active = Start(_jab);
                 Motion = "Jab";
                 return;
             }
@@ -93,10 +111,10 @@ namespace Arpg.Sandbox.Animation
         {
             if (seconds < 0 || double.IsNaN(seconds) || double.IsInfinity(seconds))
                 throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (_active == 0 || _layered)
+                Sample(Speed, Phase + seconds, seconds);
             if (_active != 0)
                 _player.Advance(_active, seconds);
-            else
-                Sample(Speed, Phase + seconds, seconds);
         }
 
         internal void Tick(float seconds)
@@ -111,8 +129,15 @@ namespace Arpg.Sandbox.Animation
             bool smooth = GUILayout.Toggle(_smooth, "Blend action handoffs");
             if (smooth != _smooth)
                 SetSmoothTransitions(smooth);
-            GUILayout.Label($"Speed    {Speed:F2} m/s");
             GUI.enabled = _active == 0;
+            _layered = GUILayout.Toggle(_layered, "Upper body only");
+            if (_layered)
+            {
+                GUILayout.Label($"Target {_weight:P0}    Active {_player.ActionLayerWeight:P0}");
+                _weight = GUILayout.HorizontalSlider(_weight, 0, 1);
+            }
+            GUI.enabled = _active == 0 || _layered;
+            GUILayout.Label($"Speed    {Speed:F2} m/s");
             float speed = GUILayout.HorizontalSlider(Speed, 0f, 4f);
             GUILayout.Label($"Gait phase    {Phase:P1}");
             float phase = GUILayout.HorizontalSlider((float)Phase, 0f, 1f);
@@ -121,6 +146,7 @@ namespace Arpg.Sandbox.Animation
                 _playing = false;
                 Sample(speed, phase);
             }
+            GUI.enabled = _active == 0;
             using (new GUILayout.HorizontalScope())
             {
                 if (GUILayout.Button("Punch"))

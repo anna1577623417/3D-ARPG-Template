@@ -31,6 +31,7 @@ namespace Arpg.Integration.ActionAnimation
         private ActionClipTimeMap _timeMap;
         private ActionMarkerCursor _markers;
         private long _markerSession;
+        private bool _masked;
 
         public ActionClock.Snapshot Current => _clock.Current;
 
@@ -41,7 +42,7 @@ namespace Arpg.Integration.ActionAnimation
 
         internal Update StartOrReplace(AnimationClip clip, double duration, double clipStart, double clipEnd,
             IReadOnlyList<(double Progress, double Rate)> rate, IReadOnlyList<(double Progress, string Id)> markers,
-            ClipPlayback movement, float fade)
+            ClipPlayback movement, float fade, AvatarMask mask = null, float weight = 1)
         {
             if (!isActiveAndEnabled)
                 throw new InvalidOperationException("The binding must be active.");
@@ -64,8 +65,15 @@ namespace Arpg.Integration.ActionAnimation
             try
             {
                 // ClipPlayback validates the clip before touching the prior graph.
-                playback.PlayFromCurrentPose(clip, fade);
-                playback.Seek((float)preparedMap.SampleSeconds(0d));
+                float startTime = (float)preparedMap.SampleSeconds(0d);
+                if (mask)
+                    playback.PlayMasked(clip, mask, weight, fade, startTime);
+                else
+                {
+                    playback.PlayFromCurrentPose(clip, fade);
+                    playback.Seek(startTime);
+                }
+                _masked = mask != null;
             }
             catch
             {
@@ -100,9 +108,15 @@ namespace Arpg.Integration.ActionAnimation
             if (!_clock.TryAdvance(id, elapsedSeconds, out var snapshot))
                 return false;
 
-            _playback.Seek((float)_timeMap.SampleSeconds(snapshot.Progress));
-            if (snapshot.Status != ActionClock.State.Paused)
-                _playback.AdvancePoseFade(elapsedSeconds);
+            float time = (float)_timeMap.SampleSeconds(snapshot.Progress);
+            double delta = snapshot.Status == ActionClock.State.Paused ? 0 : elapsedSeconds;
+            if (_masked)
+                _playback.SampleMasked(time, delta);
+            else
+            {
+                _playback.Seek(time);
+                _playback.AdvancePoseFade(delta);
+            }
             update = new Update(default, snapshot, _markers.Advance(_markerSession, snapshot.Progress));
             return true;
         }
