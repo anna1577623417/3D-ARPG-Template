@@ -182,6 +182,10 @@ namespace Arpg.Tests.Animation
         public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
 
 #if KV_HUMANOID_PREVIEW
+        [Test]
+        public void PreviewProp_FollowsHandAndLeavesPoseUnchanged() =>
+            ThreeViews_CompareBaseActionAndMaskedOutput("Prop");
+
         [TestCase("F")]
         [TestCase("B")]
         [TestCase("Jump")]
@@ -191,8 +195,10 @@ namespace Arpg.Tests.Animation
             AnimationClip Clip(string name) => System.Linq.Enumerable.Single(
                 System.Linq.Enumerable.OfType<AnimationClip>(AssetDatabase.LoadAllAssetsAtPath(folder + name + ".fbx")),
                 c => !c.name.StartsWith("__preview__"));
+            bool withProp = motion == "Prop";
+            string direction = withProp ? "F" : motion;
             bool jump = motion == "Jump";
-            var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{motion}_01");
+            var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{direction}_01");
             var action = Clip("straight_sword_main_light_attack_01");
             Assert.That(source.humanMotion && action.humanMotion, Is.True);
             Assert.That(source.isLooping, Is.EqualTo(!jump));
@@ -201,7 +207,8 @@ namespace Arpg.Tests.Animation
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
             var files = new System.IO.BinaryWriter[3];
-            var directory = Environment.GetEnvironmentVariable("KV_THREE_VIEWS");
+            var directory = Environment.GetEnvironmentVariable(withProp ? "KV_PROP_VIEWS" : "KV_THREE_VIEWS");
+            var props = new PreviewHandProp[3];
             try
             {
                 for (var part = AvatarMaskBodyPart.Root; part < AvatarMaskBodyPart.LastBodyPart; part++)
@@ -213,6 +220,24 @@ namespace Arpg.Tests.Animation
                     var actor = actors[j] = Object.Instantiate(model).GetComponent<Animator>();
                     actor.applyRootMotion = false;
                     actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    if (withProp)
+                    {
+                        var prop = props[j] = actor.gameObject.AddComponent<PreviewHandProp>();
+                        prop.Mount();
+                        Assert.That(prop.Socket.parent, Is.EqualTo(actor.GetBoneTransform(HumanBodyBones.RightHand)));
+                        var original = prop.Visual;
+                        prop.Replace(original.gameObject);
+                        Assert.That(original.gameObject.activeSelf, Is.False);
+                        prop.Replace(null);
+                        Assert.That(prop.Visual.GetComponentInChildren<Collider>(), Is.Null);
+                        prop.enabled = false;
+                        Assert.That(prop.Socket.gameObject.activeSelf, Is.False);
+                        prop.enabled = true;
+                        var bounds = prop.Visual.GetComponent<MeshFilter>().sharedMesh.bounds;
+                        float length = bounds.size.y * prop.Visual.lossyScale.y;
+                        Debug.Log($"Crystal length={length} humanScale={actor.humanScale}");
+                        Assert.That(length, Is.InRange(.55f, 1.1f));
+                    }
                     var player = players[j] = new ClipPlayback(actor);
                     if (j == 1) player.Play(action);
                     else if (jump) player.Play(source);
@@ -229,6 +254,8 @@ namespace Arpg.Tests.Animation
                     actors[2].GetBoneTransform(bone).localRotation);
                 float legError = 0, armError = 0, distinct = 0, reach = 0;
                 var mixed = players[2];
+                var offsets = Array.ConvertAll(props, p => p ? p.Socket.localPosition : Vector3.zero);
+                var rotations = Array.ConvertAll(props, p => p ? p.Socket.localRotation : Quaternion.identity);
                 for (int i = 0; i < 72; i++)
                 {
                     float time = i / 30f;
@@ -260,7 +287,17 @@ namespace Arpg.Tests.Animation
                         foreach (var bone in arms)
                             Assert.That(Angle(0, bone), Is.LessThan(.1f));
                     for (int j = 0; j < 3; j++)
+                    {
+                        if (withProp)
+                        {
+                            var socket = props[j].Socket;
+                            var hand = actors[j].GetBoneTransform(HumanBodyBones.RightHand);
+                            Assert.That(Vector3.Distance(hand.TransformPoint(offsets[j]), props[j].Visual.position), Is.LessThan(.0001f));
+                            Assert.That(Quaternion.Angle(hand.rotation * rotations[j], props[j].Visual.rotation), Is.LessThan(.1f));
+                            Assert.That(socket.gameObject.activeInHierarchy, Is.True);
+                        }
                         if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
+                    }
                 }
                 Debug.Log($"ThreeViews {motion} length={source.length} legError={legError} armError={armError} armsVsA={distinct} legsVsB={reach}");
                 Assert.That(legError, Is.LessThan(.1f));
