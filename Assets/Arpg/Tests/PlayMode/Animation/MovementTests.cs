@@ -165,13 +165,59 @@ namespace Arpg.Tests.Animation
         [TestCase("Circle")]
         [TestCase("Reverse")]
         [TestCase("Restart")]
-        public void Move_TurnWithMaskedActions(string path)
+        public void Move_TurnWithMaskedActions(string path) => RunMotion(path, 30, -1);
+
+        [TestCase("Switch")]
+        [TestCase("Interrupt")]
+        public void Move_ReversalResponse(string path)
         {
+            foreach (int ms in new[] { 0, 80, 120, 160 })
+                foreach (int hz in new[] { 30, 60, 120 })
+                    RunMotion(path, hz, ms);
+        }
+
+        [Test]
+        public void Move_HalfSpeedCardinalAndDiagonal()
+        {
+            // 0 = current diamond, 1 = radial magnitude, 2 = direct authored sample.
+            for (int mode = 0; mode < 3; mode++) RunMotion("Half", 30, mode);
+        }
+
+        private static float SampleHalf(ClipPlayback p, AnimationClip[] clips, GaitCycle[] cycles,
+            double angle, int mode, double phase)
+        {
+            var heading = Heading(angle);
+            if (mode == 2)
+            {
+                int octant = (int)(angle / 45);
+                int index = new[] { 1, 5, 4, 6, 2, 7, 3, 8 }[octant];
+                p.SetSpeedBlend(clips[0], clips[index], 0, 1, .5f);
+                p.SampleSpeedBlendPhase(cycles[0], cycles[index], phase);
+            }
+            else
+            {
+                float norm = Mathf.Abs(heading.x) + Mathf.Abs(heading.y);
+                Drive(p, clips, cycles, heading * (mode == 0 ? .5f : .5f / norm), phase);
+            }
+            float idle = p.GetInputWeight(0);
+            if (mode != 0) Assert.That(idle, Is.EqualTo(.5f).Within(.00001));
+            return idle;
+        }
+
+        private static void RunMotion(string path, int hz, int mode)
+        {
+            bool study = mode >= 0;
+            bool half = path == "Half";
+            bool interrupt = path == "Interrupt";
+            bool restart = path == "Restart" || interrupt;
+            string label = study ? $"{path}-{mode}-{hz}" : path;
+            bool record = !study || (hz == 30 && (half || mode == 0 || mode == 120 ||
+                mode == (interrupt ? 160 : 80)));
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
             var files = new BinaryWriter[3];
             var mask = HumanoidMaskPreview.Create();
-            using var log = Table(path, "frame,angle,phase,F,B,L,R,weight,action,id,markers,leftX,leftY,leftZ,rightX,rightY,rightZ,legError,stage");
+            using var log = Table(label, "frame,angle,phase,F,B,L,R,weight,action,id,markers,leftX,leftY,leftZ,rightX,rightY,rightZ,legError,stage,idle,backWeight,stepM,stepDegrees");
             try
             {
                 Assert.That(mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Head), Is.False);
@@ -184,8 +230,8 @@ namespace Arpg.Tests.Animation
                     if (j != 0) actors[j] = NewActor();
                     var grip = PreviewPropBuilder.MountRelease(actors[j], release);
                     players[j] = new ClipPlayback(actors[j]);
-                    if (log == null) continue;
-                    files[j] = new BinaryWriter(File.Create(Path.Combine(Capture, path + j + ".bin")));
+                    if (log == null || !record || (study && j != 2)) continue;
+                    files[j] = new BinaryWriter(File.Create(Path.Combine(Capture, (study ? label : path + j) + ".bin")));
                     if (path == "Circle" && j == 0)
                     {
                         WriteRegions(actors[j], Capture);
@@ -204,15 +250,49 @@ namespace Arpg.Tests.Animation
                 var mixed = players[2];
                 players[1].Play(light);
                 int hits = 0, full = 0;
-                double delta = 1d / 30;
-                for (int i = 0; i < 96; i++)
+                double delta = 1d / hz;
+                int ratio = hz / 30;
+                var previousRotations = new Quaternion[lower.Length];
+                Vector3 previousLeft = default, previousRight = default;
+                float from = 0, target = 0;
+                int changedAt = 0;
+                for (int i = 0; i < 96 * ratio; i++)
                 {
-                    double angle = path == "Reverse" ? (i >= 26 && i < 62 ? 180 : 0) : 360d * i / 95;
-                    double phase = i / 24d;
-                    Drive(players[0], clips, cycles, Heading(angle), phase);
-                    Drive(mixed, clips, cycles, Heading(angle), phase);
-                    bool restart = path == "Restart";
-                    bool start = restart ? i == 3 || i == 12 || i == 24 || i == 38 : i == 9;
+                    int frame = i / ratio;
+                    bool back = interrupt ? (frame >= 4 && frame < 7) || (frame >= 22 && frame < 25) ||
+                        (frame >= 37 && frame < 62) : frame >= 26 && frame < 62;
+                    double angle = half ? 45 * (frame / 12) : (study || path == "Reverse")
+                        ? (back ? 180 : 0) : 360d * frame / 95;
+                    double phase = i / (24d * ratio) * (half ? .5 : 1);
+                    float Blend(int tick) => mode <= 0 ? target :
+                        Mathf.Lerp(from, target, (tick - changedAt) * 1000f / (hz * mode));
+                    if (back != (target == 1))
+                    {
+                        from = Blend(i);
+                        changedAt = i;
+                        target = back ? 1 : 0;
+                    }
+                    float idle = 0, weight = 0;
+                    foreach (int j in new[] { 0, 2 })
+                    {
+                        var p = players[j];
+                        if (half) idle = SampleHalf(p, clips, cycles, angle, mode, phase);
+                        else if (mode > 0)
+                        {
+                            p.SetSpeedBlend(clips[1], clips[2], 0, 1, Blend(i));
+                            p.SampleSpeedBlendPhase(cycles[1], cycles[2], phase);
+                            weight = p.GetInputWeight(1);
+                            Assert.That(weight, Is.InRange(0f, 1f));
+                            Assert.That(weight + p.GetInputWeight(0), Is.EqualTo(1).Within(.00001));
+                        }
+                        else
+                        {
+                            Drive(p, clips, cycles, Heading(angle), phase);
+                            weight = p.GetInputWeight(2);
+                            idle = p.GetInputWeight(0);
+                        }
+                    }
+                    bool start = restart ? i == 3 * ratio || i == 12 * ratio || i == 24 * ratio || i == 38 * ratio : i == 9 * ratio;
                     string stage = "base";
                     if (start)
                     {
@@ -235,7 +315,7 @@ namespace Arpg.Tests.Animation
                         players[1].Play(action);
                         mixed.PlayMasked(action, mask, 1, .15f, 0);
                     }
-                    if (restart && i == 5)
+                    if (restart && i == 5 * ratio)
                     {
                         Assert.That(mixed.LayerWeight, Is.InRange(.01f, .99f));
                         Assert.That(clock.TryCancel(clock.Current.Id, out _));
@@ -270,18 +350,31 @@ namespace Arpg.Tests.Animation
                         full++;
                         Assert.That(Angle(HumanBodyBones.RightUpperArm, 1), Is.LessThan(.1f));
                     }
-                    if (i == 95) Assert.That(Angle(HumanBodyBones.RightUpperArm, 0), Is.LessThan(.1f));
+                    if (i == 96 * ratio - 1) Assert.That(Angle(HumanBodyBones.RightUpperArm, 0), Is.LessThan(.1f));
                     var l = Foot(actors[2], true);
                     var r = Foot(actors[2], false);
                     string key = action == light ? "K125" : "K103";
-                    log?.WriteLine(FormattableString.Invariant($"{i},{angle},{phase % 1},{mixed.GetInputWeight(1)},{mixed.GetInputWeight(2)},{mixed.GetInputWeight(3)},{mixed.GetInputWeight(4)},{mixed.LayerWeight},{key},{clock.Current.Id},{hits},{l.x},{l.y},{l.z},{r.x},{r.y},{r.z},{error},{stage}"));
+                    float step = i == 0 ? 0 : Mathf.Max(Vector3.Distance(l, previousLeft), Vector3.Distance(r, previousRight));
+                    previousLeft = l;
+                    previousRight = r;
+                    float turn = 0;
+                    for (int k = 0; k < lower.Length; k++)
+                    {
+                        var rot = actors[2].GetBoneTransform(lower[k]).localRotation;
+                        if (i > 0) turn = Mathf.Max(turn, Quaternion.Angle(rot, previousRotations[k]));
+                        previousRotations[k] = rot;
+                    }
+                    string channels = mixed.InputCount == 5
+                        ? FormattableString.Invariant($"{mixed.GetInputWeight(1)},{mixed.GetInputWeight(2)},{mixed.GetInputWeight(3)},{mixed.GetInputWeight(4)}")
+                        : ",,,";
+                    log?.WriteLine(FormattableString.Invariant($"{i},{angle},{phase % 1},{channels},{mixed.LayerWeight},{key},{clock.Current.Id},{hits},{l.x},{l.y},{l.z},{r.x},{r.y},{r.z},{error},{stage},{idle},{weight},{step},{turn}"));
                     for (int j = 0; j < 3; j++)
                         if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
                 }
                 Assert.That(full, Is.GreaterThan(20));
-                Assert.That(hits, Is.EqualTo(path == "Restart" ? 4 : 2));
+                Assert.That(hits, Is.EqualTo(restart ? 4 : 2));
                 Assert.That(mixed.LayerWeight, Is.Zero);
-                Debug.Log($"MOVE {path} full={full} markers={hits} finalWeight={mixed.LayerWeight}");
+                Debug.Log($"MOVE {label} full={full} markers={hits} finalWeight={mixed.LayerWeight}");
             }
             finally
             {
