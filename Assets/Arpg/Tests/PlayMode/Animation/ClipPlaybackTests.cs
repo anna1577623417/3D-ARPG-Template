@@ -147,8 +147,8 @@ namespace Arpg.Tests.Animation
             Assert.That(_animator.hasBoundPlayables, Is.False);
         }
 
-        [Test]
-        public void PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs()
+        [UnityTest]
+        public IEnumerator PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs()
         {
             int before = UnityEditor.Playables.Utility.GetAllGraphs().Length;
             for (int i = 0; i < 100; i++)
@@ -164,7 +164,12 @@ namespace Arpg.Tests.Animation
                 _playback.Stop();
                 Assert.That(_animator.hasBoundPlayables, Is.False);
             }
-            Assert.That(UnityEditor.Playables.Utility.GetAllGraphs().Length, Is.EqualTo(before));
+            // Destroy unbinds immediately and Unity retires destroyed graphs at frame end.
+            Debug.Log($"Graph count at Stop: {UnityEditor.Playables.Utility.GetAllGraphs().Length}");
+            yield return null;
+            int after = UnityEditor.Playables.Utility.GetAllGraphs().Length;
+            Debug.Log($"Graph count before: {before}, after one frame: {after}");
+            Assert.That(after, Is.EqualTo(before));
         }
 
         [UnityTest]
