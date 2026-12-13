@@ -511,6 +511,7 @@ namespace Arpg.Tests.Animation
         {
             private PlayableGraph _graph;
             private AnimationMixerPlayable _base;
+            private AnimationPlayableOutput _output;
             private AnimationLayerMixerPlayable _layers;
             private AnimationClipPlayable _upper;
             private readonly AnimationClipPlayable[] _nodes = new AnimationClipPlayable[9];
@@ -526,7 +527,7 @@ namespace Arpg.Tests.Animation
                 {
                     _graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
                     _base = AnimationMixerPlayable.Create(_graph, 9);
-                    var output = AnimationPlayableOutput.Create(_graph, "Body", actor);
+                    _output = AnimationPlayableOutput.Create(_graph, "Body", actor);
                     for (int j = 0; j < 9; j++)
                     {
                         _lengths[j] = clips[j].length;
@@ -543,9 +544,9 @@ namespace Arpg.Tests.Animation
                         _graph.Connect(_upper, 0, _layers, 1);
                         _layers.SetInputWeight(0, 1);
                         _layers.SetLayerMaskFromAvatarMask(1, mask);
-                        output.SetSourcePlayable(_layers);
+                        _output.SetSourcePlayable(_layers);
                     }
-                    else output.SetSourcePlayable(_base);
+                    else _output.SetSourcePlayable(_base);
                     _graph.Play();
                 }
                 catch { Dispose(); throw; }
@@ -566,7 +567,13 @@ namespace Arpg.Tests.Animation
                 _graph.Evaluate(0);
             }
 
-            public void Dispose() { if (_graph.IsValid()) _graph.Destroy(); }
+            public void Dispose()
+            {
+                if (!_graph.IsValid()) return;
+                // Detach immediately so another owner can bind in this frame.
+                if (_output.IsOutputValid()) _output.SetTarget(null);
+                _graph.Destroy();
+            }
         }
 
         [Test]
@@ -631,7 +638,7 @@ namespace Arpg.Tests.Animation
                             double us = ticks * 1e6 / System.Diagnostics.Stopwatch.Frequency / frames;
                             if (round >= 0) log?.WriteLine(FormattableString.Invariant($"{round},{count},{stage},{us},{bytes}"));
                             for (int j = 0; j < 4; j++)
-                                Assert.That(actors[j].hasBoundPlayables, Is.EqualTo(j < count && stage != "dispose"));
+                                Assert.That(actors[j].hasBoundPlayables, Is.EqualTo(j < count && stage != "dispose"), $"{stage}, actor {j}, count {count}");
                         }
                     }
             }
