@@ -1,0 +1,8 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 3670.306ms
+Graph count at Stop: 100
+Graph count before: 0, after one frame: 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 1413.206ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

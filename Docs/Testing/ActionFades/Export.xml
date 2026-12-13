@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:41:00Z" duration="1.3137463">
+  <test-suite type="TestSuite" id="1060" name="Project" fullname="Project" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:41:00Z" duration="1.313746" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1115" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/workspace/live-regression-handoff/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:41:00Z" duration="1.244868" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6471" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1116" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:41:00Z" duration="1.241006" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1117" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:41:00Z" duration="1.238526" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1118" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:41:00Z" duration="1.237845" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1066" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:41:00Z" duration="1.235620" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1074" name="CharacterPreview_BlendsGaitChainAndCancellation" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_BlendsGaitChainAndCancellation" methodname="CharacterPreview_BlendsGaitChainAndCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1680187668" result="Passed" start-time="2026-12-13 07:40:58Z" end-time="2026-12-13 07:40:59Z" duration="0.748100" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="CharacterPreview_StepsThroughGaitChainAndCancellation" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_StepsThroughGaitChainAndCancellation" methodname="CharacterPreview_StepsThroughGaitChainAndCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="209672675" result="Passed" start-time="2026-12-13 07:40:59Z" end-time="2026-12-13 07:41:00Z" duration="0.433106" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /workspace/kv-fade.fEqh/Compare.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
