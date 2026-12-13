@@ -76,8 +76,10 @@ namespace Arpg.Presentation.Animation
             ValidateClip(clip, false);
             if (!mask)
                 throw new ArgumentNullException(nameof(mask));
-            if (!_velocityBlend || !HasClip)
-                throw new InvalidOperationException("A masked action requires a sampled locomotion base.");
+            // A single non-looping base (such as a jump) can be sampled via Seek.
+            // Reject ambiguous transitions between multiple non-locomotion inputs.
+            if (!HasClip || (!_velocityBlend && InputCount != 1))
+                throw new InvalidOperationException("A masked action requires locomotion or one base clip.");
             if (!(weight >= 0 && weight <= 1))
                 throw new ArgumentOutOfRangeException(nameof(weight));
             if (!IsFinite(fade) || fade < 0 || !IsFinite(startTime))
