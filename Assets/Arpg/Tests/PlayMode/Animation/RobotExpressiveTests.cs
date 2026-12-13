@@ -58,6 +58,47 @@ namespace Arpg.Tests.Animation
 
         private const string CharacterFolder = "Assets/Arpg/Content/Characters/RobotExpressive/";
 
+        [Test]
+        public void CharacterFades_ReenterDuringRecoveryAndRejectStaleTicks()
+        {
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab"));
+            try
+            {
+                var animator = actor.GetComponent<Animator>();
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_Punch.asset");
+                var arm = actor.GetComponentsInChildren<Transform>().Single(t => t.name == "UpperArm.R");
+                player.ConfigureTransitions(.125f, .25f, .2f);
+                Assert.Throws<System.ArgumentException>(() => player.ConfigureTransitions(0, float.NaN, 1));
+                Assert.That(player.SampleLocomotionSpeed(3, .3), Is.True);
+                var gait = arm.localRotation;
+                for (int i = 0; i < 12; i++)
+                {
+                    var current = arm.localRotation;
+                    long id = player.StartAction(punch);
+                    Assert.That(Quaternion.Angle(current, arm.localRotation), Is.LessThan(.1f));
+                    Assert.That(player.Advance(id, .04), Is.True);
+                    var interrupted = arm.localRotation;
+                    Assert.That(player.Cancel(id), Is.True);
+                    Assert.That(player.Advance(id, 1), Is.False);
+                    Assert.That(Quaternion.Angle(interrupted, arm.localRotation), Is.LessThan(.1f));
+                    Assert.That(player.SampleLocomotionSpeed(3, .3, .03), Is.True);
+                }
+                Assert.That(player.SampleLocomotionSpeed(3, .3, .21), Is.True);
+                Assert.That(Quaternion.Angle(gait, arm.localRotation), Is.LessThan(.1f));
+                long last = player.StartAction(punch);
+                Assert.That(player.Advance(last, punch.Duration), Is.True);
+                Assert.That(Quaternion.Angle(gait, arm.localRotation), Is.GreaterThan(1));
+                Assert.That(player.SampleLocomotionSpeed(3, .3, .25), Is.True);
+                Assert.That(Quaternion.Angle(gait, arm.localRotation), Is.LessThan(.1f));
+                player.StartAction(punch);
+                player.enabled = false;
+                Assert.That(animator.hasBoundPlayables, Is.False);
+            }
+            finally { Object.DestroyImmediate(actor); }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(bool cancel) =>

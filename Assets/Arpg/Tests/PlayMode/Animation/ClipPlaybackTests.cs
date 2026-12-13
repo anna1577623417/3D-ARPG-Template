@@ -11,6 +11,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Playables;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
@@ -147,8 +148,33 @@ namespace Arpg.Tests.Animation
             Assert.That(_animator.hasBoundPlayables, Is.False);
         }
 
+        [Test]
+        public void PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs()
+        {
+            int before = PlayableGraph.GetAllGraphs().Length;
+            for (int i = 0; i < 100; i++)
+            {
+                _playback.Play(_first);
+                _playback.PlayFromCurrentPose(_second, .5f);
+                _playback.AdvancePoseFade(.25);
+                AssertPoseY(2);
+                _playback.PlayFromCurrentPose(_first, .125f);
+                AssertPoseY(2);
+                _playback.AdvancePoseFade(.125);
+                AssertPoseY(0);
+                _playback.Stop();
+                Assert.That(_animator.hasBoundPlayables, Is.False);
+            }
+            Assert.That(PlayableGraph.GetAllGraphs().Length, Is.EqualTo(before));
+        }
+
         [UnityTest]
-        public IEnumerator CharacterPreview_StepsThroughGaitChainAndCancellation()
+        public IEnumerator CharacterPreview_StepsThroughGaitChainAndCancellation() => RunPreview(false);
+
+        [UnityTest]
+        public IEnumerator CharacterPreview_BlendsGaitChainAndCancellation() => RunPreview(true);
+
+        private IEnumerator RunPreview(bool smooth)
         {
             _labScene = EditorSceneManager.LoadSceneInPlayMode(
                 LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
@@ -157,10 +183,11 @@ namespace Arpg.Tests.Animation
             var driver = root.GetComponent<AnimationLabDriver>();
             var preview = driver.OpenCharacterPreview();
             Assert.That(driver.OpenCharacterPreview(), Is.SameAs(preview));
+            preview.SetSmoothTransitions(smooth);
             var actor = preview.Actor;
             var bones = actor.GetComponentsInChildren<Transform>();
             var arm = Array.Find(bones, bone => bone.name == "UpperArm.R");
-            var path = Environment.GetEnvironmentVariable("KV_POSE_CSV");
+            var path = Environment.GetEnvironmentVariable(smooth ? "KV_FADE_CSV" : "KV_POSE_CSV");
             using var output = string.IsNullOrEmpty(path) ? null : new System.IO.StreamWriter(path);
             output?.WriteLine("frame,motion,speed,phase,marker,bone,x,y,z");
 
@@ -197,6 +224,8 @@ namespace Arpg.Tests.Animation
             var runNodes = ReadPose();
             var runPose = arm.localRotation;
             Assert.That(preview.Punch(true), Is.True);
+            if (smooth)
+                AssertRestored(runNodes);
             Assert.That(preview.Sample(0, 0), Is.False);
             Assert.That(preview.Punch(false), Is.False);
             for (int frame = 96; frame < 138; frame++)
@@ -215,8 +244,11 @@ namespace Arpg.Tests.Animation
                 if (frame == 126)
                 {
                     Assert.That(preview.Motion, Is.EqualTo("Gait"));
-                    Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.LessThan(.1f));
-                    AssertRestored(runNodes);
+                    if (!smooth)
+                    {
+                        Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.LessThan(.1f));
+                        AssertRestored(runNodes);
+                    }
                 }
                 // Start the next action from the last recorded pose.
                 if (frame < 137)
@@ -230,10 +262,16 @@ namespace Arpg.Tests.Animation
             {
                 if (frame == 149)
                 {
+                    var interrupted = ReadPose();
                     Assert.That(preview.Cancel(), Is.True);
                     Assert.That(preview.Motion, Is.EqualTo("Gait"));
-                    Assert.That(Quaternion.Angle(beforeCancel, arm.localRotation), Is.LessThan(.1f));
-                    AssertRestored(cancelNodes);
+                    if (smooth)
+                        AssertRestored(interrupted);
+                    else
+                    {
+                        Assert.That(Quaternion.Angle(beforeCancel, arm.localRotation), Is.LessThan(.1f));
+                        AssertRestored(cancelNodes);
+                    }
                 }
                 Capture(frame);
                 preview.Step(step);

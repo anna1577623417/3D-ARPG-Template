@@ -19,6 +19,12 @@ namespace Arpg.Presentation.Animation
         private bool _velocityBlend;
         private bool _disposed;
 
+        // Action and locomotion have independent clocks. Hold outgoing mixers at their
+        // last evaluated times so they cannot run past a crop or emit further markers.
+        private AnimationMixerPlayable _handoff;
+        private readonly List<(float Weight, double Lifetime)> _sources = new List<(float, double)>();
+        private double _handoffElapsed;
+
         public ClipPlayback(Animator animator)
         {
             if (!animator)
@@ -38,6 +44,116 @@ namespace Arpg.Presentation.Animation
         public float GetInputWeight(int index) => _mixer.GetInputWeight(index);
 
         public void Play(AnimationClip clip) => StartClip(clip, 0f);
+
+        public void PlayFromCurrentPose(AnimationClip clip, float seconds)
+        {
+            ThrowIfDisposed();
+            ValidateClip(clip, false);
+            BeginPoseFade(seconds);
+            Play(clip);
+        }
+
+        /// <summary>Retain the current output while the caller binds the next motion.</summary>
+        public void BeginPoseFade(float seconds)
+        {
+            ThrowIfDisposed();
+            if (!IsFinite(seconds) || seconds < 0)
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (seconds == 0 || !HasClip)
+            {
+                EndPoseFade();
+                return;
+            }
+
+            if (!_handoff.IsValid())
+            {
+                _handoff = AnimationMixerPlayable.Create(_graph, 1);
+                _output.SetSourcePlayable(_handoff);
+                _graph.Connect(_mixer, 0, _handoff, 0);
+                _handoff.SetInputWeight(0, 1);
+            }
+
+            // Rebase from actual weights. An interruption can shorten a source's
+            // lifetime, but never restarts it or builds a chain of nested mixers.
+            int kept = 0;
+            for (int i = 0; i <= _sources.Count; i++)
+            {
+                float current = _handoff.GetInputWeight(i);
+                var input = _handoff.GetInput(i);
+                _graph.Disconnect(_handoff, i);
+                if (current <= 0 && i < _sources.Count)
+                {
+                    _graph.DestroySubgraph(input);
+                    continue;
+                }
+                _graph.Connect(input, 0, _handoff, kept);
+                _handoff.SetInputWeight(kept, current);
+                if (i < _sources.Count)
+                {
+                    double remaining = _sources[i].Lifetime - _handoffElapsed;
+                    _sources[kept] = (current, Math.Min(seconds, remaining));
+                    kept++;
+                }
+            }
+            _sources.RemoveRange(kept, _sources.Count - kept);
+            _handoff.SetInputCount(kept + 1);
+            int slot = _sources.Count;
+            float weight = _handoff.GetInputWeight(slot);
+            if (weight > 0)
+            {
+                _sources.Add((weight, seconds));
+                _handoff.SetInputCount(slot + 2);
+                _mixer = AnimationMixerPlayable.Create(_graph, 0);
+                _graph.Connect(_mixer, 0, _handoff, slot + 1);
+                _handoff.SetInputWeight(slot + 1, 0);
+                _inputs.Clear();
+                _velocityBlend = false;
+            }
+            _handoffElapsed = 0;
+        }
+
+        public void AdvancePoseFade(double seconds)
+        {
+            ThrowIfDisposed();
+            if (!(seconds >= 0) || double.IsInfinity(seconds))
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (!_handoff.IsValid() || seconds == 0)
+                return;
+            _handoffElapsed += seconds;
+            float remaining = 0;
+            for (int i = 0; i < _sources.Count; i++)
+            {
+                var source = _sources[i];
+                float weight = source.Weight * (float)Math.Max(0, 1 - _handoffElapsed / source.Lifetime);
+                _handoff.SetInputWeight(i, weight);
+                remaining += weight;
+            }
+            if (remaining <= 0)
+                EndPoseFade();
+            else
+                _handoff.SetInputWeight(_sources.Count, Mathf.Clamp01(1 - remaining));
+            _graph.Evaluate(0);
+        }
+
+        public void CompletePoseFade()
+        {
+            ThrowIfDisposed();
+            if (!_handoff.IsValid())
+                return;
+            EndPoseFade();
+            _graph.Evaluate(0);
+        }
+
+        private void EndPoseFade()
+        {
+            if (!_handoff.IsValid())
+                return;
+            _graph.Disconnect(_handoff, _sources.Count);
+            _output.SetSourcePlayable(_mixer);
+            _graph.DestroySubgraph(_handoff);
+            _handoff = default;
+            _sources.Clear();
+        }
 
         public void CrossFade(AnimationClip clip, float durationSeconds)
         {
@@ -360,6 +476,8 @@ namespace Arpg.Presentation.Animation
             }
 
             _velocityBlend = false;
+            _sources.Clear();
+            _handoff = default;
             _graph = default;
             _output = default;
             _mixer = default;
