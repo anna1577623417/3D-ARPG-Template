@@ -182,6 +182,105 @@ namespace Arpg.Tests.Animation
         public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
 
 #if KV_HUMANOID_PREVIEW
+        [TestCase("F")]
+        [TestCase("B")]
+        [TestCase("Jump")]
+        public void ThreeViews_CompareBaseActionAndMaskedOutput(string motion)
+        {
+            const string folder = "Assets/KvLocalHumanoid/";
+            AnimationClip Clip(string name) => System.Linq.Enumerable.Single(
+                System.Linq.Enumerable.OfType<AnimationClip>(AssetDatabase.LoadAllAssetsAtPath(folder + name + ".fbx")),
+                c => !c.name.StartsWith("__preview__"));
+            bool jump = motion == "Jump";
+            var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{motion}_01");
+            var action = Clip("straight_sword_main_light_attack_01");
+            Assert.That(source.humanMotion && action.humanMotion, Is.True);
+            Assert.That(source.isLooping, Is.EqualTo(!jump));
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            var mask = new AvatarMask();
+            var actors = new Animator[3];
+            var players = new ClipPlayback[3];
+            var files = new System.IO.BinaryWriter[3];
+            var directory = Environment.GetEnvironmentVariable("KV_THREE_VIEWS");
+            try
+            {
+                for (var part = AvatarMaskBodyPart.Root; part < AvatarMaskBodyPart.LastBodyPart; part++)
+                    mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.Head || part == AvatarMaskBodyPart.Body ||
+                        part == AvatarMaskBodyPart.LeftArm || part == AvatarMaskBodyPart.RightArm ||
+                        part == AvatarMaskBodyPart.LeftFingers || part == AvatarMaskBodyPart.RightFingers);
+                for (int j = 0; j < 3; j++)
+                {
+                    var actor = actors[j] = Object.Instantiate(model).GetComponent<Animator>();
+                    actor.applyRootMotion = false;
+                    actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    var player = players[j] = new ClipPlayback(actor);
+                    if (j == 1) player.Play(action);
+                    else if (jump) player.Play(source);
+                    else player.SetSpeedBlend(source, Clip("core_main_run_R_01"), 0, 1, 0);
+                    if (!string.IsNullOrEmpty(directory))
+                        files[j] = new System.IO.BinaryWriter(System.IO.File.Open(
+                            System.IO.Path.Combine(directory, motion + j + ".bin"), System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+                }
+                var cycle = new GaitCycle(0, .5, .25, .75);
+                var legs = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                    HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+                var arms = new[] { HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm };
+                float Angle(int j, HumanBodyBones bone) => Quaternion.Angle(actors[j].GetBoneTransform(bone).localRotation,
+                    actors[2].GetBoneTransform(bone).localRotation);
+                float legError = 0, armError = 0, distinct = 0, reach = 0;
+                var mixed = players[2];
+                for (int i = 0; i < 72; i++)
+                {
+                    float time = i / 30f;
+                    float actionTime = Mathf.Clamp(time - .4f, 0, action.length);
+                    for (int j = 0; j <= 2; j += 2)
+                    {
+                        if (jump) players[j].Seek(Mathf.Max(0, time - .3f));
+                        else players[j].SampleSpeedBlendPhase(cycle, cycle, time / source.length);
+                    }
+                    players[1].Seek(actionTime);
+                    if (i == 12) mixed.PlayMasked(action, mask, 1, .1f, 0);
+                    if (i >= 12 && i <= 55) mixed.SampleMasked(actionTime, 1d / 30);
+                    if (i == 56) mixed.ReleaseMasked(.2f);
+                    if (i >= 56) mixed.AdvanceLayer(1d / 30);
+                    foreach (var bone in legs)
+                        legError = Mathf.Max(legError, Angle(0, bone));
+                    if (i >= 16 && i <= 55)
+                    {
+                        Assert.That(mixed.LayerWeight, Is.EqualTo(1));
+                        foreach (var bone in arms)
+                        {
+                            armError = Mathf.Max(armError, Angle(1, bone));
+                            distinct = Mathf.Max(distinct, Angle(0, bone));
+                        }
+                        foreach (var bone in legs)
+                            reach = Mathf.Max(reach, Angle(1, bone));
+                    }
+                    if (i < 12 || i >= 63)
+                        foreach (var bone in arms)
+                            Assert.That(Angle(0, bone), Is.LessThan(.1f));
+                    for (int j = 0; j < 3; j++)
+                        if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
+                }
+                Debug.Log($"ThreeViews {motion} length={source.length} legError={legError} armError={armError} armsVsA={distinct} legsVsB={reach}");
+                Assert.That(legError, Is.LessThan(.1f));
+                Assert.That(armError, Is.LessThan(.1f));
+                Assert.That(distinct, Is.GreaterThan(10f));
+                Assert.That(reach, Is.GreaterThan(10f));
+                Assert.That(mixed.LayerWeight, Is.Zero);
+            }
+            finally
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    files[j]?.Dispose();
+                    players[j]?.Dispose();
+                    if (actors[j]) Object.DestroyImmediate(actors[j].gameObject);
+                }
+                Object.DestroyImmediate(mask);
+            }
+        }
+
         // Opt-in dataset. See Docs/Testing/HumanoidStride for required local assets.
         [Test]
         public void HumanoidPreview_RetargetAndKeepStrideDuringUpperBodyAction()

@@ -1,0 +1,9 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 9971.561ms
+ThreeViews F length=0.8000001 legError=0 armError=0 armsVsA=102.4684 legsVsB=129.4202
+ThreeViews B length=0.8000001 legError=0 armError=0 armsVsA=113.0682 legsVsB=89.14915
+ThreeViews Jump length=1.6 legError=0 armError=0 armsVsA=127.6441 legsVsB=110.2556
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 4037.538ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
