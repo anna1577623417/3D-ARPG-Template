@@ -125,7 +125,7 @@ namespace Arpg.Sandbox.Animation
 
             if (_preview != null)
             {
-                GUILayout.BeginArea(new Rect(16, 16, 270, 265), GUI.skin.box);
+                GUILayout.BeginArea(new Rect(16, 16, 270, 308), GUI.skin.box);
                 _preview.Draw();
                 if (GUILayout.Button("Back to marker lab"))
                     CloseCharacterPreview();

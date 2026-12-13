@@ -25,9 +25,13 @@ namespace Arpg.Integration.ActionAnimation
         [SerializeField] private GaitSample[] _gaitSamples;
         private (float Speed, AnimationClip Clip)[] _samples;
         private GaitCycle[] _cycles;
+        private float _enterSeconds;
+        private float _completeSeconds;
+        private float _cancelSeconds;
+        private bool _moving;
         private bool _usingSpeed;
         private static readonly GaitCycle NormalizedCycle = new GaitCycle(0, 0.5, 0.6, 0.1);
-        private ClipPlayback _movement;
+        private ClipPlayback _playback;
         private double _phase;
         private float _movementInput;
         private bool _resumeMovement;
@@ -45,19 +49,38 @@ namespace Arpg.Integration.ActionAnimation
 
         private void OnValidate() => _samples = null;
 
-        public bool SampleLocomotion(float blend, double phase) => SampleMovement(blend, phase, false);
+        /// <summary>All durations default to zero for immediate handoffs.</summary>
+        public void ConfigureTransitions(float enter, float complete, float cancel)
+        {
+            static bool Valid(float value) => value >= 0 && !float.IsInfinity(value);
+            if (!Valid(enter) || !Valid(complete) || !Valid(cancel))
+                throw new ArgumentException("Transition durations must be finite and non-negative.");
+            _enterSeconds = enter;
+            _completeSeconds = complete;
+            _cancelSeconds = cancel;
+        }
+
+        // Absolute samples snap to the requested gait. Clock-driven callers supply deltaSeconds.
+        public bool SampleLocomotion(float blend, double phase) => SampleMovement(blend, phase, false, null);
+
+        public bool SampleLocomotion(float blend, double phase, double deltaSeconds) =>
+            SampleMovement(blend, phase, false, deltaSeconds);
 
         public bool SampleLocomotionSpeed(float metresPerSecond, double phase) =>
-            SampleMovement(metresPerSecond, phase, true);
+            SampleMovement(metresPerSecond, phase, true, null);
 
-        private bool SampleMovement(float value, double phase, bool useSpeed)
+        public bool SampleLocomotionSpeed(float metresPerSecond, double phase, double deltaSeconds) =>
+            SampleMovement(metresPerSecond, phase, true, deltaSeconds);
+
+        private bool SampleMovement(float value, double phase, bool useSpeed, double? deltaSeconds)
         {
             if (!isActiveAndEnabled || !_binding.isActiveAndEnabled || _activeId != 0)
                 return false;
+            if (deltaSeconds.HasValue && (!(deltaSeconds.Value >= 0) || double.IsInfinity(deltaSeconds.Value)))
+                throw new ArgumentOutOfRangeException(nameof(deltaSeconds));
             if (double.IsInfinity(phase) || double.IsNaN(phase))
                 throw new ArgumentOutOfRangeException(nameof(phase));
-            if (_movement == null)
-                _movement = new ClipPlayback(GetComponent<Animator>());
+            _playback ??= new ClipPlayback(GetComponent<Animator>());
             if (useSpeed)
             {
                 if (_samples == null)
@@ -75,14 +98,19 @@ namespace Arpg.Integration.ActionAnimation
                     _cycles = cycles;
                     _samples = samples;
                 }
-                _movement.SetSpeedBlend(_samples, value);
-                _movement.SampleSpeedBlendPhase(_cycles, phase);
+                _playback.SetSpeedBlend(_samples, value);
+                _playback.SampleSpeedBlendPhase(_cycles, phase);
             }
             else
             {
-                _movement.SetSpeedBlend(_walk, _run, 0, 1, value);
-                _movement.SampleSpeedBlendPhase(NormalizedCycle, NormalizedCycle, phase);
+                _playback.SetSpeedBlend(_walk, _run, 0, 1, value);
+                _playback.SampleSpeedBlendPhase(NormalizedCycle, NormalizedCycle, phase);
             }
+            if (deltaSeconds.HasValue)
+                _playback.AdvancePoseFade(deltaSeconds.Value);
+            else
+                _playback.CompletePoseFade();
+            _moving = true;
             _usingSpeed = useSpeed;
             _phase = phase;
             _movementInput = value;
@@ -104,17 +132,9 @@ namespace Arpg.Integration.ActionAnimation
         {
             if (!isActiveAndEnabled || _activeId != 0)
                 throw new InvalidOperationException("A new action requires an enabled, idle character player.");
-            bool moving = _movement != null && _movement.HasClip;
-            if (moving)
-                _movement.Stop();
-            ActionKineVanceBinding.Update result;
-            try { result = _binding.StartOrReplace(clip, duration, from, to, rate, markers); }
-            catch
-            {
-                if (moving)
-                    SampleMovement(_movementInput, _phase, _usingSpeed);
-                throw;
-            }
+            _playback ??= new ClipPlayback(GetComponent<Animator>());
+            var result = _binding.StartOrReplace(clip, duration, from, to, rate, markers, _playback, _enterSeconds);
+            _moving = false;
             _activeId = result.Snapshot.Id;
             PublishMarkers(result);
             return result.Snapshot.Id;
@@ -142,7 +162,7 @@ namespace Arpg.Integration.ActionAnimation
 
         public bool Cancel(long id)
         {
-            if (id == 0 || id != _activeId || !_binding.TryCancel(id, out var snapshot))
+            if (id == 0 || id != _activeId || !_binding.TryCancel(id, out var snapshot, _resumeMovement))
                 return false;
             Finish(snapshot);
             return true;
@@ -161,23 +181,28 @@ namespace Arpg.Integration.ActionAnimation
         private void Finish(ActionClock.Snapshot snapshot)
         {
             _activeId = 0;
+            if (_binding)
+                _binding.ReleaseTerminal(snapshot.Id, _resumeMovement ? _playback : null);
             try { Finished?.Invoke(snapshot); }
             finally
             {
                 // A subscriber can start another clip or destroy the actor during delivery.
-                if (_binding)
-                    _binding.ReleaseCompleted(snapshot.Id);
                 if (this && isActiveAndEnabled && _binding && _binding.isActiveAndEnabled &&
-                    _activeId == 0 && _resumeMovement && !_movement.HasClip)
-                    SampleMovement(_movementInput, _phase, _usingSpeed);
+                    _activeId == 0 && _resumeMovement && !_moving)
+                {
+                    _playback.BeginPoseFade(snapshot.Status == ActionClock.State.Cancelled
+                        ? _cancelSeconds : _completeSeconds);
+                    SampleMovement(_movementInput, _phase, _usingSpeed, 0);
+                }
             }
         }
 
         private void HandleShutdown()
         {
+            _moving = false;
             _resumeMovement = false;
-            _movement?.Dispose();
-            _movement = null;
+            _playback?.Dispose();
+            _playback = null;
             if (_activeId == 0 || _deliveringCompletion)
                 return;
             if (!Cancel(_activeId) && _binding.Current.Id == _activeId)

@@ -37,6 +37,11 @@ namespace Arpg.Integration.ActionAnimation
         /// <summary>Processes replacement as old cancellation, new begin, then start markers.</summary>
         public Update StartOrReplace(AnimationClip clip, double duration, double clipStart, double clipEnd,
             IReadOnlyList<(double Progress, double Rate)> rate, IReadOnlyList<(double Progress, string Id)> markers)
+            => StartOrReplace(clip, duration, clipStart, clipEnd, rate, markers, null, 0);
+
+        internal Update StartOrReplace(AnimationClip clip, double duration, double clipStart, double clipEnd,
+            IReadOnlyList<(double Progress, double Rate)> rate, IReadOnlyList<(double Progress, string Id)> markers,
+            ClipPlayback movement, float fade)
         {
             if (!isActiveAndEnabled)
                 throw new InvalidOperationException("The binding must be active.");
@@ -55,16 +60,16 @@ namespace Arpg.Integration.ActionAnimation
             if (!animator.isActiveAndEnabled || animator.runtimeAnimatorController || animator.applyRootMotion)
                 throw new InvalidOperationException("An enabled, dedicated Animator with Root Motion disabled is required.");
 
-            var playback = _playback ?? new ClipPlayback(animator);
+            var playback = _playback ?? movement ?? new ClipPlayback(animator);
             try
             {
                 // ClipPlayback validates the clip before touching the prior graph.
-                playback.Play(clip);
+                playback.PlayFromCurrentPose(clip, fade);
                 playback.Seek((float)preparedMap.SampleSeconds(0d));
             }
             catch
             {
-                if (_playback == null)
+                if (_playback == null && movement == null)
                     playback.Dispose();
                 throw;
             }
@@ -96,6 +101,8 @@ namespace Arpg.Integration.ActionAnimation
                 return false;
 
             _playback.Seek((float)_timeMap.SampleSeconds(snapshot.Progress));
+            if (snapshot.Status != ActionClock.State.Paused)
+                _playback.AdvancePoseFade(elapsedSeconds);
             update = new Update(default, snapshot, _markers.Advance(_markerSession, snapshot.Progress));
             return true;
         }
@@ -103,22 +110,29 @@ namespace Arpg.Integration.ActionAnimation
         public bool TrySetPaused(long id, bool paused, out ActionClock.Snapshot snapshot) =>
             _clock.TrySetPaused(id, paused, out snapshot);
 
-        public bool TryCancel(long id, out ActionClock.Snapshot snapshot)
+        public bool TryCancel(long id, out ActionClock.Snapshot snapshot) =>
+            TryCancel(id, out snapshot, false);
+
+        internal bool TryCancel(long id, out ActionClock.Snapshot snapshot, bool keepPose)
         {
             if (!_clock.TryCancel(id, out snapshot))
                 return false;
 
             _markers.Cancel(_markerSession);
-            _playback.Stop();
+            if (!keepPose)
+                _playback.Stop();
             return true;
         }
 
         internal event Action BindingDisabled;
 
-        internal void ReleaseCompleted(long id)
+        internal void ReleaseTerminal(long id, ClipPlayback movement)
         {
-            if (Current.Id == id && Current.Status == ActionClock.State.Completed)
+            if (Current.Id != id)
+                return;
+            if (_playback != movement)
                 _playback?.Stop();
+            _playback = null;
         }
 
         private void OnDisable()

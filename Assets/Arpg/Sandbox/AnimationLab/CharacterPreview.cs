@@ -15,6 +15,16 @@ namespace Arpg.Sandbox.Animation
         private long _active;
         private bool _queueJab;
         private bool _playing;
+        private bool _smooth;
+
+        public void SetSmoothTransitions(bool enabled)
+        {
+            _smooth = enabled;
+            if (enabled)
+                _player.ConfigureTransitions(.125f, .167f, .20f);
+            else
+                _player.ConfigureTransitions(0, 0, 0);
+        }
 
         public Transform Actor => _player.transform;
         public float Speed { get; private set; }
@@ -36,9 +46,9 @@ namespace Arpg.Sandbox.Animation
             Sample(2f, 0d);
         }
 
-        public bool Sample(float speed, double phase)
+        public bool Sample(float speed, double phase, double deltaSeconds = 0)
         {
-            if (!_player.SampleLocomotionSpeed(speed, phase))
+            if (!_player.SampleLocomotionSpeed(speed, phase, deltaSeconds))
                 return false;
             Speed = speed;
             Phase = phase - Math.Floor(phase);
@@ -50,6 +60,7 @@ namespace Arpg.Sandbox.Animation
             if (_active != 0)
                 return false;
             LastMarker = "";
+            SetSmoothTransitions(_smooth);
             _active = _player.StartAction(_punch);
             Motion = "Punch";
             _queueJab = followUp;
@@ -65,6 +76,9 @@ namespace Arpg.Sandbox.Animation
             if (_queueJab && result.Status == ActionClock.State.Completed)
             {
                 _queueJab = false;
+                // Reach full weight before the short jab accelerates.
+                if (_smooth)
+                    _player.ConfigureTransitions(.07f, .167f, .20f);
                 _active = _player.StartAction(_jab);
                 Motion = "Jab";
                 return;
@@ -82,7 +96,7 @@ namespace Arpg.Sandbox.Animation
             if (_active != 0)
                 _player.Advance(_active, seconds);
             else
-                Sample(Speed, Phase + seconds);
+                Sample(Speed, Phase + seconds, seconds);
         }
 
         internal void Tick(float seconds)
@@ -94,6 +108,9 @@ namespace Arpg.Sandbox.Animation
         internal void Draw()
         {
             GUILayout.Label($"Character  /  {Motion}    Marker  {LastMarker}");
+            bool smooth = GUILayout.Toggle(_smooth, "Blend action handoffs");
+            if (smooth != _smooth)
+                SetSmoothTransitions(smooth);
             GUILayout.Label($"Speed    {Speed:F2} m/s");
             GUI.enabled = _active == 0;
             float speed = GUILayout.HorizontalSlider(Speed, 0f, 4f);
