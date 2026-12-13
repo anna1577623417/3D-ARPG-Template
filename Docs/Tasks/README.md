@@ -21,3 +21,9 @@
 ### KV MOVE-01～05
 按 [计划](KV-MOVE.md) 在 #47 上执行真实角色方向与打断验证，所有源素材留在忽略目录，回退点 3461612。
 验证完成，见 [MOVE 实测](../Testing/ContinuousMove/README.md)。急反向姿态突变列为 P1，[MOVE-06～10](KV-MOVE.md) 待执行。
+
+### MOVE-06～10 · 方向响应
+基于 #48 的 c4e09be，按 KV-MOVE 计划在现有增强测试中对照四个时长和三种半速采样。保持生产接口与素材不变。MM 后续仅用小规模样本。
+
+### MOVE-06～10 · 实验完成
+[响应与斜向对照](../Testing/TurnResponse/README.md) · [MOVE-11～15 候选任务](KV-MOVE.md)。保持正式运行时不变。
