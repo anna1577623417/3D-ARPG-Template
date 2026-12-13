@@ -299,18 +299,27 @@ namespace Arpg.Tests.Animation
                 _cycles = cycles;
             }
 
-            internal void Sample(double angle, float magnitude, double phase, double idleSeconds, bool nearest)
+            internal void Sample(double angle, float magnitude, double phase, double idleSeconds, bool nearest, bool cardinal = false, float reverse = -1)
             {
                 double sector = ((angle % 360 + 360) % 360) / 45;
                 int k = (int)sector;
                 float t = (float)(sector - k);
                 if (nearest) t = t < .5f ? 0 : 1;
+                int next = (k + 1) % 8;
+                if (cardinal)
+                {
+                    k -= k % 2;
+                    next = (k + 2) % 8;
+                    var h = Heading((sector - k) * 45);
+                    t = h.x / (h.x + h.y);
+                }
+                if (reverse >= 0) { k = 1; next = 5; t = reverse; }
                 float total = 0;
                 for (int j = 0; j < _inputs.Length; j++)
                 {
                     Assert.That(_mixer.GetInput(j).Equals(_inputs[j]), Is.True);
                     float w = j == 0 ? 1 - magnitude : j == Compass[k] ? magnitude * (1 - t) :
-                        j == Compass[(k + 1) % 8] ? magnitude * t : 0;
+                        j == Compass[next] ? magnitude * t : 0;
                     Assert.That(w, Is.InRange(0f, 1f));
                     total += w;
                     _mixer.SetInputWeight(j, w);
@@ -363,16 +372,99 @@ namespace Arpg.Tests.Animation
                     RunMotion(path, hz, mode);
         }
 
+        [Test]
+        public void Move_CompareInputCosts()
+        {
+            var actor = NewActor();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                using var log = Table("Cost", "round,ports,stage,us,managedBytes");
+                for (int round = -1; round < 7; round++)
+                    for (int order = 0; order < 2; order++)
+                    {
+                        int ports = (round + order) % 2 == 0 ? 2 : 9;
+                        var graph = PlayableGraph.Create("GaitProbe");
+                        try
+                        {
+                            graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                            var mixer = AnimationMixerPlayable.Create(graph, ports);
+                            AnimationPlayableOutput.Create(graph, "Body", actor).SetSourcePlayable(mixer);
+                            graph.Play();
+                            var nodes = new AnimationClipPlayable[ports];
+                            var lengths = clips.Select(c => (double)c.length).ToArray();
+                            int last = -1;
+                            void Bind(int j, int clip)
+                            {
+                                if (nodes[j].IsValid()) nodes[j].Destroy();
+                                nodes[j] = AnimationClipPlayable.Create(graph, clips[clip]);
+                                nodes[j].SetSpeed(0);
+                                graph.Connect(nodes[j], 0, mixer, j);
+                            }
+                            void Run(string stage, int frames, bool alternate)
+                            {
+                                long bytes = GC.GetAllocatedBytesForCurrentThread();
+                                long start = System.Diagnostics.Stopwatch.GetTimestamp();
+                                for (int i = 0; i < frames; i++)
+                                {
+                                    int sector = alternate ? i % 2 : 0;
+                                    int a = Compass[sector], b = Compass[sector + 1];
+                                    if (ports == 9 && last < 0)
+                                        for (int j = 0; j < ports; j++) Bind(j, j);
+                                    if (ports == 2 && sector != last)
+                                    {
+                                        Bind(0, a);
+                                        Bind(1, b);
+                                    }
+                                    last = sector;
+                                    float t = sector == 0 ? 44f / 45 : 1f / 45;
+                                    for (int j = 0; j < ports; j++)
+                                    {
+                                        int c = ports == 9 ? j : j == 0 ? a : b;
+                                        mixer.SetInputWeight(j, c == a ? 1 - t : c == b ? t : 0);
+                                        nodes[j].SetTime(c == 0 ? i / 30d : cycles[c].ToClipTime(i / 24d) * lengths[c]);
+                                    }
+                                    graph.Evaluate(0);
+                                }
+                                long elapsed = System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                                bytes = GC.GetAllocatedBytesForCurrentThread() - bytes;
+                                double us = elapsed * 1e6 / System.Diagnostics.Stopwatch.Frequency / frames;
+                                Assert.That(mixer.GetInputCount(), Is.EqualTo(ports));
+                                Assert.That(nodes.All(n => n.IsValid()));
+                                if (round >= 0) log?.WriteLine(FormattableString.Invariant($"{round},{ports},{stage},{us},{bytes}"));
+                            }
+                            Run("bind", 1, false);
+                            Run("steady", 96, false);
+                            Run("boundary", 96, true);
+                        }
+                        finally { graph.Destroy(); }
+                    }
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); }
+        }
+
+        [TestCase("Aligned")]
+        [TestCase("DiagonalTap")]
+        [TestCase("Launch")]
+        public void Move_CombinedGait(string path)
+        {
+            foreach (int hz in new[] { 30, 60, 120 })
+                for (int mode = 0; mode < 3; mode++)
+                    RunMotion(path, hz, mode);
+        }
+
         private static void RunMotion(string path, int hz, int mode)
         {
             bool study = mode >= 0;
             bool half = path == "Half";
             bool interrupt = path == "Interrupt";
             bool edge = path == "Edge", rest = path == "Rest", pulse = path == "Pulse";
-            bool taps = pulse || path == "Taps", brake = path == "Brake", orbit = path == "Orbit";
+            bool aligned = path == "Aligned", diagonal = path == "DiagonalTap", launch = path == "Launch";
+            bool combined = aligned || diagonal || launch;
+            bool taps = diagonal || pulse || path == "Taps", brake = path == "Brake", orbit = path == "Orbit";
             bool restart = path == "Restart" || interrupt || taps;
             string label = study ? $"{path}-{mode}-{hz}" : path;
-            bool record = !study || (hz == 30 && (edge || rest || pulse || orbit || half || mode == 0 || mode == 120 ||
+            bool record = !study || (hz == 30 && (combined || edge || rest || pulse || orbit || half || mode == 0 || mode == 120 ||
                 mode == (interrupt ? 160 : 80)));
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
@@ -403,7 +495,7 @@ namespace Arpg.Tests.Animation
                 }
 
                 var banks = new ResidentGait[3];
-                if (rest || (edge && mode != 0))
+                if (combined || rest || (edge && mode != 0))
                     foreach (int j in new[] { 0, 2 }) banks[j] = new ResidentGait(players[j], clips, cycles);
                 Quaternion restingSpine = default;
                 float breathing = 0;
@@ -434,12 +526,13 @@ namespace Arpg.Tests.Animation
                     double angle = orbit ? 360d * frame / 95 : brake ? (frame < 46 ? 45 : 225) : half ? 45 * (frame / 12) : (study || path == "Reverse")
                         ? (back ? 180 : 0) : 360d * frame / 95;
                     double phase = i / (24d * ratio) * (half ? .5 : 1);
-                    if (edge)
+                    if (edge || aligned)
                     {
                         angle = (359 + i * 360d / (96 * ratio)) % 360;
                         phase *= .5;
                     }
-                    int ramp = pulse ? (mode == 0 || (mode == 2 && target == 1) ? 80 : 120) : mode;
+                    if (diagonal) angle = back ? 225 : 45;
+                    int ramp = diagonal ? (mode == 0 ? 0 : mode == 1 ? 80 : 120) : pulse ? (mode == 0 || (mode == 2 && target == 1) ? 80 : 120) : mode;
                     float Blend(int tick) => ramp <= 0 ? target :
                         Mathf.Lerp(from, target, (tick - changedAt) * 1000f / (hz * ramp));
                     float requested = brake ? BrakeInput(frame) : back ? 1 : 0;
@@ -460,6 +553,17 @@ namespace Arpg.Tests.Animation
                         previousSpeed = speed;
                         phase = stride;
                     }
+                    if (launch)
+                    {
+                        angle = 45;
+                        // Three starts at left strike, right strike and transfer. Each trial starts from rest.
+                        double tick = i / (double)ratio % 32;
+                        double duration = mode * 4;
+                        double elapsed = Math.Max(0, tick - 4);
+                        double origin = frame < 32 ? 0 : frame < 64 ? .5 : .25;
+                        speed = tick < 4 ? 0 : duration == 0 ? 1 : Mathf.Clamp01((float)(elapsed / duration));
+                        phase = origin + (elapsed < duration ? elapsed * elapsed / (2 * duration) : elapsed - duration / 2) / 24;
+                    }
                     if (brake)
                     {
                         // Integrate linear ramps exactly, including a ramp ending between ticks.
@@ -473,7 +577,17 @@ namespace Arpg.Tests.Animation
                     foreach (int j in new[] { 0, 2 })
                     {
                         var p = players[j];
-                        if (banks[j] != null)
+                        if (combined)
+                        {
+                            float magnitude = aligned ? .5f : launch ? speed : 1;
+                            banks[j].Sample(angle, magnitude, phase, i * delta, aligned && mode == 1,
+                                aligned && mode == 0, diagonal ? speed : -1);
+                            idle = p.GetInputWeight(0);
+                            weight = p.GetInputWeight(7);
+                            Assert.That(idle, Is.EqualTo(1 - magnitude).Within(.00001));
+                            if (diagonal) Assert.That(weight, Is.EqualTo(speed).Within(.00001));
+                        }
+                        else if (banks[j] != null)
                         {
                             double seconds = rest && mode == 0 ? phase * clips[0].length : i * delta;
                             banks[j].Sample(angle, edge ? .5f : speed, phase, seconds, edge && mode == 1);
