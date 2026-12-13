@@ -56,6 +56,41 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [TestCase(0d)]
+        [TestCase(.5d)]
+        [TestCase(.25d)]
+        public void MaskedCompletion_RestartAtPhaseRetainsNextAction(double phase)
+        {
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab"));
+            try
+            {
+                actor.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                var action = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(CharacterFolder + "SO_Punch.asset");
+                var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(CharacterFolder + "MASK_UpperBody.mask");
+                Assert.That(player.SampleLocomotionSpeed(0, phase));
+                long first = player.StartMaskedAction(action, mask);
+                long second = 0;
+                int completions = 0;
+                player.Finished += sample =>
+                {
+                    if (sample.Status != ActionClock.State.Completed) return;
+                    completions++;
+                    Assert.That(player.SampleLocomotionSpeed(3, phase, 0));
+                    second = player.StartMaskedAction(action, mask);
+                };
+                Assert.That(player.Advance(first, 2));
+                Assert.That(completions, Is.EqualTo(1));
+                Assert.That(second, Is.GreaterThan(first));
+                Assert.That(player.Advance(first, .05), Is.False);
+                Assert.That(player.SampleLocomotionSpeed(3, phase + .05, .04));
+                Assert.That(player.Advance(second, .04));
+                Assert.That(player.Cancel(second));
+                Assert.That(player.Cancel(second), Is.False);
+            }
+            finally { Object.DestroyImmediate(actor); }
+        }
+
         private const string CharacterFolder = "Assets/Arpg/Content/Characters/RobotExpressive/";
 
         [Test]
