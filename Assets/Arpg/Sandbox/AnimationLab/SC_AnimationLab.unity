@@ -152,6 +152,9 @@ MonoBehaviour:
   _marker: {fileID: 477332947}
   _rise: {fileID: 7400000, guid: 2b92c6d84333906a99c9a12b86dc7197, type: 2}
   _drop: {fileID: 7400000, guid: 7d75e02fac1d2f2aeba65b5c61f19fb9, type: 2}
+  _character: {fileID: 1388785702153918510, guid: 8e204f6be67960477a82614d1bb6c997, type: 3}
+  _punch: {fileID: 11400000, guid: 6bde763bb4a533ab3b6e2406baf3f4a8, type: 2}
+  _jab: {fileID: 11400000, guid: 85e36b44ef112de6ca990588a410c62a, type: 2}
 --- !u!4 &186617403
 Transform:
   m_ObjectHideFlags: 0

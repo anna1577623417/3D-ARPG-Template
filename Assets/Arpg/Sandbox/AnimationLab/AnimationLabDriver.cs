@@ -1,3 +1,4 @@
+using Arpg.Integration.ActionAnimation;
 using Arpg.Presentation.Animation;
 using UnityEngine;
 
@@ -10,6 +11,10 @@ namespace Arpg.Sandbox.Animation
         [SerializeField] private AnimationClip _rise;
         [SerializeField] private AnimationClip _drop;
 
+        [SerializeField] private CharacterActionPlayer _character;
+        [SerializeField] private ActionClipDefinition _punch;
+        [SerializeField] private ActionClipDefinition _jab;
+        private CharacterPreview _preview;
         private ClipPlayback _playback;
         private ActionBindingLab _runtimeLab;
         private bool _paused;
@@ -43,6 +48,11 @@ namespace Arpg.Sandbox.Animation
 
         private void Update()
         {
+            if (_preview != null)
+            {
+                _preview.Tick(Time.deltaTime);
+                return;
+            }
             if (!_paused && _actionMap == null)
                 Step(Time.deltaTime);
         }
@@ -74,8 +84,32 @@ namespace Arpg.Sandbox.Animation
             return _runtimeLab ??= new ActionBindingLab(transform, _marker, _rise, _drop);
         }
 
+        public CharacterPreview OpenCharacterPreview()
+        {
+            if (!isActiveAndEnabled)
+                throw new System.InvalidOperationException("The Animation Lab must be active.");
+            if (_preview != null)
+                return _preview;
+            _runtimeLab?.Dispose();
+            _runtimeLab = null;
+            _preview = new CharacterPreview(transform, _character, _punch, _jab);
+            _marker.gameObject.SetActive(false);
+            return _preview;
+        }
+
+        public void CloseCharacterPreview()
+        {
+            if (_preview == null)
+                return;
+            _preview.Dispose();
+            _preview = null;
+            if (_marker)
+                _marker.gameObject.SetActive(true);
+        }
+
         private void OnDisable()
         {
+            CloseCharacterPreview();
             _runtimeLab?.Dispose();
             _runtimeLab = null;
             EndAction();
@@ -89,9 +123,21 @@ namespace Arpg.Sandbox.Animation
             if (_playback is null)
                 return;
 
+            if (_preview != null)
+            {
+                GUILayout.BeginArea(new Rect(16, 16, 270, 265), GUI.skin.box);
+                _preview.Draw();
+                if (GUILayout.Button("Back to marker lab"))
+                    CloseCharacterPreview();
+                GUILayout.EndArea();
+                return;
+            }
+
             _scroll = GUI.BeginScrollView(new Rect(0f, 0f, Screen.width, Screen.height), _scroll, new Rect(0f, 0f, 620f, 1160f));
-            GUILayout.BeginArea(new Rect(16, 16, 288, 440), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(16, 16, 288, 490), GUI.skin.box);
             GUILayout.Label("KineVance Animation Lab");
+            if (GUILayout.Button("Open character preview"))
+                OpenCharacterPreview();
             GUILayout.Label($"Clip time: {_playback.TimeSeconds:F2} / {_playback.DurationSeconds:F2} s");
             GUILayout.Label($"Marker local Y: {_marker.localPosition.y:F2}");
 
