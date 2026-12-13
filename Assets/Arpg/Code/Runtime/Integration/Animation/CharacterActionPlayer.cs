@@ -201,7 +201,7 @@ namespace Arpg.Integration.ActionAnimation
         {
             _moving = false;
             _resumeMovement = false;
-            _movement?.Dispose();
+            _playback?.Dispose();
             _playback = null;
             if (_activeId == 0 || _deliveringCompletion)
                 return;

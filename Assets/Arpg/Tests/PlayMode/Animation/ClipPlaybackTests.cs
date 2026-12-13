@@ -11,7 +11,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Playables;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
@@ -151,7 +150,7 @@ namespace Arpg.Tests.Animation
         [Test]
         public void PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs()
         {
-            int before = PlayableGraph.GetAllGraphs().Length;
+            int before = UnityEditor.Playables.Utility.GetAllGraphs().Length;
             for (int i = 0; i < 100; i++)
             {
                 _playback.Play(_first);
@@ -165,7 +164,7 @@ namespace Arpg.Tests.Animation
                 _playback.Stop();
                 Assert.That(_animator.hasBoundPlayables, Is.False);
             }
-            Assert.That(PlayableGraph.GetAllGraphs().Length, Is.EqualTo(before));
+            Assert.That(UnityEditor.Playables.Utility.GetAllGraphs().Length, Is.EqualTo(before));
         }
 
         [UnityTest]
