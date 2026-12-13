@@ -18,6 +18,15 @@ namespace Arpg.Presentation.Animation
         private float _elapsed;
         private bool _velocityBlend;
         private bool _disposed;
+        private AnimationLayerMixerPlayable _layers;
+        private readonly AnimationLayerMixerPlayable _parent;
+        private ClipPlayback _overlay;
+        private AvatarMask _mask;
+        private float _fromWeight;
+        private float _toWeight;
+        private double _layerDuration;
+        private double _layerElapsed;
+        private bool _releasing;
 
         // Action and locomotion have independent clocks. Hold outgoing mixers at their
         // last evaluated times so they cannot run past a crop or emit further markers.
@@ -33,6 +42,115 @@ namespace Arpg.Presentation.Animation
                 throw new ArgumentException("A dedicated Animator with no Controller and Root Motion disabled is required.", nameof(animator));
 
             _animator = animator;
+        }
+
+        // The overlay borrows the base graph and routes its mixer into layer 1.
+        // Only the base player owns the Animator output and destroys the graph.
+        private ClipPlayback(ClipPlayback owner)
+        {
+            _animator = owner._animator;
+            _graph = owner._graph;
+            _parent = owner._layers;
+            _mixer = AnimationMixerPlayable.Create(_graph, 0);
+            _graph.Connect(_mixer, 0, _parent, 1);
+        }
+
+        private void RoutePose(Playable source)
+        {
+            if (!_parent.IsValid())
+            {
+                _output.SetSourcePlayable(source);
+                return;
+            }
+            float weight = _parent.GetInputWeight(1);
+            _graph.Disconnect(_parent, 1);
+            _graph.Connect(source, 0, _parent, 1);
+            _parent.SetInputWeight(1, weight);
+        }
+
+        public float LayerWeight => _layers.IsValid() ? _layers.GetInputWeight(1) : 0f;
+
+        public void PlayMasked(AnimationClip clip, AvatarMask mask, float weight, float fade, float startTime)
+        {
+            ThrowIfDisposed();
+            ValidateClip(clip, false);
+            if (!mask)
+                throw new ArgumentNullException(nameof(mask));
+            if (!_velocityBlend || !HasClip)
+                throw new InvalidOperationException("A masked action requires a sampled locomotion base.");
+            if (!(weight >= 0 && weight <= 1))
+                throw new ArgumentOutOfRangeException(nameof(weight));
+            if (!IsFinite(fade) || fade < 0 || !IsFinite(startTime))
+                throw new ArgumentException("Invalid layer fade or start time.");
+            if (_overlay != null && _mask != mask)
+                throw new InvalidOperationException("Release the previous mask before changing bone sets.");
+
+            if (_overlay == null)
+            {
+                CompletePoseFade();
+                _layers = AnimationLayerMixerPlayable.Create(_graph, 2);
+                _graph.Connect(_mixer, 0, _layers, 0);
+                _layers.SetInputWeight(0, 1);
+                _layers.SetLayerMaskFromAvatarMask(1, mask);
+                _mask = mask;
+                _overlay = new ClipPlayback(this);
+                _output.SetSourcePlayable(_layers);
+            }
+            _overlay.PlayFromCurrentPose(clip, fade);
+            _overlay.Seek(startTime);
+            _releasing = false;
+            FadeLayer(weight, fade);
+        }
+
+        private void FadeLayer(float weight, float seconds)
+        {
+            _fromWeight = LayerWeight;
+            _toWeight = weight;
+            _layerDuration = seconds;
+            _layerElapsed = 0;
+            AdvanceLayer(0);
+        }
+
+        public void SampleMasked(float time, double delta)
+        {
+            if (_overlay == null || _releasing)
+                throw new InvalidOperationException("No active masked action.");
+            if (!(delta >= 0) || double.IsInfinity(delta))
+                throw new ArgumentOutOfRangeException(nameof(delta));
+            _overlay.Seek(time);
+            _overlay.AdvancePoseFade(delta);
+            AdvanceLayer(delta);
+        }
+
+        public void ReleaseMasked(float seconds)
+        {
+            if (!IsFinite(seconds) || seconds < 0)
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (_overlay == null)
+                return;
+            _releasing = true;
+            FadeLayer(0, seconds);
+        }
+
+        public void AdvanceLayer(double delta)
+        {
+            if (!(delta >= 0) || double.IsInfinity(delta))
+                throw new ArgumentOutOfRangeException(nameof(delta));
+            if (_overlay == null)
+                return;
+            _layerElapsed += delta;
+            float progress = _layerDuration == 0 ? 1 : Mathf.Clamp01((float)(_layerElapsed / _layerDuration));
+            _layers.SetInputWeight(1, Mathf.Lerp(_fromWeight, _toWeight, progress));
+            if (_releasing && LayerWeight == 0)
+            {
+                _graph.Disconnect(_layers, 0);
+                _output.SetSourcePlayable(_mixer);
+                _graph.DestroySubgraph(_layers);
+                _layers = default;
+                _overlay = null;
+                _mask = null;
+            }
+            _graph.Evaluate(0);
         }
 
         public int InputCount => _inputs.Count;
@@ -59,6 +177,7 @@ namespace Arpg.Presentation.Animation
             ThrowIfDisposed();
             if (!IsFinite(seconds) || seconds < 0)
                 throw new ArgumentOutOfRangeException(nameof(seconds));
+            ReleaseMasked(0);
             if (seconds == 0 || !HasClip)
             {
                 EndPoseFade();
@@ -68,7 +187,7 @@ namespace Arpg.Presentation.Animation
             if (!_handoff.IsValid())
             {
                 _handoff = AnimationMixerPlayable.Create(_graph, 1);
-                _output.SetSourcePlayable(_handoff);
+                RoutePose(_handoff);
                 _graph.Connect(_mixer, 0, _handoff, 0);
                 _handoff.SetInputWeight(0, 1);
             }
@@ -149,7 +268,7 @@ namespace Arpg.Presentation.Animation
             if (!_handoff.IsValid())
                 return;
             _graph.Disconnect(_handoff, _sources.Count);
-            _output.SetSourcePlayable(_mixer);
+            RoutePose(_mixer);
             _graph.DestroySubgraph(_handoff);
             _handoff = default;
             _sources.Clear();
@@ -172,6 +291,7 @@ namespace Arpg.Presentation.Animation
             if (!_animator)
                 throw new InvalidOperationException("The Animator was destroyed. Dispose this playback owner.");
 
+            ReleaseMasked(0);
             if (!_graph.IsValid())
                 CreateGraph();
 
@@ -478,6 +598,9 @@ namespace Arpg.Presentation.Animation
             _velocityBlend = false;
             _sources.Clear();
             _handoff = default;
+            _layers = default;
+            _overlay = null;
+            _mask = null;
             _graph = default;
             _output = default;
             _mixer = default;

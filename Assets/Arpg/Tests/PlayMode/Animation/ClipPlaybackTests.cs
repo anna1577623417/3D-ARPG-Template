@@ -178,7 +178,10 @@ namespace Arpg.Tests.Animation
         [UnityTest]
         public IEnumerator CharacterPreview_BlendsGaitChainAndCancellation() => RunPreview(true);
 
-        private IEnumerator RunPreview(bool smooth)
+        [UnityTest]
+        public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
+
+        private IEnumerator RunPreview(bool smooth, bool layered = false)
         {
             _labScene = EditorSceneManager.LoadSceneInPlayMode(
                 LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
@@ -188,10 +191,23 @@ namespace Arpg.Tests.Animation
             var preview = driver.OpenCharacterPreview();
             Assert.That(driver.OpenCharacterPreview(), Is.SameAs(preview));
             preview.SetSmoothTransitions(smooth);
+            preview.ConfigureUpperBody(layered, 1);
             var actor = preview.Actor;
             var bones = actor.GetComponentsInChildren<Transform>();
             var arm = Array.Find(bones, bone => bone.name == "UpperArm.R");
-            var path = Environment.GetEnvironmentVariable(smooth ? "KV_FADE_CSV" : "KV_POSE_CSV");
+            var player = actor.GetComponent<CharacterActionPlayer>();
+            var path = Environment.GetEnvironmentVariable(layered ? "KV_LAYER_CSV" : smooth ? "KV_FADE_CSV" : "KV_POSE_CSV");
+            var tracked = Array.FindAll(bones, t => t.name == "Hips" || t.name.StartsWith("UpperLeg.") ||
+                t.name.StartsWith("LowerLeg.") || t.name == "Foot.L" || t.name == "Foot.R");
+            if (layered)
+            {
+                Assert.That(tracked.Length, Is.GreaterThanOrEqualTo(7));
+                Assert.That(Array.Exists(tracked, t => t.name == "Foot.L"), Is.True);
+                Assert.That(Array.Exists(tracked, t => t.name == "Foot.R"), Is.True);
+            }
+            var reference = new Vector3[24, tracked.Length];
+            var armReference = new Quaternion[24];
+            int phaseFrame = 0;
             using var output = string.IsNullOrEmpty(path) ? null : new System.IO.StreamWriter(path);
             output?.WriteLine("frame,motion,speed,phase,marker,bone,x,y,z");
 
@@ -215,6 +231,24 @@ namespace Arpg.Tests.Animation
                 float speed = Mathf.Clamp01(frame / 24f) * 2f + Mathf.Clamp01((frame - 48) / 24f) * 2f;
                 Assert.That(preview.Sample(speed, frame * step), Is.True);
                 Capture(frame);
+                if (frame >= 72)
+                {
+                    phaseFrame = frame - 72;
+                    armReference[phaseFrame] = Quaternion.Inverse(actor.rotation) * arm.rotation;
+                    for (int j = 0; j < tracked.Length; j++)
+                        reference[phaseFrame, j] = actor.InverseTransformPoint(tracked[j].position);
+                }
+            }
+
+            void AssertLegs()
+            {
+                if (!layered)
+                    return;
+                double phaseError = Math.Abs(preview.Phase - phaseFrame / 24d);
+                Assert.That(Math.Min(phaseError, 1 - phaseError), Is.LessThan(.00001));
+                for (int j = 0; j < tracked.Length; j++)
+                    Assert.That(Vector3.Distance(reference[phaseFrame, j], actor.InverseTransformPoint(tracked[j].position)),
+                        Is.LessThan(.0001f), tracked[j].name);
             }
 
             Vector3[] ReadPose() => Array.ConvertAll(bones, bone => actor.InverseTransformPoint(bone.position));
@@ -230,14 +264,21 @@ namespace Arpg.Tests.Animation
             Assert.That(preview.Punch(true), Is.True);
             if (smooth)
                 AssertRestored(runNodes);
-            Assert.That(preview.Sample(0, 0), Is.False);
+            if (!layered)
+                Assert.That(preview.Sample(0, 0), Is.False);
             Assert.That(preview.Punch(false), Is.False);
             for (int frame = 96; frame < 138; frame++)
             {
+                AssertLegs();
                 Capture(frame);
                 if (frame == 110)
                 {
                     Assert.That(preview.LastMarker, Is.EqualTo("punch"));
+                    if (layered)
+                    {
+                        Assert.That(player.ActionLayerWeight, Is.EqualTo(1));
+                        Assert.That(Quaternion.Angle(armReference[phaseFrame], Quaternion.Inverse(actor.rotation) * arm.rotation), Is.GreaterThan(10));
+                    }
                     Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.GreaterThan(1f));
                 }
                 if (frame == 124)
@@ -256,9 +297,14 @@ namespace Arpg.Tests.Animation
                 }
                 // Start the next action from the last recorded pose.
                 if (frame < 137)
+                {
                     preview.Step(step);
+                    phaseFrame = (phaseFrame + 1) % 24;
+                }
             }
 
+            if (layered)
+                Assert.That(player.ActionLayerWeight, Is.Zero);
             var cancelNodes = ReadPose();
             var beforeCancel = arm.localRotation;
             Assert.That(preview.Punch(true), Is.True);
@@ -277,9 +323,12 @@ namespace Arpg.Tests.Animation
                         AssertRestored(cancelNodes);
                     }
                 }
+                AssertLegs();
                 Capture(frame);
                 preview.Step(step);
+                phaseFrame = (phaseFrame + 1) % 24;
             }
+            Assert.That(player.ActionLayerWeight, Is.Zero);
             Assert.That(preview.Motion, Is.EqualTo("Gait"));
             driver.CloseCharacterPreview();
             yield return null;
