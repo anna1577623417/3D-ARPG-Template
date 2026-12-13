@@ -453,6 +453,295 @@ namespace Arpg.Tests.Animation
                     RunMotion(path, hz, mode);
         }
 
+        // Nine values ordered as in Measure. Inputs use a normalized speed, not m/s.
+        private static void ResolveGait(double angle, float speed, float[] output)
+        {
+            if (double.IsNaN(angle) || double.IsInfinity(angle) || !(speed >= 0 && speed <= 1))
+                throw new ArgumentOutOfRangeException();
+            Array.Clear(output, 0, 9);
+            double sector = ((angle % 360 + 360) % 360) / 45;
+            int k = (int)sector;
+            float fraction = (float)(sector - k);
+            output[0] = 1 - speed;
+            output[Compass[k]] = speed * (1 - fraction);
+            output[Compass[(k + 1) % 8]] = speed * fraction;
+        }
+
+        private static void RampGait(float[] from, float[] target, double elapsed, double duration, float[] result)
+        {
+            if (!(elapsed >= 0 && duration >= 0) || double.IsInfinity(elapsed) || double.IsInfinity(duration))
+                throw new ArgumentOutOfRangeException();
+            float t = duration == 0 ? 1 : (float)Math.Min(1, elapsed / duration);
+            for (int j = 0; j < 9; j++) result[j] = (1 - t) * from[j] + t * target[j];
+        }
+
+        [Test]
+        public void Move_NormalizedWeightsRejectInvalidInputsAndWrap()
+        {
+            var a = new float[9];
+            var b = new float[9];
+            var c = new float[9];
+            foreach (double bad in new[] { double.NaN, double.NegativeInfinity, double.PositiveInfinity })
+            {
+                Assert.Throws<ArgumentOutOfRangeException>(() => ResolveGait(bad, 1, c));
+                Assert.Throws<ArgumentOutOfRangeException>(() => ResolveGait(0, (float)bad, c));
+                Assert.Throws<ArgumentOutOfRangeException>(() => RampGait(a, b, 0, bad, c));
+            }
+            Assert.Throws<ArgumentOutOfRangeException>(() => ResolveGait(0, -.1f, c));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ResolveGait(0, 1.1f, c));
+            Assert.Throws<ArgumentOutOfRangeException>(() => RampGait(a, b, -.1, 1, c));
+            ResolveGait(13, 0, a);
+            Assert.That(a[0], Is.EqualTo(1));
+            for (int i = -720; i <= 720; i++)
+            {
+                ResolveGait(i, .75f, a);
+                ResolveGait(i + 360, .75f, b);
+                CollectionAssert.AreEqual(a, b);
+                Assert.That(a.Min(), Is.GreaterThanOrEqualTo(0));
+                Assert.That(a.Sum(), Is.EqualTo(1).Within(.00001));
+            }
+            ResolveGait(-1, 1, a);
+            ResolveGait(1, 1, b);
+            RampGait(a, b, .04, .08, c);
+            Assert.That(c[1], Is.EqualTo(44f / 45).Within(.00001));
+            Assert.That(c[5], Is.EqualTo(c[8]).Within(.00001));
+        }
+
+        private sealed class GaitProbe : IDisposable
+        {
+            private PlayableGraph _graph;
+            private AnimationMixerPlayable _base;
+            private AnimationLayerMixerPlayable _layers;
+            private AnimationClipPlayable _upper;
+            private readonly AnimationClipPlayable[] _nodes = new AnimationClipPlayable[9];
+            private readonly double[] _lengths = new double[9];
+            private readonly GaitCycle[] _cycles;
+
+            internal GaitProbe(Animator actor, AnimationClip[] clips, GaitCycle[] cycles,
+                AnimationClip attack = null, AvatarMask mask = null)
+            {
+                _cycles = cycles;
+                _graph = PlayableGraph.Create("IndependentGait");
+                try
+                {
+                    _graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                    _base = AnimationMixerPlayable.Create(_graph, 9);
+                    var output = AnimationPlayableOutput.Create(_graph, "Body", actor);
+                    for (int j = 0; j < 9; j++)
+                    {
+                        _lengths[j] = clips[j].length;
+                        _nodes[j] = AnimationClipPlayable.Create(_graph, clips[j]);
+                        _nodes[j].SetSpeed(0);
+                        _graph.Connect(_nodes[j], 0, _base, j);
+                    }
+                    if (attack)
+                    {
+                        _layers = AnimationLayerMixerPlayable.Create(_graph, 2);
+                        _upper = AnimationClipPlayable.Create(_graph, attack);
+                        _upper.SetSpeed(0);
+                        _graph.Connect(_base, 0, _layers, 0);
+                        _graph.Connect(_upper, 0, _layers, 1);
+                        _layers.SetInputWeight(0, 1);
+                        _layers.SetLayerMaskFromAvatarMask(1, mask);
+                        output.SetSourcePlayable(_layers);
+                    }
+                    else output.SetSourcePlayable(_base);
+                    _graph.Play();
+                }
+                catch { Dispose(); throw; }
+            }
+
+            internal void Sample(float[] weights, double phase, double seconds, float layer = 0, double time = 0)
+            {
+                for (int j = 0; j < 9; j++)
+                {
+                    _base.SetInputWeight(j, weights[j]);
+                    _nodes[j].SetTime(j == 0 ? seconds % _lengths[0] : _cycles[j].ToClipTime(phase) * _lengths[j]);
+                }
+                if (_layers.IsValid())
+                {
+                    _upper.SetTime(time);
+                    _layers.SetInputWeight(1, layer);
+                }
+                _graph.Evaluate(0);
+            }
+
+            public void Dispose() { if (_graph.IsValid()) _graph.Destroy(); }
+        }
+
+        [Test]
+        public void Move_IndependentGraphMatchesResidentAtThreeSpeeds()
+        {
+            var actor = NewActor();
+            var other = NewActor();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                using var baseline = new ClipPlayback(other);
+                var resident = new ResidentGait(baseline, clips, cycles);
+                using var probe = new GaitProbe(actor, clips, cycles);
+                var weights = new float[9];
+                foreach (float speed in new[] { 0f, .5f, 1f })
+                    for (int i = 0; i < 96; i++)
+                    {
+                        double angle = i * 3.75 - 1, phase = i * speed / 24d;
+                        ResolveGait(angle, speed, weights);
+                        probe.Sample(weights, phase, i / 30d);
+                        resident.Sample(angle, speed, phase, i / 30d, false);
+                        foreach (bool left in new[] { true, false })
+                            Assert.That(Vector3.Distance(Foot(actor, left), Foot(other, left)), Is.LessThan(.001f));
+                        foreach (var b in new[] { HumanBodyBones.Spine, HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg })
+                            Assert.That(Quaternion.Angle(actor.GetBoneTransform(b).localRotation,
+                                other.GetBoneTransform(b).localRotation), Is.LessThan(.1f));
+                    }
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); Object.DestroyImmediate(other.gameObject); }
+        }
+
+        [Test]
+        public void Move_MultipleGraphsReleaseOutputs()
+        {
+            var actors = new Animator[4];
+            var probes = new GaitProbe[4];
+            try
+            {
+                for (int j = 0; j < 4; j++) actors[j] = NewActor();
+                var (clips, cycles) = Measure(actors[0], false);
+                var weights = new float[9];
+                using var log = Table("Crowd", "round,count,stage,us,bytes");
+                for (int round = -1; round < 5; round++)
+                    for (int order = 0; order < 2; order++)
+                    {
+                        int count = (round + order) % 2 == 0 ? 1 : 4;
+                        foreach (string stage in new[] { "bind", "idle", "moving", "dispose" })
+                        {
+                            int frames = stage == "idle" || stage == "moving" ? 48 : 1;
+                            long bytes = GC.GetAllocatedBytesForCurrentThread();
+                            long begin = System.Diagnostics.Stopwatch.GetTimestamp();
+                            for (int i = 0; i < frames; i++)
+                                for (int j = 0; j < count; j++)
+                                {
+                                    if (stage == "bind") probes[j] = new GaitProbe(actors[j], clips, cycles);
+                                    if (stage == "dispose") { probes[j].Dispose(); continue; }
+                                    ResolveGait(i * 7.5 + j * 45, stage == "moving" ? 1 : 0, weights);
+                                    probes[j].Sample(weights, i / 24d + j * .25, i / 30d);
+                                }
+                            long ticks = System.Diagnostics.Stopwatch.GetTimestamp() - begin;
+                            bytes = GC.GetAllocatedBytesForCurrentThread() - bytes;
+                            double us = ticks * 1e6 / System.Diagnostics.Stopwatch.Frequency / frames;
+                            if (round >= 0) log?.WriteLine(FormattableString.Invariant($"{round},{count},{stage},{us},{bytes}"));
+                            for (int j = 0; j < 4; j++)
+                                Assert.That(actors[j].hasBoundPlayables, Is.EqualTo(j < count && stage != "dispose"));
+                        }
+                    }
+            }
+            finally
+            {
+                foreach (var p in probes) p?.Dispose();
+                foreach (var a in actors) if (a) Object.DestroyImmediate(a.gameObject);
+            }
+        }
+
+        [TestCase("Turns")]
+        [TestCase("Flick")]
+        [TestCase("Coast")]
+        public void Move_IndependentRetargets(string path)
+        {
+            var actor = NewActor();
+            var reference = NewActor();
+            var mask = HumanoidMaskPreview.Create();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var attack = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                PreviewPropBuilder.MountRelease(actor, LoadMotion(PreviewPropBuilder.Release));
+                using var graph = new GaitProbe(actor, clips, cycles, attack, mask);
+                using var control = new GaitProbe(reference, clips, cycles);
+                var headings = path == "Turns" ? new[] { 359, 1, 68, 203, 297, 114, 12 } :
+                    path == "Flick" ? new[] { 12, 157, 284, 42, 224, 76, 310 } :
+                    new[] { 55, 55, 178, 178, 313, 92, 92 };
+                var starts = path == "Flick" ? new[] { 0, 8, 9, 11, 14, 35, 58 } :
+                    new[] { 0, 8, 20, 34, 48, 62, 78 };
+                var speeds = path == "Coast" ? new[] { 1f, 0, .5f, 0, 1, .5f, 0 } :
+                    Enumerable.Repeat(1f, 7).ToArray();
+                foreach (int hz in new[] { 30, 60, 120 })
+                    foreach (int ms in new[] { 0, 80, 120 })
+                    {
+                        string name = $"{path}-{ms}-{hz}";
+                        using var log = Table(name, "frame,angle,phase,idle,weight,action,id,stepM,stepDegrees,remaining");
+                        using var file = log != null && hz == 30 ?
+                            new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin"))) : null;
+                        int ratio = hz / 30, n = 0;
+                        var from = new float[9];
+                        var target = new float[9];
+                        var w = new float[9];
+                        ResolveGait(headings[0], speeds[0], from);
+                        Array.Copy(from, target, 9);
+                        Vector3 left = default, right = default;
+                        Quaternion previous = default;
+                        double phase = 0;
+                        float last = 1;
+                        for (int i = 0; i < 96 * ratio; i++)
+                        {
+                            double elapsed = (i - starts[n] * ratio) / (double)hz;
+                            RampGait(from, target, elapsed, ms / 1000d, w);
+                            if (n + 1 < starts.Length && i == starts[n + 1] * ratio)
+                            {
+                                Array.Copy(w, from, 9);
+                                n++;
+                                ResolveGait(headings[n], speeds[n], target);
+                                elapsed = 0;
+                                RampGait(from, target, 0, ms / 1000d, w);
+                                if (ms != 0) CollectionAssert.AreEqual(from, w);
+                            }
+                            float remaining = 0;
+                            for (int j = 0; j < 9; j++) remaining += Math.Abs(target[j] - w[j]) * .5f;
+                            Assert.That(w.Sum(), Is.EqualTo(1).Within(.00001));
+                            Assert.That(w.Min(), Is.GreaterThanOrEqualTo(0));
+                            if (elapsed >= ms / 1000d) Assert.That(remaining, Is.LessThan(.00001));
+                            if (path != "Coast") Assert.That(w[0], Is.Zero);
+                            // Exact area of the previous linear segment, including a partial final tick.
+                            if (i > 0)
+                            {
+                                double dt = 1d / hz;
+                                double tail = ms == 0 ? 0 : Math.Min(dt, Math.Max(0, elapsed - ms / 1000d));
+                                double next = ms == 0 ? last : 1 - w[0];
+                                phase += ((last + next) * .5 * (dt - tail) + next * tail) / .8;
+                            }
+                            last = 1 - w[0];
+                            double seconds = i / (double)hz;
+                            double time = Math.Max(0, seconds - .2);
+                            float layer = Mathf.Clamp01((float)(Math.Min(time, attack.length - time) / .12));
+                            graph.Sample(w, phase, seconds, layer, Math.Min(time, attack.length));
+                            control.Sample(w, phase, seconds);
+                            float Error(HumanBodyBones bone) => Quaternion.Angle(actor.GetBoneTransform(bone).localRotation,
+                                reference.GetBoneTransform(bone).localRotation);
+                            foreach (var b in new[] { HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg,
+                                HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot, HumanBodyBones.Head })
+                                Assert.That(Error(b), Is.LessThan(.1f));
+                            if (i == 18 * ratio) Assert.That(Error(HumanBodyBones.RightUpperArm), Is.GreaterThan(1));
+                            if (i == 95 * ratio) Assert.That(Error(HumanBodyBones.RightUpperArm), Is.LessThan(.1f));
+                            var l = Foot(actor, true);
+                            var r = Foot(actor, false);
+                            var knee = actor.GetBoneTransform(HumanBodyBones.LeftLowerLeg).localRotation;
+                            float step = i == 0 ? 0 : Mathf.Max(Vector3.Distance(l, left), Vector3.Distance(r, right));
+                            float turn = i == 0 ? 0 : Quaternion.Angle(previous, knee);
+                            previous = knee;
+                            left = l;
+                            right = r;
+                            log?.WriteLine(FormattableString.Invariant($"{i},{headings[n]},{phase % 1},{w[0]},{layer},K125,1,{step},{turn},{remaining}"));
+                            if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                        }
+                    }
+            }
+            finally
+            {
+                Object.DestroyImmediate(mask);
+                Object.DestroyImmediate(actor.gameObject);
+                Object.DestroyImmediate(reference.gameObject);
+            }
+        }
+
         private static void RunMotion(string path, int hz, int mode)
         {
             bool study = mode >= 0;
