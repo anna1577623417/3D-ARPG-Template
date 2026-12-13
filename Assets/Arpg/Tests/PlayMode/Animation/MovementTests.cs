@@ -1,0 +1,299 @@
+#if UNITY_EDITOR && KV_HUMANOID_PREVIEW && KV_KNIGHT_PREVIEW && KV_MOVE_PREVIEW
+using System;
+using System.IO;
+using System.Linq;
+using Arpg.Gameplay.Action;
+using Arpg.Presentation.Animation;
+using Arpg.Sandbox.Animation;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Arpg.Tests.Animation
+{
+    public partial class ClipPlaybackTests
+    {
+        private const string Local = "Assets/KvLocalHumanoid/";
+        private static string Capture => Environment.GetEnvironmentVariable("KV_MOVE_CAPTURE");
+        private static AnimationClip LoadMotion(string name) =>
+            AssetDatabase.LoadAllAssetsAtPath(Local + name + ".fbx").OfType<AnimationClip>()
+                .Single(c => !c.name.StartsWith("__preview__"));
+
+        private static Animator NewActor()
+        {
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Local + "Armature.fbx"))
+                .GetComponent<Animator>();
+            actor.applyRootMotion = false;
+            actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            Assert.That(actor.avatar.isValid && actor.isHuman);
+            return actor;
+        }
+
+        private static StreamWriter Table(string name, string header)
+        {
+            if (string.IsNullOrEmpty(Capture)) return null;
+            var file = File.CreateText(Path.Combine(Capture, name + ".csv"));
+            file.WriteLine(header);
+            return file;
+        }
+
+        // Near-minimum ankle height is a proxy for support, not a ground contact sensor.
+        private static (int enter, int exit) Window(float[] height)
+        {
+            int n = height.Length, low = Array.IndexOf(height, height.Min());
+            float threshold = height[low] + .02f;
+            Assert.That(height.Max(), Is.GreaterThan(threshold));
+            int start = low, end = low;
+            while (height[(start + n - 1) % n] <= threshold) start = (start + n - 1) % n;
+            while (height[end] <= threshold) end = (end + 1) % n;
+            return (start, end);
+        }
+
+        private static Vector3 Foot(Animator a, bool left) =>
+            a.GetBoneTransform(left ? HumanBodyBones.LeftFoot : HumanBodyBones.RightFoot).position -
+            a.GetBoneTransform(HumanBodyBones.Hips).position;
+
+        private static (AnimationClip[] clips, GaitCycle[] cycles) Measure(Animator actor, bool report)
+        {
+            var names = new[] { "Idle", "F", "B", "L", "R", "FR", "BR", "BL", "FL" };
+            var clips = new AnimationClip[9];
+            var cycles = new GaitCycle[9];
+            using var log = report ? Table("Contacts", "name,guid,seconds,leftIn,leftOut,rightIn,rightOut") : null;
+            using var player = new ClipPlayback(actor);
+            for (int j = 0; j < names.Length; j++)
+            {
+                string name = names[j];
+                var clip = clips[j] = LoadMotion(j == 0 ? "core_main_idle_01" : $"core_main_run_{name}_01");
+                string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(clip));
+                Assert.That(clip.humanMotion && clip.isLooping, Is.True, name);
+                if (j == 0)
+                {
+                    cycles[j] = new GaitCycle(0, .5, .25, .75);
+                    log?.WriteLine(FormattableString.Invariant($"{name},{guid},{clip.length:R},,,,"));
+                    continue;
+                }
+                Assert.That(clip.length, Is.EqualTo(.8).Within(.001));
+                player.SetSpeedBlend(clip, clips[0], 0, 1, 0);
+                var left = new float[24];
+                var right = new float[24];
+                for (int i = 0; i < 24; i++)
+                {
+                    player.SampleSpeedBlendPhase(cycles[0], cycles[0], i / 24d);
+                    left[i] = actor.GetBoneTransform(HumanBodyBones.LeftFoot).position.y;
+                    right[i] = actor.GetBoneTransform(HumanBodyBones.RightFoot).position.y;
+                }
+                var l = Window(left);
+                var r = Window(right);
+                cycles[j] = new GaitCycle(l.enter / 24d, r.enter / 24d, l.exit / 24d, r.exit / 24d);
+                log?.WriteLine(FormattableString.Invariant($"{name},{guid},{clip.length:R},{l.enter},{l.exit},{r.enter},{r.exit}"));
+            }
+            return (clips, cycles);
+        }
+
+        private static void Drive(ClipPlayback p, AnimationClip[] clips, GaitCycle[] cycles, Vector2 velocity, double phase)
+        {
+            p.SetDirectionalBlend(clips[0], clips[1], clips[2], clips[3], clips[4], 1, velocity);
+            p.SampleSpeedBlendPhase(cycles.AsSpan(0, 5), phase);
+            float sum = 0;
+            for (int k = 0; k < 5; k++)
+            {
+                float weight = p.GetInputWeight(k);
+                Assert.That(weight, Is.GreaterThanOrEqualTo(0));
+                sum += weight;
+            }
+            Assert.That(sum, Is.EqualTo(1).Within(.00001));
+            if (velocity == Vector2.zero) Assert.That(p.GetInputWeight(0), Is.EqualTo(1));
+        }
+
+        private static Vector2 Heading(double degrees) =>
+            new Vector2((float)Math.Sin(degrees * Math.PI / 180), (float)Math.Cos(degrees * Math.PI / 180));
+
+        [Test]
+        public void Move_ClockAndDirectionSweep()
+        {
+            var actor = NewActor();
+            var reference = NewActor();
+            try
+            {
+                var (clips, cycles) = Measure(actor, true);
+                using var playback = new ClipPlayback(actor);
+                using var diagonal = new ClipPlayback(reference);
+                using var rows = Table("Sweep", "hz,frame,angle,speed,idle,F,B,L,R,phase,rightClipPhase");
+                using var differences = Table("Diagonal", "clip,frame,phase,leftDeltaM,rightDeltaM");
+                var times = new double[193];
+                var poses = new Vector3[193];
+                foreach (int hz in new[] { 30, 60, 120 })
+                {
+                    double phase = 0;
+                    int step = hz / 30;
+                    for (int i = 0; i <= 192 * step; i++)
+                    {
+                        double angle = 45 + (96 - Math.Abs(96 - i / (double)step)) * 3.75;
+                        float speed = i == 192 * step ? 0 : i < 96 * step ? 1 : .5f;
+                        Drive(playback, clips, cycles, Heading(angle) * speed, phase);
+                        double observed = playback.TimeSeconds / playback.DurationSeconds;
+                        double Error(double other) => Math.Abs(Math.IEEERemainder(observed - other, 1));
+                        Assert.That(Error(cycles[4].ToClipTime(phase)), Is.LessThan(.0001));
+                        if (i % step == 0)
+                        {
+                            int frame = i / step;
+                            if (hz == 30) { times[frame] = observed; poses[frame] = Foot(actor, true); }
+                            Assert.That(Error(times[frame]), Is.LessThan(.0001));
+                            Assert.That(Vector3.Distance(poses[frame], Foot(actor, true)), Is.LessThan(.001f));
+                        }
+                        rows?.WriteLine(FormattableString.Invariant($"{hz},{i},{angle},{speed},{playback.GetInputWeight(0)},{playback.GetInputWeight(1)},{playback.GetInputWeight(2)},{playback.GetInputWeight(3)},{playback.GetInputWeight(4)},{phase:R},{observed:R}"));
+                        phase += speed / (.8 * hz);
+                    }
+                }
+                for (int j = 5; j <= 8; j++)
+                {
+                    diagonal.SetSpeedBlend(clips[j], clips[0], 0, 1, 0);
+                    for (int i = 0; i < 24; i++)
+                    {
+                        double phase = i / 24d;
+                        Drive(playback, clips, cycles, Heading(45 + 90 * (j - 5)), phase);
+                        diagonal.SampleSpeedBlendPhase(cycles[j], cycles[0], phase);
+                        float Delta(bool left) => Vector3.Distance(Foot(actor, left), Foot(reference, left));
+                        differences?.WriteLine(FormattableString.Invariant($"{clips[j].name},{i},{phase},{Delta(true)},{Delta(false)}"));
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); Object.DestroyImmediate(reference.gameObject); }
+        }
+
+        [TestCase("Circle")]
+        [TestCase("Reverse")]
+        [TestCase("Restart")]
+        public void Move_TurnWithMaskedActions(string path)
+        {
+            var actors = new Animator[3];
+            var players = new ClipPlayback[3];
+            var files = new BinaryWriter[3];
+            var mask = HumanoidMaskPreview.Create();
+            using var log = Table(path, "frame,angle,phase,F,B,L,R,weight,action,id,markers,leftX,leftY,leftZ,rightX,rightY,rightZ,legError,stage");
+            try
+            {
+                Assert.That(mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Head), Is.False);
+                var light = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                var release = LoadMotion(PreviewPropBuilder.Release);
+                actors[0] = NewActor();
+                var (clips, cycles) = Measure(actors[0], false);
+                for (int j = 0; j < 3; j++)
+                {
+                    if (j != 0) actors[j] = NewActor();
+                    var grip = PreviewPropBuilder.MountRelease(actors[j], release);
+                    players[j] = new ClipPlayback(actors[j]);
+                    if (log == null) continue;
+                    files[j] = new BinaryWriter(File.Create(Path.Combine(Capture, path + j + ".bin")));
+                    if (path == "Circle" && j == 0)
+                    {
+                        WriteRegions(actors[j], Capture);
+                        var mesh = grip.Visual.GetComponentInChildren<MeshFilter>().sharedMesh;
+                        File.WriteAllLines(Path.Combine(Capture, "uv.csv"),
+                            Array.ConvertAll(mesh.uv, v => FormattableString.Invariant($"{v.x:R},{v.y:R}")));
+                    }
+                }
+
+                var lower = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                    HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+                var clock = new ActionClock();
+                var cursor = new ActionMarkerCursor(new[] { (.2, "early"), (.8, "late") });
+                long session = 0;
+                var action = light;
+                var mixed = players[2];
+                players[1].Play(light);
+                int hits = 0, full = 0;
+                double delta = 1d / 30;
+                for (int i = 0; i < 96; i++)
+                {
+                    double angle = path == "Reverse" ? (i >= 26 && i < 62 ? 180 : 0) : 360d * i / 95;
+                    double phase = i / 24d;
+                    Drive(players[0], clips, cycles, Heading(angle), phase);
+                    Drive(mixed, clips, cycles, Heading(angle), phase);
+                    bool restart = path == "Restart";
+                    bool start = restart ? i == 3 || i == 12 || i == 24 || i == 38 : i == 9;
+                    string stage = "base";
+                    if (start)
+                    {
+                        var old = clock.Current;
+                        long previous = session;
+                        action = restart && i == 38 ? release : light;
+                        if (old.Status == ActionClock.State.Running)
+                        {
+                            clock.Replace(old.Id, action.length, out var cancelled);
+                            Assert.That(cancelled.Status, Is.EqualTo(ActionClock.State.Cancelled));
+                            Assert.That(cursor.Cancel(previous));
+                        }
+                        else clock.Start(action.length);
+                        session = cursor.Restart();
+                        if (old.Id != 0)
+                        {
+                            Assert.That(clock.TryAdvance(old.Id, delta, out _), Is.False);
+                            Assert.That(cursor.Advance(previous, 1).Length, Is.Zero);
+                        }
+                        players[1].Play(action);
+                        mixed.PlayMasked(action, mask, 1, .15f, 0);
+                    }
+                    if (restart && i == 5)
+                    {
+                        Assert.That(mixed.LayerWeight, Is.InRange(.01f, .99f));
+                        Assert.That(clock.TryCancel(clock.Current.Id, out _));
+                        Assert.That(cursor.Cancel(session));
+                        Assert.That(cursor.Advance(session, 1).Length, Is.Zero);
+                        mixed.ReleaseMasked(.15f);
+                    }
+                    if (clock.Current.Status == ActionClock.State.Running)
+                    {
+                        Assert.That(clock.TryAdvance(clock.Current.Id, start ? 0 : delta, out var sample));
+                        float time = (float)sample.ElapsedSeconds;
+                        players[1].Seek(time);
+                        mixed.SampleMasked(time, start ? 0 : delta);
+                        hits += cursor.Advance(session, sample.Progress).Length;
+                        Assert.That(cursor.Advance(session, sample.Progress).Length, Is.Zero);
+                        stage = start ? "start" : "playing";
+                        if (sample.Status == ActionClock.State.Completed) mixed.ReleaseMasked(.2f);
+                    }
+                    else
+                    {
+                        if (mixed.LayerWeight > 0) stage = "fade";
+                        mixed.AdvanceLayer(delta);
+                    }
+
+                    float Angle(HumanBodyBones bone, int row) => Quaternion.Angle(
+                        actors[row].GetBoneTransform(bone).localRotation, actors[2].GetBoneTransform(bone).localRotation);
+                    float error = lower.Max(b => Angle(b, 0));
+                    Assert.That(error, Is.LessThan(.1f), $"frame {i}");
+                    Assert.That(mixed.TimeSeconds, Is.EqualTo(players[0].TimeSeconds).Within(.0001f));
+                    if (mixed.LayerWeight == 1 && clock.Current.ElapsedSeconds > .2)
+                    {
+                        full++;
+                        Assert.That(Angle(HumanBodyBones.RightUpperArm, 1), Is.LessThan(.1f));
+                    }
+                    if (i == 95) Assert.That(Angle(HumanBodyBones.RightUpperArm, 0), Is.LessThan(.1f));
+                    var l = Foot(actors[2], true);
+                    var r = Foot(actors[2], false);
+                    string key = action == light ? "K125" : "K103";
+                    log?.WriteLine(FormattableString.Invariant($"{i},{angle},{phase % 1},{mixed.GetInputWeight(1)},{mixed.GetInputWeight(2)},{mixed.GetInputWeight(3)},{mixed.GetInputWeight(4)},{mixed.LayerWeight},{key},{clock.Current.Id},{hits},{l.x},{l.y},{l.z},{r.x},{r.y},{r.z},{error},{stage}"));
+                    for (int j = 0; j < 3; j++)
+                        if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
+                }
+                Assert.That(full, Is.GreaterThan(20));
+                Assert.That(hits, Is.EqualTo(path == "Restart" ? 4 : 2));
+                Assert.That(mixed.LayerWeight, Is.Zero);
+                Debug.Log($"MOVE {path} full={full} markers={hits} finalWeight={mixed.LayerWeight}");
+            }
+            finally
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    files[j]?.Dispose();
+                    players[j]?.Dispose();
+                    if (actors[j]) Object.DestroyImmediate(actors[j].gameObject);
+                }
+                Object.DestroyImmediate(mask);
+            }
+        }
+    }
+}
+#endif
