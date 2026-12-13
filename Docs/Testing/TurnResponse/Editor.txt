@@ -1,0 +1,36 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 7358.341ms
+MOVE Half-0-30 full=38 markers=2 finalWeight=0
+MOVE Half-1-30 full=38 markers=2 finalWeight=0
+MOVE Half-2-30 full=38 markers=2 finalWeight=0
+MOVE Switch-0-30 full=38 markers=2 finalWeight=0
+MOVE Switch-0-60 full=75 markers=2 finalWeight=0
+MOVE Switch-0-120 full=149 markers=2 finalWeight=0
+MOVE Switch-80-30 full=38 markers=2 finalWeight=0
+MOVE Switch-80-60 full=75 markers=2 finalWeight=0
+MOVE Switch-80-120 full=149 markers=2 finalWeight=0
+MOVE Switch-120-30 full=38 markers=2 finalWeight=0
+MOVE Switch-120-60 full=75 markers=2 finalWeight=0
+MOVE Switch-120-120 full=149 markers=2 finalWeight=0
+MOVE Switch-160-30 full=38 markers=2 finalWeight=0
+MOVE Switch-160-60 full=75 markers=2 finalWeight=0
+MOVE Switch-160-120 full=149 markers=2 finalWeight=0
+MOVE Interrupt-0-30 full=47 markers=4 finalWeight=0
+MOVE Interrupt-0-60 full=95 markers=4 finalWeight=0
+MOVE Interrupt-0-120 full=191 markers=4 finalWeight=0
+MOVE Interrupt-80-30 full=47 markers=4 finalWeight=0
+MOVE Interrupt-80-60 full=95 markers=4 finalWeight=0
+MOVE Interrupt-80-120 full=191 markers=4 finalWeight=0
+MOVE Interrupt-120-30 full=47 markers=4 finalWeight=0
+MOVE Interrupt-120-60 full=95 markers=4 finalWeight=0
+MOVE Interrupt-120-120 full=191 markers=4 finalWeight=0
+MOVE Interrupt-160-30 full=47 markers=4 finalWeight=0
+MOVE Interrupt-160-60 full=95 markers=4 finalWeight=0
+MOVE Interrupt-160-120 full=191 markers=4 finalWeight=0
+MOVE Circle full=38 markers=2 finalWeight=0
+MOVE Reverse full=38 markers=2 finalWeight=0
+MOVE Restart full=47 markers=4 finalWeight=0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 1686.389ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
