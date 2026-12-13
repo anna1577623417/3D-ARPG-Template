@@ -310,10 +310,19 @@ namespace Arpg.Tests.Animation
         [TestCase("F")]
         [TestCase("B")]
         [TestCase("Jump")]
-        public void KnightPreview_ReleaseWithLocomotionHead(string motion) => CompareViews(motion, true);
+        public void KnightPreview_ReleaseWithLocomotionHead(string motion) => CompareViews(motion, true, true);
+
+        [TestCase("F")]
+        [TestCase("B")]
+        [TestCase("Jump")]
+        public void KnightPreview_DefaultLightAttack(string motion)
+        {
+            Assert.That(PreviewPropBuilder.DefaultAttack, Is.EqualTo("straight_sword_main_light_attack_01"));
+            CompareViews(motion, true);
+        }
 #endif
 
-        private void CompareViews(string motion, bool knight)
+        private void CompareViews(string motion, bool knight, bool release = false)
         {
             const string folder = "Assets/KvLocalHumanoid/";
             AnimationClip Clip(string name) => System.Linq.Enumerable.Single(
@@ -323,7 +332,7 @@ namespace Arpg.Tests.Animation
             string direction = withProp ? "F" : motion;
             bool jump = motion == "Jump";
             var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{direction}_01");
-            var action = Clip(knight ? PreviewPropBuilder.Release : "straight_sword_main_light_attack_01");
+            var action = Clip(release ? PreviewPropBuilder.Release : PreviewPropBuilder.DefaultAttack);
             Assert.That(source.humanMotion && action.humanMotion, Is.True);
             Assert.That(source.isLooping, Is.EqualTo(!jump));
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
@@ -331,7 +340,10 @@ namespace Arpg.Tests.Animation
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
             var files = new System.IO.BinaryWriter[3];
-            var directory = Environment.GetEnvironmentVariable(knight ? "KV_KNIGHT_CAPTURE" : withProp ? "KV_PROP_VIEWS" : "KV_THREE_VIEWS");
+            var captureKey = knight
+                ? (release ? "KV_RELEASE_CAPTURE" : "KV_KNIGHT_CAPTURE")
+                : (withProp ? "KV_PROP_VIEWS" : "KV_THREE_VIEWS");
+            var directory = Environment.GetEnvironmentVariable(captureKey);
             var props = new PreviewHandProp[3];
             try
             {
@@ -344,7 +356,7 @@ namespace Arpg.Tests.Animation
                     {
                         Assert.That(mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Head), Is.False);
                         Assert.That(mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Body), Is.True);
-                        var grip = props[j] = PreviewPropBuilder.MountRelease(actor, action);
+                        var grip = props[j] = PreviewPropBuilder.MountRelease(actor, Clip(PreviewPropBuilder.Release));
                         Assert.That(grip.Visual.name, Does.StartWith("PF_KnightPreview"));
                         Assert.That(grip.Visual.GetComponentInChildren<Collider>(), Is.Null);
                         var mesh = grip.Visual.GetComponentInChildren<MeshFilter>().sharedMesh;
@@ -435,7 +447,7 @@ namespace Arpg.Tests.Animation
                         if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
                     }
                 }
-                Debug.Log($"ThreeViews knight={knight} {motion} length={source.length} legError={legError} armError={armError} armsVsA={distinct} legsVsB={reach}");
+                Debug.Log($"ThreeViews knight={knight} release={release} {motion} length={source.length} legError={legError} armError={armError} armsVsA={distinct} legsVsB={reach}");
                 Assert.That(legError, Is.LessThan(.1f));
                 Assert.That(armError, Is.LessThan(.1f));
                 Assert.That(distinct, Is.GreaterThan(10f));
