@@ -16,3 +16,4 @@
 
 ### KV-K125 · 默认演示
 基于 #46，将三组默认演示改为 K125，冻结既有槽位与 MASK-02。K103 独立回归，MOVE 仅规划。
+[默认轻击验证](../Testing/DefaultLight/README.md) · [下一批 MOVE-01～05 计划](KV-MOVE.md)，待恢复。

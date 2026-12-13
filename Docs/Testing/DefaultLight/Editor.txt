@@ -1,0 +1,12 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 13257.420ms
+ThreeViews knight=True release=False F length=0.8000001 legError=0 armError=0 armsVsA=102.4684 legsVsB=129.4202
+ThreeViews knight=True release=False B length=0.8000001 legError=0 armError=0 armsVsA=113.0682 legsVsB=89.14915
+ThreeViews knight=True release=False Jump length=1.6 legError=0 armError=0 armsVsA=127.6441 legsVsB=110.2556
+ThreeViews knight=True release=True F length=0.8000001 legError=0 armError=0 armsVsA=99.70343 legsVsB=94.15121
+ThreeViews knight=True release=True B length=0.8000001 legError=0 armError=0 armsVsA=100.1448 legsVsB=82.27942
+ThreeViews knight=True release=True Jump length=1.6 legError=0 armError=0 armsVsA=96.76616 legsVsB=112.7612
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 3507.421ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

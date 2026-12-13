@@ -20,3 +20,5 @@ MP4 文件名概括动作和观察重点，例如 `KV-RunningPunch-UpperBodyAndS
 KV 可见动作优先使用真实角色 Prefab 或模型做 PlayMode 验收，默认选 Starter Armature，保留 RobotExpressive 既有回归。视频以实际变形网格为主体，骨线为辅助。动作分层提供同相位参考、正常采样速度和慢放，注明重定时及原地或世界移动。私有输入不随报告发布，缺素材时分开标注模型验证与纯逻辑测试。复现见 [HumanoidStride](Testing/HumanoidStride/README.md)。
 
 KV 动作可直接引用 [MotionIndex](Testing/HumanoidMasks/MotionIndex.csv) 中的 K 编号，按 GUID 与源路径确认。后续新增条目从 K218 追加，不重排旧编号。Humanoid 道具预览默认头颈留在基础层。遮罩对照按主要蒙皮骨骼标区域，动作橙色，移动蓝色，另标实际权重。保留原遮罩对照和天然运动，不把补偿实验当作已验收的 Look 模块。
+
+后续骑士剑 Humanoid 演示默认用 K125 轻击 01、MASK-02 和既有握姿。K103 作为独立回归及首帧校准参考。变更仅限预览。
