@@ -39,3 +39,7 @@
 ### MOVE-21～25 · Codex
 基于 #51 c688e8f，在 MovementTests 与 RobotExpressiveTests 对照采样开销、独立时钟、反向及回调抢占。仅更新测试、任务与 Docs/Testing/GaitCost，无生产或资产更改，独立提交回退。
 完成[成本与接入评估](../Testing/GaitCost/README.md)，见 [MOVE-26～30](KV-MOVE.md)。
+
+### MOVE-26～30 · Codex
+基于 #52 f71f37f，限定在现有 MovementTests、任务文档和 Docs/Testing/IndependentGait。验证独立图、权重、反复变向、多角色与释放，正式 API、Prefab、主线不变，按独立提交回退。
+完成[独立图验证](../Testing/IndependentGait/README.md)，[MOVE-31～35](KV-MOVE.md) 已规划。
