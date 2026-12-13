@@ -181,7 +181,9 @@ namespace Arpg.Tests.Animation
         [UnityTest]
         public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
 
-        [Test, Explicit("Requires the local Starter and locomotion fixtures. See Docs/Testing/HumanoidStride.")]
+#if KV_HUMANOID_PREVIEW
+        // Opt-in dataset. See Docs/Testing/HumanoidStride for required local assets.
+        [Test]
         public void HumanoidPreview_RetargetAndKeepStrideDuringUpperBodyAction()
         {
             const string folder = "Assets/KvLocalHumanoid/";
@@ -238,6 +240,8 @@ namespace Arpg.Tests.Animation
                 var path = Environment.GetEnvironmentVariable("KV_HUMANOID_GEOMETRY");
                 using var output = string.IsNullOrEmpty(path) ? null :
                     new System.IO.BinaryWriter(System.IO.File.Open(path, System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+                using var reference = output == null ? null :
+                    new System.IO.BinaryWriter(System.IO.File.Open(path + ".runner", System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
                 float peak = 0, legError = 0, minStride = float.MaxValue, maxStride = float.MinValue;
                 var legs = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
                     HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
@@ -273,7 +277,11 @@ namespace Arpg.Tests.Animation
                     if (i >= 84)
                         Assert.That(delta, Is.LessThan(.001f));
                     if (output != null)
+                    {
                         CaptureGeometry(actor.transform, i + 72, output);
+                        if (i < 24)
+                            CaptureGeometry(control.transform, i + 72, reference);
+                    }
                 }
                 Debug.Log($"Humanoid hand={peak} stride={minStride}..{maxStride} legError={legError}");
                 Assert.That(peak, Is.GreaterThan(.25f));
@@ -289,6 +297,8 @@ namespace Arpg.Tests.Animation
                 Object.DestroyImmediate(control);
             }
         }
+
+#endif
 
         // Optional editor-only diagnostic. Keep mesh data out of the project and player.
         private static void CaptureGeometry(Transform actor, int frame, System.IO.BinaryWriter output)
