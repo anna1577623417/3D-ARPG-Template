@@ -148,6 +148,109 @@ namespace Arpg.Tests.Animation
         }
 
         [UnityTest]
+        public IEnumerator CharacterPreview_StepsThroughGaitChainAndCancellation()
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            var driver = root.GetComponent<AnimationLabDriver>();
+            var preview = driver.OpenCharacterPreview();
+            Assert.That(driver.OpenCharacterPreview(), Is.SameAs(preview));
+            var actor = preview.Actor;
+            var bones = actor.GetComponentsInChildren<Transform>();
+            var arm = Array.Find(bones, bone => bone.name == "UpperArm.R");
+            var path = Environment.GetEnvironmentVariable("KV_POSE_CSV");
+            using var output = string.IsNullOrEmpty(path) ? null : new System.IO.StreamWriter(path);
+            output?.WriteLine("frame,motion,speed,phase,marker,bone,x,y,z");
+
+            void Capture(int frame)
+            {
+                if (output == null)
+                    return;
+                foreach (var bone in bones)
+                {
+                    if (bone.GetComponent<Renderer>())
+                        continue;
+                    Vector3 point = actor.InverseTransformPoint(bone.position);
+                    output.WriteLine(FormattableString.Invariant(
+                        $"{frame},{preview.Motion},{preview.Speed:R},{preview.Phase:R},{preview.LastMarker},{bone.name},{point.x:R},{point.y:R},{point.z:R}"));
+                }
+            }
+
+            const double step = 1d / 24;
+            for (int frame = 0; frame < 96; frame++)
+            {
+                float speed = Mathf.Clamp01(frame / 24f) * 2f + Mathf.Clamp01((frame - 48) / 24f) * 2f;
+                Assert.That(preview.Sample(speed, frame * step), Is.True);
+                Capture(frame);
+            }
+
+            Vector3[] ReadPose() => Array.ConvertAll(bones, bone => actor.InverseTransformPoint(bone.position));
+            void AssertRestored(Vector3[] saved)
+            {
+                var current = ReadPose();
+                for (int i = 0; i < bones.Length; i++)
+                    Assert.That(Vector3.Distance(current[i], saved[i]), Is.LessThan(.0001f), bones[i].name);
+            }
+
+            var runNodes = ReadPose();
+            var runPose = arm.localRotation;
+            Assert.That(preview.Punch(true), Is.True);
+            Assert.That(preview.Sample(0, 0), Is.False);
+            Assert.That(preview.Punch(false), Is.False);
+            for (int frame = 96; frame < 138; frame++)
+            {
+                Capture(frame);
+                if (frame == 110)
+                {
+                    Assert.That(preview.LastMarker, Is.EqualTo("punch"));
+                    Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.GreaterThan(1f));
+                }
+                if (frame == 124)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Jab"));
+                    Assert.That(preview.LastMarker, Is.EqualTo("jab"));
+                }
+                if (frame == 126)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Gait"));
+                    Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.LessThan(.1f));
+                    AssertRestored(runNodes);
+                }
+                // Start the next action from the last recorded pose.
+                if (frame < 137)
+                    preview.Step(step);
+            }
+
+            var cancelNodes = ReadPose();
+            var beforeCancel = arm.localRotation;
+            Assert.That(preview.Punch(true), Is.True);
+            for (int frame = 138; frame < 168; frame++)
+            {
+                if (frame == 149)
+                {
+                    Assert.That(preview.Cancel(), Is.True);
+                    Assert.That(preview.Motion, Is.EqualTo("Gait"));
+                    Assert.That(Quaternion.Angle(beforeCancel, arm.localRotation), Is.LessThan(.1f));
+                    AssertRestored(cancelNodes);
+                }
+                Capture(frame);
+                preview.Step(step);
+            }
+            Assert.That(preview.Motion, Is.EqualTo("Gait"));
+            driver.CloseCharacterPreview();
+            yield return null;
+            Assert.That(actor == null, Is.True);
+            Assert.That(driver.GetComponentInChildren<Animator>().hasBoundPlayables, Is.True);
+            var reopened = driver.OpenCharacterPreview();
+            reopened.Punch(true);
+            driver.enabled = false;
+            yield return null;
+            Assert.That(root.GetComponentInChildren<CharacterActionPlayer>(), Is.Null);
+        }
+
+        [UnityTest]
         public IEnumerator Lab_WhenOpened_UsesRealGraphAndUnbindsOnDisable()
         {
             _labScene = EditorSceneManager.LoadSceneInPlayMode(
