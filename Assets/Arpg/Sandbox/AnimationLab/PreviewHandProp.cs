@@ -43,7 +43,41 @@ namespace Arpg.Sandbox.Animation
             Socket.SetPositionAndRotation(hand.position + palm * .88f, Quaternion.LookRotation(normal, across));
             float scale = animator.humanScale / Mathf.Abs(hand.lossyScale.x);
             Socket.localScale = Vector3.one * scale;
-            Replace(_visualPrefab);
+            var visual = _visualPrefab;
+#if UNITY_EDITOR
+            if (!visual) visual = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(PreviewPropBuilder.Prefab);
+#endif
+            Replace(visual);
+        }
+
+        // Calibrate once on a closed reference pose, never follow transient finger motion.
+        public void FitClosedPose()
+        {
+            if (!Socket) throw new InvalidOperationException("Mount before calibration.");
+            var animator = GetComponent<Animator>();
+            Vector3 Position(HumanBodyBones bone)
+            {
+                var t = animator.GetBoneTransform(bone);
+                if (!t) throw new InvalidOperationException($"Missing finger bone {bone}");
+                return t.position;
+            }
+            var center = Vector3.zero;
+            var line = Vector3.zero;
+            var fingers = new[] { HumanBodyBones.RightIndexProximal, HumanBodyBones.RightMiddleProximal,
+                HumanBodyBones.RightRingProximal, HumanBodyBones.RightLittleProximal };
+            for (int i = 0; i < fingers.Length; i++)
+            {
+                var start = Position(fingers[i]);
+                var end = Position(fingers[i] + 2);
+                center += (start + end) * .125f;
+                line += (3 - 2 * i) * start;
+            }
+            var normal = Vector3.Cross(line, center - Socket.parent.position);
+            if (normal.sqrMagnitude < 1e-10f) throw new InvalidOperationException("Invalid finger frame.");
+            // Starter Armature: move off the distal joints toward the palm.
+            var inset = Vector3.ProjectOnPlane(Socket.parent.position - center, line).normalized;
+            Socket.SetPositionAndRotation(center + inset * (.006f * animator.humanScale),
+                Quaternion.LookRotation(normal, line));
         }
 
         // Supply a visual-only prefab with its pivot at the socket. Null restores the crystal.
@@ -54,6 +88,10 @@ namespace Arpg.Sandbox.Animation
             next.transform.localPosition = _offset;
             next.transform.localRotation = Quaternion.Euler(_rotation);
             next.transform.localScale *= _size;
+#if UNITY_EDITOR
+            if (prefab && UnityEditor.AssetDatabase.GetAssetPath(prefab) == PreviewPropBuilder.Prefab)
+                next.transform.localScale = Vector3.Scale(next.transform.localScale, new Vector3(.8f, 1, .8f));
+#endif
             if (Visual)
             {
                 Visual.gameObject.SetActive(false);
