@@ -47,3 +47,7 @@
 ### MOVE-31～35 · Codex
 基于 #53 的 750e157，限定 MovementTests、RobotExpressiveTests、任务文档与 Docs/Testing/GaitLifecycle。验证同帧换主、回调重入、暂停恢复和回收计数。无正式接口或资产变更，按独立提交回退。
 完成[生命周期和恢复验证](../Testing/GaitLifecycle/README.md)，[MOVE-36～40](KV-MOVE.md) 已规划。
+
+### MOVE-36～40 · Codex
+基于 #54 9d0d385，仅修改 MovementTests、任务与 Docs/Testing/HiddenActions。独立图验证不可见期间的逻辑、暂停和恢复。正式图与资产不变，按独立提交回退。
+完成[隐藏动作验证](../Testing/HiddenActions/README.md)，见 [MOVE-41～45 后续计划](KV-MOVE.md)。
