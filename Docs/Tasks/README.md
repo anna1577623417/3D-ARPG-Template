@@ -71,3 +71,6 @@
 ### MOVE-61～65 · Codex
 基于 #60，限 MovementTests、任务与 Docs/Testing/ResidentEntry。正式入口对照、非等间隔采样与接入草案。按提交回退。
 完成[常驻入口与恢复对照](../Testing/ResidentEntry/README.md)，下一批见 [MOVE-66～70](KV-MOVE.md)。
+
+### MOVE-66～70 · Codex
+基于 #61，范围为 MovementTests、任务及 Docs/Testing/SupportReturn。支撑相和分段计时实验，按提交回退。
