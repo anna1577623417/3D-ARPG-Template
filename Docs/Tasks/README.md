@@ -55,3 +55,6 @@
 ### MOVE-41～45 · Codex
 基于 #55 ad87925，仅修改 MovementTests、任务与 Docs/Testing/ActionRecovery。独立图验证裁剪时间映射、多次替换与异常恢复。正式 API 与资产不变，按独立提交回退。
 完成[恢复实验](../Testing/ActionRecovery/README.md)，下一批见 [MOVE-46～50](KV-MOVE.md)。
+
+### INF · KV 迁移恢复点 · Codex
+基于 #56，限 Scripts/restore-kv.py、任务索引和 Docs/Testing/Migration。固定工程及知识库两个来源，核验可选本地预览输入。回滚只需撤销迁移提交。
