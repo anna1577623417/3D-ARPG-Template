@@ -1260,6 +1260,9 @@ namespace Arpg.Tests.Animation
                                 else wasted++;
                             }
                             bool warm = !visible && InView(camera, x + (x - CameraX(i - 1)));
+                            // Rapid approach at 49 and slower approach at 50 both predict entry.
+                            Assert.That(warm, Is.EqualTo(i == 35 || i == 49 || i == 50));
+                            Assert.That(entering, Is.EqualTo(i == 36 || i == 56 || i == 73 || i == 75));
                             bool sample = mode == 0 || visible || (mode == 1 && warm);
                             if (i == 36 && scenario != "Freeze") run.Cancel(scenario == "Swap");
                             bool paused = scenario == "Freeze" && i >= 36 && i < 42;
@@ -1326,7 +1329,7 @@ namespace Arpg.Tests.Animation
                             previous = visible;
                             predicted = warm;
                         }
-                        Assert.That((hits, misses, wasted), Is.EqualTo((1, 3, 1)));
+                        Assert.That((hits, misses, wasted), Is.EqualTo((1, 3, 2)));
                         string expected = scenario == "Freeze" ? "1:early,1:late,1:end,1:complete,2:cancel,3:early,3:late,3:end,3:complete" :
                             "1:early,1:late,1:cancel" + (scenario == "Swap" ? ",2:early,2:late,2:end,2:complete" : "");
                         Assert.That(events[95], Is.EqualTo(expected));
