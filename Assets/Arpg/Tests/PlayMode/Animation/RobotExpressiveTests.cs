@@ -91,6 +91,45 @@ namespace Arpg.Tests.Animation
             finally { Object.DestroyImmediate(actor); }
         }
 
+        [Test]
+        public void CharacterPlayer_DisableReenableAndDestroyPreserveMarkerOrder()
+        {
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CharacterFolder + "PF_RobotExpressive.prefab"));
+            try
+            {
+                var animator = actor.GetComponent<Animator>();
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                var punch = AssetDatabase.LoadAllAssetsAtPath(Model).OfType<AnimationClip>().Single(c => c.name == "Punch");
+                long Play() => player.StartClip(punch, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
+                    new[] { (.25d, "early"), (.75d, "late") });
+                var events = new System.Collections.Generic.List<string>();
+                long next = 0;
+                player.Marker += (id, marker) => events.Add($"{id}:{marker}");
+                player.Finished += sample =>
+                {
+                    events.Add($"{sample.Id}:{sample.Status}");
+                    if (sample.Status == ActionClock.State.Completed) next = Play();
+                };
+                long first = Play();
+                Assert.That(player.Advance(first, .3));
+                actor.SetActive(false);
+                Assert.That(animator.hasBoundPlayables, Is.False);
+                Assert.Throws<System.InvalidOperationException>(() => Play());
+                actor.SetActive(true);
+                long second = Play();
+                Assert.That(second, Is.GreaterThan(first));
+                Assert.That(player.Advance(first, 1), Is.False);
+                Assert.That(player.Advance(second, 1));
+                Assert.That(next, Is.GreaterThan(second));
+                Assert.That(player.Advance(next, .3));
+                Object.DestroyImmediate(actor);
+                CollectionAssert.AreEqual(new[] { $"{first}:early", $"{first}:Cancelled", $"{second}:early",
+                    $"{second}:late", $"{second}:Completed", $"{next}:early", $"{next}:Cancelled" }, events);
+            }
+            finally { if (actor) Object.DestroyImmediate(actor); }
+        }
+
         private const string CharacterFolder = "Assets/Arpg/Content/Characters/RobotExpressive/";
 
         [Test]
