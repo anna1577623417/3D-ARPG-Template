@@ -521,6 +521,7 @@ namespace Arpg.Tests.Animation
             internal GaitProbe(Animator actor, AnimationClip[] clips, GaitCycle[] cycles,
                 AnimationClip attack = null, AvatarMask mask = null)
             {
+                if (actor.hasBoundPlayables) throw new InvalidOperationException("Animator already bound.");
                 _cycles = cycles;
                 _graph = PlayableGraph.Create("IndependentGait");
                 try
@@ -552,8 +553,12 @@ namespace Arpg.Tests.Animation
                 catch { Dispose(); throw; }
             }
 
+            internal int Nodes => _graph.IsValid() ? _graph.GetPlayableCount() : 0;
+            internal int Outputs => _graph.IsValid() ? _graph.GetOutputCount() : 0;
+
             internal void Sample(float[] weights, double phase, double seconds, float layer = 0, double time = 0)
             {
+                if (!_graph.IsValid()) throw new ObjectDisposedException(nameof(GaitProbe));
                 for (int j = 0; j < 9; j++)
                 {
                     _base.SetInputWeight(j, weights[j]);
@@ -573,6 +578,7 @@ namespace Arpg.Tests.Animation
                 // Detach immediately so another owner can bind in this frame.
                 if (_output.IsOutputValid()) _output.SetTarget(null);
                 _graph.Destroy();
+                _graph = default;
             }
         }
 
@@ -746,6 +752,146 @@ namespace Arpg.Tests.Animation
                 Object.DestroyImmediate(mask);
                 Object.DestroyImmediate(actor.gameObject);
                 Object.DestroyImmediate(reference.gameObject);
+            }
+        }
+
+        [Test]
+        public void Move_GraphLeaseSurvivesLateDisposal()
+        {
+            var actor = NewActor();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var weights = new float[9];
+                long start = GC.GetAllocatedBytesForCurrentThread();
+                long used = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
+                var calibration = new byte[1024 * 1024];
+                calibration[0] = 1;
+                long threadDelta = GC.GetAllocatedBytesForCurrentThread() - start;
+                long heapDelta = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() - used;
+                GC.KeepAlive(calibration);
+                using var log = Table("Lease", "iteration,nodes,outputs,threadCalibration,heapCalibration,heapUsed");
+                GaitProbe prior = null;
+                for (int i = 0; i < 64; i++)
+                {
+                    Assert.That(actor.hasBoundPlayables, Is.False);
+                    using (var owner = new GaitProbe(actor, clips, cycles))
+                    {
+                        ResolveGait(i * 47, 1, weights);
+                        owner.Sample(weights, i / 24d, i / 30d);
+                        Assert.That(owner.Nodes, Is.EqualTo(10));
+                        Assert.That(owner.Outputs, Is.EqualTo(1));
+                        if (i == 0) Assert.Throws<InvalidOperationException>(() => new GaitProbe(actor, clips, cycles));
+                        prior?.Dispose();
+                        if (prior != null)
+                            Assert.Throws<ObjectDisposedException>(() => prior.Sample(weights, 0, 0));
+                        Assert.That(actor.hasBoundPlayables);
+                        owner.Sample(weights, (i + 1) / 24d, (i + 1) / 30d);
+                        log?.WriteLine($"{i},{owner.Nodes},{owner.Outputs},{threadDelta},{heapDelta},{UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong()}");
+                        prior = owner;
+                    }
+                    Assert.That(actor.hasBoundPlayables, Is.False);
+                    Assert.That(prior.Nodes, Is.Zero);
+                    Assert.That(prior.Outputs, Is.Zero);
+                }
+                Debug.Log($"MOVE calibration thread={threadDelta} heap={heapDelta}");
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); }
+        }
+
+        [TestCase("Breathe")]
+        [TestCase("Stride")]
+        [TestCase("Rebind")]
+        public void Move_SuspendedSamplingAndClockRecovery(string scenario)
+        {
+            var actor = NewActor();
+            var baseline = NewActor();
+            var mask = HumanoidMaskPreview.Create();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var attack = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                PreviewPropBuilder.MountRelease(actor, LoadMotion(PreviewPropBuilder.Release));
+                var bones = new[] { HumanBodyBones.Spine, HumanBodyBones.Head, HumanBodyBones.RightUpperArm,
+                    HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+                var weights = new float[9];
+                var frozen = new Quaternion[bones.Length];
+                foreach (int hz in new[] { 30, 60, 120 })
+                    for (int mode = 0; mode < 3; mode++)
+                    {
+                        int scale = hz / 30, begin = 15 * scale, end = 34 * scale;
+                        string name = $"{scenario}-{mode}-{hz}";
+                        using var log = Table(name, "frame,angle,phase,weight,action,id,sampled,tick,error,stepM");
+                        using var file = log != null && hz == 30 ?
+                            new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin"))) : null;
+                        GaitProbe Make(Animator target) => new GaitProbe(target, clips, cycles, attack, mask);
+                        using var live = Make(baseline);
+                        var probe = Make(actor);
+                        try
+                        {
+                            int count = 0;
+                            float peak = 0;
+                            Vector3 last = default;
+                            (double angle, double phase, float layer) Evaluate(GaitProbe graph, int tick)
+                            {
+                                double time = tick / (double)hz;
+                                double angle = scenario == "Rebind" ? (315 + 110 * time) % 360 : 45;
+                                double phase = scenario == "Breathe" ? 0 : time / .8;
+                                ResolveGait(angle, scenario == "Breathe" ? 0 : 1, weights);
+                                double clipTime = Math.Max(0, time - (scenario == "Breathe" ? 1.45 : .2));
+                                float layer = Mathf.Clamp01((float)(Math.Min(clipTime, attack.length - clipTime) / .12));
+                                graph.Sample(weights, phase, time, layer, Math.Min(attack.length, clipTime));
+                                return (angle, phase % 1, layer);
+                            }
+
+                            (double angle, double phase, float layer) state = default;
+                            int tick = 0;
+                            for (int i = 0; i < 96 * scale; i++)
+                            {
+                                Evaluate(live, i);
+                                bool skip = mode != 0 && i >= begin && i < end;
+                                if (scenario == "Rebind" && mode != 0 && i == end)
+                                {
+                                    var stale = probe;
+                                    stale.Dispose();
+                                    probe = Make(actor);
+                                    stale.Dispose();
+                                    Assert.That(actor.hasBoundPlayables);
+                                }
+                                if (!skip)
+                                {
+                                    tick = mode == 1 && i >= end ? i - (end - begin) : i;
+                                    state = Evaluate(probe, tick);
+                                    count++;
+                                }
+                                float error = 0;
+                                for (int j = 0; j < bones.Length; j++)
+                                {
+                                    var q = actor.GetBoneTransform(bones[j]).localRotation;
+                                    if (i == begin - 1) frozen[j] = q;
+                                    if (skip) Assert.That(Quaternion.Angle(q, frozen[j]), Is.LessThan(.1f));
+                                    error = Mathf.Max(error, Quaternion.Angle(q, baseline.GetBoneTransform(bones[j]).localRotation));
+                                }
+                                if (!skip && tick == i) Assert.That(error, Is.LessThan(.1f), $"{name} at {i}");
+                                if (i >= end) peak = Mathf.Max(peak, error);
+                                var foot = Foot(actor, true);
+                                float step = i == 0 ? 0 : Vector3.Distance(foot, last);
+                                last = foot;
+                                log?.WriteLine(FormattableString.Invariant($"{i},{state.angle},{state.phase},{state.layer},K125,1,{(skip ? 0 : 1)},{tick},{error},{step}"));
+                                if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                            }
+                            Assert.That(count, Is.EqualTo(96 * scale - (mode == 0 ? 0 : end - begin)));
+                            if (mode == 1) Assert.That(peak, Is.GreaterThan(1));
+                        }
+                        finally { probe.Dispose(); }
+                        Assert.That(actor.hasBoundPlayables, Is.False);
+                    }
+            }
+            finally
+            {
+                Object.DestroyImmediate(mask);
+                Object.DestroyImmediate(actor.gameObject);
+                Object.DestroyImmediate(baseline.gameObject);
             }
         }
 
