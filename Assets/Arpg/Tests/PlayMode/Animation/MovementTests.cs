@@ -1061,7 +1061,7 @@ namespace Arpg.Tests.Animation
                         int scale = hz / 30, begin = 12 * scale, resume = 36 * scale;
                         string name = $"{scenario}-{mode}-{hz}";
                         using var log = Table(name, "frame,angle,phase,weight,action,id,sampled,paused,events,gameTime,error,stepM,blend,status");
-                        using var file = log != null && hz == 30 && scenario != "Cancel" && (recovery || !RecoveryOnly) ?
+                        using var file = log != null && hz == 30 && Environment.GetEnvironmentVariable("KV_FRUSTUM_ONLY") != "1" && scenario != "Cancel" && (recovery || !RecoveryOnly) ?
                             new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin"))) : null;
                         var run = new HiddenRun(scenario == "Finish");
                         var weights = new float[9];
@@ -1190,6 +1190,159 @@ namespace Arpg.Tests.Animation
                 Object.DestroyImmediate(mask);
                 Object.DestroyImmediate(actor.gameObject);
                 Object.DestroyImmediate(baseline.gameObject);
+            }
+        }
+
+        // Orthographic half width 2, actor half width .5. A reversal at 51
+        // defeats constant-velocity prediction; a cut at 56 defeats prewarming.
+        private static float CameraX(int i)
+        {
+            if (i >= 12 && i < 36) return Mathf.Min(4, 2.4f + (36 - i) * .2f);
+            if (i >= 48 && i < 56) return i == 49 ? 2.8f : i == 50 ? 2.6f : 4;
+            return i == 72 || i == 74 ? 2.6f : 2.4f;
+        }
+
+        private static bool InView(Camera camera, float x)
+        {
+            camera.transform.position = new Vector3(x, 1, -5);
+            return GeometryUtility.TestPlanesAABB(GeometryUtility.CalculateFrustumPlanes(camera),
+                new Bounds(Vector3.up, new Vector3(1, 2, 1)));
+        }
+
+        [TestCase("Swap")]
+        [TestCase("Abort")]
+        [TestCase("Freeze")]
+        public void Move_FrustumRecovery(string scenario)
+        {
+            var camera = new GameObject("ViewProbe").AddComponent<Camera>();
+            camera.enabled = false;
+            camera.orthographic = true;
+            camera.orthographicSize = 2;
+            camera.aspect = 1;
+            var actor = NewActor();
+            var mask = HumanoidMaskPreview.Create();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var light = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                var release = LoadMotion(PreviewPropBuilder.Release);
+                PreviewPropBuilder.MountRelease(actor, release);
+                var bones = Enumerable.Range(0, (int)HumanBodyBones.LastBone)
+                    .Select(i => actor.GetBoneTransform((HumanBodyBones)i)).Where(t => t).Distinct().ToArray();
+                var reference = new Quaternion[96, bones.Length];
+                var events = new string[96];
+                var weights = new float[9];
+                for (int mode = 0; mode < 3; mode++)
+                {
+                    string name = $"{scenario}-{mode}-30";
+                    using var log = Table(name, "frame,angle,action,id,sampled,paused,events,gameTime,error,stepM,blend,status,visible,predict");
+                    using var file = log == null ? null : new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin")));
+                    var run = new HiddenRun(false);
+                    var graph = new GaitProbe(actor, clips, cycles, light, mask);
+                    var map = new ActionClipTimeMap(light.length, .1, .9, RecoveryRates);
+                    long bound = 1;
+                    bool previous = true, predicted = false;
+                    int hits = 0, misses = 0, wasted = 0, fade = 0;
+                    var rotations = new Quaternion[bones.Length];
+                    var positions = new Vector3[bones.Length];
+                    Vector3 foot = default;
+                    try
+                    {
+                        for (int i = 0; i < 96; i++)
+                        {
+                            float x = CameraX(i);
+                            bool visible = InView(camera, x);
+                            bool entering = !previous && visible;
+                            if (entering && !predicted) misses++;
+                            if (predicted)
+                            {
+                                if (visible) hits++;
+                                else wasted++;
+                            }
+                            bool warm = !visible && InView(camera, x + (x - CameraX(i - 1)));
+                            // Rapid approach at 49 and slower approach at 50 both predict entry.
+                            Assert.That(warm, Is.EqualTo(i == 35 || i == 49 || i == 50));
+                            Assert.That(entering, Is.EqualTo(i == 36 || i == 56 || i == 73 || i == 75));
+                            bool sample = mode == 0 || visible || (mode == 1 && warm);
+                            if (i == 36 && scenario != "Freeze") run.Cancel(scenario == "Swap");
+                            bool paused = scenario == "Freeze" && i >= 36 && i < 42;
+                            if (scenario == "Freeze" && i == 50) run.Restart();
+                            if (scenario == "Freeze" && i == 55) run.Cancel(true);
+                            run.Tick(i == 0 ? 0 : 1d / 30, paused);
+                            var snap = run.Clock.Current;
+                            bool active = snap.Status == ActionClock.State.Running || paused;
+                            string key = active ? (snap.Id % 2 == 1 ? "K125" : "K103") : "BASE";
+                            double angle = (315 + 105 * run.Time) % 360;
+                            float blend = sample ? 1 : 0;
+                            if (sample)
+                            {
+                                if (mode == 2 && entering && active && !paused && bound == snap.Id)
+                                {
+                                    fade = 3;
+                                    for (int j = 0; j < bones.Length; j++)
+                                    {
+                                        rotations[j] = bones[j].localRotation;
+                                        positions[j] = bones[j].localPosition;
+                                    }
+                                }
+                                if (!active || paused || bound != snap.Id) fade = 0;
+                                if (active && bound != snap.Id)
+                                {
+                                    graph.Dispose();
+                                    var clip = snap.Id % 2 == 1 ? light : release;
+                                    graph = new GaitProbe(actor, clips, cycles, clip, mask);
+                                    map = new ActionClipTimeMap(clip.length, .1, .9, RecoveryRates);
+                                    bound = snap.Id;
+                                }
+                                ResolveGait(angle, 1, weights);
+                                graph.Sample(weights, run.Time / .8, run.Time, active ? 1 : 0,
+                                    active ? map.SampleSeconds(snap.Progress) : 0);
+                                if (fade > 0)
+                                {
+                                    blend = 1 - .25f * fade--;
+                                    for (int j = 0; j < bones.Length; j++)
+                                    {
+                                        bones[j].localRotation = Quaternion.Slerp(rotations[j], bones[j].localRotation, blend);
+                                        bones[j].localPosition = Vector3.Lerp(positions[j], bones[j].localPosition, blend);
+                                    }
+                                }
+                            }
+                            float error = 0;
+                            for (int j = 0; j < bones.Length; j++)
+                            {
+                                var rotation = bones[j].localRotation;
+                                if (mode == 0) reference[i, j] = rotation;
+                                error = Mathf.Max(error, Quaternion.Angle(rotation, reference[i, j]));
+                            }
+                            if (blend == 1) Assert.That(error, Is.LessThan(.1f), $"{name} frame {i}");
+                            if (i == 36 || i == 56 && scenario != "Swap") Assert.That(blend, Is.EqualTo(1));
+                            if (i == 56 && mode == 2 && scenario == "Swap") Assert.That(blend, Is.EqualTo(.25f));
+                            string sequence = string.Join(",", run.Events);
+                            if (mode == 0) events[i] = sequence;
+                            Assert.That(sequence, Is.EqualTo(events[i]));
+                            var next = Foot(actor, true);
+                            float step = i == 0 ? 0 : Vector3.Distance(next, foot);
+                            if (!sample) Assert.That(step, Is.LessThan(.00001f));
+                            foot = next;
+                            log?.WriteLine(FormattableString.Invariant($"{i},{angle},{key},{snap.Id},{(sample ? 1 : 0)},{(paused ? 1 : 0)},{run.Events.Count},{run.Time},{error},{step},{blend},{snap.Status},{(visible ? 1 : 0)},{(warm ? 1 : 0)}"));
+                            if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                            previous = visible;
+                            predicted = warm;
+                        }
+                        Assert.That((hits, misses, wasted), Is.EqualTo((1, 3, 2)));
+                        string expected = scenario == "Freeze" ? "1:early,1:late,1:end,1:complete,2:cancel,3:early,3:late,3:end,3:complete" :
+                            "1:early,1:late,1:cancel" + (scenario == "Swap" ? ",2:early,2:late,2:end,2:complete" : "");
+                        Assert.That(events[95], Is.EqualTo(expected));
+                    }
+                    finally { graph.Dispose(); }
+                    Assert.That(actor.hasBoundPlayables, Is.False);
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(actor.gameObject);
+                Object.DestroyImmediate(camera.gameObject);
+                Object.DestroyImmediate(mask);
             }
         }
 
