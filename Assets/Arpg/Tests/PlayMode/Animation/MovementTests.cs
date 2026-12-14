@@ -1209,6 +1209,80 @@ namespace Arpg.Tests.Animation
                 new Bounds(Vector3.up, new Vector3(1, 2, 1)));
         }
 
+        private static float ViewInput(string scenario, int i)
+        {
+            bool outside = i == 12 || (i >= 24 && i <= 25) || (i >= 34 && i <= 37) ||
+                (i >= 48 && i <= 59) || i == 72 || i == 74;
+            if (scenario == "Yaw") return outside ? 60 : 0;
+            if (scenario == "Zoom") return outside ? 30 : 80;
+            if (i >= 48 && i <= 59) return Mathf.Min(5, 3.5f + (60 - i) * .5f);
+            return outside ? 5 : 3.5f;
+        }
+
+        private static bool PerspectiveView(Camera camera, string scenario, float value)
+        {
+            camera.transform.rotation = Quaternion.Euler(0, scenario == "Yaw" ? value : 0, 0);
+            camera.fieldOfView = scenario == "Zoom" ? Mathf.Clamp(value, 5, 120) : 60;
+            return InView(camera, scenario == "Zoom" ? 3 : scenario == "Yaw" ? 0 : value);
+        }
+
+        [Test]
+        public void Move_VisibilityCost()
+        {
+            var camera = new GameObject("Timing").AddComponent<Camera>();
+            camera.enabled = false;
+            var actor = NewActor();
+            var mask = HumanoidMaskPreview.Create();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                using var graph = new GaitProbe(actor, clips, cycles, LoadMotion(PreviewPropBuilder.DefaultAttack), mask);
+                var weights = new float[9];
+                ResolveGait(45, 1, weights);
+                var bones = Enumerable.Range(0, (int)HumanBodyBones.LastBone)
+                    .Select(i => actor.GetBoneTransform((HumanBodyBones)i)).Where(t => t).Distinct().ToArray();
+                var rot = bones.Select(t => t.localRotation).ToArray();
+                var pos = bones.Select(t => t.localPosition).ToArray();
+                using var log = Table("ViewCost", "round,stage,us");
+                for (int round = -2; round < 9; round++)
+                {
+                    int visible = 0;
+                    for (int j = 0; j < 3; j++)
+                    {
+                        int stage = (j + round + 3) % 3;
+                        long start = System.Diagnostics.Stopwatch.GetTimestamp();
+                        for (int i = 0; i < 64; i++)
+                        {
+                            if (stage == 0)
+                            {
+                                if (InView(camera, i % 2 == 0 ? 0 : 20)) visible++;
+                            }
+                            else if (stage == 1) graph.Sample(weights, i / 64d, i / 60d, 1, i / 90d);
+                            else
+                                for (int b = 0; b < bones.Length; b++)
+                                {
+                                    bones[b].localRotation = Quaternion.Slerp(rot[b], bones[b].localRotation, .75f);
+                                    bones[b].localPosition = Vector3.Lerp(pos[b], bones[b].localPosition, .75f);
+                                }
+                        }
+                        double elapsed = (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1e6 /
+                            System.Diagnostics.Stopwatch.Frequency / 64;
+                        if (round >= 0) log?.WriteLine(FormattableString.Invariant($"{round},{stage},{elapsed}"));
+                    }
+                    Assert.That(visible, Is.EqualTo(32));
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(camera.gameObject);
+                Object.DestroyImmediate(actor.gameObject);
+                Object.DestroyImmediate(mask);
+            }
+        }
+
+        [TestCase("Pan")]
+        [TestCase("Yaw")]
+        [TestCase("Zoom")]
         [TestCase("Swap")]
         [TestCase("Abort")]
         [TestCase("Freeze")]
@@ -1216,7 +1290,8 @@ namespace Arpg.Tests.Animation
         {
             var camera = new GameObject("ViewProbe").AddComponent<Camera>();
             camera.enabled = false;
-            camera.orthographic = true;
+            bool grace = scenario == "Pan" || scenario == "Yaw" || scenario == "Zoom";
+            camera.orthographic = !grace;
             camera.orthographicSize = 2;
             camera.aspect = 1;
             var actor = NewActor();
@@ -1232,11 +1307,16 @@ namespace Arpg.Tests.Animation
                 var reference = new Quaternion[96, bones.Length];
                 var events = new string[96];
                 var weights = new float[9];
-                for (int mode = 0; mode < 3; mode++)
+                for (int mode = 0; mode < (grace ? 5 : 3); mode++)
                 {
+                    int delay = mode < 2 ? 0 : 1 << (mode - 2);
+                    int hidden = 0;
+                    bool skipped = false;
                     string name = $"{scenario}-{mode}-30";
                     using var log = Table(name, "frame,angle,action,id,sampled,paused,events,gameTime,error,stepM,blend,status,visible,predict");
-                    using var file = log == null ? null : new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin")));
+                    bool record = grace ? mode == 1 || mode == 3 || mode == 4 :
+                        Environment.GetEnvironmentVariable("KV_GRACE_ONLY") != "1";
+                    using var file = log == null || !record ? null : new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin")));
                     var run = new HiddenRun(false);
                     var graph = new GaitProbe(actor, clips, cycles, light, mask);
                     var map = new ActionClipTimeMap(light.length, .1, .9, RecoveryRates);
@@ -1250,8 +1330,8 @@ namespace Arpg.Tests.Animation
                     {
                         for (int i = 0; i < 96; i++)
                         {
-                            float x = CameraX(i);
-                            bool visible = InView(camera, x);
+                            float x = grace ? ViewInput(scenario, i) : CameraX(i);
+                            bool visible = grace ? PerspectiveView(camera, scenario, x) : InView(camera, x);
                             bool entering = !previous && visible;
                             if (entering && !predicted) misses++;
                             if (predicted)
@@ -1259,15 +1339,29 @@ namespace Arpg.Tests.Animation
                                 if (visible) hits++;
                                 else wasted++;
                             }
-                            bool warm = !visible && InView(camera, x + (x - CameraX(i - 1)));
-                            // Rapid approach at 49 and slower approach at 50 both predict entry.
-                            Assert.That(warm, Is.EqualTo(i == 35 || i == 49 || i == 50));
-                            Assert.That(entering, Is.EqualTo(i == 36 || i == 56 || i == 73 || i == 75));
-                            bool sample = mode == 0 || visible || (mode == 1 && warm);
-                            if (i == 36 && scenario != "Freeze") run.Cancel(scenario == "Swap");
-                            bool paused = scenario == "Freeze" && i >= 36 && i < 42;
-                            if (scenario == "Freeze" && i == 50) run.Restart();
-                            if (scenario == "Freeze" && i == 55) run.Cancel(true);
+                            bool warm, sample, paused;
+                            if (grace)
+                            {
+                                warm = !visible && PerspectiveView(camera, scenario, 2 * x - ViewInput(scenario, i - 1));
+                                hidden = visible ? 0 : hidden + 1;
+                                sample = mode == 0 || hidden <= delay;
+                                if (i == 12) run.Cancel(true);
+                                if (i == 35) run.Cancel(false);
+                                if (i == 36) run.Restart();
+                                paused = i >= 24 && i <= 26;
+                            }
+                            else
+                            {
+                                warm = !visible && InView(camera, x + (x - CameraX(i - 1)));
+                                // Rapid approach at 49 and slower approach at 50 both predict entry.
+                                Assert.That(warm, Is.EqualTo(i == 35 || i == 49 || i == 50));
+                                Assert.That(entering, Is.EqualTo(i == 36 || i == 56 || i == 73 || i == 75));
+                                sample = mode == 0 || visible || (mode == 1 && warm);
+                                if (i == 36 && scenario != "Freeze") run.Cancel(scenario == "Swap");
+                                paused = scenario == "Freeze" && i >= 36 && i < 42;
+                                if (scenario == "Freeze" && i == 50) run.Restart();
+                                if (scenario == "Freeze" && i == 55) run.Cancel(true);
+                            }
                             run.Tick(i == 0 ? 0 : 1d / 30, paused);
                             var snap = run.Clock.Current;
                             bool active = snap.Status == ActionClock.State.Running || paused;
@@ -1276,7 +1370,7 @@ namespace Arpg.Tests.Animation
                             float blend = sample ? 1 : 0;
                             if (sample)
                             {
-                                if (mode == 2 && entering && active && !paused && bound == snap.Id)
+                                if ((grace ? skipped : mode == 2) && entering && active && !paused && bound == snap.Id)
                                 {
                                     fade = 3;
                                     for (int j = 0; j < bones.Length; j++)
@@ -1315,8 +1409,10 @@ namespace Arpg.Tests.Animation
                                 error = Mathf.Max(error, Quaternion.Angle(rotation, reference[i, j]));
                             }
                             if (blend == 1) Assert.That(error, Is.LessThan(.1f), $"{name} frame {i}");
-                            if (i == 36 || i == 56 && scenario != "Swap") Assert.That(blend, Is.EqualTo(1));
+                            if (!grace && (i == 36 || i == 56 && scenario != "Swap")) Assert.That(blend, Is.EqualTo(1));
                             if (i == 56 && mode == 2 && scenario == "Swap") Assert.That(blend, Is.EqualTo(.25f));
+                            if (grace && entering && (i <= 38 || i >= 72 && delay > 0))
+                                Assert.That(blend, Is.EqualTo(1));
                             string sequence = string.Join(",", run.Events);
                             if (mode == 0) events[i] = sequence;
                             Assert.That(sequence, Is.EqualTo(events[i]));
@@ -1326,13 +1422,22 @@ namespace Arpg.Tests.Animation
                             foot = next;
                             log?.WriteLine(FormattableString.Invariant($"{i},{angle},{key},{snap.Id},{(sample ? 1 : 0)},{(paused ? 1 : 0)},{run.Events.Count},{run.Time},{error},{step},{blend},{snap.Status},{(visible ? 1 : 0)},{(warm ? 1 : 0)}"));
                             if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                            skipped = !sample;
                             previous = visible;
                             predicted = warm;
                         }
-                        Assert.That((hits, misses, wasted), Is.EqualTo((1, 3, 2)));
-                        string expected = scenario == "Freeze" ? "1:early,1:late,1:end,1:complete,2:cancel,3:early,3:late,3:end,3:complete" :
+                        if (grace)
+                        {
+                            Assert.That(hits + misses, Is.EqualTo(6));
+                            Assert.That(events[95], Is.EqualTo("1:early,1:cancel,2:early,2:cancel,3:early,3:late,3:end,3:complete"));
+                        }
+                        else
+                        {
+                            Assert.That((hits, misses, wasted), Is.EqualTo((1, 3, 2)));
+                            string expected = scenario == "Freeze" ? "1:early,1:late,1:end,1:complete,2:cancel,3:early,3:late,3:end,3:complete" :
                             "1:early,1:late,1:cancel" + (scenario == "Swap" ? ",2:early,2:late,2:end,2:complete" : "");
-                        Assert.That(events[95], Is.EqualTo(expected));
+                            Assert.That(events[95], Is.EqualTo(expected));
+                        }
                     }
                     finally { graph.Dispose(); }
                     Assert.That(actor.hasBoundPlayables, Is.False);
