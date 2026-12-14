@@ -74,3 +74,4 @@
 
 ### MOVE-66～70 · Codex
 基于 #61，范围为 MovementTests、任务及 Docs/Testing/SupportReturn。支撑相和分段计时实验，按提交回退。
+完成[近地腿恢复实验](../Testing/SupportReturn/README.md)，下一批见 [MOVE-71～75](KV-MOVE.md)。

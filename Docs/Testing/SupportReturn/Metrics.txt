@@ -1,0 +1,45 @@
+1 finishUs median 224.9 at peak 1265.6
+1 advanceUs median 44.3 at peak 45.2
+1 returnUs median 180.6 at peak 1220.4
+1 heapDelta median 0.0 at peak 0
+1 heapProbe median 69632.0 at peak 69632
+1 calibration median 0.0 at peak 0
+10 finishUs median 2918.8 at peak 4544.7
+10 advanceUs median 470.1 at peak 474.2
+10 returnUs median 2499.1 at peak 4070.5
+10 heapDelta median 0.0 at peak 0
+10 heapProbe median 69632.0 at peak 69632
+10 calibration median 0.0 at peak 0
+20 finishUs median 7334.2 at peak 10064
+20 advanceUs median 1062.5 at peak 1751
+20 returnUs median 6403.0 at peak 8313
+20 heapDelta median 0.0 at peak 0
+20 heapProbe median 69632.0 at peak 69632
+20 calibration median 0.0 at peak 0
+ForwardLeft 0 16 path/base/offset/vertical cm 10.52 10.52 0.0 0.0
+ForwardLeft 0 40 path/base/offset/vertical cm 10.52 10.52 0.0 0.0
+ForwardLeft 0 64 path/base/offset/vertical cm 10.52 10.52 0.0 0.0
+ForwardLeft 1 16 path/base/offset/vertical cm 7.89 10.52 7.57 1.41
+ForwardLeft 1 40 path/base/offset/vertical cm 19.7 10.52 31.49 11.76
+ForwardLeft 1 64 path/base/offset/vertical cm 36.95 10.52 59.39 17.48
+ForwardLeft 2 16 path/base/offset/vertical cm 10.52 10.52 0.0 0.0
+ForwardLeft 2 40 path/base/offset/vertical cm 10.52 10.52 0.0 0.0
+ForwardLeft 2 64 path/base/offset/vertical cm 10.52 10.52 0.0 0.0
+ForwardRight 0 16 path/base/offset/vertical cm 10.39 10.39 0.0 0.0
+ForwardRight 0 40 path/base/offset/vertical cm 10.39 10.39 0.0 0.0
+ForwardRight 0 64 path/base/offset/vertical cm 10.39 10.39 0.0 0.0
+ForwardRight 1 16 path/base/offset/vertical cm 7.82 10.39 8.62 2.16
+ForwardRight 1 40 path/base/offset/vertical cm 18.12 10.39 28.25 15.46
+ForwardRight 1 64 path/base/offset/vertical cm 35.03 10.39 56.48 22.9
+ForwardRight 2 16 path/base/offset/vertical cm 10.39 10.39 0.0 0.0
+ForwardRight 2 40 path/base/offset/vertical cm 10.39 10.39 0.0 0.0
+ForwardRight 2 64 path/base/offset/vertical cm 10.39 10.39 0.0 0.0
+SideLeft 0 16 path/base/offset/vertical cm 9.98 9.98 0.0 0.0
+SideLeft 0 40 path/base/offset/vertical cm 9.98 9.98 0.0 0.0
+SideLeft 0 64 path/base/offset/vertical cm 9.98 9.98 0.0 0.0
+SideLeft 1 16 path/base/offset/vertical cm 8.25 9.98 8.86 2.9
+SideLeft 1 40 path/base/offset/vertical cm 19.34 9.98 32.26 1.96
+SideLeft 1 64 path/base/offset/vertical cm 32.45 9.98 51.24 4.93
+SideLeft 2 16 path/base/offset/vertical cm 9.98 9.98 0.0 0.0
+SideLeft 2 40 path/base/offset/vertical cm 9.98 9.98 0.0 0.0
+SideLeft 2 64 path/base/offset/vertical cm 9.98 9.98 0.0 0.0
