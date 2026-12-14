@@ -54,3 +54,4 @@
 
 ### MOVE-41～45 · Codex
 基于 #55 ad87925，仅修改 MovementTests、任务与 Docs/Testing/ActionRecovery。独立图验证裁剪时间映射、多次替换与异常恢复。正式 API 与资产不变，按独立提交回退。
+完成[恢复实验](../Testing/ActionRecovery/README.md)，下一批见 [MOVE-46～50](KV-MOVE.md)。
