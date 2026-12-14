@@ -62,3 +62,4 @@
 
 ### MOVE-51～55 · Codex
 基于 #58，限 MovementTests、任务和 Docs/Testing/VisibilityGrace。延迟停采及耗时研究，按提交回退。
+完成[延迟停采实验](../Testing/VisibilityGrace/README.md)，下一批见 [MOVE-56～60](KV-MOVE.md)。
