@@ -78,3 +78,4 @@
 
 ### MOVE-71～75 · Codex
 基于 #62，在 MovementTests 追踪图求值、验证同速相位与接招，报告 Docs/Testing/Evaluation。无资产和正式接口变更。全量回归，按提交回退。
+完成[图求值与同速实验](../Testing/Evaluation/README.md)，下一批见 [MOVE-76～80](KV-MOVE.md)。

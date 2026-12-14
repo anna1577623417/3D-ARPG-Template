@@ -1,0 +1,12 @@
+Run 0 peak foot/hand cm 0.0 0.0 median ticks after 6 frames 4451.0
+Run 1 peak foot/hand cm 66.647 16.764 median ticks after 6 frames 2585.5
+Run 2 peak foot/hand cm 0.0 0.0 median ticks after 6 frames 2604.5
+Strafe 0 peak foot/hand cm 0.0 0.0 median ticks after 6 frames 3252.0
+Strafe 1 peak foot/hand cm 64.147 16.065 median ticks after 6 frames 2527.0
+Strafe 2 peak foot/hand cm 0.0 0.0 median ticks after 6 frames 3213.5
+Back 0 peak foot/hand cm 0.0 0.0 median ticks after 6 frames 3778.5
+Back 1 peak foot/hand cm 56.745 8.869 median ticks after 6 frames 3244.0
+Back 2 peak foot/hand cm 0.0 0.0 median ticks after 6 frames 2618.5
+Finish 3 3 2
+Cancel 1 3 2
+Chain 5 2 1
