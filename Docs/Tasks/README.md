@@ -51,3 +51,6 @@
 ### MOVE-36～40 · Codex
 基于 #54 9d0d385，仅修改 MovementTests、任务与 Docs/Testing/HiddenActions。独立图验证不可见期间的逻辑、暂停和恢复。正式图与资产不变，按独立提交回退。
 完成[隐藏动作验证](../Testing/HiddenActions/README.md)，见 [MOVE-41～45 后续计划](KV-MOVE.md)。
+
+### MOVE-41～45 · Codex
+基于 #55 ad87925，仅修改 MovementTests、任务与 Docs/Testing/ActionRecovery。独立图验证裁剪时间映射、多次替换与异常恢复。正式 API 与资产不变，按独立提交回退。
