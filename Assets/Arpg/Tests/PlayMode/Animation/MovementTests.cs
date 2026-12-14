@@ -1491,7 +1491,7 @@ namespace Arpg.Tests.Animation
                     int scale = hz / 30, delay = fixedTime == 1 ? scale : 1;
                     string name = (irregular ? "Jitter" : "Gap") + $"{gap}-{mode}-{hz}-{fixedTime}";
                     using var log = Table(name, "frame,angle,action,id,sampled,paused,events,gameTime,error,stepM,blend,status,visible,bone,upper,progress,handM,ankleM,toeY,refToeY,toeX,toeZ,refX,refZ");
-                    using var file = log != null && (irregular || Environment.GetEnvironmentVariable("KV_ENTRY_ONLY") != "1") && hz == 30 && fixedTime == 1 ?
+                    using var file = log != null && Environment.GetEnvironmentVariable("KV_SUPPORT_ONLY") != "1" && (irregular || Environment.GetEnvironmentVariable("KV_ENTRY_ONLY") != "1") && hz == 30 && fixedTime == 1 ?
                         new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin"))) : null;
                     using var player = new GaitProbe(actor, clips, cycles, clip, mask);
                     var run = new HiddenRun(false);
@@ -1582,6 +1582,111 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [TestCase("ForwardLeft", 0, true)]
+        [TestCase("ForwardRight", 0, false)]
+        [TestCase("SideLeft", 90, true)]
+        public void Move_SupportReturn(string key, int angle, bool left)
+        {
+            var actor = NewActor();
+            var target = NewActor();
+            var mask = HumanoidMaskPreview.Create();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var clip = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                PreviewPropBuilder.MountRelease(actor, LoadMotion(PreviewPropBuilder.Release));
+                var map = new ActionClipTimeMap(clip.length, .1, .9, RecoveryRates);
+                var toeId = left ? HumanBodyBones.LeftToes : HumanBodyBones.RightToes;
+                var toe = actor.GetBoneTransform(toeId);
+                var goal = target.GetBoneTransform(toeId);
+                var support = actor.GetBoneTransform(left ? HumanBodyBones.LeftUpperLeg : HumanBodyBones.RightUpperLeg);
+                var swing = actor.GetBoneTransform(left ? HumanBodyBones.RightUpperLeg : HumanBodyBones.LeftUpperLeg);
+                var bones = Enumerable.Range(0, (int)HumanBodyBones.LastBone)
+                    .Select(i => actor.GetBoneTransform((HumanBodyBones)i)).Where(b => b &&
+                        (b.IsChildOf(support) || b.IsChildOf(swing))).Distinct().ToArray();
+                var rotations = new Quaternion[bones.Length];
+                var positions = new Vector3[bones.Length];
+                var weights = new float[9];
+                ResolveGait(angle, 1, weights);
+                using var reference = new GaitProbe(target, clips, cycles, clip, mask);
+                // Find a three-frame near-floor interval in a cyclic 120 Hz sweep.
+                float[] heights = new float[96];
+                for (int j = 0; j < heights.Length; j++)
+                {
+                    reference.Sample(weights, j / 96d, 0, 1, map.SampleSeconds(.4));
+                    heights[j] = goal.position.y;
+                }
+                int first = Enumerable.Range(0, 96).OrderBy(j => Mathf.Max(heights[j],
+                    Mathf.Max(heights[(j + 4) % 96], heights[(j + 8) % 96]))).First();
+                float floor = heights.Min();
+                for (int mode = 0; mode < 3; mode++)
+                {
+                    string name = $"{key}-{mode}";
+                    using var log = Table(name, "frame,angle,action,id,sampled,paused,events,gameTime,blend,status,visible,handM,x,z,height,refX,refZ,refHeight,phase,offset");
+                    using var file = log == null ? null : new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin")));
+                    using var player = new GaitProbe(actor, clips, cycles, clip, mask);
+                    var run = new HiddenRun(false);
+                    int covered = 0;
+                    for (int i = 0; i < 96; i++)
+                    {
+                        int section = Mathf.Min(2, i / 24);
+                        int resume = 16 + section * 24;
+                        int begin = resume - (4 + 3 * section);
+                        bool visible = i < begin || i >= resume;
+                        bool sample = visible || i == begin;
+                        if (i == 28 || i == 52 || i == 80) run.Cancel(true);
+                        run.Tick(i == 0 ? 0 : 1d / 30, false);
+                        var snap = run.Clock.Current;
+                        double phase = (first + 96 + (i - 16) * 4) / 96d;
+                        double time = map.SampleSeconds(snap.Progress);
+                        reference.Sample(weights, phase, run.Time, 1, time);
+                        float blend = sample ? 1 : 0;
+                        if (sample)
+                        {
+                            player.Sample(weights, phase, run.Time, 1, time);
+                            if (i == begin)
+                                for (int j = 0; j < bones.Length; j++)
+                                {
+                                    rotations[j] = bones[j].localRotation;
+                                    positions[j] = bones[j].localPosition;
+                                }
+                            if (mode != 0 && i >= resume && i < resume + 3)
+                            {
+                                blend = .25f * (i - resume + 1);
+                                for (int j = 0; j < bones.Length; j++)
+                                {
+                                    if (mode == 2 && bones[j].IsChildOf(support)) continue;
+                                    bones[j].localRotation = Quaternion.Slerp(rotations[j], bones[j].localRotation, blend);
+                                    bones[j].localPosition = Vector3.Lerp(positions[j], bones[j].localPosition, blend);
+                                }
+                            }
+                        }
+                        var root = (angle == 0 ? Vector3.forward : Vector3.right) * (i * .1f);
+                        actor.transform.position = target.transform.position = root;
+                        float Hand(HumanBodyBones id) => Vector3.Distance(actor.GetBoneTransform(id).position,
+                            target.GetBoneTransform(id).position);
+                        float hand = Mathf.Max(Hand(HumanBodyBones.LeftHand), Hand(HumanBodyBones.RightHand));
+                        if (sample) Assert.That(hand, Is.LessThan(.001f));
+                        if (sample && (mode != 1 || blend == 1))
+                            Assert.That(Vector3.Distance(toe.position, goal.position), Is.LessThan(.001f));
+                        if (i >= resume && i < resume + 3 && goal.position.y <= floor + .03f) covered++;
+                        var p = toe.position;
+                        var q = goal.position;
+                        log?.WriteLine(FormattableString.Invariant($"{i},{angle},K125,{snap.Id},{(sample ? 1 : 0)},0,{run.Events.Count},{run.Time},{blend},Running,{(visible ? 1 : 0)},{hand},{p.x},{p.z},{p.y-floor},{q.x},{q.z},{q.y-floor},{phase},{i-resume}"));
+                        if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                    }
+                    Assert.That(covered, Is.EqualTo(9), key);
+                    Assert.That(string.Join(",", run.Events), Is.EqualTo("1:early,1:late,1:cancel,2:early,2:late,2:cancel,3:early,3:late,3:cancel,4:early"));
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(actor.gameObject);
+                Object.DestroyImmediate(target.gameObject);
+                Object.DestroyImmediate(mask);
+            }
+        }
+
         [TestCase(1)]
         [TestCase(10)]
         [TestCase(20)]
@@ -1599,12 +1704,14 @@ namespace Arpg.Tests.Animation
             var ids = new long[count];
             var markers = new int[count];
             var finishes = new int[count];
-            using var log = Table($"Resident{count}", "round,entryUs,entryBytes,finishUs,finishBytes,disposeUs,disposeBytes,calibration");
+            using var log = Table($"Resident{count}", "round,entryUs,entryBytes,finishUs,finishBytes,disposeUs,disposeBytes,calibration,heapProbe,heapDelta,advanceUs,returnUs");
             try
             {
+                long heap = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
                 long startBytes = GC.GetAllocatedBytesForCurrentThread();
                 var calibration = new byte[65536];
                 long probe = GC.GetAllocatedBytesForCurrentThread() - startBytes;
+                long heapProbe = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() - heap;
                 GC.KeepAlive(calibration);
                 for (int round = -2; round < 9; round++)
                 {
@@ -1643,15 +1750,15 @@ namespace Arpg.Tests.Animation
                         Assert.That(players[j].ActionLayerWeight, Is.GreaterThan(0));
                         Assert.That(markers[j], Is.EqualTo(1));
                     }
+                    heap = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong();
                     bytes = GC.GetAllocatedBytesForCurrentThread();
                     start = System.Diagnostics.Stopwatch.GetTimestamp();
-                    for (int j = 0; j < count; j++)
-                    {
-                        ok &= players[j].Advance(ids[j], .5);
-                        ok &= players[j].SampleLocomotionSpeed(3, .85, .25);
-                    }
+                    for (int j = 0; j < count; j++) ok &= players[j].Advance(ids[j], .5);
+                    long advanced = System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                    for (int j = 0; j < count; j++) ok &= players[j].SampleLocomotionSpeed(3, .85, .25);
                     long finish = System.Diagnostics.Stopwatch.GetTimestamp() - start;
                     long finishBytes = GC.GetAllocatedBytesForCurrentThread() - bytes;
+                    long heapDelta = UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() - heap;
                     Assert.That(ok);
                     bytes = GC.GetAllocatedBytesForCurrentThread();
                     start = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1664,7 +1771,7 @@ namespace Arpg.Tests.Animation
                         Assert.That(finishes[j], Is.EqualTo(1));
                     }
                     double us = 1e6 / System.Diagnostics.Stopwatch.Frequency;
-                    if (round >= 0) log?.WriteLine(FormattableString.Invariant($"{round},{entry*us},{entryBytes},{finish*us},{finishBytes},{dispose*us},{disposeBytes},{probe}"));
+                    if (round >= 0) log?.WriteLine(FormattableString.Invariant($"{round},{entry*us},{entryBytes},{finish*us},{finishBytes},{dispose*us},{disposeBytes},{probe},{heapProbe},{heapDelta},{advanced*us},{(finish-advanced)*us}"));
                 }
             }
             finally
