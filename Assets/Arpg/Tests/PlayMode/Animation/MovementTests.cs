@@ -743,7 +743,7 @@ namespace Arpg.Tests.Animation
                             left = l;
                             right = r;
                             log?.WriteLine(FormattableString.Invariant($"{i},{headings[n]},{phase % 1},{w[0]},{layer},K125,1,{step},{turn},{remaining}"));
-                            if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                            if (file != null && !RecoveryOnly) CaptureGeometry(actor.transform, 72 + i, file);
                         }
                     }
             }
@@ -878,7 +878,7 @@ namespace Arpg.Tests.Animation
                                 float step = i == 0 ? 0 : Vector3.Distance(foot, last);
                                 last = foot;
                                 log?.WriteLine(FormattableString.Invariant($"{i},{state.angle},{state.phase},{state.layer},K125,1,{(skip ? 0 : 1)},{tick},{error},{step}"));
-                                if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                                if (file != null && !RecoveryOnly) CaptureGeometry(actor.transform, 72 + i, file);
                             }
                             Assert.That(count, Is.EqualTo(96 * scale - (mode == 0 ? 0 : end - begin)));
                             if (mode == 1) Assert.That(peak, Is.GreaterThan(1));
@@ -912,13 +912,20 @@ namespace Arpg.Tests.Animation
                 _session = _cursor.Restart();
             }
 
-            internal void Cancel(bool restart)
+            internal void Restart()
+            {
+                Clock.Start(1.3);
+                _session = _cursor.Restart();
+            }
+
+            internal void Cancel(bool restart, System.Action onCancelled = null)
             {
                 long old = Clock.Current.Id, prior = _session;
                 Assert.That(Clock.TryCancel(old, out var cancelled));
                 Assert.That(cancelled.Status, Is.EqualTo(ActionClock.State.Cancelled));
                 Assert.That(_cursor.Cancel(prior));
                 Events.Add($"{old}:cancel");
+                onCancelled?.Invoke();
                 if (restart)
                 {
                     Assert.That(Clock.Start(1.3).Id, Is.GreaterThan(old));
@@ -947,6 +954,83 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        private static bool RecoveryOnly => Environment.GetEnvironmentVariable("KV_CAPTURE_CURRENT_ONLY") == "1";
+        private static readonly (double, double)[] RecoveryRates = { (0, .4), (.45, 2), (1, .6) };
+
+        [Test]
+        public void Move_RecoveryBindingParityAndRejection()
+        {
+            var actor = NewActor();
+            var other = NewActor();
+            try
+            {
+                var clip = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                var binding = actor.gameObject.AddComponent<Arpg.Integration.ActionAnimation.ActionKineVanceBinding>();
+                var markers = new[] { (.5, "half") };
+                var map = new ActionClipTimeMap(clip.length, .1, .9, RecoveryRates);
+                using var probe = new ClipPlayback(other);
+                probe.Play(clip);
+                binding.StartOrReplace(clip, 1, .1, .9, RecoveryRates, markers);
+                var id = binding.Current.Id;
+                int delivered = 0;
+                for (int i = 0; i < 60; i++)
+                {
+                    if (i == 15)
+                    {
+                        var prior = binding.Current;
+                        Assert.Throws<ArgumentNullException>(() => { binding.StartOrReplace(null, 1, .1, .9, RecoveryRates, markers); });
+                        Assert.Throws<ArgumentException>(() => { binding.StartOrReplace(clip, 1, .1, .9,
+                            new[] { (0d, 0d), (1d, 0d) }, markers); });
+                        Assert.That(binding.Current, Is.EqualTo(prior));
+                    }
+                    if (i > 0)
+                    {
+                        Assert.That(binding.TryAdvance(id, 1d / 60, out var result));
+                        delivered += result.Markers.Length;
+                    }
+                    probe.Seek((float)map.SampleSeconds(i / 60d));
+                    foreach (var bone in new[] { HumanBodyBones.RightUpperArm, HumanBodyBones.LeftFoot })
+                        Assert.That(Quaternion.Angle(actor.GetBoneTransform(bone).localRotation,
+                            other.GetBoneTransform(bone).localRotation), Is.LessThan(.1f), $"frame {i}");
+                }
+                Assert.That(delivered, Is.EqualTo(1));
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); Object.DestroyImmediate(other.gameObject); }
+        }
+
+        [Test]
+        public void Move_RecoveryOwnerConflictCancelsPending()
+        {
+            var actor = NewActor();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var run = new HiddenRun(false);
+                run.Tick(.4, false);
+                using var owner = new GaitProbe(actor, clips, cycles);
+                try
+                {
+                    using var pending = new GaitProbe(actor, clips, cycles);
+                    Assert.Fail("Acquired foreign Animator");
+                }
+                catch (InvalidOperationException ex)
+                {
+                    Assert.That(ex.Message, Is.EqualTo("Animator already bound."));
+                    run.Cancel(false);
+                }
+                run.Tick(2, false);
+                Assert.That(string.Join(",", run.Events), Is.EqualTo("1:early,1:cancel"));
+                var weights = new float[9];
+                ResolveGait(0, 1, weights);
+                owner.Sample(weights, .3, .4, 0, 0);
+                Assert.That(actor.hasBoundPlayables);
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); }
+        }
+
+        [TestCase("Multi")]
+        [TestCase("LateCancel")]
+        [TestCase("Prewarm")]
         [TestCase("Finish")]
         [TestCase("Cancel")]
         [TestCase("SwitchHidden")]
@@ -962,6 +1046,9 @@ namespace Arpg.Tests.Animation
                 var light = LoadMotion(PreviewPropBuilder.DefaultAttack);
                 var release = LoadMotion(PreviewPropBuilder.Release);
                 PreviewPropBuilder.MountRelease(actor, release);
+                bool recovery = scenario == "Multi" || scenario == "LateCancel" || scenario == "Prewarm";
+                var first = new ActionClipTimeMap(light.length, .1, .9, RecoveryRates);
+                var second = new ActionClipTimeMap(release.length, .1, .9, RecoveryRates);
                 var bones = Enumerable.Range(0, (int)HumanBodyBones.LastBone)
                     .Select(i => actor.GetBoneTransform((HumanBodyBones)i)).Where(t => t != null).Distinct().ToArray();
                 var source = new Quaternion[bones.Length];
@@ -974,7 +1061,7 @@ namespace Arpg.Tests.Animation
                         int scale = hz / 30, begin = 12 * scale, resume = 36 * scale;
                         string name = $"{scenario}-{mode}-{hz}";
                         using var log = Table(name, "frame,angle,phase,weight,action,id,sampled,paused,events,gameTime,error,stepM,blend,status");
-                        using var file = log != null && hz == 30 && scenario != "Cancel" ?
+                        using var file = log != null && hz == 30 && scenario != "Cancel" && (recovery || !RecoveryOnly) ?
                             new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin"))) : null;
                         var run = new HiddenRun(scenario == "Finish");
                         var weights = new float[9];
@@ -989,9 +1076,23 @@ namespace Arpg.Tests.Animation
                             for (int i = 0; i < 96 * scale; i++)
                             {
                                 bool hidden = i >= begin && i < resume;
-                                bool paused = scenario == "Pause" && ((i >= 16 * scale && i < 25 * scale) ||
+                                bool paused = (scenario == "Prewarm" && i >= 32 * scale && i < 41 * scale) || scenario == "Pause" && ((i >= 16 * scale && i < 25 * scale) ||
                                     (i >= 32 * scale && i < 41 * scale));
-                                bool skip = hidden && mode != 0;
+                                bool warm = recovery && mode == 1 && i == resume - 1;
+                                bool skip = hidden && mode != 0 && !warm;
+                                if (recovery && scenario != "Prewarm")
+                                {
+                                    if (i == 16 * scale || i == 22 * scale || i == 29 * scale)
+                                    {
+                                        long previous = run.Clock.Current.Id;
+                                        run.Cancel(false, run.Restart);
+                                        Assert.That(run.Clock.Current.Id, Is.EqualTo(previous + 1));
+                                        control.Dispose();
+                                        control = new GaitProbe(baseline, clips, cycles,
+                                            run.Clock.Current.Id % 2 == 1 ? light : release, mask);
+                                    }
+                                    if (scenario == "LateCancel" && i == resume - 1) run.Cancel(false);
+                                }
                                 if (i == 20 * scale && (scenario == "Cancel" || scenario == "SwitchHidden"))
                                 {
                                     run.Cancel(scenario == "SwitchHidden");
@@ -1012,7 +1113,9 @@ namespace Arpg.Tests.Animation
                                     run.Tick(0, paused);
                                     Assert.That(run.Clock.Current, Is.EqualTo(checkpoint));
                                     Assert.That(run.Events.Count, Is.EqualTo(count));
-                                    if (scenario == "Pause") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Paused));
+                                    if (scenario == "Multi" || scenario == "LateCancel") Assert.That(checkpoint.Id, Is.EqualTo(4));
+                                    if (scenario == "LateCancel") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Cancelled));
+                                    if (scenario == "Pause" || scenario == "Prewarm") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Paused));
                                     if (scenario == "Finish") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Completed));
                                     if (scenario == "Cancel") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Cancelled));
                                     if (scenario == "SwitchHidden") Assert.That(checkpoint.Id, Is.EqualTo(2));
@@ -1022,6 +1125,7 @@ namespace Arpg.Tests.Animation
                                 float layer = active ? Mathf.Clamp01((float)(Math.Min(snap.ElapsedSeconds,
                                     snap.DurationSeconds - snap.ElapsedSeconds) / .12)) : 0;
                                 double clipTime = active ? snap.Progress * (snap.Id == 1 ? light.length : release.length) : 0;
+                                if (recovery && active) clipTime = (snap.Id % 2 == 1 ? first : second).SampleSeconds(snap.Progress);
                                 double angle = (315 + 105 * run.Time) % 360;
                                 double phase = run.Time / .8;
                                 ResolveGait(angle, 1, weights);
@@ -1029,13 +1133,15 @@ namespace Arpg.Tests.Animation
                                 float blend = 1;
                                 if (!skip)
                                 {
-                                    if (bound != snap.Id)
+                                    if (bound != snap.Id && active)
                                     {
                                         player.Dispose();
-                                        player = new GaitProbe(actor, clips, cycles, release, mask);
+                                        player = new GaitProbe(actor, clips, cycles, snap.Id % 2 == 1 ? light : release, mask);
                                         bound = snap.Id;
                                     }
-                                    Assert.That(bound, Is.EqualTo(snap.Id));
+                                    if (recovery && !active && scenario == "LateCancel" && mode != 0)
+                                        Assert.That(bound, Is.EqualTo(1));
+                                    else Assert.That(bound, Is.EqualTo(snap.Id));
                                     player.Sample(weights, phase, run.Time, layer, clipTime);
                                     evaluations++;
                                     if (mode == 2 && i == begin - 1)
@@ -1044,7 +1150,7 @@ namespace Arpg.Tests.Animation
                                             source[j] = bones[j].localRotation;
                                             offsets[j] = bones[j].localPosition;
                                         }
-                                    if (mode == 2 && i >= resume)
+                                    if (mode == 2 && i >= resume && (!recovery || (active && scenario != "Prewarm")))
                                     {
                                         // Presentation-only pose fade, with one initial quarter step.
                                         blend = Mathf.Clamp01(.25f + (float)((run.Time - recoveredAt) * 7.5));
@@ -1064,13 +1170,16 @@ namespace Arpg.Tests.Animation
                                 float step = i == 0 ? 0 : Vector3.Distance(next, foot);
                                 if (skip) Assert.That(step, Is.LessThan(.00001f));
                                 foot = next;
-                                string key = active ? (snap.Id == 1 ? "K125" : "K103") : "BASE";
+                                string key = active ? (snap.Id % 2 == 1 ? "K125" : "K103") : "BASE";
                                 log?.WriteLine(FormattableString.Invariant($"{i},{angle},{phase % 1},{layer},{key},{snap.Id},{(skip ? 0 : 1)},{(paused ? 1 : 0)},{run.Events.Count},{run.Time},{error},{step},{blend},{snap.Status}"));
                                 if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
                             }
-                            Assert.That(evaluations, Is.EqualTo(96 * scale - (mode == 0 ? 0 : resume - begin)));
+                            Assert.That(evaluations, Is.EqualTo(96 * scale - (mode == 0 ? 0 : resume - begin) + (recovery && mode == 1 ? 1 : 0)));
                             string expected = scenario == "SwitchHidden" ? "1:early,1:cancel,2:early,2:late,2:end,2:complete" :
                                 scenario == "Cancel" ? "1:early,1:cancel" : "1:early,1:late,1:end,1:complete";
+                            if (scenario == "Multi" || scenario == "LateCancel")
+                                expected = "1:early,1:cancel,2:cancel,3:cancel," +
+                                    (scenario == "Multi" ? "4:early,4:late,4:end,4:complete" : "4:cancel");
                             Assert.That(string.Join(",", run.Events), Is.EqualTo(expected));
                         }
                         finally { player.Dispose(); control.Dispose(); }
@@ -1337,7 +1446,7 @@ namespace Arpg.Tests.Animation
                         : ",,,";
                     log?.WriteLine(FormattableString.Invariant($"{i},{angle},{phase % 1},{channels},{mixed.LayerWeight},{key},{clock.Current.Id},{hits},{l.x},{l.y},{l.z},{r.x},{r.y},{r.z},{error},{stage},{idle},{weight},{step},{turn}"));
                     for (int j = 0; j < 3; j++)
-                        if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
+                        if (files[j] != null && !RecoveryOnly) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
                 }
                 if (rest)
                 {
