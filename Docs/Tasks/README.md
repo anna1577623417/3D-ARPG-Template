@@ -66,3 +66,4 @@
 
 ### MOVE-56～60 · Codex
 基于 #59，限 MovementTests、任务与 Docs/Testing/PoseReturn。固定时间宽限、分区恢复与多角色批量计时。按提交回退。
+完成[分区恢复及多角色采样](../Testing/PoseReturn/README.md)，下一批见 [MOVE-61～65](KV-MOVE.md)。
