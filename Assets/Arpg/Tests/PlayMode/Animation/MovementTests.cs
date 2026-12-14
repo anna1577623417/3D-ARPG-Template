@@ -557,12 +557,16 @@ namespace Arpg.Tests.Animation
             internal int Nodes => _graph.IsValid() ? _graph.GetPlayableCount() : 0;
             internal int Outputs => _graph.IsValid() ? _graph.GetOutputCount() : 0;
 
-            internal void Sample(float[] weights, double phase, double seconds, float layer = 0, double time = 0)
+            internal void Sample(float[] weights, double phase, double seconds, float layer = 0, double time = 0, bool split = false)
             {
                 if (!_graph.IsValid()) throw new ObjectDisposedException(nameof(GaitProbe));
                 for (int j = 0; j < 9; j++)
                 {
                     _base.SetInputWeight(j, weights[j]);
+                }
+                if (split) _graph.Evaluate(0);
+                for (int j = 0; j < 9; j++)
+                {
                     _nodes[j].SetTime(j == 0 ? seconds % _lengths[0] : _cycles[j].ToClipTime(phase) * _lengths[j]);
                 }
                 if (_layers.IsValid())
@@ -1580,6 +1584,170 @@ namespace Arpg.Tests.Animation
                 Object.DestroyImmediate(actor.gameObject);
                 Object.DestroyImmediate(target.gameObject);
             }
+        }
+
+        private sealed class EvaluationCounter : PlayableBehaviour
+        {
+            public int Calls;
+            public override void PrepareFrame(Playable playable, FrameData info) => Calls++;
+
+            internal static EvaluationCounter Attach(PlayableGraph graph)
+            {
+                var node = ScriptPlayable<EvaluationCounter>.Create(graph);
+                ScriptPlayableOutput.Create(graph, "Evaluation probe").SetSourcePlayable(node);
+                return node.GetBehaviour();
+            }
+        }
+
+        [TestCase("Finish")]
+        [TestCase("Cancel")]
+        [TestCase("Chain")]
+        public void Move_CountReturnEvaluations(string route)
+        {
+            const string path = "Assets/Arpg/Content/Characters/RobotExpressive/";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path + "PF_RobotExpressive.prefab");
+            var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(path + "SO_Punch.asset");
+            var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(path + "MASK_UpperBody.mask");
+            using var log = Table("Counts" + route, "phaseOnly,terminal,restore,repeat,changed,speedChange,markers,finished");
+            var actors = new GameObject[2];
+            Transform[] reference = null;
+            var checkpoints = new (Vector3, Quaternion)[4][];
+            try
+            {
+                for (int mode = 0; mode < 2; mode++)
+                {
+                    var actor = actors[mode] = Object.Instantiate(prefab);
+                    actor.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    var player = actor.GetComponent<CharacterActionPlayer>();
+                    player.ConfigureTransitions(.1f, .2f, .15f);
+                    Assert.That(player.SampleLocomotionSpeed(3, .55));
+                    const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+                        System.Reflection.BindingFlags.NonPublic;
+                    var owner = (ClipPlayback)typeof(CharacterActionPlayer).GetField("_playback", flags).GetValue(player);
+                    var cycles = (GaitCycle[])typeof(CharacterActionPlayer).GetField("_cycles", flags).GetValue(player);
+                    var graph = (PlayableGraph)typeof(ClipPlayback).GetField("_graph", flags).GetValue(owner);
+                    var counter = EvaluationCounter.Attach(graph);
+                    long id = player.StartMaskedAction(punch, mask), next = 0;
+                    int markers = 0, finished = 0;
+                    player.Marker += (key, cue) => markers += key == id && cue == "punch" ? 1 : 100;
+                    player.Finished += state =>
+                    {
+                        if (state.Id != id) return;
+                        finished++;
+                        if (route == "Chain") next = player.StartMaskedAction(punch, mask);
+                    };
+                    Assert.That(player.Advance(id, .44));
+                    counter.Calls = 0;
+                    Assert.That(route == "Cancel" ? player.Cancel(id) : player.Advance(id, .5));
+                    int terminal = counter.Calls;
+                    Assert.That(terminal, Is.Positive);
+                    Assert.That(player.Advance(id, .01) || player.Cancel(id), Is.False);
+                    Assert.That(counter.Calls, Is.EqualTo(terminal));
+                    var bones = actor.GetComponentsInChildren<Transform>(true);
+                    if (mode == 0) reference = bones;
+                    // Store each checkpoint before advancing the reference to the next one.
+                    int Step(double phase, double delta, float speed, int index)
+                    {
+                        counter.Calls = 0;
+                        if (mode == 0 || speed != 3)
+                            Assert.That(player.SampleLocomotionSpeed(speed, phase, delta));
+                        else
+                        {
+                            // Probe only. This bypasses the player's movement cache, so never reuse it in production.
+                            owner.SampleSpeedBlendPhase(cycles, phase);
+                            owner.AdvancePoseFade(delta);
+                            if (next == 0) owner.AdvanceLayer(delta);
+                        }
+                        if (mode == 0)
+                            checkpoints[index] = bones.Select(b => (b.localPosition, b.localRotation)).ToArray();
+                        else
+                        {
+                            Assert.That(bones.Length, Is.EqualTo(reference.Length));
+                            for (int i = 0; i < bones.Length; i++)
+                            {
+                                var pose = checkpoints[index][i];
+                                Assert.That(Vector3.Distance(bones[i].localPosition, pose.Item1), Is.LessThan(.0001f));
+                                Assert.That(Quaternion.Angle(bones[i].localRotation, pose.Item2), Is.LessThan(.1f));
+                            }
+                        }
+                        return counter.Calls;
+                    }
+                    int restore = Step(.85, .25, 3, 0);
+                    int repeat = Step(.85, 0, 3, 1);
+                    int changed = Step(.95, .03, 3, 2);
+                    int speedChange = Step(.15, .03, 2, 3);
+                    Assert.That(restore, Is.EqualTo((next == 0 ? 3 : 2) - mode));
+                    Assert.That(repeat, Is.EqualTo(2 - mode));
+                    Assert.That(changed, Is.EqualTo(2 - mode));
+                    Assert.That(speedChange, Is.EqualTo(2));
+                    Assert.That(markers, Is.EqualTo(1));
+                    Assert.That(finished, Is.EqualTo(1));
+                    if (route == "Chain")
+                    {
+                        Assert.That(next, Is.GreaterThan(id));
+                        Assert.That(player.Advance(next, .12));
+                        Assert.That(player.ActionLayerWeight, Is.Positive);
+                    }
+                    else Assert.That(player.ActionLayerWeight, Is.Zero);
+                    log?.WriteLine($"{mode},{terminal},{restore},{repeat},{changed},{speedChange},{markers},{finished}");
+                }
+            }
+            finally { foreach (var actor in actors) if (actor) Object.DestroyImmediate(actor); }
+        }
+
+        [TestCase("Run", 0)]
+        [TestCase("Strafe", 90)]
+        [TestCase("Back", 180)]
+        public void Move_PhaseEvaluation(string key, int angle)
+        {
+            var actor = NewActor();
+            var mask = HumanoidMaskPreview.Create();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var clip = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                PreviewPropBuilder.MountRelease(actor, LoadMotion(PreviewPropBuilder.Release));
+                var map = new ActionClipTimeMap(clip.length, .1, .9, RecoveryRates);
+                var feet = new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot,
+                    HumanBodyBones.LeftHand, HumanBodyBones.RightHand }.Select(actor.GetBoneTransform).ToArray();
+                var poses = new Vector3[96, 4];
+                var weights = new float[9];
+                ResolveGait(angle, 1, weights);
+                for (int mode = 0; mode < 3; mode++)
+                {
+                    string name = key + "-" + mode;
+                    using var log = Table(name, "frame,angle,action,id,paused,events,gameTime,status,calls,foot,hand,ticks");
+                    using var file = log == null ? null : new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin")));
+                    using var probe = new GaitProbe(actor, clips, cycles, clip, mask);
+                    var run = new HiddenRun(false);
+                    float peak = 0;
+                    for (int i = 0; i < 96; i++)
+                    {
+                        if (i == 42 || i == 84) run.Restart();
+                        run.Tick(i == 0 ? 0 : 1d / 30, false);
+                        var snap = run.Clock.Current;
+                        double time = map.SampleSeconds(snap.Progress);
+                        double phase = (mode == 1 ? i - i % 6 : i) / 24d;
+                        long start = System.Diagnostics.Stopwatch.GetTimestamp();
+                        probe.Sample(weights, phase, run.Time, 1, time, mode == 0);
+                        long elapsed = System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                        float foot = 0, hand = 0;
+                        for (int j = 0; j < feet.Length; j++)
+                        {
+                            if (mode == 0) poses[i, j] = feet[j].position;
+                            float error = Vector3.Distance(poses[i, j], feet[j].position);
+                            if (j < 2) foot = Mathf.Max(foot, error);
+                            else hand = Mathf.Max(hand, error);
+                        }
+                        peak = Mathf.Max(peak, foot);
+                        if (mode == 2) Assert.That(Mathf.Max(hand, foot), Is.LessThan(.001f));
+                        log?.WriteLine(FormattableString.Invariant($"{i},{angle},K125,{snap.Id},0,{run.Events.Count},{run.Time},{snap.Status},{(mode == 0 ? 2 : 1)},{foot},{hand},{elapsed}"));
+                        if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                    }
+                    if (mode == 1) Assert.That(peak, Is.GreaterThan(.05f));
+                }
+            }
+            finally { Object.DestroyImmediate(actor.gameObject); Object.DestroyImmediate(mask); }
         }
 
         [TestCase("ForwardLeft", 0, true)]
