@@ -58,3 +58,4 @@
 
 ### MOVE-46～50 · Codex
 基于 #56 b7b8d0a，限 MovementTests、任务和 Docs/Testing/Frustum。验证相机预测及动作恢复。按提交回退。
+见[入镜恢复验证](../Testing/Frustum/README.md)和 [MOVE-51～55](KV-MOVE.md)。
