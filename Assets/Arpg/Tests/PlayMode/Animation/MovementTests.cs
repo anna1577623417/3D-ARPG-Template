@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Arpg.Gameplay.Action;
+using Arpg.Integration.ActionAnimation;
 using Arpg.Presentation.Animation;
 using Arpg.Sandbox.Animation;
 using NUnit.Framework;
@@ -1454,7 +1455,14 @@ namespace Arpg.Tests.Animation
         [TestCase(1)]
         [TestCase(8)]
         [TestCase(12)]
-        public void Move_ReturnPose(int gap)
+        public void Move_ReturnPose(int gap) => ProbeReturn(gap, false);
+
+        [TestCase(2)]
+        [TestCase(6)]
+        [TestCase(10)]
+        public void Move_IrregularReturn(int gap) => ProbeReturn(gap, true);
+
+        private static void ProbeReturn(int gap, bool irregular)
         {
             var actor = NewActor();
             var target = NewActor();
@@ -1481,22 +1489,39 @@ namespace Arpg.Tests.Animation
                 for (int mode = 0; mode < 3; mode++)
                 {
                     int scale = hz / 30, delay = fixedTime == 1 ? scale : 1;
-                    string name = $"Gap{gap}-{mode}-{hz}-{fixedTime}";
-                    using var log = Table(name, "frame,angle,action,id,sampled,paused,events,gameTime,error,stepM,blend,status,visible,bone,upper,progress");
-                    using var file = log != null && hz == 30 && fixedTime == 1 ?
+                    string name = (irregular ? "Jitter" : "Gap") + $"{gap}-{mode}-{hz}-{fixedTime}";
+                    using var log = Table(name, "frame,angle,action,id,sampled,paused,events,gameTime,error,stepM,blend,status,visible,bone,upper,progress,handM,ankleM,toeY,refToeY,toeX,toeZ,refX,refZ");
+                    using var file = log != null && (irregular || Environment.GetEnvironmentVariable("KV_ENTRY_ONLY") != "1") && hz == 30 && fixedTime == 1 ?
                         new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin"))) : null;
                     using var player = new GaitProbe(actor, clips, cycles, clip, mask);
                     var run = new HiddenRun(false);
                     Vector3 foot = default;
+                    double last = 0;
+                    double At(int frame)
+                    {
+                        int local = frame % (32 * scale);
+                        int window = (frame / (32 * scale) == 0 ? 14 : frame / (32 * scale) == 1 ? 20 : 27) * scale;
+                        bool anchor = local == 0 || local == window || local == window - gap * scale;
+                        return (frame + (!irregular || anchor ? 0 : frame % 2 == 0 ? .32 : -.32)) / hz;
+                    }
                     for (int i = 0; i < 96 * scale; i++)
                     {
                         int cycle = i / (32 * scale);
                         int resume = (cycle * 32 + (cycle == 0 ? 14 : cycle == 1 ? 20 : 27)) * scale;
-                        int stop = resume - gap * scale + delay;
+                        int begin = resume - gap * scale;
+                        int stop = begin + delay;
+                        if (irregular && fixedTime == 1)
+                        {
+                            stop = begin;
+                            while (stop < resume && At(stop) - At(begin) < 1d / 30 - 1e-9) stop++;
+                        }
                         bool visible = i < resume - gap * scale || i >= resume;
                         bool sample = i < stop || i >= resume;
-                        if (i > 0 && i % (32 * scale) == 0) run.Cancel(true);
-                        run.Tick(i == 0 ? 0 : 1d / hz, false);
+                        bool restart = i > 0 && i % (32 * scale) == 0;
+                        if (restart && !irregular) run.Cancel(true);
+                        run.Tick(irregular ? At(i) - last : i == 0 ? 0 : 1d / hz, false);
+                        last = At(i);
+                        if (restart && irregular) run.Cancel(true);
                         var snap = run.Clock.Current;
                         double angle = (315 + run.Time * 105) % 360;
                         ResolveGait(angle, 1, weights);
@@ -1512,9 +1537,9 @@ namespace Arpg.Tests.Animation
                                     rotations[j] = bones[j].localRotation;
                                     positions[j] = bones[j].localPosition;
                                 }
-                            if (mode != 0 && resume > stop && i >= resume && i < resume + 3 * scale)
+                            if (mode != 0 && resume > stop && i >= resume && (irregular ? last - At(resume) < .1 - 1e-9 : i < resume + 3 * scale))
                             {
-                                blend = .25f + .75f * (i - resume) / (3 * scale);
+                                blend = .25f + (irregular ? (float)((last - At(resume)) * 7.5) : .75f * (i - resume) / (3 * scale));
                                 for (int j = 0; j < bones.Length; j++)
                                 {
                                     if (mode == 2 && !legs[j]) continue;
@@ -1537,7 +1562,13 @@ namespace Arpg.Tests.Animation
                         float step = i == 0 ? 0 : Vector3.Distance(next, foot);
                         if (!sample) Assert.That(step, Is.LessThan(.00001f));
                         foot = next;
-                        log?.WriteLine(FormattableString.Invariant($"{i},{angle},K125,{snap.Id},{(sample ? 1 : 0)},0,{run.Events.Count},{run.Time},{error},{step},{blend},Running,{(visible ? 1 : 0)},{ids[worst]},{upper},{snap.Progress}"));
+                        float Distance(HumanBodyBones id) => Vector3.Distance(actor.GetBoneTransform(id).position,
+                            target.GetBoneTransform(id).position);
+                        var toe = actor.GetBoneTransform(HumanBodyBones.LeftToes).position;
+                        var referenceToe = target.GetBoneTransform(HumanBodyBones.LeftToes).position;
+                        float hand = Distance(HumanBodyBones.RightHand);
+                        if (sample && mode == 2) Assert.That(hand, Is.LessThan(.001f));
+                        log?.WriteLine(FormattableString.Invariant($"{i},{angle},K125,{snap.Id},{(sample ? 1 : 0)},0,{run.Events.Count},{run.Time},{error},{step},{blend},Running,{(visible ? 1 : 0)},{ids[worst]},{upper},{snap.Progress},{hand},{Distance(HumanBodyBones.LeftFoot)},{toe.y},{referenceToe.y},{toe.x},{toe.z},{referenceToe.x},{referenceToe.z}"));
                         if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
                     }
                     Assert.That(string.Join(",", run.Events), Is.EqualTo("1:early,1:late,1:cancel,2:early,2:late,2:cancel,3:early,3:late"));
@@ -1548,6 +1579,98 @@ namespace Arpg.Tests.Animation
                 Object.DestroyImmediate(mask);
                 Object.DestroyImmediate(actor.gameObject);
                 Object.DestroyImmediate(target.gameObject);
+            }
+        }
+
+        [TestCase(1)]
+        [TestCase(10)]
+        [TestCase(20)]
+        public void Move_ResidentEntryCost(int count)
+        {
+            const string folder = "Assets/Arpg/Content/Characters/RobotExpressive/";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "PF_RobotExpressive.prefab");
+            var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(folder + "SO_Punch.asset");
+            var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(folder + "MASK_UpperBody.mask");
+            var camera = new GameObject("ResidentView").AddComponent<Camera>();
+            camera.enabled = false;
+            camera.aspect = 1;
+            var actors = new GameObject[count];
+            var players = new CharacterActionPlayer[count];
+            var ids = new long[count];
+            var markers = new int[count];
+            var finishes = new int[count];
+            using var log = Table($"Resident{count}", "round,entryUs,entryBytes,finishUs,finishBytes,disposeUs,disposeBytes,calibration");
+            try
+            {
+                long startBytes = GC.GetAllocatedBytesForCurrentThread();
+                var calibration = new byte[65536];
+                long probe = GC.GetAllocatedBytesForCurrentThread() - startBytes;
+                GC.KeepAlive(calibration);
+                for (int round = -2; round < 9; round++)
+                {
+                    Assert.That(InView(camera, 20), Is.False);
+                    for (int j = 0; j < count; j++)
+                    {
+                        int slot = j;
+                        actors[j] = Object.Instantiate(prefab);
+                        actors[j].GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                        var player = players[j] = actors[j].GetComponent<CharacterActionPlayer>();
+                        markers[j] = finishes[j] = 0;
+                        player.Marker += (id, cue) => markers[slot] += id == ids[slot] && cue == "punch" ? 1 : 100;
+                        player.Finished += s => finishes[slot] += s.Id == ids[slot] && s.Status == ActionClock.State.Completed ? 1 : 100;
+                        player.ConfigureTransitions(.1f, .2f, .15f);
+                        Assert.That(player.SampleLocomotionSpeed(2, 0));
+                        ids[j] = player.StartMaskedAction(punch, mask);
+                        Assert.That(player.Advance(ids[j], .39));
+                        Assert.That(markers[j], Is.Zero);
+                    }
+                    long bytes = GC.GetAllocatedBytesForCurrentThread();
+                    long start = System.Diagnostics.Stopwatch.GetTimestamp();
+                    bool ok = InView(camera, 0);
+                    for (int j = 0; j < count; j++)
+                    {
+                        ok &= players[j].SampleLocomotionSpeed(3, .55, .05);
+                        ok &= players[j].Advance(ids[j], .05);
+                    }
+                    long entry = System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                    long entryBytes = GC.GetAllocatedBytesForCurrentThread() - bytes;
+                    Assert.That(ok);
+                    for (int j = 0; j < count; j++)
+                    {
+                        var snap = actors[j].GetComponent<ActionKineVanceBinding>().Current;
+                        Assert.That(snap.Id, Is.EqualTo(ids[j]));
+                        Assert.That(snap.ElapsedSeconds, Is.EqualTo(.44).Within(1e-6));
+                        Assert.That(players[j].ActionLayerWeight, Is.GreaterThan(0));
+                        Assert.That(markers[j], Is.EqualTo(1));
+                    }
+                    bytes = GC.GetAllocatedBytesForCurrentThread();
+                    start = System.Diagnostics.Stopwatch.GetTimestamp();
+                    for (int j = 0; j < count; j++)
+                    {
+                        ok &= players[j].Advance(ids[j], .5);
+                        ok &= players[j].SampleLocomotionSpeed(3, .85, .25);
+                    }
+                    long finish = System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                    long finishBytes = GC.GetAllocatedBytesForCurrentThread() - bytes;
+                    Assert.That(ok);
+                    bytes = GC.GetAllocatedBytesForCurrentThread();
+                    start = System.Diagnostics.Stopwatch.GetTimestamp();
+                    for (int j = 0; j < count; j++) Object.DestroyImmediate(actors[j]);
+                    long dispose = System.Diagnostics.Stopwatch.GetTimestamp() - start;
+                    long disposeBytes = GC.GetAllocatedBytesForCurrentThread() - bytes;
+                    for (int j = 0; j < count; j++)
+                    {
+                        Assert.That(markers[j], Is.EqualTo(1));
+                        Assert.That(finishes[j], Is.EqualTo(1));
+                    }
+                    double us = 1e6 / System.Diagnostics.Stopwatch.Frequency;
+                    if (round >= 0) log?.WriteLine(FormattableString.Invariant($"{round},{entry*us},{entryBytes},{finish*us},{finishBytes},{dispose*us},{disposeBytes},{probe}"));
+                }
+            }
+            finally
+            {
+                foreach (var actor in actors) if (actor) Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(camera.gameObject);
             }
         }
 
