@@ -895,6 +895,195 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        // Keep the gameplay clock and marker cursor independent of visual evaluation.
+        private sealed class HiddenRun
+        {
+            internal readonly ActionClock Clock = new ActionClock();
+            private readonly ActionMarkerCursor _cursor = new ActionMarkerCursor(
+                new[] { (.24, "early"), (.61, "late"), (1d, "end") });
+            private long _session;
+            internal readonly System.Collections.Generic.List<string> Events =
+                new System.Collections.Generic.List<string>();
+            internal double Time { get; private set; }
+
+            internal HiddenRun(bool shortClip)
+            {
+                Clock.Start(shortClip ? .85 : 1.3);
+                _session = _cursor.Restart();
+            }
+
+            internal void Cancel(bool restart)
+            {
+                long old = Clock.Current.Id, prior = _session;
+                Assert.That(Clock.TryCancel(old, out var cancelled));
+                Assert.That(cancelled.Status, Is.EqualTo(ActionClock.State.Cancelled));
+                Assert.That(_cursor.Cancel(prior));
+                Events.Add($"{old}:cancel");
+                if (restart)
+                {
+                    Assert.That(Clock.Start(1.3).Id, Is.GreaterThan(old));
+                    _session = _cursor.Restart();
+                }
+                Assert.That(Clock.TryAdvance(old, 1, out _), Is.False);
+                Assert.That(_cursor.Advance(prior, 1).Length, Is.Zero);
+            }
+
+            internal void Tick(double delta, bool paused)
+            {
+                if (!paused) Time += delta;
+                var before = Clock.Current;
+                if (before.Status == ActionClock.State.Completed || before.Status == ActionClock.State.Cancelled)
+                {
+                    Assert.That(Clock.TryAdvance(before.Id, delta, out _), Is.False);
+                    return;
+                }
+                Assert.That(Clock.TrySetPaused(before.Id, paused, out _));
+                Assert.That(Clock.TryAdvance(before.Id, delta, out var current));
+                if (paused || delta == 0) Assert.That(current.ElapsedSeconds, Is.EqualTo(before.ElapsedSeconds));
+                foreach (var marker in _cursor.Advance(_session, current.Progress))
+                    Events.Add($"{current.Id}:{marker.Id}");
+                Assert.That(_cursor.Advance(_session, current.Progress).Length, Is.Zero);
+                if (current.Status == ActionClock.State.Completed) Events.Add($"{current.Id}:complete");
+            }
+        }
+
+        [TestCase("Finish")]
+        [TestCase("Cancel")]
+        [TestCase("SwitchHidden")]
+        [TestCase("Pause")]
+        public void Move_VisibilityDoesNotOwnActions(string scenario)
+        {
+            var actor = NewActor();
+            var baseline = NewActor();
+            var mask = HumanoidMaskPreview.Create();
+            try
+            {
+                var (clips, cycles) = Measure(actor, false);
+                var light = LoadMotion(PreviewPropBuilder.DefaultAttack);
+                var release = LoadMotion(PreviewPropBuilder.Release);
+                PreviewPropBuilder.MountRelease(actor, release);
+                var bones = Enumerable.Range(0, (int)HumanBodyBones.LastBone)
+                    .Select(i => actor.GetBoneTransform((HumanBodyBones)i)).Where(t => t != null).Distinct().ToArray();
+                var source = new Quaternion[bones.Length];
+                var offsets = new Vector3[bones.Length];
+                var checkedBones = new[] { HumanBodyBones.Head, HumanBodyBones.Spine, HumanBodyBones.LeftFoot,
+                    HumanBodyBones.RightFoot, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm };
+                foreach (int hz in new[] { 30, 60, 120 })
+                    for (int mode = 0; mode < 3; mode++)
+                    {
+                        int scale = hz / 30, begin = 12 * scale, resume = 36 * scale;
+                        string name = $"{scenario}-{mode}-{hz}";
+                        using var log = Table(name, "frame,angle,phase,weight,action,id,sampled,paused,events,gameTime,error,stepM,blend,status");
+                        using var file = log != null && hz == 30 && scenario != "Cancel" ?
+                            new BinaryWriter(File.Create(Path.Combine(Capture, name + ".bin"))) : null;
+                        var run = new HiddenRun(scenario == "Finish");
+                        var weights = new float[9];
+                        var player = new GaitProbe(actor, clips, cycles, light, mask);
+                        var control = new GaitProbe(baseline, clips, cycles, light, mask);
+                        long bound = 1;
+                        int evaluations = 0;
+                        double recoveredAt = 0;
+                        Vector3 foot = default;
+                        try
+                        {
+                            for (int i = 0; i < 96 * scale; i++)
+                            {
+                                bool hidden = i >= begin && i < resume;
+                                bool paused = scenario == "Pause" && ((i >= 16 * scale && i < 25 * scale) ||
+                                    (i >= 32 * scale && i < 41 * scale));
+                                bool skip = hidden && mode != 0;
+                                if (i == 20 * scale && (scenario == "Cancel" || scenario == "SwitchHidden"))
+                                {
+                                    run.Cancel(scenario == "SwitchHidden");
+                                    if (scenario == "SwitchHidden")
+                                    {
+                                        control.Dispose();
+                                        control = new GaitProbe(baseline, clips, cycles, release, mask);
+                                    }
+                                }
+                                int count = run.Events.Count;
+                                run.Tick(i == 0 ? 0 : 1d / hz, paused);
+                                if (paused) Assert.That(run.Events.Count, Is.EqualTo(count));
+                                if (i == resume)
+                                {
+                                    recoveredAt = run.Time;
+                                    var checkpoint = run.Clock.Current;
+                                    count = run.Events.Count;
+                                    run.Tick(0, paused);
+                                    Assert.That(run.Clock.Current, Is.EqualTo(checkpoint));
+                                    Assert.That(run.Events.Count, Is.EqualTo(count));
+                                    if (scenario == "Pause") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Paused));
+                                    if (scenario == "Finish") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Completed));
+                                    if (scenario == "Cancel") Assert.That(checkpoint.Status, Is.EqualTo(ActionClock.State.Cancelled));
+                                    if (scenario == "SwitchHidden") Assert.That(checkpoint.Id, Is.EqualTo(2));
+                                }
+                                var snap = run.Clock.Current;
+                                bool active = snap.Status == ActionClock.State.Paused || snap.Status == ActionClock.State.Running;
+                                float layer = active ? Mathf.Clamp01((float)(Math.Min(snap.ElapsedSeconds,
+                                    snap.DurationSeconds - snap.ElapsedSeconds) / .12)) : 0;
+                                double clipTime = active ? snap.Progress * (snap.Id == 1 ? light.length : release.length) : 0;
+                                double angle = (315 + 105 * run.Time) % 360;
+                                double phase = run.Time / .8;
+                                ResolveGait(angle, 1, weights);
+                                control.Sample(weights, phase, run.Time, layer, clipTime);
+                                float blend = 1;
+                                if (!skip)
+                                {
+                                    if (bound != snap.Id)
+                                    {
+                                        player.Dispose();
+                                        player = new GaitProbe(actor, clips, cycles, release, mask);
+                                        bound = snap.Id;
+                                    }
+                                    Assert.That(bound, Is.EqualTo(snap.Id));
+                                    player.Sample(weights, phase, run.Time, layer, clipTime);
+                                    evaluations++;
+                                    if (mode == 2 && i == begin - 1)
+                                        for (int j = 0; j < bones.Length; j++)
+                                        {
+                                            source[j] = bones[j].localRotation;
+                                            offsets[j] = bones[j].localPosition;
+                                        }
+                                    if (mode == 2 && i >= resume)
+                                    {
+                                        // Presentation-only pose fade, with one initial quarter step.
+                                        blend = Mathf.Clamp01(.25f + (float)((run.Time - recoveredAt) * 7.5));
+                                        if (blend < 1)
+                                            for (int j = 0; j < bones.Length; j++)
+                                            {
+                                                bones[j].localRotation = Quaternion.Slerp(source[j], bones[j].localRotation, blend);
+                                                bones[j].localPosition = Vector3.Lerp(offsets[j], bones[j].localPosition, blend);
+                                            }
+                                    }
+                                }
+                                else blend = 0;
+                                float error = checkedBones.Max(b => Quaternion.Angle(actor.GetBoneTransform(b).localRotation,
+                                    baseline.GetBoneTransform(b).localRotation));
+                                if (blend == 1) Assert.That(error, Is.LessThan(.1f), $"{name} at {i}");
+                                var next = Foot(actor, true);
+                                float step = i == 0 ? 0 : Vector3.Distance(next, foot);
+                                if (skip) Assert.That(step, Is.LessThan(.00001f));
+                                foot = next;
+                                string key = active ? (snap.Id == 1 ? "K125" : "K103") : "BASE";
+                                log?.WriteLine(FormattableString.Invariant($"{i},{angle},{phase % 1},{layer},{key},{snap.Id},{(skip ? 0 : 1)},{(paused ? 1 : 0)},{run.Events.Count},{run.Time},{error},{step},{blend},{snap.Status}"));
+                                if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                            }
+                            Assert.That(evaluations, Is.EqualTo(96 * scale - (mode == 0 ? 0 : resume - begin)));
+                            string expected = scenario == "SwitchHidden" ? "1:early,1:cancel,2:early,2:late,2:end,2:complete" :
+                                scenario == "Cancel" ? "1:early,1:cancel" : "1:early,1:late,1:end,1:complete";
+                            Assert.That(string.Join(",", run.Events), Is.EqualTo(expected));
+                        }
+                        finally { player.Dispose(); control.Dispose(); }
+                    }
+            }
+            finally
+            {
+                Object.DestroyImmediate(mask);
+                Object.DestroyImmediate(actor.gameObject);
+                Object.DestroyImmediate(baseline.gameObject);
+            }
+        }
+
         private static void RunMotion(string path, int hz, int mode)
         {
             bool study = mode >= 0;
