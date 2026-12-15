@@ -59,3 +59,5 @@
 | GitHub 独立 Unity CI 与设备验收 | 本地报告未覆盖 |
 
 Unity 使用 `-batchmode -nographics -projectPath "$PWD" -runTests -testPlatform PlayMode` 或 `EditMode`，分别保存 `-testResults` 与 `-logFile`。桌面渲染、实际手感、世界空间滑步及 KCC 碰撞均未在这次回归验收。本地 .NET 测试首次运行因沙箱禁用测试宿主的回环套接字而退出，开放所需网络权限后完整通过。合并时原主线只增加了 Knowledge 文件，与 Starter 候选相比，Assets、Packages、ProjectSettings、Dotnet、Scripts 和工作流内容一致。
+
+证据文件包括 [PlayMode XML](PlayMode.xml)、[EditMode XML](EditMode.xml)、[.NET TRX](Dotnet.trx)、[Unity 采样和退出摘要](UnityMetrics.txt)、[目录门禁](Layout.txt) 和 [报告审计脚本自测](ReportAuditTests.txt)。测试候选之后只增加盘点文档和执行证据。
