@@ -13,7 +13,7 @@ namespace Arpg.Tests.Animation
 {
     public partial class ClipPlaybackTests
     {
-        const string ResearchFolder = "Assets/KvLocalHumanoid/GaspKV/";
+        const string ResearchFolder = "Assets/KvLocalHumanoid/GaspStarter/";
         static AnimationClip ResearchClip(string key)
         {
             var c = AssetDatabase.LoadAssetAtPath<AnimationClip>(ResearchFolder + key + ".anim");
@@ -23,7 +23,7 @@ namespace Arpg.Tests.Animation
 
         static Animator ResearchActor()
         {
-            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(SuperheroRigTests.Player))
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/KvLocalHumanoid/Armature.fbx"))
                 .GetComponent<Animator>();
             actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             actor.applyRootMotion = false;
@@ -37,6 +37,8 @@ namespace Arpg.Tests.Animation
             var reference = ResearchActor().gameObject;
             try
             {
+                var legPath = AnimationUtility.CalculateTransformPath(
+                    actor.GetBoneTransform(HumanBodyBones.LeftUpperLeg), actor.transform);
                 Object.DestroyImmediate(reference.GetComponent<Animator>());
                 actor.avatar = null;
                 actor.Rebind();
@@ -48,6 +50,10 @@ namespace Arpg.Tests.Animation
                 foreach (var path in paths)
                 {
                     var c = ResearchClip(Path.GetFileNameWithoutExtension(path));
+                    Assert.That(AnimationUtility.GetCurveBindings(c).Any(binding =>
+                        binding.type == typeof(Transform) && binding.path == legPath &&
+                        binding.propertyName.StartsWith("m_LocalRotation.", StringComparison.Ordinal)),
+                        Is.True, $"Missing Starter leg rotation in {path}");
                     player.Play(c);
                     float angle = 0, distance = 0;
                     for (int i = 0; i <= Mathf.CeilToInt(c.length * 60); i++)

@@ -1,4 +1,14 @@
-# Superhero Male 的 KV 移动与 K125 分层实验
+# KV 移动与 K125 分层验证
+
+## 当前预览角色 · Starter Armature
+
+KV 样例、连续移动验证和 GASP 专项使用 `Assets/KvLocalHumanoid/Armature.fbx`。沿用其 Humanoid Avatar 和现有右手武器挂点。GASP 专项在角色副本上播放 Starter 专用的 Generic 曲线，逐条检查左大腿旋转路径。Superhero 资产和专属绑定测试保留。
+
+复现 GASP 专项时，从私有 `Starter-Pelvis.zip` 定向提取下文列出的十段 `*_InPlace.anim` 至 `Assets/KvLocalHumanoid/GaspStarter/`，每段改为目录名加 `.anim`，使用下文四个测试符号。压缩包 SHA-256 为 `d1d5fc2686cd979481c06245e1ecaf7b6c6e7e48dba2e9fb00bb84aa07a99ab1`。普通 Humanoid 预览沿用 [Starter 输入清单](../HumanoidStride/README.md)。
+
+Unity 6000.7.0b11 PlayMode 146/146，默认 EditMode 32/32，退出码均为 0。10 段逐骨骼对照的最大位置误差为 0.00357 mm，8 组攻击分层的腿、骨盆和头颈局部角误差为 0°，三条起停换向路线均通过。双视角 MP4 采集自左脚版前转后 Pivot 叠加 K125。世界空间滑步和 KCC 碰撞未在本轮验证。
+
+## 历史记录 · Superhero Male 实验
 
 Unity 6000.7.0b11，代码 d1840b8c3dfdeaed8e5b98d5c9969609bc0a08d7。仅 Editor 沙盒。沿用 ClipPlayback，未改变角色 Prefab、Avatar 导入设置、KV Runtime 或 KCC。
 
