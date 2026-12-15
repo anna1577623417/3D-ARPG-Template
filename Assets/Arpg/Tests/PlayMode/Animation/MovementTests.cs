@@ -25,7 +25,7 @@ namespace Arpg.Tests.Animation
 
         private static Animator NewActor()
         {
-            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(SuperheroRigTests.Player))
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Local + "Armature.fbx"))
                 .GetComponent<Animator>();
             actor.applyRootMotion = false;
             actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
