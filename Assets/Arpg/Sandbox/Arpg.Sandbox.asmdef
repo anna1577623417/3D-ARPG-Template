@@ -1,0 +1,6 @@
+{
+  "name": "Arpg.Sandbox",
+  "references": [
+    "Arpg.Core"
+  ]
+}

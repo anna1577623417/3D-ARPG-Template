@@ -1,0 +1,12 @@
+{
+  "name": "Arpg.EditMode.Tests",
+  "references": [
+    "Arpg.Core"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

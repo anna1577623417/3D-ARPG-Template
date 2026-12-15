@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 10:16:51Z" end-time="2026-12-03 10:16:51Z" duration="0.0815464">
+  <test-suite type="TestSuite" id="1007" name="Project" fullname="Project" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-03 10:16:51Z" end-time="2026-12-03 10:16:51Z" duration="0.081546" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1010" name="Arpg.PlayMode.Tests.dll" fullname="/workspace/ARPG-Audit/Beta/Project/Library/ScriptAssemblies/Arpg.PlayMode.Tests.dll" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-03 10:16:51Z" end-time="2026-12-03 10:16:51Z" duration="0.070508" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13324" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1011" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-03 10:16:51Z" end-time="2026-12-03 10:16:51Z" duration="0.069802" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1012" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-03 10:16:51Z" end-time="2026-12-03 10:16:51Z" duration="0.069408" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1008" name="SandboxTests" fullname="Arpg.Tests.SandboxTests" classname="Arpg.Tests.SandboxTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-03 10:16:51Z" end-time="2026-12-03 10:16:51Z" duration="0.067867" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1009" name="LoadsRegisteredSceneAndRunsHealthExperiment" fullname="Arpg.Tests.SandboxTests.LoadsRegisteredSceneAndRunsHealthExperiment" methodname="LoadsRegisteredSceneAndRunsHealthExperiment" classname="Arpg.Tests.SandboxTests" runstate="Runnable" seed="861890139" result="Failed" start-time="2026-12-03 10:16:51Z" end-time="2026-12-03 10:16:51Z" duration="0.053655" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Category" value="Regression" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: 75
+  But was:  88
+]]></message>
+                <stack-trace><![CDATA[at Arpg.Tests.SandboxTests+<LoadsRegisteredSceneAndRunsHealthExperiment>d__0.MoveNext () [0x00069] in /workspace/ARPG-Audit/Beta/Project/Assets/Arpg/Tests/PlayMode/SandboxTests.cs:21
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@e67afb441576/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Saving results to: /workspace/ARPG-Audit/Beta/Reports/20261203T101557Z-11407/PlayMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

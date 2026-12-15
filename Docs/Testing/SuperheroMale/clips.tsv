@@ -1,0 +1,13 @@
+file	clip	frames	peakJointStepDeg	lowestMeshY_m	rootShift_m	peakBone	peakFrame	loop
+Assets/KvLocalHumanoid/core_main_idle_01.fbx	core_main_idle_01	161	0.3471788	-0.03972685	0	lowerarm_l	95	True
+Assets/KvLocalHumanoid/core_main_jump_01.fbx	core_main_jump_01	98	44.48086	-0.04047703	0	calf_l	8	False
+Assets/KvLocalHumanoid/core_main_run_B_01.fbx	core_oh_run_B_01	50	9.088918	-0.03507556	0	foot_l	17	True
+Assets/KvLocalHumanoid/core_main_run_BL_01.fbx	core_oh_run_BL_01	50	8.8188	-0.03220458	0	foot_r	37	True
+Assets/KvLocalHumanoid/core_main_run_BR_01.fbx	core_oh_run_BR_01	50	6.675542	-0.0360198	0	calf_l	26	True
+Assets/KvLocalHumanoid/core_main_run_F_01.fbx	core_oh_run_F_01	50	11.26853	-0.04161401	0	calf_r	40	True
+Assets/KvLocalHumanoid/core_main_run_FL_01.fbx	core_oh_run_FL_01	50	11.72762	-0.03217226	0	calf_r	40	True
+Assets/KvLocalHumanoid/core_main_run_FR_01.fbx	core_oh_run_FR_01	50	13.63202	-0.03820315	0	foot_l	30	True
+Assets/KvLocalHumanoid/core_main_run_L_01.fbx	core_oh_run_L_01	50	11.66286	-0.03062786	0	foot_r	4	True
+Assets/KvLocalHumanoid/core_main_run_R_01.fbx	core_oh_run_R_01	50	15.27014	-0.03922292	0	foot_l	32	True
+Assets/KvLocalHumanoid/straight_sword_main_charged_attack_01_release.fbx	straight_sword_main_charged_attack_01_release	81	53.49134	-0.05604639	0	upperarm_r	10	False
+Assets/KvLocalHumanoid/straight_sword_main_light_attack_01.fbx	straight_sword_main_light_attack_01	87	39.56651	-0.04435399	0	upperarm_r	35	False

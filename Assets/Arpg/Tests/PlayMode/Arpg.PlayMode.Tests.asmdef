@@ -1,0 +1,9 @@
+{
+  "name": "Arpg.PlayMode.Tests",
+  "references": [
+    "Arpg.Sandbox"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

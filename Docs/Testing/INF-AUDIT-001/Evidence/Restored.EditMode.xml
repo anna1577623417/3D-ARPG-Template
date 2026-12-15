@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.3732981">
+  <test-suite type="TestSuite" id="1000" name="Project" fullname="Project" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.373298" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1008" name="Arpg.EditMode.Tests.dll" fullname="/workspace/ARPG-Audit/Governed/Project/Library/ScriptAssemblies/Arpg.EditMode.Tests.dll" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.357303" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15510" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1009" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.356890" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1010" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.328381" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="HealthTests" fullname="Arpg.Tests.HealthTests" classname="Arpg.Tests.HealthTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.060963" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" fullname="Arpg.Tests.HealthTests.DamageFloorsAtZeroAndHealingCapsWithoutOverflow" methodname="DamageFloorsAtZeroAndHealingCapsWithoutOverflow" classname="Arpg.Tests.HealthTests" runstate="Runnable" seed="1315516265" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.023536" asserts="0">
+              <properties>
+                <property name="Category" value="Regression" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="RejectsInvalidValuesWithoutChangingState" fullname="Arpg.Tests.HealthTests.RejectsInvalidValuesWithoutChangingState" methodname="RejectsInvalidValuesWithoutChangingState" classname="Arpg.Tests.HealthTests" runstate="Runnable" seed="104530258" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.004499" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="StartsFull" fullname="Arpg.Tests.HealthTests.StartsFull" methodname="StartsFull" classname="Arpg.Tests.HealthTests" runstate="Runnable" seed="765231492" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.000273" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="ResourceGovernanceTests" fullname="Arpg.Tests.ResourceGovernanceTests" classname="Arpg.Tests.ResourceGovernanceTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.264719" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1007" name="DetectsRealPrefabReferenceToExperimentalMaterial" fullname="Arpg.Tests.ResourceGovernanceTests.DetectsRealPrefabReferenceToExperimentalMaterial" methodname="DetectsRealPrefabReferenceToExperimentalMaterial" classname="Arpg.Tests.ResourceGovernanceTests" runstate="Runnable" seed="521034238" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.224892" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="ProductionContentHasNoExperimentalDependencies" fullname="Arpg.Tests.ResourceGovernanceTests.ProductionContentHasNoExperimentalDependencies" methodname="ProductionContentHasNoExperimentalDependencies" classname="Arpg.Tests.ResourceGovernanceTests" runstate="Runnable" seed="702779769" result="Passed" start-time="2026-12-03 10:19:39Z" end-time="2026-12-03 10:19:39Z" duration="0.002625" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /workspace/ARPG-Audit/Governed/Reports/20261203T101924Z-15494/EditMode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

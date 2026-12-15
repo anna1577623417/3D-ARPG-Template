@@ -1,0 +1,43 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Loop_B.anim maxAngle=0 maxDistance=1.188081E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Loop_F.anim maxAngle=0 maxDistance=1.329214E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Pivot_B_F_Lfoot.anim maxAngle=0 maxDistance=2.574755E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Pivot_B_F_Rfoot.anim maxAngle=0 maxDistance=3.560637E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Pivot_F_B_Lfoot.anim maxAngle=0 maxDistance=1.361154E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Pivot_F_B_Rfoot.anim maxAngle=0 maxDistance=1.645887E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Start_F_Lfoot.anim maxAngle=0 maxDistance=1.729963E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Start_F_Rfoot.anim maxAngle=0 maxDistance=1.642443E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Stop_F_Lfoot.anim maxAngle=0 maxDistance=1.439505E-06
+GASP Graph Assets/KvLocalHumanoid/GaspStarter/Stop_F_Rfoot.anim maxAngle=0 maxDistance=9.684609E-07
+GASP Layer Pivot_F_B_Lfoot leg=0 arm=0 changed=105.854 restored=0 socket=4.303476E-07 rotation=0
+GASP Layer Pivot_F_B_Rfoot leg=0 arm=0 changed=142.9188 restored=0 socket=4.238326E-07 rotation=0
+GASP Layer Pivot_B_F_Lfoot leg=0 arm=0 changed=114.975 restored=0 socket=4.80548E-07 rotation=0
+GASP Layer Pivot_B_F_Rfoot leg=0 arm=0 changed=120.7928 restored=0 socket=4.80548E-07 rotation=0
+GASP Layer Stop_F_Lfoot leg=0 arm=0 changed=104.5733 restored=0 socket=4.814713E-07 rotation=0
+GASP Layer Stop_F_Rfoot leg=0 arm=0 changed=112.6336 restored=0 socket=4.814713E-07 rotation=0
+GASP Layer Start_F_Lfoot leg=0 arm=0 changed=121.9258 restored=0 socket=4.702727E-07 rotation=0
+GASP Layer Start_F_Rfoot leg=0 arm=0 changed=127.2592 restored=0 socket=5.101336E-07 rotation=0
+GASP route Start_F_Lfoot selected=Start_F_Lfoot_InPlace entry=0 peakStep=19.6759
+GASP route Loop_F selected=Loop_F_InPlace entry=0.4 peakStep=25.70441
+GASP route Pivot_F_B_Lfoot selected=Pivot_F_B_Lfoot_InPlace entry=0 peakStep=25.70441
+GASP route Loop_B selected=Loop_B_InPlace entry=1.866667 peakStep=25.70441
+GASP route Pivot_B_F_Lfoot selected=Pivot_B_F_Lfoot_InPlace entry=0 peakStep=25.70441
+GASP route Loop_F selected=Loop_F_InPlace entry=0.7 peakStep=25.70441
+GASP route Stop_F_Lfoot selected=Stop_F_Lfoot_InPlace entry=0 peakStep=25.70441
+GASP route Start_F_Rfoot selected=Start_F_Rfoot_InPlace entry=0 peakStep=19.67582
+GASP route Loop_F selected=Loop_F_InPlace entry=1.366667 peakStep=24.11986
+GASP route Pivot_F_B_Rfoot selected=Pivot_F_B_Rfoot_InPlace entry=0 peakStep=26.3981
+GASP route Loop_B selected=Loop_B_InPlace entry=1.6 peakStep=26.3981
+GASP route Pivot_B_F_Rfoot selected=Pivot_B_F_Rfoot_InPlace entry=0 peakStep=26.3981
+GASP route Loop_F selected=Loop_F_InPlace entry=0.03333334 peakStep=26.3981
+GASP route Stop_F_Rfoot selected=Stop_F_Rfoot_InPlace entry=0 peakStep=26.3981
+GASP route Start_F_Lfoot selected=Start_F_Lfoot_InPlace entry=0 peakStep=19.6759
+GASP route Loop_F selected=Loop_F_InPlace entry=0.4 peakStep=25.70441
+GASP route Pivot_F_B_Auto selected=Pivot_F_B_Rfoot_InPlace entry=0 peakStep=26.3981
+GASP route Loop_B selected=Loop_B_InPlace entry=1.6 peakStep=26.3981
+GASP route Pivot_B_F_Auto selected=Pivot_B_F_Rfoot_InPlace entry=0 peakStep=26.3981
+GASP route Loop_F selected=Loop_F_InPlace entry=0.03333334 peakStep=26.3981
+GASP route Stop_F_Auto selected=Stop_F_Lfoot_InPlace entry=0 peakStep=26.3981
+Test run completed. Exiting with code 0 (Ok). Run completed.

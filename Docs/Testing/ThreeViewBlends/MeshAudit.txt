@@ -1,0 +1,9 @@
+F B hash d0c2a7f5c46bf5ba68afb368a16f5df285f7de89a43748eb4d308c9bc39ce8f9
+Leg mesh max delta from A 0.0 peak lowest vertex 0.15213716 frame 6
+recovery max delta 0.0
+B B hash d0c2a7f5c46bf5ba68afb368a16f5df285f7de89a43748eb4d308c9bc39ce8f9
+Leg mesh max delta from A 0.0 peak lowest vertex 0.05985348 frame 3
+recovery max delta 0.0
+Jump B hash d0c2a7f5c46bf5ba68afb368a16f5df285f7de89a43748eb4d308c9bc39ce8f9
+Leg mesh max delta from A 0.0 peak lowest vertex 1.5618361 frame 28
+recovery max delta 0.0

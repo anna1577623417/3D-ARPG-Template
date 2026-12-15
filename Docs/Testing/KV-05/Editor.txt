@@ -1,0 +1,14 @@
+CyclicFade 9e3b168b9cfb80a23ab4fbfb0c2a7dcd18bd94b7
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+No valid Unity Editor license found. Please activate your license.
+EditMode exit 198. No NUnit XML.
+
+ActionTime dc9feb94e3e2778ae2527bdd45b8086ef014f96f
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+No valid Unity Editor license found. Please activate your license.
+EditMode exit 198. No NUnit XML.
+
+Integrated b6aa66c0e5fb5cf346e7f32514cf40187bc1c60a
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+No valid Unity Editor license found. Please activate your license.
+EditMode exit 198. No NUnit XML.

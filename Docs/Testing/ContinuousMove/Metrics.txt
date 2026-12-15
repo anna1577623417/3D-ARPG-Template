@@ -1,0 +1,22 @@
+9/9 GUIDs match
+samples 1347
+30 max phase error 0.0 max graph R phase error 0.0
+60 max phase error 1.0125233984581428e-13 max graph R phase error 3.725289965395007e-08
+120 max phase error 1.0302869668521453e-13 max graph R phase error 0.0
+peak weight sum error 1.0000000005838672e-07
+half speed gait share 0.5 0.7071068
+Circle leg error 0.0 max ankle step (m,frame) (0.15795893305969003, 25)
+marker count changes [(18, '1'), (44, '2')]
+Reverse leg error 0.0 max ankle step (m,frame) (0.6768625239537628, 26)
+reversals 0.6768625239537628 0.6154213636360132
+marker count changes [(18, '1'), (44, '2')]
+Restart leg error 0.0 max ankle step (m,frame) (0.15795893305969003, 25)
+marker count changes [(21, '1'), (33, '2'), (47, '3'), (71, '4')]
+FR ankle delta mean/max (m) 0.19980662500000002 0.3479022
+BR ankle delta mean/max (m) 0.18611438041666667 0.3549777
+BL ankle delta mean/max (m) 0.03715129416666667 0.1203061
+FL ankle delta mean/max (m) 0.23049647895833333 0.507162
+F left support (frame,Z metres) [(0, 0.2469), (1, 0.1371), (2, -0.016), (3, -0.1707), (24, 0.2469), (25, 0.1371), (72, 0.2469), (73, 0.1371), (74, -0.016), (75, -0.1707)]
+F right support (frame,Z metres) [(12, 0.1736), (13, 0.0205), (14, -0.1307), (15, -0.2809), (62, -0.1307), (63, -0.2809), (84, 0.1736), (85, 0.0205), (86, -0.1307), (87, -0.2809)]
+B left support (frame,Z metres) [(26, 0.0558), (27, 0.1777), (28, 0.2697), (48, -0.1873), (49, -0.0655), (50, 0.0558), (51, 0.1777), (52, 0.2697)]
+B right support (frame,Z metres) [(36, -0.2341), (37, -0.1129), (38, 0.0087), (39, 0.1309), (60, -0.2341), (61, -0.1129)]

@@ -1,0 +1,6 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 1255.930ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 5633.972ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

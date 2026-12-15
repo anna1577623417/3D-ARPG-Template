@@ -1,0 +1,6 @@
+{
+  "name": "Arpg.EditMode.Tests.Action",
+  "references": ["Arpg.Gameplay.Action"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

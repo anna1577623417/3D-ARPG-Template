@@ -1,0 +1,30 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Initialize engine version: 6000.7.0b11 (9a8d8be46479)
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+DisplayProgressbar: Compiling Scripts
+[218/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.Core.dll (+2 others)
+[220/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.Presentation.Animation.dll (+2 others)
+[221/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.Sandbox.Animation.dll (+2 others)
+[222/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.Sandbox.dll (+2 others)
+[223/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.EditMode.Tests.dll (+2 others)
+[224/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.PlayMode.Tests.dll (+2 others)
+[225/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.PlayMode.Tests.Animation.dll (+2 others)
+[226/255    0s] Csc Library/Bee/artifacts/2400b0aE.dag/Arpg.EditMode.Tests.Animation.dll (+2 others)
+[235/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Sandbox.Animation.dll
+[236/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Presentation.Animation.dll
+[237/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Core.dll
+[238/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll
+[239/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Sandbox.dll
+[240/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.PlayMode.Tests.dll
+[241/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.EditMode.Tests.pdb
+[242/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.EditMode.Tests.dll
+[243/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.EditMode.Tests.Animation.pdb
+[244/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.EditMode.Tests.Animation.dll
+[245/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Sandbox.Animation.pdb
+[246/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Presentation.Animation.pdb
+[247/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Core.pdb
+[248/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.pdb
+[249/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.Sandbox.pdb
+[250/255    0s] CopyFiles Library/ScriptAssemblies/Arpg.PlayMode.Tests.pdb
+Saving results to: /workspace/kv-development-evidence/Initial.EditMode.xml
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.

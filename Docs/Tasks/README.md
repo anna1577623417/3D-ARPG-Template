@@ -1,0 +1,82 @@
+# 任务索引
+KV 功能主线已暂停。新资料增量整理完成后启动 Locomotion 专项，之后推进 ACD 动画 Clip 定义。见 [27 章盘点与交接](../Testing/KVCheckpoint/README.md)。
+
+| 编号 | 任务 | 状态 |
+| --- | --- | --- |
+| [INF-001](INF-001.md) | 云端研发基础设施初始化 | 本地交付，GitHub 发布及 Unity 验收阻塞 |
+| [INF-002](INF-002.md) | Unity 6.7 引擎基线与工具链 | 云端升级验证，Codex Cloud 已验证；独立 Unity 测试 CI 为后续优化 |
+| [KV LAYER-01～05](../Testing/UpperBodyLayer/README.md) | RobotExpressive 上身动作与下身步态独立播放，Codex 开发 | 云端回归通过，网格观感待验收 |
+| [KV HUM-01～06](../Testing/HumanoidStride/README.md) | Codex · Starter Armature 人形重定向与网格预览 | 8 向独立跑步与上身挥击验证，连续转向及实机观感待验收 |
+| [KV 三排混合测试](../Testing/ThreeViewBlends/README.md) | Codex · 前跑、后跑、跳跃与同一挥击逐帧对照 | 3 个 PlayMode 用例通过，MOVE 批次未启动 |
+| [KV 临时右手道具](../Testing/CrystalHandProp/README.md) | Codex · Starter 水晶杖挂点、替换及网格对照 | 沙盒验证，正式道具层待设计 |
+| [MASK-01～05](../Testing/HumanoidMasks/README.md) | Codex · 头颈归属、世界旋转对照、217 个动作编号 | 道具预览默认 02，04 仅实验，MOVE 暂停 |
+
+### KV-K103 · 道具预览
+基于 #45 在 AnimationLab 生成私有预制体，保留原轻击回归。默认头颈随移动，验证 K103 三种组合及右手槽位。回退至 b1e7c8e，移走本地输入即可。
+完成 51c7d7f 的 [三组 K103 验证](../Testing/KnightRelease/README.md)。沿用 MASK-02，当前模型握姿冻结，MOVE 保持暂停。
+
+### KV-K125 · 默认演示
+基于 #46，将三组默认演示改为 K125，冻结既有槽位与 MASK-02。K103 独立回归，MOVE 仅规划。
+[默认轻击验证](../Testing/DefaultLight/README.md) · [下一批 MOVE-01～05 计划](KV-MOVE.md)，待恢复。
+
+### KV MOVE-01～05
+按 [计划](KV-MOVE.md) 在 #47 上执行真实角色方向与打断验证，所有源素材留在忽略目录，回退点 3461612。
+验证完成，见 [MOVE 实测](../Testing/ContinuousMove/README.md)。急反向姿态突变列为 P1，[MOVE-06～10](KV-MOVE.md) 待执行。
+
+### MOVE-06～10 · 方向响应
+基于 #48 的 c4e09be，按 KV-MOVE 计划在现有增强测试中对照四个时长和三种半速采样。保持生产接口与素材不变。MM 后续仅用小规模样本。
+
+### MOVE-06～10 · 实验完成
+[响应与斜向对照](../Testing/TurnResponse/README.md) · [MOVE-11～15 候选任务](KV-MOVE.md)。保持正式运行时不变。
+
+### KV MOVE-11～15 · Codex
+基于 #49 的 3429a04。仅扩展 MovementTests 的私有素材实验、KV-MOVE 和 Docs/Testing/MotionIntegration。验证起停、八向、点按和分层回归。正式接口与序列化不动，通过独立提交回退。
+已完成[三组原地实验与回归](../Testing/MotionIntegration/README.md)，[MOVE-16～20](KV-MOVE.md) 待执行。
+
+### KV MOVE-16～20 · Codex
+基于 #50 的 f70fa88，仅扩展 MovementTests 与任务记录、Docs/Testing/ResidentGait。验证边界重建、半速八向、长停与点按。保持运行时和资产不变，独立提交回退。
+已完成[九输入与待机验证](../Testing/ResidentGait/README.md)，[MOVE-21～25](KV-MOVE.md) 已规划。
+
+### MOVE-21～25 · Codex
+基于 #51 c688e8f，在 MovementTests 与 RobotExpressiveTests 对照采样开销、独立时钟、反向及回调抢占。仅更新测试、任务与 Docs/Testing/GaitCost，无生产或资产更改，独立提交回退。
+完成[成本与接入评估](../Testing/GaitCost/README.md)，见 [MOVE-26～30](KV-MOVE.md)。
+
+### MOVE-26～30 · Codex
+基于 #52 f71f37f，限定在现有 MovementTests、任务文档和 Docs/Testing/IndependentGait。验证独立图、权重、反复变向、多角色与释放，正式 API、Prefab、主线不变，按独立提交回退。
+完成[独立图验证](../Testing/IndependentGait/README.md)，[MOVE-31～35](KV-MOVE.md) 已规划。
+
+### MOVE-31～35 · Codex
+基于 #53 的 750e157，限定 MovementTests、RobotExpressiveTests、任务文档与 Docs/Testing/GaitLifecycle。验证同帧换主、回调重入、暂停恢复和回收计数。无正式接口或资产变更，按独立提交回退。
+完成[生命周期和恢复验证](../Testing/GaitLifecycle/README.md)，[MOVE-36～40](KV-MOVE.md) 已规划。
+
+### MOVE-36～40 · Codex
+基于 #54 9d0d385，仅修改 MovementTests、任务与 Docs/Testing/HiddenActions。独立图验证不可见期间的逻辑、暂停和恢复。正式图与资产不变，按独立提交回退。
+完成[隐藏动作验证](../Testing/HiddenActions/README.md)，见 [MOVE-41～45 后续计划](KV-MOVE.md)。
+
+### MOVE-41～45 · Codex
+基于 #55 ad87925，仅修改 MovementTests、任务与 Docs/Testing/ActionRecovery。独立图验证裁剪时间映射、多次替换与异常恢复。正式 API 与资产不变，按独立提交回退。
+完成[恢复实验](../Testing/ActionRecovery/README.md)，下一批见 [MOVE-46～50](KV-MOVE.md)。
+
+### MOVE-46～50 · Codex
+基于 #56 b7b8d0a，限 MovementTests、任务和 Docs/Testing/Frustum。验证相机预测及动作恢复。按提交回退。
+见[入镜恢复验证](../Testing/Frustum/README.md)和 [MOVE-51～55](KV-MOVE.md)。
+
+### MOVE-51～55 · Codex
+基于 #58，限 MovementTests、任务和 Docs/Testing/VisibilityGrace。延迟停采及耗时研究，按提交回退。
+完成[延迟停采实验](../Testing/VisibilityGrace/README.md)，下一批见 [MOVE-56～60](KV-MOVE.md)。
+
+### MOVE-56～60 · Codex
+基于 #59，限 MovementTests、任务与 Docs/Testing/PoseReturn。固定时间宽限、分区恢复与多角色批量计时。按提交回退。
+完成[分区恢复及多角色采样](../Testing/PoseReturn/README.md)，下一批见 [MOVE-61～65](KV-MOVE.md)。
+
+### MOVE-61～65 · Codex
+基于 #60，限 MovementTests、任务与 Docs/Testing/ResidentEntry。正式入口对照、非等间隔采样与接入草案。按提交回退。
+完成[常驻入口与恢复对照](../Testing/ResidentEntry/README.md)，下一批见 [MOVE-66～70](KV-MOVE.md)。
+
+### MOVE-66～70 · Codex
+基于 #61，范围为 MovementTests、任务及 Docs/Testing/SupportReturn。支撑相和分段计时实验，按提交回退。
+完成[近地腿恢复实验](../Testing/SupportReturn/README.md)，下一批见 [MOVE-71～75](KV-MOVE.md)。
+
+### MOVE-71～75 · Codex
+基于 #62，在 MovementTests 追踪图求值、验证同速相位与接招，报告 Docs/Testing/Evaluation。无资产和正式接口变更。全量回归，按提交回退。
+完成[图求值与同速实验](../Testing/Evaluation/README.md)，下一批见 [MOVE-76～80](KV-MOVE.md)。

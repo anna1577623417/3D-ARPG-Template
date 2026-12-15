@@ -1,0 +1,1 @@
+External Roslyn against Unity reference assemblies. Exit 0.

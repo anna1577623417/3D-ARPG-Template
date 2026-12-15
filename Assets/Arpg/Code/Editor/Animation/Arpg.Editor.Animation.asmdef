@@ -1,0 +1,7 @@
+{
+  "name": "Arpg.Editor.Animation",
+  "rootNamespace": "Arpg.Editor.Animation",
+  "references": ["Arpg.Presentation.Animation"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

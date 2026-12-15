@@ -1,0 +1,15 @@
+First authorized Editor exit=1
+Failed to resolve packages: Cache is unavailable: cannot write to cache directory [/home/agent/.cache/Unity/upm/db]: EROFS: read-only file system, access '/home/agent/.cache/Unity/upm/db'. Verify the cache path is correct and accessible. It can be configured via the UPM_CACHE_ROOT environment variable, the Package Manager Preferences window, or the cacheRoot field in .upmconfig.toml.. No packages loaded.
+
+Writable UPM cache, EditMode exit=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+[Package Manager] Done resolving packages in 4.03 seconds
+Asset Pipeline Refresh (id=1335276c0f68ada2b9146b904142802a): Total: 28.902 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 19213.072ms
+Test run completed. Exiting with code 0 (Ok). Run completed.
+
+Writable UPM cache, PlayMode exit=0
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Asset Pipeline Refresh (id=b03f5b76b2347ec15aa6e2ebe7ba9b5b): Total: 4.795 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	CompileScripts: 1158.509ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

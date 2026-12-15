@@ -1,0 +1,31 @@
+using System;
+using UnityEditor;
+using UnityEngine;
+
+public static class RobotImportSetup
+{
+    public static void Configure()
+    {
+        const string path = "Assets/ThirdParty/Quaternius/RobotExpressive/MDL_RobotExpressive.fbx";
+        var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+        importer.animationType = ModelImporterAnimationType.Generic;
+        importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+        importer.importAnimation = true;
+        importer.SaveAndReimport();
+        var clips = importer.defaultClipAnimations;
+        if (clips.Length != 3)
+            throw new InvalidOperationException("Expected three imported clips: " + clips.Length);
+        foreach (var clip in clips)
+        {
+            var name = clip.takeName;
+            if (name.StartsWith("Walking")) clip.name = "Walking";
+            else if (name.StartsWith("Running")) clip.name = "Running";
+            else if (name.StartsWith("Punch")) clip.name = "Punch";
+            else throw new InvalidOperationException("Unexpected take: " + name);
+            clip.loopTime = clip.name != "Punch";
+        }
+        importer.clipAnimations = clips;
+        importer.SaveAndReimport();
+        Debug.Log("ACTION-05: three robot takes configured");
+    }
+}

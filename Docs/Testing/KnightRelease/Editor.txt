@@ -1,0 +1,13 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 7267.091ms
+Knight source Center: (0.00, 0.35, 0.00), Extents: (0.14, 0.53, 0.02) pivot=(0.00, 0.00, 0.00)
+Knight final Center: (0.00, 0.34, 0.00), Extents: (0.14, 0.51, 0.02)
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 12834.597ms
+ThreeViews knight=True F length=0.8000001 legError=0 armError=0 armsVsA=99.70343 legsVsB=94.15121
+ThreeViews knight=True B length=0.8000001 legError=0 armError=0 armsVsA=100.1448 legsVsB=82.27942
+ThreeViews knight=True Jump length=1.6 legError=0 armError=0 armsVsA=96.76616 legsVsB=112.7612
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 3420.259ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

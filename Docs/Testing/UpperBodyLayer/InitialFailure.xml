@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:53Z" duration="1.9627253">
+  <test-suite type="TestSuite" id="1061" name="Project" fullname="Project" runstate="Runnable" testcasecount="46" result="Failed" site="Child" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:53Z" duration="1.962725" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1117" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/workspace/live-regression-handoff/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="45" result="Failed" site="Child" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:53Z" duration="1.885676" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8898" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1118" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="45" result="Failed" site="Child" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:53Z" duration="1.873660" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1119" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="45" result="Failed" site="Child" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:53Z" duration="1.868910" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1120" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="45" result="Failed" site="Child" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:53Z" duration="1.868176" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1067" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="35" result="Failed" site="Child" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:52Z" duration="1.806658" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1076" name="CharacterPreview_UpperBodyLeavesGaitUnchanged" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_UpperBodyLeavesGaitUnchanged" methodname="CharacterPreview_UpperBodyLeavesGaitUnchanged" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1956911133" result="Failed" start-time="2026-12-13 07:51:51Z" end-time="2026-12-13 07:51:52Z" duration="1.717140" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: greater than 10
+  But was:  5.89140368f
+]]></message>
+                  <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests+<RunPreview>d__20.MoveNext () [0x004a4] in /workspace/live-regression-handoff/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:274
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@e67afb441576/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: /workspace/kv-layer.SJXS/Probe.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

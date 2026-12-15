@@ -1,0 +1,9 @@
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 5406.581ms
+MOVE Circle full=38 markers=2 finalWeight=0
+MOVE Reverse full=38 markers=2 finalWeight=0
+MOVE Restart full=47 markers=4 finalWeight=0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+	CompileScripts: 3481.981ms
+Test run completed. Exiting with code 0 (Ok). Run completed.

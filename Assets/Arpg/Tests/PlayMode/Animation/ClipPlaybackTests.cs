@@ -1,0 +1,1587 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Arpg.Gameplay.Action;
+using Arpg.Integration.ActionAnimation;
+using Arpg.Presentation.Animation;
+using Arpg.Sandbox.Animation;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace Arpg.Tests.Animation
+{
+    public partial class ClipPlaybackTests
+    {
+        private const string LabPath = "Assets/Arpg/Sandbox/AnimationLab/";
+        private GameObject _target;
+        private Animator _animator;
+        private Transform _marker;
+        private AnimationClip _first;
+        private AnimationClip _second;
+        private AnimationClip _third;
+        private ClipPlayback _playback;
+        private Scene _labScene;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _first = AssetDatabase.LoadAssetAtPath<AnimationClip>(LabPath + "ANIM_MarkerRise.anim");
+            _second = AssetDatabase.LoadAssetAtPath<AnimationClip>(LabPath + "ANIM_MarkerDrop.anim");
+            Assert.That(_first, Is.Not.Null);
+            Assert.That(_second, Is.Not.Null);
+            _target = new GameObject("Test Animator", typeof(Animator));
+            _animator = _target.GetComponent<Animator>();
+            _marker = new GameObject("Marker").transform;
+            _marker.SetParent(_target.transform, false);
+            _playback = new ClipPlayback(_animator);
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            _playback?.Dispose();
+            if (_third)
+                Object.Destroy(_third);
+            if (_target)
+                Object.Destroy(_target);
+            if (_labScene.IsValid() && _labScene.isLoaded)
+                yield return SceneManager.UnloadSceneAsync(_labScene);
+            yield return null;
+        }
+
+        [Test]
+        public void MarkedPlayback_WhenSpeedChanges_ScalesPoseAndMarkerTimeTogether()
+        {
+            using var player = new MarkedClipPlayer(_animator);
+            var markers = new[] { (.5d, "middle"), (1d, "end") };
+            var cues = new List<string>();
+            var handle = player.Play(_first, 0, markers);
+            Assert.That(player.SetSpeed(handle, 0.5f), Is.True);
+            Assert.That(player.Advance(handle, 0.5f, cues), Is.True);
+            AssertPoseY(.5f);
+            Assert.That(player.SetSpeed(handle, 0), Is.True);
+            player.Advance(handle, 10, cues);
+            AssertPoseY(.5f);
+            Assert.That(cues, Is.Empty);
+            Assert.That(player.SetSpeed(handle, 2), Is.True);
+            Assert.Throws<ArgumentOutOfRangeException>(() => player.SetSpeed(handle, -1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => player.Advance(handle, float.MaxValue, cues));
+            player.Advance(handle, .125f, cues);
+            AssertPoseY(1);
+            CollectionAssert.AreEqual(new[] { "middle" }, cues);
+
+            var next = player.Play(_first, 0, markers);
+            Assert.That(player.SetSpeed(handle, 0), Is.False);
+            player.Advance(next, .25f, cues);
+            AssertPoseY(.5f);
+            player.Advance(next, .75f, cues);
+            CollectionAssert.AreEqual(new[] { "middle", "middle", "end" }, cues);
+        }
+
+        [Test]
+        public void Advance_WhenClipIsBound_SamplesAndHoldsEndPose()
+        {
+            _playback.Play(_first);
+            AssertPoseY(0f);
+
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(0.25f).Within(0.001f));
+
+            _playback.Advance(5f);
+            AssertPoseY(2f);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(_playback.DurationSeconds));
+            Assert.That(_playback.HasClip, Is.True);
+        }
+
+        [Test]
+        public void Play_WhenReplacedOrRestarted_SamplesNewClipFromZero()
+        {
+            _playback.Play(_first);
+            _playback.Advance(0.75f);
+            AssertPoseY(1.5f);
+
+            _playback.Play(_second);
+            AssertPoseY(4f);
+            _playback.Advance(0.5f);
+            AssertPoseY(3f);
+
+            _playback.Play(_second);
+            AssertPoseY(4f);
+            Assert.That(_playback.TimeSeconds, Is.Zero);
+        }
+
+        [Test]
+        public void Play_WhenRejected_PreservesActiveClip()
+        {
+            _playback.Play(_first);
+            _playback.Advance(0.25f);
+
+            Assert.Throws<ArgumentNullException>(() => _playback.Play(null));
+            _playback.Advance(0.25f);
+            AssertPoseY(1f);
+            Assert.That(_playback.HasClip, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator Stop_WhenActive_UnbindsAndAllowsImmediateReplay()
+        {
+            _playback.Play(_first);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+
+            _playback.Stop();
+            _playback.Stop();
+            Assert.That(_playback.HasClip, Is.False);
+            Assert.That(_playback.TimeSeconds, Is.Zero);
+            _playback.Play(_second);
+            AssertPoseY(4f);
+
+            _playback.Dispose();
+            yield return null;
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs()
+        {
+            int before = UnityEditor.Playables.Utility.GetAllGraphs().Length;
+            for (int i = 0; i < 100; i++)
+            {
+                _playback.Play(_first);
+                _playback.PlayFromCurrentPose(_second, .5f);
+                _playback.AdvancePoseFade(.25);
+                AssertPoseY(2);
+                _playback.PlayFromCurrentPose(_first, .125f);
+                AssertPoseY(2);
+                _playback.AdvancePoseFade(.125);
+                AssertPoseY(0);
+                _playback.Stop();
+                Assert.That(_animator.hasBoundPlayables, Is.False);
+            }
+            // Destroy unbinds immediately and Unity retires destroyed graphs at frame end.
+            Debug.Log($"Graph count at Stop: {UnityEditor.Playables.Utility.GetAllGraphs().Length}");
+            yield return null;
+            int after = UnityEditor.Playables.Utility.GetAllGraphs().Length;
+            Debug.Log($"Graph count before: {before}, after one frame: {after}");
+            Assert.That(after, Is.EqualTo(before));
+        }
+
+        [UnityTest]
+        public IEnumerator CharacterPreview_StepsThroughGaitChainAndCancellation() => RunPreview(false);
+
+        [UnityTest]
+        public IEnumerator CharacterPreview_BlendsGaitChainAndCancellation() => RunPreview(true);
+
+        [UnityTest]
+        public IEnumerator CharacterPreview_UpperBodyLeavesGaitUnchanged() => RunPreview(true, true);
+
+#if KV_HUMANOID_PREVIEW
+        [TestCase("F")]
+        [TestCase("B")]
+        [TestCase("Jump")]
+        public void MaskStudy_CompareHeadAndChest(string motion)
+        {
+            const string folder = "Assets/KvLocalHumanoid/";
+            AnimationClip Clip(string name) => System.Linq.Enumerable.Single(
+                System.Linq.Enumerable.OfType<AnimationClip>(AssetDatabase.LoadAllAssetsAtPath(folder + name + ".fbx")),
+                c => !c.name.StartsWith("__preview__"));
+            bool jump = motion == "Jump";
+            var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{motion}_01");
+            var action = Clip("straight_sword_main_light_attack_01");
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            string dir = Environment.GetEnvironmentVariable("KV_MASK_CAPTURE");
+            var cycle = new GaitCycle(0, .5, .25, .75);
+            using var log = string.IsNullOrEmpty(dir) ? null : System.IO.File.CreateText(System.IO.Path.Combine(dir, motion + ".csv"));
+            log?.WriteLine("mode,frame,weight,headAngle,chestAngle,headStep,neckLocal,headLocal,headYaw,chestYaw");
+            var target = new Quaternion[72];
+            var chest = new Quaternion[72];
+            var legs = new Quaternion[72, 6];
+            var joints = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+            for (int mode = 0; mode <= 4; mode++)
+            {
+                var obj = Object.Instantiate(model);
+                var mask = mode == 0 ? null : HumanoidMaskPreview.Create((MaskMode)mode);
+                try
+                {
+                    var actor = obj.GetComponent<Animator>();
+                    actor.applyRootMotion = false;
+                    actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    using var player = new ClipPlayback(actor);
+                    if (jump) player.Play(source);
+                    else player.SetSpeedBlend(source, Clip("core_main_run_R_01"), 0, 1, 0);
+                    obj.AddComponent<PreviewHandProp>().Mount();
+                    using var file = mode == 0 || log == null ? null : new System.IO.BinaryWriter(
+                        System.IO.File.Create(System.IO.Path.Combine(dir, motion + mode + ".bin")));
+                    if (mode == 0 && motion == "F" && log != null)
+                        WriteRegions(actor, dir);
+                    var head = actor.GetBoneTransform(HumanBodyBones.Head);
+                    var neck = actor.GetBoneTransform(HumanBodyBones.Neck);
+                    var torso = actor.GetBoneTransform(HumanBodyBones.Chest);
+                    Quaternion last = Quaternion.identity;
+                    float peakHead = 0, peakChest = 0;
+                    for (int i = 0; i < 72; i++)
+                    {
+                        float time = i / 30f;
+                        if (jump) player.Seek(Mathf.Max(0, time - .3f));
+                        else player.SampleSpeedBlendPhase(cycle, cycle, time / source.length);
+                        if (mode == 0)
+                        {
+                            target[i] = head.rotation;
+                            chest[i] = torso.rotation;
+                            for (int k = 0; k < joints.Length; k++)
+                                legs[i, k] = actor.GetBoneTransform(joints[k]).localRotation;
+                        }
+                        else
+                        {
+                            if (i == 12) player.PlayMasked(action, mask, 1, .1f, 0);
+                            if (i >= 12 && i <= 55) player.SampleMasked(Mathf.Clamp(time - .4f, 0, action.length), 1d / 30);
+                            if (i == 56) player.ReleaseMasked(.2f);
+                            if (i >= 56) player.AdvanceLayer(1d / 30);
+                            if (mode == 4 && player.LayerWeight > 0) HumanoidMaskPreview.Stabilize(actor, target[i]);
+                            for (int k = 0; k < joints.Length; k++)
+                                Assert.That(Quaternion.Angle(legs[i, k], actor.GetBoneTransform(joints[k]).localRotation), Is.LessThan(.1f));
+                        }
+                        float h = Quaternion.Angle(head.rotation, target[i]);
+                        float c = Quaternion.Angle(torso.rotation, chest[i]);
+                        float step = i == 0 ? 0 : Quaternion.Angle(last, head.rotation);
+                        last = head.rotation;
+                        peakHead = Mathf.Max(peakHead, h);
+                        peakChest = Mathf.Max(peakChest, c);
+                        log?.WriteLine(FormattableString.Invariant($"{mode},{i},{player.LayerWeight:R},{h:R},{c:R},{step:R},{Quaternion.Angle(neck.localRotation, Quaternion.identity):R},{Quaternion.Angle(head.localRotation, Quaternion.identity):R},{Mathf.DeltaAngle(0, head.eulerAngles.y):R},{Mathf.DeltaAngle(0, torso.eulerAngles.y):R}"));
+                        if (file != null) CaptureGeometry(actor.transform, 72 + i, file);
+                    }
+                    Debug.Log($"MaskStudy {motion} mode={mode} head={peakHead} chest={peakChest}");
+                    if (mode == 4) Assert.That(peakHead, Is.LessThan(.1f));
+                    if (mode == 3) Assert.That(peakChest, Is.LessThan(.1f));
+                    if (mode == 2 || mode == 4) Assert.That(peakChest, Is.GreaterThan(1f));
+                }
+                finally
+                {
+                    Object.DestroyImmediate(obj);
+                    if (mask) Object.DestroyImmediate(mask);
+                }
+            }
+        }
+
+        private static void WriteRegions(Animator actor, string directory)
+        {
+            var regions = new Dictionary<Transform, byte>();
+            void Map(HumanBodyBones bone, byte region)
+            {
+                var t = actor.GetBoneTransform(bone);
+                if (t) regions[t] = region;
+            }
+            Map(HumanBodyBones.Hips, 0);
+            Map(HumanBodyBones.Spine, 1);
+            Map(HumanBodyBones.Neck, 2);
+            Map(HumanBodyBones.Head, 2);
+            Map(HumanBodyBones.LeftShoulder, 3);
+            Map(HumanBodyBones.RightShoulder, 3);
+            Map(HumanBodyBones.LeftUpperArm, 3);
+            Map(HumanBodyBones.RightUpperArm, 3);
+            using var stream = System.IO.File.Create(System.IO.Path.Combine(directory, "regions.bin"));
+            // Match CaptureGeometry renderer order. Face and body may be separate skins.
+            foreach (var skin in actor.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                var bones = skin.bones;
+                var weights = skin.sharedMesh.boneWeights;
+                Assert.That(weights.Length, Is.EqualTo(skin.sharedMesh.vertexCount));
+                foreach (var weight in weights)
+                {
+                    var t = bones[weight.boneIndex0];
+                    while (t && !regions.ContainsKey(t)) t = t.parent;
+                    stream.WriteByte(t ? regions[t] : (byte)0);
+                }
+            }
+        }
+
+        [Test]
+        public void PreviewProp_FollowsHandAndLeavesPoseUnchanged() =>
+            ThreeViews_CompareBaseActionAndMaskedOutput("Prop");
+
+        [TestCase("F")]
+        [TestCase("B")]
+        [TestCase("Jump")]
+        public void ThreeViews_CompareBaseActionAndMaskedOutput(string motion) => CompareViews(motion, false);
+
+#if KV_KNIGHT_PREVIEW
+        [TestCase("F")]
+        [TestCase("B")]
+        [TestCase("Jump")]
+        public void KnightPreview_ReleaseWithLocomotionHead(string motion) => CompareViews(motion, true, true);
+
+        [TestCase("F")]
+        [TestCase("B")]
+        [TestCase("Jump")]
+        public void KnightPreview_DefaultLightAttack(string motion)
+        {
+            Assert.That(PreviewPropBuilder.DefaultAttack, Is.EqualTo("straight_sword_main_light_attack_01"));
+            CompareViews(motion, true);
+        }
+#endif
+
+        private void CompareViews(string motion, bool knight, bool release = false)
+        {
+            const string folder = "Assets/KvLocalHumanoid/";
+            AnimationClip Clip(string name) => System.Linq.Enumerable.Single(
+                System.Linq.Enumerable.OfType<AnimationClip>(AssetDatabase.LoadAllAssetsAtPath(folder + name + ".fbx")),
+                c => !c.name.StartsWith("__preview__"));
+            bool withProp = motion == "Prop";
+            string direction = withProp ? "F" : motion;
+            bool jump = motion == "Jump";
+            var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{direction}_01");
+            var action = Clip(release ? PreviewPropBuilder.Release : PreviewPropBuilder.DefaultAttack);
+            Assert.That(source.humanMotion && action.humanMotion, Is.True);
+            Assert.That(source.isLooping, Is.EqualTo(!jump));
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            var mask = withProp || knight ? HumanoidMaskPreview.Create() : HumanoidMaskPreview.Create(MaskMode.Original);
+            var actors = new Animator[3];
+            var players = new ClipPlayback[3];
+            var files = new System.IO.BinaryWriter[3];
+            var captureKey = knight
+                ? (release ? "KV_RELEASE_CAPTURE" : "KV_KNIGHT_CAPTURE")
+                : (withProp ? "KV_PROP_VIEWS" : "KV_THREE_VIEWS");
+            var directory = Environment.GetEnvironmentVariable(captureKey);
+            var props = new PreviewHandProp[3];
+            try
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    var actor = actors[j] = Object.Instantiate(model).GetComponent<Animator>();
+                    actor.applyRootMotion = false;
+                    actor.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    if (knight)
+                    {
+                        Assert.That(mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Head), Is.False);
+                        Assert.That(mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Body), Is.True);
+                        var grip = props[j] = PreviewPropBuilder.MountRelease(actor, Clip(PreviewPropBuilder.Release));
+                        Assert.That(grip.Visual.name, Does.StartWith("PF_KnightPreview"));
+                        Assert.That(grip.Visual.GetComponentInChildren<Collider>(), Is.Null);
+                        var mesh = grip.Visual.GetComponentInChildren<MeshFilter>().sharedMesh;
+                        Assert.That(mesh.GetIndexCount(0), Is.EqualTo(272 * 3));
+                        if (directory != null && motion == "F" && j == 0)
+                        {
+                            WriteRegions(actor, directory);
+                            var uv = Array.ConvertAll(mesh.uv, v => FormattableString.Invariant($"{v.x:R},{v.y:R}"));
+                            System.IO.File.WriteAllLines(System.IO.Path.Combine(directory, "uv.csv"), uv);
+                        }
+                    }
+                    else if (withProp)
+                    {
+                        var prop = props[j] = actor.gameObject.AddComponent<PreviewHandProp>();
+                        prop.Mount();
+                        Assert.That(prop.Socket.parent, Is.EqualTo(actor.GetBoneTransform(HumanBodyBones.RightHand)));
+                        var original = prop.Visual;
+                        prop.Replace(original.gameObject);
+                        Assert.That(original.gameObject.activeSelf, Is.False);
+                        prop.Replace(null);
+                        Assert.That(prop.Visual.GetComponentInChildren<Collider>(), Is.Null);
+                        prop.enabled = false;
+                        Assert.That(prop.Socket.gameObject.activeSelf, Is.False);
+                        prop.enabled = true;
+                        var bounds = prop.Visual.GetComponent<MeshFilter>().sharedMesh.bounds;
+                        float length = bounds.size.y * prop.Visual.lossyScale.y;
+                        Debug.Log($"Crystal length={length} humanScale={actor.humanScale}");
+                        Assert.That(length, Is.InRange(.55f, 1.1f));
+                    }
+                    var player = players[j] = new ClipPlayback(actor);
+                    if (j == 1) player.Play(action);
+                    else if (jump) player.Play(source);
+                    else player.SetSpeedBlend(source, Clip("core_main_run_R_01"), 0, 1, 0);
+                    if (!string.IsNullOrEmpty(directory))
+                        files[j] = new System.IO.BinaryWriter(System.IO.File.Open(
+                            System.IO.Path.Combine(directory, motion + j + ".bin"), System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+                }
+                var cycle = new GaitCycle(0, .5, .25, .75);
+                var legs = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                    HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+                var arms = new[] { HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm };
+                float Angle(int j, HumanBodyBones bone) => Quaternion.Angle(actors[j].GetBoneTransform(bone).localRotation,
+                    actors[2].GetBoneTransform(bone).localRotation);
+                float legError = 0, armError = 0, distinct = 0, reach = 0;
+                var mixed = players[2];
+                var offsets = Array.ConvertAll(props, p => p ? p.Socket.localPosition : Vector3.zero);
+                var rotations = Array.ConvertAll(props, p => p ? p.Socket.localRotation : Quaternion.identity);
+                for (int i = 0; i < 72; i++)
+                {
+                    float time = i / 30f;
+                    float actionTime = Mathf.Clamp(time - .4f, 0, action.length);
+                    for (int j = 0; j <= 2; j += 2)
+                    {
+                        if (jump) players[j].Seek(Mathf.Max(0, time - .3f));
+                        else players[j].SampleSpeedBlendPhase(cycle, cycle, time / source.length);
+                    }
+                    players[1].Seek(actionTime);
+                    if (i == 12) mixed.PlayMasked(action, mask, 1, .1f, 0);
+                    if (i >= 12 && i <= 55) mixed.SampleMasked(actionTime, 1d / 30);
+                    if (i == 56) mixed.ReleaseMasked(.2f);
+                    if (i >= 56) mixed.AdvanceLayer(1d / 30);
+                    foreach (var bone in legs)
+                        legError = Mathf.Max(legError, Angle(0, bone));
+                    if (i >= 16 && i <= 55)
+                    {
+                        Assert.That(mixed.LayerWeight, Is.EqualTo(1));
+                        foreach (var bone in arms)
+                        {
+                            armError = Mathf.Max(armError, Angle(1, bone));
+                            distinct = Mathf.Max(distinct, Angle(0, bone));
+                        }
+                        foreach (var bone in legs)
+                            reach = Mathf.Max(reach, Angle(1, bone));
+                    }
+                    if (i < 12 || i >= 63)
+                        foreach (var bone in arms)
+                            Assert.That(Angle(0, bone), Is.LessThan(.1f));
+                    for (int j = 0; j < 3; j++)
+                    {
+                        if (withProp || knight)
+                        {
+                            var socket = props[j].Socket;
+                            var hand = actors[j].GetBoneTransform(HumanBodyBones.RightHand);
+                            Assert.That(Vector3.Distance(hand.TransformPoint(offsets[j]), props[j].Visual.position), Is.LessThan(.0001f));
+                            Assert.That(Quaternion.Angle(hand.rotation * rotations[j], props[j].Visual.rotation), Is.LessThan(.1f));
+                            Assert.That(socket.gameObject.activeInHierarchy, Is.True);
+                        }
+                        if (files[j] != null) CaptureGeometry(actors[j].transform, 72 + i, files[j]);
+                    }
+                }
+                Debug.Log($"ThreeViews knight={knight} release={release} {motion} length={source.length} legError={legError} armError={armError} armsVsA={distinct} legsVsB={reach}");
+                Assert.That(legError, Is.LessThan(.1f));
+                Assert.That(armError, Is.LessThan(.1f));
+                Assert.That(distinct, Is.GreaterThan(10f));
+                Assert.That(reach, Is.GreaterThan(10f));
+                Assert.That(mixed.LayerWeight, Is.Zero);
+            }
+            finally
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    files[j]?.Dispose();
+                    players[j]?.Dispose();
+                    if (actors[j]) Object.DestroyImmediate(actors[j].gameObject);
+                }
+                Object.DestroyImmediate(mask);
+            }
+        }
+
+        // Opt-in dataset. See Docs/Testing/HumanoidStride for required local assets.
+        [Test]
+        public void HumanoidPreview_RetargetAndKeepStrideDuringUpperBodyAction()
+        {
+            const string folder = "Assets/KvLocalHumanoid/";
+            AnimationClip Load(string name)
+            {
+                var clip = System.Linq.Enumerable.Single(
+                    System.Linq.Enumerable.OfType<AnimationClip>(AssetDatabase.LoadAllAssetsAtPath(folder + name + ".fbx")),
+                    c => !c.name.StartsWith("__preview__"));
+                Assert.That(clip.humanMotion, Is.True, name);
+                return clip;
+            }
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            Assert.That(model, Is.Not.Null);
+            var actor = Object.Instantiate(model);
+            var control = Object.Instantiate(model);
+            var mask = new AvatarMask();
+            try
+            {
+                Animator Prepare(GameObject obj)
+                {
+                    var animator = obj.GetComponent<Animator>();
+                    Assert.That(animator.isHuman && animator.avatar.isValid, Is.True);
+                    animator.applyRootMotion = false;
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                    return animator;
+                }
+                var a = Prepare(actor);
+                var b = Prepare(control);
+                using var layered = new ClipPlayback(a);
+                using var runner = new ClipPlayback(b);
+                var cycle = new GaitCycle(0, .5, .25, .75);
+                var run = Load("core_main_run_F_01");
+                var side = Load("core_main_run_R_01");
+                var action = Load("straight_sword_main_light_attack_01");
+                foreach (var direction in new[] { "F", "FR", "R", "BR", "B", "BL", "L", "FL" })
+                {
+                    var clip = Load("core_main_run_" + direction + "_01");
+                    Assert.That(clip.isLooping, Is.True);
+                    runner.SetSpeedBlend(clip, clip == side ? run : side, 0, 1, 0);
+                    runner.SampleSpeedBlendPhase(cycle, cycle, 0);
+                    var knee = b.GetBoneTransform(HumanBodyBones.RightLowerLeg);
+                    var start = knee.localRotation;
+                    runner.SampleSpeedBlendPhase(cycle, cycle, .5);
+                    Assert.That(Quaternion.Angle(start, knee.localRotation), Is.GreaterThan(1), direction);
+                }
+                for (var part = AvatarMaskBodyPart.Root; part < AvatarMaskBodyPart.LastBodyPart; part++)
+                    mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.LeftArm ||
+                        part == AvatarMaskBodyPart.RightArm || part == AvatarMaskBodyPart.LeftFingers ||
+                        part == AvatarMaskBodyPart.RightFingers || part == AvatarMaskBodyPart.Head ||
+                        part == AvatarMaskBodyPart.Body);
+
+                layered.SetSpeedBlend(run, side, 0, 1, 0);
+                runner.SetSpeedBlend(run, side, 0, 1, 0);
+                var path = Environment.GetEnvironmentVariable("KV_HUMANOID_GEOMETRY");
+                using var output = string.IsNullOrEmpty(path) ? null :
+                    new System.IO.BinaryWriter(System.IO.File.Open(path, System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+                using var reference = output == null ? null :
+                    new System.IO.BinaryWriter(System.IO.File.Open(path + ".runner", System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+                float peak = 0, legError = 0, minStride = float.MaxValue, maxStride = float.MinValue;
+                var legs = new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                    HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot };
+                const double dt = 1d / 30;
+                Debug.Log($"Humanoid run={run.length} action={action.length}");
+                for (int i = 0; i < 96; i++)
+                {
+                    double phase = i * dt / run.length;
+                    runner.SampleSpeedBlendPhase(cycle, cycle, phase);
+                    layered.SampleSpeedBlendPhase(cycle, cycle, phase);
+                    if (i == 15)
+                        layered.PlayMasked(action, mask, 1, .1f, 0);
+                    if (i >= 15 && i < 75)
+                        layered.SampleMasked((i - 15) / 60f * action.length, dt);
+                    if (i == 75)
+                        layered.ReleaseMasked(.2f);
+                    if (i >= 75)
+                        layered.AdvanceLayer(dt);
+                    foreach (var leg in legs)
+                        legError = Mathf.Max(legError, Quaternion.Angle(a.GetBoneTransform(leg).localRotation,
+                            b.GetBoneTransform(leg).localRotation));
+                    var hand = HumanBodyBones.RightHand;
+                    float delta = Vector3.Distance(a.GetBoneTransform(hand).position, b.GetBoneTransform(hand).position);
+                    if (i >= 20 && i < 75)
+                    {
+                        Assert.That(layered.LayerWeight, Is.EqualTo(1));
+                        peak = Mathf.Max(peak, delta);
+                        float stride = a.GetBoneTransform(HumanBodyBones.RightFoot).position.z -
+                            a.GetBoneTransform(HumanBodyBones.LeftFoot).position.z;
+                        minStride = Mathf.Min(minStride, stride);
+                        maxStride = Mathf.Max(maxStride, stride);
+                    }
+                    if (i >= 84)
+                        Assert.That(delta, Is.LessThan(.001f));
+                    if (output != null)
+                    {
+                        CaptureGeometry(actor.transform, i + 72, output);
+                        if (i < 24)
+                            CaptureGeometry(control.transform, i + 72, reference);
+                    }
+                }
+                Debug.Log($"Humanoid hand={peak} stride={minStride}..{maxStride} legError={legError}");
+                Assert.That(peak, Is.GreaterThan(.25f));
+                Assert.That(minStride, Is.LessThan(-.15f));
+                Assert.That(maxStride, Is.GreaterThan(.15f));
+                Assert.That(legError, Is.LessThan(.1f));
+                Assert.That(layered.LayerWeight, Is.Zero);
+            }
+            finally
+            {
+                Object.DestroyImmediate(mask);
+                Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(control);
+            }
+        }
+
+#endif
+
+        // Optional editor-only diagnostic. Keep mesh data out of the project and player.
+        private static void CaptureGeometry(Transform actor, int frame, System.IO.BinaryWriter output)
+        {
+            var renderers = actor.GetComponentsInChildren<Renderer>();
+            output.Write(frame);
+            output.Write(renderers.Length);
+            var baked = new Mesh();
+            try
+            {
+                foreach (var renderer in renderers)
+                {
+                    Mesh mesh;
+                    if (renderer is SkinnedMeshRenderer skin)
+                    {
+                        skin.BakeMesh(baked, true);
+                        mesh = baked;
+                    }
+                    else
+                        mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+                    using var data = UnityEditor.MeshUtility.AcquireReadOnlyMeshData(mesh);
+                    var source = data[0];
+                    using var points = new Unity.Collections.NativeArray<Vector3>(source.vertexCount, Unity.Collections.Allocator.Temp);
+                    source.GetVertices(points);
+                    var matrix = actor.worldToLocalMatrix * renderer.localToWorldMatrix;
+                    output.Write(renderer.name);
+                    output.Write(points.Length);
+                    foreach (var point in points)
+                    {
+                        var p = matrix.MultiplyPoint3x4(point);
+                        output.Write(p.x);
+                        output.Write(p.y);
+                        output.Write(p.z);
+                    }
+                    if (frame != 72)
+                        continue;
+                    var materials = renderer.sharedMaterials;
+                    output.Write(source.subMeshCount);
+                    for (int i = 0; i < source.subMeshCount; ++i)
+                    {
+                        using var indices = new Unity.Collections.NativeArray<int>(source.GetSubMesh(i).indexCount, Unity.Collections.Allocator.Temp);
+                        source.GetIndices(indices, i);
+                        output.Write(i < materials.Length && materials[i] ? materials[i].name : "Unassigned");
+                        output.Write(indices.Length);
+                        foreach (var index in indices)
+                            output.Write(index);
+                    }
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(baked);
+            }
+        }
+
+        private IEnumerator RunPreview(bool smooth, bool layered = false)
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            var driver = root.GetComponent<AnimationLabDriver>();
+            var preview = driver.OpenCharacterPreview();
+            Assert.That(driver.OpenCharacterPreview(), Is.SameAs(preview));
+            preview.SetSmoothTransitions(smooth);
+            preview.ConfigureUpperBody(layered, 1);
+            var actor = preview.Actor;
+            var bones = actor.GetComponentsInChildren<Transform>();
+            var arm = Array.Find(bones, bone => bone.name == "UpperArm.R");
+            var player = actor.GetComponent<CharacterActionPlayer>();
+            var path = Environment.GetEnvironmentVariable(layered ? "KV_LAYER_CSV" : smooth ? "KV_FADE_CSV" : "KV_POSE_CSV");
+            var tracked = Array.FindAll(bones, t => t.name == "Hips" || t.name.StartsWith("UpperLeg.") ||
+                t.name.StartsWith("LowerLeg.") || t.name == "Foot.L" || t.name == "Foot.R");
+            if (layered)
+            {
+                Assert.That(tracked.Length, Is.GreaterThanOrEqualTo(7));
+                Assert.That(Array.Exists(tracked, t => t.name == "Foot.L"), Is.True);
+                Assert.That(Array.Exists(tracked, t => t.name == "Foot.R"), Is.True);
+            }
+            var reference = new Vector3[24, tracked.Length];
+            var armReference = new Quaternion[24];
+            var handReference = new Vector3[24];
+            var palm = Array.Find(bones, t => t.name == "Palm2.R");
+            var rightFoot = Array.Find(tracked, t => t.name == "Foot.R");
+            var leftFoot = Array.Find(tracked, t => t.name == "Foot.L");
+            Vector3 Local(Transform joint) => actor.InverseTransformPoint(joint.position);
+            int phaseFrame = 0;
+            using var output = string.IsNullOrEmpty(path) ? null : new System.IO.StreamWriter(path);
+            output?.WriteLine("frame,motion,speed,phase,marker,bone,x,y,z");
+
+            var geometry = layered ? Environment.GetEnvironmentVariable("KV_LAYER_GEOMETRY") : null;
+            using var binary = string.IsNullOrEmpty(geometry) ? null :
+                new System.IO.BinaryWriter(System.IO.File.Open(geometry, System.IO.FileMode.CreateNew, System.IO.FileAccess.Write));
+
+            void Capture(int frame)
+            {
+                if (binary != null && frame >= 72)
+                    CaptureGeometry(actor, frame, binary);
+                if (output == null)
+                    return;
+                foreach (var bone in bones)
+                {
+                    if (bone.GetComponent<Renderer>())
+                        continue;
+                    Vector3 point = actor.InverseTransformPoint(bone.position);
+                    output.WriteLine(FormattableString.Invariant(
+                        $"{frame},{preview.Motion},{preview.Speed:R},{preview.Phase:R},{preview.LastMarker},{bone.name},{point.x:R},{point.y:R},{point.z:R}"));
+                }
+            }
+
+            const double step = 1d / 24;
+            for (int frame = 0; frame < 96; frame++)
+            {
+                float speed = Mathf.Clamp01(frame / 24f) * 2f + Mathf.Clamp01((frame - 48) / 24f) * 2f;
+                Assert.That(preview.Sample(speed, frame * step), Is.True);
+                Capture(frame);
+                if (frame >= 72)
+                {
+                    phaseFrame = frame - 72;
+                    if (layered)
+                        handReference[phaseFrame] = Local(palm);
+                    armReference[phaseFrame] = Quaternion.Inverse(actor.rotation) * arm.rotation;
+                    for (int j = 0; j < tracked.Length; j++)
+                        reference[phaseFrame, j] = actor.InverseTransformPoint(tracked[j].position);
+                }
+            }
+
+            void AssertLegs()
+            {
+                if (!layered)
+                    return;
+                double phaseError = Math.Abs(preview.Phase - phaseFrame / 24d);
+                Assert.That(Math.Min(phaseError, 1 - phaseError), Is.LessThan(.00001));
+                for (int j = 0; j < tracked.Length; j++)
+                    Assert.That(Vector3.Distance(reference[phaseFrame, j], actor.InverseTransformPoint(tracked[j].position)),
+                        Is.LessThan(.0001f), tracked[j].name);
+            }
+
+            Vector3[] ReadPose() => Array.ConvertAll(bones, bone => actor.InverseTransformPoint(bone.position));
+            void AssertRestored(Vector3[] saved)
+            {
+                var current = ReadPose();
+                for (int i = 0; i < bones.Length; i++)
+                    Assert.That(Vector3.Distance(current[i], saved[i]), Is.LessThan(.0001f), bones[i].name);
+            }
+
+            var runNodes = ReadPose();
+            var runPose = arm.localRotation;
+            Assert.That(preview.Punch(true), Is.True);
+            if (smooth)
+                AssertRestored(runNodes);
+            if (!layered)
+                Assert.That(preview.Sample(0, 0), Is.False);
+            Assert.That(preview.Punch(false), Is.False);
+            for (int frame = 96; frame < 138; frame++)
+            {
+                AssertLegs();
+                Capture(frame);
+                // One continuous punch must span a change of leading foot.
+                // Compare the palm to the pure running pose at the same gait phase.
+                if (layered && frame >= 102 && frame <= 104)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Punch"));
+                    Assert.That(player.ActionLayerWeight, Is.EqualTo(1));
+                    Assert.That(handReference[phaseFrame].z, Is.LessThan(-1f));
+                    Assert.That(Local(palm).z, Is.GreaterThan(1f));
+                    Assert.That(Local(rightFoot).z - Local(leftFoot).z, Is.GreaterThan(1f));
+                }
+                if (layered && frame == 115)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Punch"));
+                    Assert.That(player.ActionLayerWeight, Is.EqualTo(1));
+                    Assert.That(Local(leftFoot).z - Local(rightFoot).z, Is.GreaterThan(1f));
+                }
+                if (frame == 110)
+                {
+                    Assert.That(preview.LastMarker, Is.EqualTo("punch"));
+                    if (layered)
+                    {
+                        Assert.That(player.ActionLayerWeight, Is.EqualTo(1));
+                        Assert.That(Quaternion.Angle(armReference[phaseFrame], Quaternion.Inverse(actor.rotation) * arm.rotation), Is.GreaterThan(10));
+                    }
+                    Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.GreaterThan(1f));
+                }
+                if (frame == 124)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Jab"));
+                    Assert.That(preview.LastMarker, Is.EqualTo("jab"));
+                }
+                if (frame == 126)
+                {
+                    Assert.That(preview.Motion, Is.EqualTo("Gait"));
+                    if (!smooth)
+                    {
+                        Assert.That(Quaternion.Angle(runPose, arm.localRotation), Is.LessThan(.1f));
+                        AssertRestored(runNodes);
+                    }
+                }
+                // Start the next action from the last recorded pose.
+                if (frame < 137)
+                {
+                    preview.Step(step);
+                    phaseFrame = (phaseFrame + 1) % 24;
+                }
+            }
+
+            if (layered)
+                Assert.That(player.ActionLayerWeight, Is.Zero);
+            var cancelNodes = ReadPose();
+            var beforeCancel = arm.localRotation;
+            Assert.That(preview.Punch(true), Is.True);
+            for (int frame = 138; frame < 168; frame++)
+            {
+                if (frame == 149)
+                {
+                    var interrupted = ReadPose();
+                    Assert.That(preview.Cancel(), Is.True);
+                    Assert.That(preview.Motion, Is.EqualTo("Gait"));
+                    if (smooth)
+                        AssertRestored(interrupted);
+                    else
+                    {
+                        Assert.That(Quaternion.Angle(beforeCancel, arm.localRotation), Is.LessThan(.1f));
+                        AssertRestored(cancelNodes);
+                    }
+                }
+                AssertLegs();
+                Capture(frame);
+                preview.Step(step);
+                phaseFrame = (phaseFrame + 1) % 24;
+            }
+            Assert.That(player.ActionLayerWeight, Is.Zero);
+            Assert.That(preview.Motion, Is.EqualTo("Gait"));
+            driver.CloseCharacterPreview();
+            yield return null;
+            Assert.That(actor == null, Is.True);
+            Assert.That(driver.GetComponentInChildren<Animator>().hasBoundPlayables, Is.True);
+            var reopened = driver.OpenCharacterPreview();
+            reopened.Punch(true);
+            driver.enabled = false;
+            yield return null;
+            Assert.That(root.GetComponentInChildren<CharacterActionPlayer>(), Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator Lab_WhenOpened_UsesRealGraphAndUnbindsOnDisable()
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+            Assert.That(_labScene.isLoaded, Is.True);
+
+            var labObject = Array.Find(_labScene.GetRootGameObjects(),
+                root => root.TryGetComponent<AnimationLabDriver>(out _));
+            Assert.That(labObject, Is.Not.Null);
+            var driver = labObject.GetComponent<AnimationLabDriver>();
+            var animator = driver.GetComponentInChildren<Animator>();
+            var marker = animator.transform.Find("Marker");
+            Assert.That(animator.hasBoundPlayables, Is.True);
+            driver.enabled = false;
+            yield return null;
+
+            Assert.That(animator.hasBoundPlayables, Is.False);
+            driver.enabled = true;
+            Assert.That(marker.localPosition.y, Is.EqualTo(0f).Within(0.001f));
+            Assert.That(animator.hasBoundPlayables, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator LabRuntimeBinding_KeepsRegularGraphAndExercisesActionLifecycle()
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            Assert.That(root, Is.Not.Null);
+            var driver = root.GetComponent<AnimationLabDriver>();
+            var regularAnimator = driver.GetComponentInChildren<Animator>();
+            var regularMarker = regularAnimator.transform.Find("Marker");
+            var lab = driver.OpenRuntimeBindingLab();
+            Assert.That(driver.OpenRuntimeBindingLab(), Is.SameAs(lab));
+            lab.StartRise();
+            long first = lab.Current.Id;
+            Assert.That(lab.Step(first, 0.25), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(0.5f).Within(0.001f));
+
+            Assert.That(lab.SetPaused(true), Is.True);
+            Assert.That(lab.Step(first, 0.25), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(0.5f).Within(0.001f));
+            Assert.That(lab.SetPaused(false), Is.True);
+            lab.TryClipWithAnimationEvent();
+            Assert.That(lab.Current.Id, Is.EqualTo(first));
+            Assert.That(lab.Receipts, Does.Contain("native AnimationEvent rejected"));
+
+            lab.StartDrop();
+            long second = lab.Current.Id;
+            Assert.That(lab.Step(first, 1), Is.False);
+            Assert.That(lab.MarkerY, Is.EqualTo(4f).Within(0.001f));
+            Assert.That(lab.Step(second, 1), Is.True);
+            Assert.That(lab.Receipts[lab.Receipts.Count - 2], Is.EqualTo($"{second}: marker end"));
+            Assert.That(lab.Receipts[lab.Receipts.Count - 1], Is.EqualTo($"{second}: complete"));
+            Assert.That(lab.MarkerY, Is.EqualTo(2f).Within(0.001f));
+            Assert.That(regularMarker.localPosition.y, Is.Zero.Within(0.001f));
+            Assert.That(regularAnimator.hasBoundPlayables, Is.True);
+
+            lab.StartRise();
+            long disabled = lab.Current.Id;
+            lab.SetEnabled(false);
+            yield return null;
+            Assert.That(lab.IsBound, Is.False);
+            lab.SetEnabled(true);
+            lab.StartDrop();
+            Assert.That(lab.Current.Id, Is.GreaterThan(disabled));
+            Assert.That(lab.Step(disabled, 1), Is.False);
+            driver.enabled = false;
+            yield return null;
+            Assert.That(lab.IsBound, Is.False);
+            Assert.That(regularAnimator.hasBoundPlayables, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator LabRuntimeBinding_WhenAnimatorChangesOwner_RecoversLocomotionPhase()
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            Assert.That(root, Is.Not.Null);
+            var driver = root.GetComponent<AnimationLabDriver>();
+            var lab = driver.OpenRuntimeBindingLab();
+
+            Assert.That(lab.ResumeLocomotion(), Is.True);
+            float initialPose = lab.MarkerY;
+            Assert.That(lab.StepLocomotion(), Is.True);
+            float savedPose = lab.MarkerY;
+            Assert.That(savedPose, Is.GreaterThan(initialPose));
+            lab.TryClipWithAnimationEvent();
+            Assert.That(lab.IsLocomotionActive, Is.True);
+            Assert.That(lab.IsBound, Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            Assert.That(lab.Current.Id, Is.Zero);
+            Assert.That(lab.Receipts, Does.Contain("native AnimationEvent rejected"));
+
+            lab.StartDrop();
+            long id = lab.Current.Id;
+            Assert.That(lab.IsLocomotionActive, Is.False);
+            Assert.That(lab.ResumeLocomotion(), Is.False);
+            Assert.That(lab.StepLocomotion(), Is.False);
+            Assert.That(lab.Step(id, 1d), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(2f).Within(0.001f));
+
+            Assert.That(lab.ResumeLocomotion(), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            Assert.That(lab.Step(id, 1d), Is.False);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            CollectionAssert.AreEqual(new[] { $"{id}: marker end", $"{id}: complete",
+                "locomotion resumed", $"{id}: rejected" },
+                new List<string>(lab.Receipts).GetRange(lab.Receipts.Count - 4, 4));
+
+            lab.StartRise();
+            lab.Cancel();
+            Assert.That(lab.ResumeLocomotion(), Is.True);
+            Assert.That(lab.MarkerY, Is.EqualTo(savedPose).Within(0.001f));
+            driver.enabled = false;
+            Assert.That(lab.IsBound, Is.False);
+            Assert.That(lab.IsLocomotionActive, Is.False);
+        }
+
+        [Test]
+        public void CrossFade_WhenInterrupted_PreservesWeightsAndSampledPose()
+        {
+            _third = Object.Instantiate(_first);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 6f, 1f, 8f));
+            _playback.Play(_first);
+            _playback.CrossFade(_second, 1f);
+            _playback.Advance(0.5f);
+            AssertPoseY(2f);
+            _playback.CrossFade(_third, 1f);
+            AssertPoseY(2f);
+            Assert.That(_playback.InputCount, Is.EqualTo(3));
+            _playback.Advance(0.5f);
+            Assert.That(_playback.GetInputWeight(0), Is.EqualTo(0.25f));
+            Assert.That(_playback.GetInputWeight(1), Is.EqualTo(0.25f));
+            Assert.That(_playback.GetInputWeight(2), Is.EqualTo(0.5f));
+            AssertPoseY(4.5f);
+            _playback.Advance(0.5f);
+            Assert.That(_playback.InputCount, Is.EqualTo(1));
+            AssertPoseY(8f);
+        }
+
+        [Test]
+        public void CrossFade_WhenRapidlyRetargeted_ReleasesUnusedNodes()
+        {
+            _playback.CrossFade(_first, 1f);
+            for (int i = 0; i < 10; i++)
+            {
+                _playback.CrossFade(_second, 1f);
+                _playback.CrossFade(_first, 1f);
+            }
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            _playback.Advance(0.25f);
+            _playback.CrossFade(_first, 1f);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(0.25f));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _playback.CrossFade(_second, -1f));
+            _playback.CrossFade(_second, 0f);
+            Assert.That(_playback.InputCount, Is.EqualTo(1));
+            AssertPoseY(4f);
+        }
+
+        [Test]
+        public void MultiSampleBlend_CrossesUnevenThresholdsWithoutRestartingSilentClips()
+        {
+            _third = Object.Instantiate(_first);
+            var binding = AnimationUtility.GetCurveBindings(_third)[0];
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 6f, 1f, 8f));
+            var samples = new[] { (-2f, _first), (0f, _second), (6f, _third) };
+            _playback.SetSpeedBlend(samples, -10f);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetSpeedBlend(samples, -1f);
+            AssertPoseY(2f);
+            _playback.SetSpeedBlend(samples, 0f);
+            AssertPoseY(3.5f);
+            _playback.SetSpeedBlend(samples, 2f);
+            AssertPoseY(4.5f);
+            Assert.That(_playback.GetInputWeight(0), Is.Zero);
+            _playback.SetSpeedBlend(samples, 10f);
+            AssertPoseY(6.5f);
+            _playback.CrossFade(_first, 0.5f);
+            AssertPoseY(6.5f);
+        }
+
+        [Test]
+        public void MultiSampleBlend_InvalidFinalSamplePreservesPlayingGraph()
+        {
+            _playback.SetSpeedBlend(_first, _second, 0f, 2f, 1f);
+            _playback.Advance(0.25f);
+            var duplicate = new[] { (0f, _first), (2f, _second), (4f, _first) };
+            Assert.Throws<ArgumentException>(() => _playback.SetSpeedBlend(duplicate, 0f));
+            var unordered = new[] { (2f, _first), (1f, _second) };
+            Assert.Throws<ArgumentException>(() => _playback.SetSpeedBlend(unordered, 0f));
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            AssertPoseY(2f);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(0.25f).Within(0.0001f));
+        }
+
+        [Test]
+        public void SpeedBlend_WhenSpeedChanges_ReweightsWithoutRestartingClips()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 0f);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 3f);
+            AssertPoseY(2f);
+            Assert.That(_playback.GetInputWeight(1), Is.EqualTo(0.5f));
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 9f);
+            AssertPoseY(3.5f);
+            _playback.Advance(1f);
+            AssertPoseY(3.5f);
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void SpeedBlend_WhenAxisReverses_ClampsAndCanExitToPlayback()
+        {
+            _playback.SetSpeedBlend(_first, _second, -2f, 2f, 2f);
+            AssertPoseY(4f);
+            Assert.Throws<ArgumentException>(() => _playback.SetSpeedBlend(_first, _second, 2f, 2f, 0f));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _playback.SetSpeedBlend(_first, _second, -2f, 2f, float.NaN));
+            AssertPoseY(4f);
+            _playback.SetSpeedBlend(_first, _second, -2f, 2f, -3f);
+            AssertPoseY(0f);
+            _playback.CrossFade(_second, 0.5f);
+            _playback.Advance(0.5f);
+            AssertPoseY(3f);
+            Assert.That(_playback.InputCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void DirectionalBlend_WhenVelocityTurnsAndReverses_SamplesCardinalPoses()
+        {
+            _third = Object.Instantiate(_first);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 6f, 1f, 8f));
+
+            _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, Vector2.zero);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, new Vector2(-1f, 1f));
+            Assert.That(_playback.GetInputWeight(0), Is.EqualTo(0.5f));
+            Assert.That(_playback.GetInputWeight(1), Is.EqualTo(0.25f));
+            Assert.That(_playback.GetInputWeight(3), Is.EqualTo(0.25f));
+            AssertPoseY(2.75f);
+
+            _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, new Vector2(4f, -4f));
+            Assert.That(_playback.GetInputWeight(0), Is.Zero);
+            Assert.That(_playback.GetInputWeight(1), Is.Zero);
+            Assert.That(_playback.GetInputWeight(2), Is.EqualTo(0.5f));
+            Assert.That(_playback.GetInputWeight(4), Is.EqualTo(0.5f));
+            AssertPoseY(3.5f);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() =>
+                _playback.SetDirectionalBlend(_first, _second, _third, _third, _first, 4f, new Vector2(float.NaN, 0f)));
+            AssertPoseY(3.5f);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 4f);
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            AssertPoseY(4f);
+        }
+
+        [Test]
+        public void ThreeCycles_DifferentContactsAndLengths_SampleEachLogicalStrike()
+        {
+            _third = Object.Instantiate(_second);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 4f, 2f, 2f));
+            var samples = new[] { (0f, _first), (2f, _second), (4f, _third) };
+            var cycles = new[] { new GaitCycle(0, .5, .6, .1), new GaitCycle(.1, .65, .7, .22),
+                new GaitCycle(.25, .7, .52, .92) };
+            _playback.SetSpeedBlend(samples, 3f);
+            _playback.SampleSpeedBlendPhase(cycles, .5);
+            AssertPoseY((2.7f + 2.6f) * .5f);
+            _playback.SetSpeedBlend(samples, 1f);
+            _playback.SampleSpeedBlendPhase(cycles, 1);
+            AssertPoseY(1.9f);
+        }
+
+        [Test]
+        public void SampleSpeedBlendPhase_WhenDurationsDiffer_SamplesTheSameFootStrike()
+        {
+            _third = Object.Instantiate(_second);
+            var binding = EditorCurveBinding.FloatCurve("Marker", typeof(Transform), "m_LocalPosition.y");
+            AnimationUtility.SetEditorCurve(_third, binding, AnimationCurve.Linear(0f, 4f, 2f, 2f));
+            var walk = new GaitCycle(0.10, 0.65, 0.70, 0.22);
+            var run = new GaitCycle(0.25, 0.70, 0.52, 0.92);
+            _playback.SetSpeedBlend(_first, _third, 2f, 4f, 3f);
+
+            _playback.SampleSpeedBlendPhase(walk, run, 0d);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(0.5f).Within(0.001f));
+            AssertPoseY(1.85f);
+            _playback.SampleSpeedBlendPhase(walk, run, 0.5d);
+            AssertPoseY(1.95f);
+            _playback.SampleSpeedBlendPhase(walk, run, 1d);
+            AssertPoseY(1.85f);
+        }
+
+        [Test]
+        public void CrossFade_WhenLeavingVelocityBlend_KeepsOutgoingInputCyclic()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.Advance(0.75f);
+            _playback.CrossFade(_second, 1f);
+            AssertPoseY(1.5f);
+            _playback.Advance(0.5f);
+            AssertPoseY(1.75f);
+            Assert.That(_playback.GetInputWeight(0), Is.EqualTo(0.5f));
+        }
+
+        [Test]
+        public void ActionProgress_WhenWarped_SamplesActualPoseAndOnlyAdvanceConsumesMarkers()
+        {
+            var map = new ActionClipTimeMap(_first.length, 0.2, 0.8, new[] { (0d, 0d), (1d, 2d) });
+            var cursor = new ActionMarkerCursor(new[] { (0.6, "cue") });
+            long session = cursor.Restart();
+            _playback.Play(_first);
+
+            _playback.Seek((float)map.SampleSeconds(0.5));
+            AssertPoseY(0.7f);
+            _playback.Seek((float)map.SampleSeconds(0.9));
+            Assert.That(cursor.Advance(session, 0.5).Length, Is.Zero);
+            Assert.That(cursor.Advance(session, 0.7)[0].Id, Is.EqualTo("cue"));
+            Assert.That(cursor.Advance(session, 0.7).Length, Is.Zero);
+        }
+
+        [Test]
+        public void Seek_WhenVelocityInputsAreActive_PreservesTheirSampling()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 3f);
+            AssertPoseY(2f);
+            Assert.Throws<InvalidOperationException>(() => _playback.Seek(0.5f));
+            Assert.That(_playback.InputCount, Is.EqualTo(2));
+            AssertPoseY(2f);
+        }
+
+        [Test]
+        public void ScriptedAction_WhenPausedAndResumed_KeepsPoseAndMarkerOrder()
+        {
+            var source = new ScriptedActionSource(_playback, _first);
+            long action = source.Begin();
+            Assert.That(source.Advance(action, 0.25), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(source.Advance(action, 0.25), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue" }));
+
+            Assert.That(source.Advance(action, 0.8), Is.True);
+            AssertPoseY(1.6f);
+            Assert.That(source.Advance(action, 1), Is.True);
+            Assert.That(source.Advance(action, 1), Is.False);
+            AssertPoseY(2f);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue", "trail", "end" }));
+            Assert.That(_target.transform.position, Is.EqualTo(Vector3.zero));
+        }
+
+        [Test]
+        public void ScriptedAction_WhenReplaced_RejectsLateOldUpdatesBeforeSampling()
+        {
+            var source = new ScriptedActionSource(_playback, _first);
+            long previous = source.Begin();
+            Assert.That(source.Advance(previous, 0.75), Is.True);
+            Assert.That(source.Cancel(previous), Is.True);
+            Assert.That(source.Advance(previous, 1), Is.False);
+            AssertPoseY(1.5f);
+
+            long current = source.Begin();
+            Assert.That(source.Advance(current, 0.25), Is.True);
+            Assert.That(source.Cancel(previous), Is.False);
+            Assert.That(source.Advance(previous, 1), Is.False);
+            AssertPoseY(0.5f);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue" }));
+            Assert.That(source.Advance(current, 1), Is.True);
+            Assert.That(source.Markers, Is.EqualTo(new[] { "start", "cue", "trail", "end" }));
+            AssertPoseY(2f);
+        }
+
+        // Test-only provider model. Each test drives the actual KV mapper, cursor and PlayableGraph.
+        private sealed class ScriptedActionSource
+        {
+            private readonly ClipPlayback _playback;
+            private readonly AnimationClip _clip;
+            private readonly ActionClipTimeMap _map;
+            private readonly ActionMarkerCursor _cursor = new ActionMarkerCursor(
+                new[] { (0d, "start"), (0.25, "cue"), (0.75, "trail"), (1d, "end") });
+
+            private long _active;
+
+            public ScriptedActionSource(ClipPlayback playback, AnimationClip clip)
+            {
+                _playback = playback;
+                _clip = clip;
+                _map = new ActionClipTimeMap(clip.length, 0d, 1d, new[] { (0d, 1d), (1d, 1d) });
+            }
+
+            public List<string> Markers { get; } = new List<string>();
+
+            public long Begin()
+            {
+                _playback.Play(_clip);
+                Markers.Clear();
+                _active = _cursor.Restart();
+                return _active;
+            }
+
+            public bool Advance(long action, double progress)
+            {
+                if (_active == 0 || action != _active)
+                    return false;
+
+                double clipTime = _map.SampleSeconds(progress);
+                var markers = _cursor.Advance(action, progress);
+                _playback.Seek((float)clipTime);
+                foreach (var marker in markers)
+                    Markers.Add(marker.Id);
+
+                if (progress == 1d)
+                    _active = 0;
+                return true;
+            }
+
+            public bool Cancel(long action)
+            {
+                if (!_cursor.Cancel(action))
+                    return false;
+                _active = 0;
+                return true;
+            }
+        }
+
+        [Test]
+        public void RealAction_WhenPausedAndCompleted_PublishesFinalMarkerBeforeCompletion()
+        {
+            var action = new ActionClock();
+            var binding = new ActionPresentationBinding(_playback, _first);
+            long id = action.Start(2d).Id;
+            Assert.That(binding.Begin(action.Current), Is.True);
+
+            Assert.That(action.TryAdvance(id, 0.5d, out var tick), Is.True);
+            Assert.That(binding.Receive(tick), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(action.TrySetPaused(id, true, out var pause), Is.True);
+            Assert.That(binding.Receive(pause), Is.True);
+            Assert.That(action.TryAdvance(id, 5d, out var held), Is.True);
+            Assert.That(binding.Receive(held), Is.True);
+            AssertPoseY(0.5f);
+            Assert.That(binding.Receipts, Is.EqualTo(new[] { "start", "marker:begin", "marker:cue" }));
+
+            Assert.That(action.TrySetPaused(id, false, out var resume), Is.True);
+            Assert.That(binding.Receive(resume), Is.True);
+            Assert.That(action.TryAdvance(id, 5d, out var completed), Is.True);
+            Assert.That(binding.Receive(completed), Is.True);
+            Assert.That(binding.Receive(completed), Is.False);
+            Assert.That(binding.Receipts, Is.EqualTo(new[]
+                { "start", "marker:begin", "marker:cue", "marker:trail", "marker:end", "complete" }));
+            AssertPoseY(2f);
+            Assert.That(_target.transform.position, Is.EqualTo(Vector3.zero));
+        }
+
+        [Test]
+        public void RealAction_WhenReplaced_RejectsOldSnapshotsBeforeTouchingTheGraph()
+        {
+            var action = new ActionClock();
+            var binding = new ActionPresentationBinding(_playback, _first);
+            long previous = action.Start(1d).Id;
+            Assert.That(binding.Begin(action.Current), Is.True);
+            Assert.That(action.TryAdvance(previous, 0.5d, out var lateTick), Is.True);
+            Assert.That(binding.Receive(lateTick), Is.True);
+            AssertPoseY(1f);
+
+            var replacement = action.Replace(previous, 2d, out var cancellation);
+            Assert.That(binding.Begin(replacement), Is.False, "An active binding must receive cancellation first.");
+            Assert.That(binding.Receive(cancellation), Is.True);
+            AssertPoseY(1f);
+            Assert.That(binding.Begin(replacement), Is.True);
+            Assert.That(action.TryAdvance(replacement.Id, 0.5d, out var current), Is.True);
+            Assert.That(binding.Receive(current), Is.True);
+            AssertPoseY(0.5f);
+
+            Assert.That(action.TryAdvance(previous, 1d, out _), Is.False);
+            Assert.That(binding.Receive(lateTick), Is.False);
+            Assert.That(binding.Receive(cancellation), Is.False);
+            Assert.That(binding.Begin(replacement), Is.False);
+            AssertPoseY(0.5f);
+            Assert.That(binding.Receipts, Is.EqualTo(new[]
+                { "start", "marker:begin", "marker:cue", "cancel", "start", "marker:begin", "marker:cue" }));
+        }
+
+        // Test-only wiring for one actor. Both endpoints use production implementations.
+        private sealed class ActionPresentationBinding
+        {
+            private readonly ClipPlayback _playback;
+            private readonly AnimationClip _clip;
+            private readonly ActionClipTimeMap _map;
+            private readonly ActionMarkerCursor _cursor = new ActionMarkerCursor(
+                new[] { (0d, "begin"), (0.25, "cue"), (0.75, "trail"), (1d, "end") });
+
+            private long _lastActionId;
+            private long _markerSession;
+            private bool _bound;
+
+            public ActionPresentationBinding(ClipPlayback playback, AnimationClip clip)
+            {
+                _playback = playback;
+                _clip = clip;
+                _map = new ActionClipTimeMap(clip.length, 0d, 1d, new[] { (0d, 1d), (1d, 1d) });
+            }
+
+            public List<string> Receipts { get; } = new List<string>();
+
+            public bool Begin(ActionClock.Snapshot snapshot)
+            {
+                if (_bound || snapshot.Id <= _lastActionId || snapshot.Status != ActionClock.State.Running ||
+                    snapshot.Progress != 0d)
+                    return false;
+
+                _playback.Play(_clip);
+                _lastActionId = snapshot.Id;
+                _markerSession = _cursor.Restart();
+                _bound = true;
+                Receipts.Add("start");
+                return Receive(snapshot);
+            }
+
+            public bool Receive(ActionClock.Snapshot snapshot)
+            {
+                if (!_bound || snapshot.Id != _lastActionId)
+                    return false;
+                if (snapshot.Status == ActionClock.State.Cancelled)
+                {
+                    _cursor.Cancel(_markerSession);
+                    _bound = false;
+                    Receipts.Add("cancel");
+                    return true;
+                }
+
+                double seconds = _map.SampleSeconds(snapshot.Progress);
+                var markers = _cursor.Advance(_markerSession, snapshot.Progress);
+                _playback.Seek((float)seconds);
+                foreach (var marker in markers)
+                    Receipts.Add("marker:" + marker.Id);
+
+                if (snapshot.Status == ActionClock.State.Completed)
+                {
+                    _bound = false;
+                    Receipts.Add("complete");
+                }
+
+                return true;
+            }
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenAnimatorHasLocomotionGraph_RejectsStartWithoutChangingPoseOrActionId()
+        {
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+
+            Assert.Throws<InvalidOperationException>(() => StartBoundAction(binding, _second));
+            Assert.That(binding.Current.Id, Is.Zero);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            AssertPoseY(0.5f);
+            _playback.Advance(0.25f);
+            AssertPoseY(1f);
+
+            _playback.Stop();
+            Assert.That(StartBoundAction(binding, _second).Snapshot.Id, Is.EqualTo(1L));
+            AssertPoseY(4f);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator()
+        {
+            var gait = new GaitCycle(0.10, 0.65, 0.70, 0.22);
+            const double phase = 0.25d;
+            _playback.Play(_first);
+            _playback.Advance(0.25f);
+            AssertPoseY(0.5f);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.SampleSpeedBlendPhase(gait, gait, phase);
+            float locomotionPose = _marker.localPosition.y;
+            float locomotionTime = _playback.TimeSeconds;
+
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            _playback.Stop();
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+            var start = StartBoundAction(binding, _second);
+            Assert.That(start.Markers[0].Id, Is.EqualTo("begin"));
+            AssertPoseY(4f);
+
+            Assert.That(binding.TryAdvance(start.Snapshot.Id, 0.5d, out var running), Is.True);
+            Assert.That(running.Markers.IsEmpty, Is.True);
+            AssertPoseY(3f);
+            Assert.That(binding.TryAdvance(start.Snapshot.Id, 0.5d, out var completed), Is.True);
+            Assert.That(completed.Markers.Length, Is.EqualTo(1));
+            Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+            Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            AssertPoseY(2f);
+
+            binding.enabled = false;
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+            _playback.SetSpeedBlend(_first, _second, 2f, 4f, 2f);
+            _playback.SampleSpeedBlendPhase(gait, gait, phase);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            Assert.That(_playback.TimeSeconds, Is.EqualTo(locomotionTime).Within(0.001f));
+            AssertPoseY(locomotionPose);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenCompletedAndRecreated_HoldsPoseUntilReleaseAndScopesIdToNewBinding()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long id = StartBoundAction(binding, _second).Snapshot.Id;
+            Assert.That(binding.TryAdvance(id, 1d, out var completed), Is.True);
+            Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+
+            Assert.That(binding.TryAdvance(id, 1d, out var ignored), Is.False);
+            Assert.That(ignored.Markers.IsEmpty, Is.True);
+            Assert.That(binding.TryCancel(id, out _), Is.False);
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            AssertPoseY(2f);
+
+            Object.DestroyImmediate(binding);
+            Assert.That(binding == null, Is.True);
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+
+            var nextBinding = _target.AddComponent<ActionKineVanceBinding>();
+            var next = StartBoundAction(nextBinding, _first);
+            Assert.That(next.Snapshot.Id, Is.EqualTo(id));
+            Assert.That(next.Markers[0].Id, Is.EqualTo("begin"));
+            AssertPoseY(0f);
+            Assert.That(nextBinding.TryAdvance(next.Snapshot.Id, 0.25d, out _), Is.True);
+            AssertPoseY(0.5f);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long id = StartBoundAction(binding, _first).Snapshot.Id;
+            Assert.That(binding.TryAdvance(id, 0.25, out _), Is.True);
+            AssertPoseY(0.5f);
+
+            Assert.Throws<ArgumentException>(() => binding.StartOrReplace(_second, 1, 0, 1,
+                new[] { (0d, 0d), (1d, 0d) }, Array.Empty<(double, string)>()));
+            Assert.Throws<ArgumentException>(() => binding.StartOrReplace(_second, 1, 0, 1,
+                new[] { (0d, 1d), (1d, 1d) }, new[] { (0.9, "late"), (0.2, "early") }));
+
+            _third = Object.Instantiate(_second);
+            _third.AddEvent(new AnimationEvent { time = 0.25f, functionName = "LegacyCue" });
+            Assert.Throws<ArgumentException>(() => StartBoundAction(binding, _third));
+            Assert.That(binding.Current.Id, Is.EqualTo(id));
+            AssertPoseY(0.5f);
+            Assert.That(binding.TryAdvance(id, 0.25, out _), Is.True);
+            AssertPoseY(1f);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenReplacedAndCompleted_ReturnsScopedReceipts()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            var start = StartBoundAction(binding, _first);
+            Assert.That(start.Markers[0].Id, Is.EqualTo("begin"));
+            long old = start.Snapshot.Id;
+            Assert.That(binding.TryAdvance(old, 0.25, out _), Is.True);
+
+            var replacement = StartBoundAction(binding, _second);
+            long next = replacement.Snapshot.Id;
+            Assert.That(replacement.Replaced.Id, Is.EqualTo(old));
+            Assert.That(replacement.Replaced.Status, Is.EqualTo(ActionClock.State.Cancelled));
+            Assert.That(replacement.Snapshot.Status, Is.EqualTo(ActionClock.State.Running));
+            Assert.That(replacement.Markers[0].Id, Is.EqualTo("begin"));
+            Assert.That(binding.TryAdvance(old, 2, out _), Is.False);
+            Assert.That(binding.TryCancel(old, out _), Is.False);
+            AssertPoseY(4f);
+            Assert.That(binding.TryAdvance(next, 1, out var completed), Is.True);
+            Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+            Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            Assert.That(binding.TryAdvance(next, 1, out _), Is.False);
+            AssertPoseY(2f);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenDisabled_ReleasesGraphAndRejectsPriorIdAfterEnable()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long old = StartBoundAction(binding, _first).Snapshot.Id;
+            Assert.That(_animator.hasBoundPlayables, Is.True);
+            binding.enabled = false;
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+            Assert.That(binding.Current.Status, Is.EqualTo(ActionClock.State.Cancelled));
+
+            binding.enabled = true;
+            long next = StartBoundAction(binding, _second).Snapshot.Id;
+            Assert.That(next, Is.GreaterThan(old));
+            Assert.That(binding.TryAdvance(old, 1, out _), Is.False);
+            AssertPoseY(4f);
+            Object.DestroyImmediate(binding);
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
+        [Test]
+        public void RuntimeBinding_WhenTwoActorsShareAnActionId_UpdatesOnlyTheTargetBinding()
+        {
+            var otherActor = new GameObject("Other Test Animator", typeof(Animator));
+            try
+            {
+                var otherMarker = new GameObject("Marker").transform;
+                otherMarker.SetParent(otherActor.transform, false);
+                var binding = _target.AddComponent<ActionKineVanceBinding>();
+                var otherBinding = otherActor.AddComponent<ActionKineVanceBinding>();
+                long actionId = StartBoundAction(binding, _first).Snapshot.Id;
+                long otherActionId = StartBoundAction(otherBinding, _second).Snapshot.Id;
+                Assert.That(otherActionId, Is.EqualTo(actionId));
+
+                Assert.That(binding.TryAdvance(actionId, 0.25d, out _), Is.True);
+                AssertPoseY(0.5f);
+                Assert.That(otherBinding.Current.Progress, Is.Zero);
+                Assert.That(otherMarker.localPosition.y, Is.EqualTo(4f).Within(0.001f));
+
+                Assert.That(binding.TryCancel(actionId, out _), Is.True);
+                Assert.That(otherBinding.Current.Status, Is.EqualTo(ActionClock.State.Running));
+                Assert.That(otherBinding.TryAdvance(otherActionId, 1d, out var completed), Is.True);
+                Assert.That(completed.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+                Assert.That(completed.Markers[0].Id, Is.EqualTo("end"));
+                Assert.That(otherMarker.localPosition.y, Is.EqualTo(2f).Within(0.001f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(otherActor);
+            }
+        }
+
+        private static ActionKineVanceBinding.Update StartBoundAction(ActionKineVanceBinding binding, AnimationClip clip) =>
+            binding.StartOrReplace(clip, 1d, 0d, 1d, new[] { (0d, 1d), (1d, 1d) },
+                new[] { (0d, "begin"), (1d, "end") });
+
+        private void AssertPoseY(float expected)
+        {
+            Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));
+        }
+    }
+}
+#endif

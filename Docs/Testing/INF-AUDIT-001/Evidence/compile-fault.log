@@ -1,0 +1,2 @@
+compile_fault_exit=1
+Assets/Arpg/Core/Health.cs(37,8): error CS1029: #error: 'AUDIT_COMPILE_FAULT'

@@ -1,0 +1,6 @@
+Unity official CLI 1.2.0
+Authentication time limit: 300 seconds
+Login wrapper exit=124
+Sign-in cancelled.
+Official CLI Personal activation: NOT RUN
+Post-activation EditMode and PlayMode: NOT RUN
