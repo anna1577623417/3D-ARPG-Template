@@ -194,7 +194,7 @@ namespace Arpg.Tests.Animation
             bool jump = motion == "Jump";
             var source = Clip(jump ? "core_main_jump_01" : $"core_main_run_{motion}_01");
             var action = Clip("straight_sword_main_light_attack_01");
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(SuperheroRigTests.Player);
             string dir = Environment.GetEnvironmentVariable("KV_MASK_CAPTURE");
             var cycle = new GaitCycle(0, .5, .25, .75);
             using var log = string.IsNullOrEmpty(dir) ? null : System.IO.File.CreateText(System.IO.Path.Combine(dir, motion + ".csv"));
@@ -272,8 +272,6 @@ namespace Arpg.Tests.Animation
 
         private static void WriteRegions(Animator actor, string directory)
         {
-            var skin = actor.GetComponentInChildren<SkinnedMeshRenderer>();
-            var bones = skin.bones;
             var regions = new Dictionary<Transform, byte>();
             void Map(HumanBodyBones bone, byte region)
             {
@@ -289,11 +287,18 @@ namespace Arpg.Tests.Animation
             Map(HumanBodyBones.LeftUpperArm, 3);
             Map(HumanBodyBones.RightUpperArm, 3);
             using var stream = System.IO.File.Create(System.IO.Path.Combine(directory, "regions.bin"));
-            foreach (var weight in skin.sharedMesh.boneWeights)
+            // Match CaptureGeometry renderer order. Face and body may be separate skins.
+            foreach (var skin in actor.GetComponentsInChildren<SkinnedMeshRenderer>())
             {
-                var t = bones[weight.boneIndex0];
-                while (t && !regions.ContainsKey(t)) t = t.parent;
-                stream.WriteByte(t ? regions[t] : (byte)0);
+                var bones = skin.bones;
+                var weights = skin.sharedMesh.boneWeights;
+                Assert.That(weights.Length, Is.EqualTo(skin.sharedMesh.vertexCount));
+                foreach (var weight in weights)
+                {
+                    var t = bones[weight.boneIndex0];
+                    while (t && !regions.ContainsKey(t)) t = t.parent;
+                    stream.WriteByte(t ? regions[t] : (byte)0);
+                }
             }
         }
 
@@ -335,7 +340,7 @@ namespace Arpg.Tests.Animation
             var action = Clip(release ? PreviewPropBuilder.Release : PreviewPropBuilder.DefaultAttack);
             Assert.That(source.humanMotion && action.humanMotion, Is.True);
             Assert.That(source.isLooping, Is.EqualTo(!jump));
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(SuperheroRigTests.Player);
             var mask = withProp || knight ? HumanoidMaskPreview.Create() : HumanoidMaskPreview.Create(MaskMode.Original);
             var actors = new Animator[3];
             var players = new ClipPlayback[3];
@@ -479,7 +484,7 @@ namespace Arpg.Tests.Animation
                 Assert.That(clip.humanMotion, Is.True, name);
                 return clip;
             }
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Armature.fbx");
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(SuperheroRigTests.Player);
             Assert.That(model, Is.Not.Null);
             var actor = Object.Instantiate(model);
             var control = Object.Instantiate(model);
