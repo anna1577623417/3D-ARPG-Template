@@ -29,3 +29,7 @@ updated: 2026-12-05
 ## 增量研究 · 动画定义与移动
 
 [KV-DEV 新批次](KV-DEV/README.md) 将 Original 与 Organized 分开，保留上述历史归档。可从 [联合导论](KV-DEV/Organized/00_Overview/System_Introduction.md) 或 [Locomotion 首批五个 Move](KV-DEV/Organized/08_Construction_Plan/KV-DEV-05_Work_Packages.md) 开始。当前工程审计按 6000.7.0b11，历史版本仅供研究。
+
+[下载 KV-DEV 离线阅读包](KV-DEV/Organized/KV-DEV-ACD-LMX-20261216.zip) · 2026-12-16 · 96 个文件，含分区原件，内容提交 af525b5bfc5b840c8b763d50223dd5ba18fb6378。解压后打开 KV-DEV/README.md。
+
+ZIP SHA-256 为 `7463c6ab49105eb901bc0f8d6b44c6d22f068c3ba4df007b798141a0648a9e07`。
