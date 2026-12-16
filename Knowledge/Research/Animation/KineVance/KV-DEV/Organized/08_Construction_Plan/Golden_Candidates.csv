@@ -1,0 +1,34 @@
+id,来源证据,范围秒,Loop,原始轨迹,目标实际运动,接触语义,适用研究,缺项处理
+Start_F_Lfoot,StraightReversal,0–2.6,否,前向加速,Unknown,变体标签，复核支撑,起停,三速混合
+Turn_L_090_Lfoot,StraightReversal,0–3.2,否,转向 090°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Turn_L_180_Lfoot,StraightReversal,0–3.4333334,否,转向 180°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Stop_F_Lfoot,StraightReversal,0–4.0666666,否,前向制动,Unknown,变体标签，复核支撑,起停,三速混合
+Start_F_Rfoot,StraightReversal,0–2.83333325,否,前向加速,Unknown,变体标签，复核支撑,起停,三速混合
+Turn_L_090_Rfoot,StraightReversal,0–3.0666666,否,转向 090°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Turn_L_180_Rfoot,StraightReversal,0–3.5666666,否,转向 180°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Stop_F_Rfoot,StraightReversal,0–4.0666666,否,前向制动,Unknown,变体标签，复核支撑,起停,三速混合
+Turn_R_090_Lfoot,StraightReversal,0–3.1,否,转向 090°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Turn_R_180_Lfoot,StraightReversal,0–3.5666666,否,转向 180°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Turn_R_090_Rfoot,StraightReversal,0–3.13333344,否,转向 090°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Turn_R_180_Rfoot,StraightReversal,0–3.4,否,转向 180°,Unknown,变体标签，复核支撑,自由转身,运动策略转身+循环
+Idle,StarterGaspJump,0.0–1.0 / 0.0–1.1 / 0.0–1.23333335,候选，待测接缝,"全段末XYZ米 (0.0,0.0,0.0)",Unknown,估计左/右帧 301/301,地面,无同语义时降级或取消该项
+WalkFL,StarterGaspJump,0.0–4.0,候选，待测接缝,"全段末XYZ米 (-5.8256,0.0,5.8256)",Unknown,估计左/右帧 59/57,地面,无同语义时降级或取消该项
+WalkFR,StarterGaspJump,0.0–4.0,候选，待测接缝,"全段末XYZ米 (5.8259,0.0,5.8259)",Unknown,估计左/右帧 56/57,地面,无同语义时降级或取消该项
+Sprint,StarterGaspJump,0.0–2.0,候选，待测接缝,"全段末XYZ米 (0.0,0.0,14.4176)",Unknown,估计左/右帧 9/8,地面,无同语义时降级或取消该项
+Run,StarterGaspJump,0.0–2.5,候选，待测接缝,"全段末XYZ米 (0.0,0.0,12.8729)",Unknown,估计左/右帧 12/11,地面,无同语义时降级或取消该项
+SlideL,StarterGaspJump,0.0–2.9,否,"全段末XYZ米 (0.0,0.0,28.5091)",Unknown,估计左/右帧 3/0,附加回归,无同语义时降级或取消该项
+SlideR,StarterGaspJump,0.0–2.9,否,"全段末XYZ米 (0.0,0.0,28.5091)",Unknown,估计左/右帧 3/0,附加回归,无同语义时降级或取消该项
+Fall,StarterGaspJump,0.0–0.1,候选，待测接缝,"全段末XYZ米 (0.0,-30.7246,0.0)",Unknown,估计左/右帧 0/0,附加回归,无同语义时降级或取消该项
+TakeoffL,StarterGaspJump,0.0–1.0,否,"全段末XYZ米 (0.0,-15.8252,13.041)",Unknown,估计左/右帧 0/0,附加回归,无同语义时降级或取消该项
+AcrossL,StarterGaspJump,0.0–0.6333333 / 0.0–0.7,否,"全段末XYZ米 (0.0,-11.9507,6.8087)",Unknown,估计左/右帧 0/0,附加回归,无同语义时降级或取消该项
+LightL,StarterGaspJump,0.433333337–2.2,否,"全段末XYZ米 (0.0,-4.8818,12.845)",Unknown,估计左/右帧 11/11,附加回归,无同语义时降级或取消该项
+HeavyL,StarterGaspJump,0.933333337–3.0666666,否,"全段末XYZ米 (0.0,-7.2088,14.2355)",Unknown,估计左/右帧 12/17,附加回归,无同语义时降级或取消该项
+RollL,StarterGaspJump,0.933333337–3.36666656,否,"全段末XYZ米 (0.0,-7.9154,18.3602)",Unknown,估计左/右帧 8/13,附加回归,无同语义时降级或取消该项
+TakeoffR,StarterGaspJump,0.0–1.06666672,否,"全段末XYZ米 (0.0,-12.8935,12.5257)",Unknown,估计左/右帧 0/0,附加回归,无同语义时降级或取消该项
+AcrossR,StarterGaspJump,0.0–0.6666667 / 0.0–0.733333349,否,"全段末XYZ米 (0.0,-6.3708,8.6754)",Unknown,估计左/右帧 0/0,附加回归,无同语义时降级或取消该项
+LightR,StarterGaspJump,0.433333337–2.13333344,否,"全段末XYZ米 (0.0,-4.8818,14.5283)",Unknown,估计左/右帧 10/8,附加回归,无同语义时降级或取消该项
+HeavyR,StarterGaspJump,0.933333337–3.1,否,"全段末XYZ米 (0.0,-7.2088,15.0197)",Unknown,估计左/右帧 17/14,附加回归,无同语义时降级或取消该项
+RollR,StarterGaspJump,0.9–3.33333325,否,"全段末XYZ米 (0.0,-7.2088,16.8735)",Unknown,估计左/右帧 11/15,附加回归,无同语义时降级或取消该项
+Pivot_F_B_Lfoot,Run03,Unknown,否,面向不变，前转后,Unknown,支撑估计待验,锁敌,禁用锁敌专项
+Pivot_F_B_Rfoot,Run03,Unknown,否,面向不变，前转后,Unknown,支撑估计待验,锁敌,禁用锁敌专项
+TurnInPlace,缺正式样本,Unknown,Unknown,Unknown,Unknown,Unknown,原地转身,角色转根并标无专片

@@ -1,0 +1,43 @@
+Dotnet.log 069094806a49772e4a908aa98ac2073350a9b47b205b132fb09fb551391d77e0
+Passed!  - Failed:     0, Passed:    20, Skipped:     0, Total:    20, Duration: 236 ms - Tests.dll (net8.0)
+EditMode.log 4a205d5f36bcaa22016aa4486740f0bbe36ab9378c5db0904a214111e9217bfa
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Batch mode:              YES
+System name:             Linux
+No valid Unity Editor license found. Please activate your license.
+EditMode.out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Layout.log eb0625557f7171e9043da3db2ab24f07545d5e17894b25363e16921dec312144
+Layout: 163 asset files, 0 violations
+
+PlayMode.log 20592503184a005294d343a544125a0f9a41fa2c72dd2d0f1e38bcbfd472be17
+Unity Editor version:    6000.7.0b11 (9a8d8be46479)
+Batch mode:              YES
+System name:             Linux
+No valid Unity Editor license found. Please activate your license.
+PlayMode.out e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+.trx 70541200c3af39157e4995751196976c9c55ff2d3ad2b0ff03a10c017c76bf46
+InvalidRequests_LeaveTheActiveSnapshotUnchanged Passed 00:00:00.0405970
+Advance_WhenActiveProgressIsInvalid_LeavesUnreachedMarkersAvailable Passed 00:00:00.0010010
+Advance_WhenSkippingFrames_EmitsStableOccurrencesExactlyOnce Passed 00:00:00.0023739
+Restart_WhilePreviousRunIsActive_RejectsItsCancelAndCompletion Passed 00:00:00.0086410
+StartsFull Passed 00:00:00.0001050
+Replace_ReturnsOldAndNewSnapshotsAndRejectsStaleRequests Passed 00:00:00.0005500
+DamageFloorsAtZeroAndHealingCapsWithoutOverflow Passed 00:00:00.0013120
+Advance_PausesAndClampsExactlyAtCompletion Passed 00:00:00.0203200
+EquivalentActionProgress_WithDifferentTickPartitions_ProducesSamePoseTimeAndMarkers Passed 00:00:00.0007950
+ToClipTime_WhenCyclesDiffer_AlignsStrikesAndWraps Passed 00:00:00.0007010
+Advance_AfterCancellationOrReplay_IgnoresOldSessionAndSeek Passed 00:00:00.0040310
+InvalidConfig_RejectsZeroCurveDuplicateKnotsAndUnorderedMarkers Passed 00:00:00.0005660
+RejectsInvalidValuesWithoutChangingState Passed 00:00:00.0012430
+SampleSeconds_IntegratesResearchCurveAndFitsClipRange Passed 00:00:00.0018800
+Advance_DifferentTickPartitions_ProduceTheSameProgress Passed 00:00:00.0156719
+Observe_WhenFootDrifts_AccumulatesOnlyWithinSupport Passed 00:00:00.0008090
+Markers_WhenCoincidentOrNonFinite_AreRejected Passed 00:00:00.0011220
+SampleSeconds_AcceptsConstantRateAndHoldsThroughZeroRateSegment Passed 00:00:00.0026240
+Support_WhenContactWrapsAcrossClipEnd_TracksBothFeet Passed 00:00:00.0022399
+Cancel_WhilePaused_PreservesTimeAndRejectsLateCompletion Passed 00:00:00.0023509
+status 297d19e5bfd995ef696f32200eb3e3f42e7cd4a4040022223236c3283e264557
+Layout:0
+Dotnet:0
+EditMode:198
+PlayMode:198

@@ -25,3 +25,7 @@ updated: 2026-12-05
 - **Integration**：仅通过 Adapter 与 ActionData、CFG、MotionProfile、KCC 协作；跨领域事实应链接到对应研究目录。
 
 文档分类区分 SourceFact、Analysis、Proposal、OpenQuestion；未经审核的研究不自动升级为正式架构。
+
+## 增量研究 · 动画定义与移动
+
+[KV-DEV 新批次](KV-DEV/README.md) 将 Original 与 Organized 分开，保留上述历史归档。可从 [联合导论](KV-DEV/Organized/00_Overview/System_Introduction.md) 或 [Locomotion 首批五个 Move](KV-DEV/Organized/08_Construction_Plan/KV-DEV-05_Work_Packages.md) 开始。当前工程审计按 6000.7.0b11，历史版本仅供研究。
