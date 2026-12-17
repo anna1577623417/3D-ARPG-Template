@@ -1,0 +1,6 @@
+pack,source,asset,seconds,sourceHz,human,loop,events
+1,Punch_Jab,ANIM_UalPunchJab,0.866666734,30,True,False,0
+1,Punch_Cross,ANIM_UalPunchCross,1,30,True,False,0
+2,Melee_Hook,ANIM_UalMeleeHook,0.4666667,30,True,False,0
+2,Sword_Heavy_Combo,ANIM_UalSwordHeavyCombo,4.33333349,30,True,False,0
+2,Sword_Regular_B,ANIM_UalSwordRegularB,0.533333361,30,True,False,0
