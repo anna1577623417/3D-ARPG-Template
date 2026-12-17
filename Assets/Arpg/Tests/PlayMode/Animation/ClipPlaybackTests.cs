@@ -151,12 +151,12 @@ namespace Arpg.Tests.Animation
         public void PlayFromCurrentPose_WhenEnabled_RetainsSourceThenReachesSameTargetAsCut()
         {
             _playback.Play(_first);
-            _playback.Seek(.25);
+            _playback.Seek(.25f);
             _playback.PlayFromCurrentPose(_second, 0);
             AssertPoseY(4);
 
             _playback.Play(_first);
-            _playback.Seek(.25);
+            _playback.Seek(.25f);
             _playback.PlayFromCurrentPose(_second, .15f);
             AssertPoseY(.5f);
             _playback.AdvancePoseFade(.075);
