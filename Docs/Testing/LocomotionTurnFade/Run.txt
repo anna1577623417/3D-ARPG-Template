@@ -1,0 +1,14 @@
+Unity 6000.7.0b11 (9a8d8be46479)
+Source commit 8af80f42d4ef6a16a1203d22fd4a4a8ca04c3d3a
+PlayMode exit 0
+EditMode exit 0
+Dotnet exit 0
+Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs(154,28): error CS1503: Argument 1: cannot convert from 'double' to 'float'
+EditMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-turn-tests.Ma0jJ8Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode.log:*** Tundra build success (0.61 seconds), 1 items updated, 291 evaluated
+EditMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+PlayMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-turn-tests.Ma0jJ8Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode.log:*** Tundra build success (1.96 seconds), 5 items updated, 291 evaluated
+PlayMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+NATIVE UAL PUNCH duration=0.866666734 wristTravel=0.4021614 poseSamples=53
+TURN FADE PASS frames=2566 variants=8 modes=2
