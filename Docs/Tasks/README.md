@@ -1,5 +1,5 @@
 # 任务索引
-KV 功能主线已暂停。新资料增量整理完成后启动 Locomotion 专项，之后推进 ACD 动画 Clip 定义。见 [27 章盘点与交接](../Testing/KVCheckpoint/README.md)。
+当前推进 Locomotion 专项。碰撞后地速与首帧重启已进入隔离回归，见 [LOC-MOVE-11～15](../Testing/LocomotionMotionFeedback/README.md)。完成运动宿主与路线验收后，进入 ACD 动画 Clip 定义。见 [27 章盘点与交接](../Testing/KVCheckpoint/README.md)。
 
 | 编号 | 任务 | 状态 |
 | --- | --- | --- |
