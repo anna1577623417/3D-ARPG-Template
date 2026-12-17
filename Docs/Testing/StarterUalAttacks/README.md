@@ -29,3 +29,9 @@ Unity 6000.7.0b11 识别两包各 43 个 Take。四条所选动作在 Starter �
 [第二击单独预览（私有仓库）](https://github.com/anna1577623417/GASP-Animation-Library/raw/8332bff51f9ace7af9753eb6609939315306e3eb/Reports/StarterUalAttacks/ComboSecond/Starter-UAL2-Sword-Combo-Second-Strike.mp4?download=1)
 
 最终五条资产的隔离工程回归使用 Unity 6000.7.0b11。EditMode 32/32、PlayMode 56/56。目录治理扫描 187 个文件，0 违规。
+
+## Starter 移动演示的默认刺拳
+
+后续 Starter 移动预览使用 `ANIM_UalPunchJab`，停用旧的手臂重定向版 QuickJab。Unity 6000.7.0b11 在 Starter 上采样新版约 0.867 秒的全身动作，完成呼吸待机、刺拳、恢复前跑两段预览。第二段只将刺拳放慢至四分之一速。前跑使用实验轨迹，正式动作入口、命中窗口和碰撞仍待验收。
+
+[下载 Starter 刺拳与前跑 MP4（私有仓库）](https://github.com/anna1577623417/GASP-Animation-Library/raw/c3fb3a1490c0d385dc103ac419651c0f6eb9a63c/Reports/StarterNativePunch/Starter-Punch-Jab-and-Run.mp4?download=1)
