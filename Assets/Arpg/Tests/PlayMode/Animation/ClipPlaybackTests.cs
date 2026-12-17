@@ -147,6 +147,61 @@ namespace Arpg.Tests.Animation
             Assert.That(_animator.hasBoundPlayables, Is.False);
         }
 
+        [Test]
+        public void PlayFromCurrentPose_WhenEnabled_RetainsSourceThenReachesSameTargetAsCut()
+        {
+            _playback.Play(_first);
+            _playback.Seek(.25);
+            _playback.PlayFromCurrentPose(_second, 0);
+            AssertPoseY(4);
+
+            _playback.Play(_first);
+            _playback.Seek(.25);
+            _playback.PlayFromCurrentPose(_second, .15f);
+            AssertPoseY(.5f);
+            _playback.AdvancePoseFade(.075);
+            AssertPoseY(2.25f);
+            _playback.AdvancePoseFade(.08);
+            AssertPoseY(4);
+        }
+
+        [UnityTest]
+        public IEnumerator CharacterPreview_WhenActionCompletes_UsesLatestResolvedMovement() =>
+            CheckResolvedMovement(false);
+
+        [UnityTest]
+        public IEnumerator CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement() =>
+            CheckResolvedMovement(true);
+
+        private IEnumerator CheckResolvedMovement(bool cancel)
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            var preview = root.GetComponent<AnimationLabDriver>().OpenCharacterPreview();
+            preview.StepResolvedMovement(Vector3.forward * .2f, .05, 2);
+            Assert.That(preview.Speed, Is.EqualTo(4).Within(.001));
+            Assert.That(preview.Phase, Is.EqualTo(.1).Within(.001));
+
+            Assert.That(preview.Punch(false), Is.True);
+            preview.StepResolvedMovement(Vector3.forward * .2f, .05, 2);
+            preview.StepResolvedMovement(Vector3.forward * .1f, .05, 2);
+            preview.StepResolvedMovement(Vector3.down * .2f, .05, 2);
+            Assert.That(preview.Motion, Is.EqualTo("Punch"));
+            if (cancel)
+                Assert.That(preview.Cancel(), Is.True);
+            else
+                preview.StepResolvedMovement(Vector3.zero, 4, 2);
+            Assert.That(preview.Motion, Is.EqualTo("Gait"));
+            Assert.That(preview.Speed, Is.Zero);
+            Assert.That(preview.Phase, Is.EqualTo(.25).Within(.001));
+
+            preview.StepResolvedMovement(Vector3.back * .2f, .05, 2);
+            Assert.That(preview.Speed, Is.EqualTo(4).Within(.001));
+            Assert.That(preview.Phase, Is.EqualTo(.35).Within(.001));
+        }
+
         [UnityTest]
         public IEnumerator PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs()
         {

@@ -19,6 +19,7 @@ namespace Arpg.Sandbox.Animation
         private bool _queueJab;
         private bool _playing;
         private bool _smooth;
+        private (float Speed, double Phase)? _resolvedMovement;
 
         public void SetSmoothTransitions(bool enabled)
         {
@@ -57,6 +58,25 @@ namespace Arpg.Sandbox.Animation
             Speed = speed;
             Phase = phase - Math.Floor(phase);
             return true;
+        }
+
+        /// <summary>Play one sandbox tick from the displacement already resolved by the movement host.</summary>
+        public void StepResolvedMovement(Vector3 displacement, double seconds, float metresPerCycle)
+        {
+            if (!(seconds > 0) || double.IsInfinity(seconds))
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (!(metresPerCycle > 0) || float.IsInfinity(metresPerCycle))
+                throw new ArgumentOutOfRangeException(nameof(metresPerCycle));
+            float distance = new Vector2(displacement.x, displacement.z).magnitude;
+            float speed = (float)(distance / seconds);
+            if (float.IsNaN(speed) || float.IsInfinity(speed))
+                throw new ArgumentOutOfRangeException(nameof(displacement));
+            double phase = (_resolvedMovement?.Phase ?? Phase) + distance / metresPerCycle;
+            _resolvedMovement = Sample(speed, phase, seconds)
+                ? null
+                : (speed, phase - Math.Floor(phase));
+            if (_active != 0)
+                _player.Advance(_active, seconds);
         }
 
         public void ConfigureUpperBody(bool enabled, float weight)
@@ -104,6 +124,11 @@ namespace Arpg.Sandbox.Animation
             _active = 0;
             _queueJab = false;
             Motion = "Gait";
+            if (_resolvedMovement is { } received)
+            {
+                _resolvedMovement = null;
+                Sample(received.Speed, received.Phase);
+            }
         }
 
         // One shared gait cycle per second for visual inspection, independent of root travel.
