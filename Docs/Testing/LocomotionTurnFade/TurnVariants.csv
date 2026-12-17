@@ -1,0 +1,9 @@
+clip,turnLabel,nominalDegrees,footVariantLabel,measuredUnityYawDeg,sourceLast100msForwardMps,resumeFirstTickForwardMps,selectionStatus
+Reface_L_090_Lfoot,L,090,Lfoot,-90.0,0.0,4.0,KeepForFurtherAlignment
+Reface_L_090_Rfoot,L,090,Rfoot,-90.0,0.0,4.0,KeepForFurtherAlignment
+Reface_L_180_Lfoot,L,180,Lfoot,-180.0,-3.862,4.0,RejectBackwardExit
+Reface_L_180_Rfoot,L,180,Rfoot,-180.0,-3.862,4.0,RejectBackwardExit
+Reface_R_090_Lfoot,R,090,Lfoot,90.0,0.0,4.0,KeepForFurtherAlignment
+Reface_R_090_Rfoot,R,090,Rfoot,90.0,0.0,4.0,KeepForFurtherAlignment
+Reface_R_180_Lfoot,R,180,Lfoot,180.0,-3.862,4.0,RejectBackwardExit
+Reface_R_180_Rfoot,R,180,Rfoot,180.0,-3.862,4.0,RejectBackwardExit

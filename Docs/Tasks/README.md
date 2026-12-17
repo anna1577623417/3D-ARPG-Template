@@ -80,3 +80,7 @@
 ### MOVE-71～75 · Codex
 基于 #62，在 MovementTests 追踪图求值、验证同速相位与接招，报告 Docs/Testing/Evaluation。无资产和正式接口变更。全量回归，按提交回退。
 完成[图求值与同速实验](../Testing/Evaluation/README.md)，下一批见 [MOVE-76～80](KV-MOVE.md)。
+
+### LOC-MOVE-16～20 · 运动回执和姿态切换
+
+[完成沙盒回执、转向选片和 Starter 同帧对照](../Testing/LocomotionTurnFade/README.md)。下一批接入跑中直线折返候选，以实测支撑窗、末端速度和足底漂移验证转向接跑，再推进 ACD。
