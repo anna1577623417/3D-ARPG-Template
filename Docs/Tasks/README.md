@@ -84,3 +84,7 @@
 ### LOC-MOVE-16～20 · 运动回执和姿态切换
 
 [完成沙盒回执、转向选片和 Starter 同帧对照](../Testing/LocomotionTurnFade/README.md)。下一批接入跑中直线折返候选，以实测支撑窗、末端速度和足底漂移验证转向接跑，再推进 ACD。
+
+### LOC-MOVE-21～25 · 跑中直线折返与接跑相位
+
+[完成四种 Starter 折返样本的轨迹和入场帧对照](../Testing/LocomotionStraightTurn/README.md)。下一步给跑中折返配置可核验的接触窗，验证结合真实位移回执的可控路线，随后推进 ACD。视频先整段原速，再整段慢速。
