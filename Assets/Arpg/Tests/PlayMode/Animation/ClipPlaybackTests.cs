@@ -590,7 +590,7 @@ namespace Arpg.Tests.Animation
 #endif
 
         // Optional editor-only diagnostic. Keep mesh data out of the project and player.
-        private static void CaptureGeometry(Transform actor, int frame, System.IO.BinaryWriter output)
+        private static void CaptureGeometry(Transform actor, int frame, System.IO.BinaryWriter output, Matrix4x4? captureFromWorld = null)
         {
             var renderers = actor.GetComponentsInChildren<Renderer>();
             output.Write(frame);
@@ -612,7 +612,7 @@ namespace Arpg.Tests.Animation
                     var source = data[0];
                     using var points = new Unity.Collections.NativeArray<Vector3>(source.vertexCount, Unity.Collections.Allocator.Temp);
                     source.GetVertices(points);
-                    var matrix = actor.worldToLocalMatrix * renderer.localToWorldMatrix;
+                    var matrix = (captureFromWorld ?? actor.worldToLocalMatrix) * renderer.localToWorldMatrix;
                     output.Write(renderer.name);
                     output.Write(points.Length);
                     foreach (var point in points)
