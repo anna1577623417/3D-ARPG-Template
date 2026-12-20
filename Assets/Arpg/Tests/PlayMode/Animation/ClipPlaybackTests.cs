@@ -173,6 +173,65 @@ namespace Arpg.Tests.Animation
         public IEnumerator CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement() =>
             CheckResolvedMovement(true);
 
+        [Test]
+        public void ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder()
+        {
+            const double actionSeconds = 2d;
+            string path = AssetDatabase.GenerateUniqueAssetPath(LabPath + "SO_ActionClipRoundTrip.asset");
+            var draft = ScriptableObject.CreateInstance<ActionClipDefinition>();
+            try
+            {
+                using (var serialized = new SerializedObject(draft))
+                {
+                    serialized.FindProperty("_clip").objectReferenceValue = _first;
+                    serialized.FindProperty("_duration").floatValue = (float)actionSeconds;
+                    serialized.FindProperty("_from").floatValue = .25f;
+                    serialized.FindProperty("_to").floatValue = .75f;
+                    var rates = serialized.FindProperty("_rates");
+                    rates.GetArrayElementAtIndex(0).FindPropertyRelative("Rate").floatValue = 0;
+                    rates.GetArrayElementAtIndex(1).FindPropertyRelative("Rate").floatValue = 2;
+                    var markers = serialized.FindProperty("_markers");
+                    markers.arraySize = 2;
+                    markers.GetArrayElementAtIndex(0).FindPropertyRelative("Progress").floatValue = .5f;
+                    markers.GetArrayElementAtIndex(0).FindPropertyRelative("Id").stringValue = "middle";
+                    markers.GetArrayElementAtIndex(1).FindPropertyRelative("Progress").floatValue = 1;
+                    markers.GetArrayElementAtIndex(1).FindPropertyRelative("Id").stringValue = "end";
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                AssetDatabase.CreateAsset(draft, path);
+                AssetDatabase.SaveAssetIfDirty(draft);
+                Resources.UnloadAsset(draft);
+                var action = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(path);
+                Assert.That(action.Clip, Is.EqualTo(_first));
+                Assert.That(action.Duration, Is.EqualTo(actionSeconds));
+                var map = action.CreatePreviewMap();
+                Assert.That(map.SampleSeconds(0), Is.EqualTo(.25).Within(.0001));
+                Assert.That(map.SampleSeconds(.5), Is.EqualTo(.375).Within(.0001));
+                Assert.That(map.SampleSeconds(1), Is.EqualTo(.75).Within(.0001));
+
+                _playback.Dispose();
+                var player = _target.AddComponent<CharacterActionPlayer>();
+                var events = new List<string>();
+                player.Marker += (_, cue) => events.Add(cue);
+                player.Finished += _ => events.Add("finished");
+                long id = player.StartAction(action);
+                AssertPoseY(.5f);
+                Assert.That(player.Advance(id, 1), Is.True);
+                AssertPoseY(.75f);
+                CollectionAssert.AreEqual(new[] { "middle" }, events);
+                Assert.That(player.Advance(id, 1), Is.True);
+                CollectionAssert.AreEqual(new[] { "middle", "end", "finished" }, events);
+                Assert.That(player.Advance(id, .1), Is.False);
+            }
+            finally
+            {
+                AssetDatabase.DeleteAsset(path);
+                if (draft)
+                    Object.DestroyImmediate(draft);
+            }
+        }
+
         [UnityTest]
         public IEnumerator CharacterPreview_WhenBlockedDuringAction_ResumesFromCollisionResult()
         {
