@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/locomotion-evidence/TurnCollision/analyze.py", line 65, in <module>
+    assert hold and all(r["clip"]=="Hold" for r in hold)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Injected a stale route re-entry during hold. Expected analyzer exit 1; observed 1.

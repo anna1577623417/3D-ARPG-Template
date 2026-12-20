@@ -173,6 +173,77 @@ namespace Arpg.Tests.Animation
         public IEnumerator CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement() =>
             CheckResolvedMovement(true);
 
+        [UnityTest]
+        public IEnumerator CharacterPreview_WhenBlockedDuringAction_ResumesFromCollisionResult()
+        {
+            _labScene = EditorSceneManager.LoadSceneInPlayMode(
+                LabPath + "SC_AnimationLab.unity", new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+
+            var root = Array.Find(_labScene.GetRootGameObjects(), go => go.TryGetComponent<AnimationLabDriver>(out _));
+            var preview = root.GetComponent<AnimationLabDriver>().OpenCharacterPreview();
+            var actor = preview.Actor;
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            try
+            {
+                var origin = new Vector3(200, 30, 200);
+                actor.SetPositionAndRotation(origin + .05f * Vector3.up, Quaternion.identity);
+                floor.transform.position = origin - .5f * Vector3.up;
+                floor.transform.localScale = new Vector3(12, 1, 12);
+                wall.transform.position = origin + new Vector3(0, 1, 1.75f);
+                wall.transform.localScale = new Vector3(4, 2, .5f);
+
+                var animator = actor.GetComponent<Animator>();
+                animator.applyRootMotion = false;
+                var controller = actor.gameObject.AddComponent<CharacterController>();
+                controller.height = 1.8f;
+                controller.center = .9f * Vector3.up;
+                controller.radius = .27f;
+                controller.minMoveDistance = 0;
+                Physics.SyncTransforms();
+
+                const float dt = .05f;
+                const float request = 4f;
+                const float stride = 2f;
+                (CollisionFlags Flags, float Speed) Tick(float speed)
+                {
+                    var before = actor.position;
+                    var flags = controller.Move(Vector3.forward * speed * dt - Vector3.up * .05f);
+                    var resolved = actor.position;
+                    var displacement = resolved - before;
+                    preview.StepResolvedMovement(displacement, dt, stride);
+                    Assert.That(Vector3.Distance(actor.position, resolved), Is.LessThan(.0001f));
+                    Assert.That(flags.HasFlag(CollisionFlags.Below), Is.True);
+                    return (flags, Vector3.ProjectOnPlane(displacement, Vector3.up).magnitude / dt);
+                }
+
+                Assert.That(Tick(request).Speed, Is.EqualTo(request).Within(.01f));
+                Assert.That(preview.Punch(false), Is.True);
+                var blocked = Tick(request);
+                for (int i = 0; i < 10 && blocked.Speed > .01f; i++)
+                    blocked = Tick(request);
+                Assert.That(blocked.Flags.HasFlag(CollisionFlags.Sides), Is.True);
+                Assert.That(blocked.Speed, Is.LessThan(.01f));
+                Assert.That(preview.Motion, Is.EqualTo("Punch"));
+                Assert.That(preview.Cancel(), Is.True);
+                Assert.That(preview.Speed, Is.LessThan(.01f));
+
+                double stoppedPhase = preview.Phase;
+                Assert.That(Tick(request).Speed, Is.LessThan(.01f));
+                Assert.That(preview.Phase, Is.EqualTo(stoppedPhase).Within(.001));
+                actor.rotation = Quaternion.Euler(0, 180, 0);
+                Assert.That(Tick(-request).Speed, Is.EqualTo(request).Within(.01f));
+                Assert.That(preview.Speed, Is.EqualTo(request).Within(.01f));
+                Assert.That(preview.Phase, Is.EqualTo((stoppedPhase + request * dt / stride) % 1).Within(.001));
+            }
+            finally
+            {
+                Object.DestroyImmediate(floor);
+                Object.DestroyImmediate(wall);
+            }
+        }
+
         private IEnumerator CheckResolvedMovement(bool cancel)
         {
             _labScene = EditorSceneManager.LoadSceneInPlayMode(
