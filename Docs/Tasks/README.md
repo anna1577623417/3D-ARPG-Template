@@ -92,3 +92,7 @@
 ### LOC-MOVE-26～30 · 真实碰撞回执与折返退场
 
 [完成 Starter 转向碰撞、旧路线退场与重启验证](../Testing/LocomotionTurnCollision/README.md)。进入 ACD 基础批时先复用 ActionClipDefinition，验证 Clip、裁剪、速率与 Marker 的读回及运行绑定。接触数据先保留 Unknown，脚底与物理地面对齐留作独立验收。
+
+### ACD-MOVE-01～05 · 资产读回与角色播放
+
+[完成现有 ActionClipDefinition 的磁盘读回、预览模型选择和 Starter 刺拳 A/B](../Testing/ActionClipRoundTrip/README.md)。下一批用第二条已有动作验证配置复用和同片重播失效，再决定是否需要独立的源域事件和动作窗口。足部接触继续保留 Unknown。

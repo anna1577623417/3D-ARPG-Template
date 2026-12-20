@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.2106816">
+  <test-suite type="TestSuite" id="1084" name="Project" fullname="Project" runstate="Runnable" testcasecount="64" result="Failed" site="Child" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.210682" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1163" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/loc-acd.7j6EkU/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="63" result="Failed" site="Child" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.198177" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13625" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1164" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="63" result="Failed" site="Child" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.197413" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1165" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="63" result="Failed" site="Child" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.196984" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1166" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="63" result="Failed" site="Child" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.196446" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1090" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="40" result="Failed" site="Child" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.193107" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1099" name="ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder" methodname="ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1816159120" result="Failed" start-time="2026-12-20 14:46:35Z" end-time="2026-12-20 14:46:35Z" duration="0.174718" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected is <System.String[1]>, actual is <System.Collections.Generic.List`1[System.String]> with 0 elements
+  Values differ at index [0]
+  Missing:  < "middle" >]]></message>
+                  <stack-trace><![CDATA[at NUnit.Framework.CollectionAssert.AreEqual (System.Collections.IEnumerable expected, System.Collections.IEnumerable actual, System.String message, System.Object[] args) [0x00008] in <9a0a9db6872b48fda8359c19b63c1dbe>:0
+at NUnit.Framework.CollectionAssert.AreEqual (System.Collections.IEnumerable expected, System.Collections.IEnumerable actual) [0x00001] in <9a0a9db6872b48fda8359c19b63c1dbe>:0
+at Arpg.Tests.Animation.ClipPlaybackTests.ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder () [0x002d3] in /dev/shm/loc-acd.7j6EkU/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:222
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdRoundTrip/Fault.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
