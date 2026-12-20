@@ -1,0 +1,11 @@
+Unity 6000.7.0b11 (9a8d8be46479)
+Source commit f2e869eb4b44b69014f553fb6bcc9b3831a53ecc
+PlayMode exit 0
+EditMode exit 0
+Dotnet exit 0
+EditMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-wall-tests.dWG6wlUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+PlayMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-wall-tests.dWG6wlUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode.log:Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+TURN COLLISION PASS frames=2005 variants=4 modes=3

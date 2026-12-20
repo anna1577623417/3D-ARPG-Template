@@ -88,3 +88,7 @@
 ### LOC-MOVE-21～25 · 跑中直线折返与接跑相位
 
 [完成四种 Starter 折返样本的轨迹和入场帧对照](../Testing/LocomotionStraightTurn/README.md)。下一步给跑中折返配置可核验的接触窗，验证结合真实位移回执的可控路线，随后推进 ACD。视频先整段原速，再整段慢速。
+
+### LOC-MOVE-26～30 · 真实碰撞回执与折返退场
+
+[完成 Starter 转向碰撞、旧路线退场与重启验证](../Testing/LocomotionTurnCollision/README.md)。进入 ACD 基础批时先复用 ActionClipDefinition，验证 Clip、裁剪、速率与 Marker 的读回及运行绑定。接触数据先保留 Unknown，脚底与物理地面对齐留作独立验收。
