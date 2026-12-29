@@ -8,6 +8,29 @@ namespace Arpg.Tests.Animation
 {
     public class ActionTimeTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        [TestCase(1)]
+        public void AdjacentWindows_WhenBoundariesCoincide_RespectAuthoredExitThenEnter(int hz)
+        {
+            var cursor = new ActionMarkerCursor(new[]
+            {
+                (0d, "attack+"), (.5, "attack-"), (.5, "input+"), (1d, "input-")
+            });
+            long session = cursor.Restart();
+            var delivered = new List<string>();
+            for (int i = 0; i <= hz; i++)
+            {
+                double t = i / (double)hz;
+                foreach (var cue in cursor.Advance(session, t))
+                    delivered.Add(cue.Id);
+                Assert.That(delivered.Count, Is.EqualTo(t < .5 ? 1 : t < 1 ? 3 : 4));
+                Assert.That(cursor.Advance(session, t).Length, Is.Zero);
+            }
+            CollectionAssert.AreEqual(new[] { "attack+", "attack-", "input+", "input-" }, delivered);
+        }
+
         [TestCase(0d, 1d)]
         [TestCase(.25, .5)]
         [TestCase(.375, .125)]

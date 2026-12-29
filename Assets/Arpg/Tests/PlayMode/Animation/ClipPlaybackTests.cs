@@ -1775,6 +1775,94 @@ namespace Arpg.Tests.Animation
             AssertPoseY(0.5f);
         }
 
+        [TestCase(.5, false)]
+        [TestCase(.375, true)]
+        public void Windows_WhenSecondStarts_TrackChannelsIndependently(double inputStart, bool overlap)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using var probe = new ActionWindowProbe(player);
+            var markers = overlap
+                ? new[] { (0d, "attack+"), (inputStart, "input+"), (.5, "attack-"), (.75, "input-") }
+                : new[] { (0d, "attack+"), (.5, "attack-"), (inputStart, "input+"), (.75, "input-") };
+            long id = player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) }, markers);
+            Assert.That((probe.Attack, probe.Input), Is.EqualTo((true, false)));
+            Assert.That(player.Advance(id, .375), Is.True);
+            Assert.That((probe.Attack, probe.Input), Is.EqualTo((true, overlap)));
+            Assert.That(player.Advance(id, .125), Is.True);
+            Assert.That((probe.Attack, probe.Input), Is.EqualTo((false, true)));
+            Assert.That(player.Advance(id, .25), Is.True);
+            Assert.That((probe.Attack, probe.Input), Is.EqualTo((false, false)));
+            Assert.That(player.Advance(id, .25), Is.True);
+        }
+
+        [TestCase(1)]
+        [TestCase(7)]
+        [TestCase(120)]
+        public void Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(int steps)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            var log = new List<string>();
+            player.Marker += (_, cue) => log.Add(cue);
+            long id = player.StartClip(_first, 2, 0, 1, new[] { (0d, .25), (1d, 1.75) },
+                new[] { (.25, "attack+"), (.375, "input+"), (.5, "attack-"), (.75, "input-") });
+            double attack = 0, input = 0, both = 0;
+            for (int i = 1; i <= steps; i++)
+            {
+                var previous = binding.Current;
+                Assert.That(player.Advance(id, 2d * i / steps - previous.ElapsedSeconds), Is.True);
+                var next = binding.Current;
+                double Measure(double enter, double exit) => ActionWindowProbe.CoveredSeconds(
+                    previous.Progress, next.Progress, enter, exit, next.DurationSeconds);
+                attack += Measure(.25, .5);
+                input += Measure(.375, .75);
+                both += Measure(.375, .5);
+            }
+            Assert.That((probe.Attack, probe.Input), Is.EqualTo((false, false)));
+            CollectionAssert.AreEqual(new[] { "attack+", "input+", "attack-", "input-" }, log);
+            Assert.That(attack, Is.EqualTo(.5).Within(1e-12));
+            Assert.That(input, Is.EqualTo(.75).Within(1e-12));
+            Assert.That(both, Is.EqualTo(.25).Within(1e-12));
+            Assert.That(attack + input - both, Is.EqualTo(1).Within(1e-12));
+            Assert.That(ActionWindowProbe.CoveredSeconds(.4, .4, .25, .5, 2), Is.Zero);
+            Assert.Throws<ArgumentException>(() => ActionWindowProbe.CoveredSeconds(.5, .4, .25, .5, 2));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(bool observerFirst)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using var early = observerFirst ? new ActionWindowProbe(player) : null;
+            var rates = new[] { (0d, 1d), (1d, 1d) };
+            long replay = 0;
+            player.Marker += (id, cue) =>
+            {
+                if (cue == "input+")
+                    Assert.That(player.Cancel(id), Is.True);
+            };
+            player.Finished += s =>
+            {
+                if (s.Status == ActionClock.State.Cancelled)
+                    replay = player.StartClip(_second, 1, 0, 1, rates, new[] { (0d, "attack+"), (.5, "attack-") });
+            };
+            using var late = observerFirst ? null : new ActionWindowProbe(player);
+            var probe = early ?? late;
+            long first = player.StartClip(_first, 1, 0, 1, rates,
+                new[] { (.125, "attack+"), (.25, "input+"), (.5, "attack-"), (.75, "input-") });
+            Assert.That(player.Advance(first, .875), Is.True);
+            Assert.That(replay, Is.GreaterThan(first));
+            Assert.That((probe.Attack, probe.Input), Is.EqualTo((true, false)));
+            Assert.That(player.Advance(first, 1), Is.False);
+            Assert.That(player.Advance(replay, .5), Is.True);
+            Assert.That((probe.Attack, probe.Input), Is.EqualTo((false, false)));
+            Assert.That(player.Advance(replay, .5), Is.True);
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void Window_WhenInterruptedInside_CleansUpAndIsolatesReplay(bool disable)
