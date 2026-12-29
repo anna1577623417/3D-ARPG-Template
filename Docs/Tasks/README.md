@@ -125,3 +125,5 @@ Codex 从 #79 的 51e8926 验证窗内记录、边界、重复消费、取消与
 
 ### ACD-MOVE-31～35 · 长帧内的按键时间
 Codex 从 #80 的 8f99c47 在 PlayMode/Animation 的 ActionWindowProbe 和 ClipPlaybackTests 验证帧末误判、单个事件时间戳、半开边界、暂停取消与跨动作隔离。Starter 真实播放与回归证据进入 Docs/Testing，素材留在私库。保留运行时、SO、GUID，按本批提交逆序回退。
+
+[31～35 实测](../Testing/ActionTimestampedInput/README.md) 已完成。下一批 ACD-MOVE-36～40 建议限定 PlayMode 实验，依次验证同帧多按、同刻排序与事件去重、乱序非法时间戳无部分推进、取消及接管时未处理输入的归属、Starter 首次按早再按准与重复按键对照。尚未批准正式输入契约。
