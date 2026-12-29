@@ -1775,6 +1775,133 @@ namespace Arpg.Tests.Animation
             AssertPoseY(0.5f);
         }
 
+        private long StartInputTest(CharacterActionPlayer player) =>
+            player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
+                new[] { (.25, "input+"), (.75, "input-") });
+
+        [TestCase(.125, false)]
+        [TestCase(.25, true)]
+        [TestCase(.5, true)]
+        [TestCase(.749, true)]
+        [TestCase(.75, false)]
+        [TestCase(.875, false)]
+        public void BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(double at, bool accepted)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using var probe = new ActionWindowProbe(player);
+            int consumed = 0;
+            long next = 0;
+            long first = StartInputTest(player);
+            probe.FollowUp += source =>
+            {
+                Assert.That(source, Is.EqualTo(first));
+                Assert.That(probe.Pending, Is.False);
+                Assert.That(probe.Input, Is.False);
+                consumed++;
+                next = player.StartClip(_second, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
+                    Array.Empty<(double, string)>());
+            };
+            Assert.That(player.Advance(first, at), Is.True);
+            Assert.That(probe.TryPress(first), Is.EqualTo(accepted));
+            Assert.That(probe.TryPress(first), Is.False);
+            Assert.That(player.Advance(first, .875 - at), Is.True);
+            Assert.That(probe.Input, Is.False);
+            Assert.That(probe.Pending, Is.EqualTo(accepted));
+            Assert.That(consumed, Is.Zero);
+            Assert.That(player.Advance(first, .125), Is.True);
+            Assert.That(probe.TryPress(first), Is.False);
+            Assert.That(probe.Pending, Is.False);
+            if (accepted)
+            {
+                Assert.That(next, Is.GreaterThan(first));
+                AssertPoseY(4);
+                Assert.That(player.Advance(next, .5), Is.True);
+                AssertPoseY(3);
+                Assert.That(player.Advance(next, .5), Is.True);
+            }
+            else
+                Assert.That(next, Is.Zero);
+            Assert.That(consumed, Is.EqualTo(accepted ? 1 : 0));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress(bool disable)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using var probe = new ActionWindowProbe(player);
+            int consumed = 0;
+            probe.FollowUp += _ => consumed++;
+            long first = StartInputTest(player);
+            Assert.That(player.Advance(first, .25), Is.True);
+            Assert.That(probe.TryPress(first), Is.True);
+            if (disable)
+            {
+                player.enabled = false;
+                player.enabled = true;
+            }
+            else
+                Assert.That(player.Cancel(first), Is.True);
+            Assert.That(probe.Pending, Is.False);
+            long replay = StartInputTest(player);
+            Assert.That(player.Advance(replay, .5), Is.True);
+            Assert.That(probe.TryPress(first), Is.False);
+            Assert.That(player.Advance(replay, .5), Is.True);
+            Assert.That(consumed, Is.Zero);
+        }
+
+        [Test]
+        public void BufferedInput_WhenPaused_RejectsNewPressButRetainsAcceptedOne()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            int consumed = 0;
+            probe.FollowUp += _ => consumed++;
+            long id = StartInputTest(player);
+            Assert.That(player.Advance(id, .375), Is.True);
+            Assert.That(binding.TrySetPaused(id, true, out _), Is.True);
+            Assert.That(probe.TryPress(id), Is.False);
+            Assert.That(binding.TrySetPaused(id, false, out _), Is.True);
+            Assert.That(probe.TryPress(id), Is.True);
+            Assert.That(binding.TrySetPaused(id, true, out _), Is.True);
+            Assert.That(player.Advance(id, 4), Is.True);
+            Assert.That(probe.Pending, Is.True);
+            Assert.That(binding.TrySetPaused(id, false, out _), Is.True);
+            Assert.That(player.Advance(id, .625), Is.True);
+            Assert.That(consumed, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void BufferedInput_WhenEarlierListenerStartsReplacement_DoesNotStealOwnership()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            long replay = 0;
+            player.Finished += _ =>
+            {
+                if (replay == 0)
+                    replay = StartInputTest(player);
+            };
+            using var probe = new ActionWindowProbe(player);
+            var sources = new List<long>();
+            probe.FollowUp += sources.Add;
+            long first = StartInputTest(player);
+            Assert.That(player.Advance(first, .25), Is.True);
+            Assert.That(probe.TryPress(first), Is.True);
+            Assert.That(player.Advance(first, .75), Is.True);
+            Assert.That(replay, Is.GreaterThan(first));
+            Assert.That(probe.Pending, Is.False);
+            Assert.That(sources, Is.Empty);
+            Assert.That(player.Advance(replay, .25), Is.True);
+            Assert.That(probe.TryPress(replay), Is.True);
+            Assert.That(player.Advance(replay, .75), Is.True);
+            CollectionAssert.AreEqual(new[] { replay }, sources);
+        }
+
         [TestCase(.5, false)]
         [TestCase(.375, true)]
         public void Windows_WhenSecondStarts_TrackChannelsIndependently(double inputStart, bool overlap)

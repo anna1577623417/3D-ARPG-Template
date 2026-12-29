@@ -14,6 +14,21 @@ namespace Arpg.Tests.Animation
         public bool Attack { get; private set; }
         public bool Input { get; private set; }
 
+        public bool Pending { get; private set; }
+        public event Action<long> FollowUp;
+
+        // Sample after Advance. Closing the input window stops admission, not consumption.
+        public bool TryPress(long id)
+        {
+            var current = _binding.Current;
+            if (id != _owner || current.Id != id || current.Status != ActionClock.State.Running ||
+                !Input || Pending)
+                return false;
+
+            Pending = true;
+            return true;
+        }
+
         public ActionWindowProbe(CharacterActionPlayer player)
         {
             _player = player;
@@ -30,7 +45,7 @@ namespace Arpg.Tests.Animation
                 return;
             if (_owner != id)
             {
-                Attack = Input = false;
+                Attack = Input = Pending = false;
                 _owner = id;
             }
             switch (cue)
@@ -46,8 +61,13 @@ namespace Arpg.Tests.Animation
         {
             if (terminal.Id != _owner)
                 return;
-            Attack = Input = false;
+            bool consume = Pending && terminal.Status == ActionClock.State.Completed &&
+                _binding.Current.Id == terminal.Id && _player.isActiveAndEnabled && _binding.isActiveAndEnabled;
+            Attack = Input = Pending = false;
             _owner = 0;
+            // A listener may synchronously start a new run and deliver its first markers.
+            if (consume)
+                FollowUp?.Invoke(terminal.Id);
         }
 
         // Intersect one accepted, monotonic action step with one authored [enter, exit) range.
@@ -64,7 +84,7 @@ namespace Arpg.Tests.Animation
         {
             _player.Marker -= OnMarker;
             _player.Finished -= OnFinished;
-            Attack = Input = false;
+            Attack = Input = Pending = false;
         }
     }
 }
