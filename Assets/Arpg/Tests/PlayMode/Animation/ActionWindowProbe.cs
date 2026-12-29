@@ -29,6 +29,25 @@ namespace Arpg.Tests.Animation
             return true;
         }
 
+        // One timestamp in the same time domain as this step, relative to its start.
+        // Returns admission at the event, even if the remaining step cancels the action.
+        public bool AdvanceWithPress(long id, double stepSeconds, double pressOffset)
+        {
+            if (!(stepSeconds >= 0) || double.IsInfinity(stepSeconds))
+                throw new ArgumentOutOfRangeException(nameof(stepSeconds));
+            if (!(pressOffset >= 0 && pressOffset <= stepSeconds))
+                throw new ArgumentOutOfRangeException(nameof(pressOffset));
+
+            // Deliver markers at the timestamp before sampling [open, close).
+            if (!_player.Advance(id, pressOffset))
+                return false;
+            bool accepted = TryPress(id);
+            // A marker or completion listener may already have replaced this run.
+            if (pressOffset < stepSeconds && _player && _binding.Current.Id == id)
+                _player.Advance(id, stepSeconds - pressOffset);
+            return accepted;
+        }
+
         public ActionWindowProbe(CharacterActionPlayer player)
         {
             _player = player;
