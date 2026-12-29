@@ -1,0 +1,31 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+Focus exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Fault exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=242
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 458 ms - Tests.dll (net8.0)
+2629d89455c9fe6bd828371bbcb6b33d85a3742fd92bf3d1910d251782b27984  Capture.log
+73f21cd5e14f30ecd2ec029d957fa68fa073722c86b8e99eb0a75e8becae351a  Dotnet.log
+b2fa45e931c5715d3f3bc537ba727f281af0ddc445bd37ffd624feb97a222f37  EditMode.log
+fe52a953f4bcf73c199680e5b34afb1f963f38387b72468a0c28a4c293e234ad  Fault.log
+42991b04ec2954dd3b5df94395202c42720e0d05c85b8a903fdd48429c255915  Focus.log
+4be73cb1baa4d537fc3a186117736cd42f2b7de453004202a49ca668cb308034  PlayMode.log
+b45e428c0a58b08219d5e9feb66caf3dc656c3d154bef3db8add40092d4284c3  Prepare.log
+b889bd0ac1dffb2fcedd63d9c4fd0f820e73bbe9bfff2579e6ff847119a9cc7f  Restore.log
+34c13e4089a4764147625e7271efc575063b978ef6a84a0d31cc2e4b16934eb4  Starter-Jab-Buffered-Cross.mp4
