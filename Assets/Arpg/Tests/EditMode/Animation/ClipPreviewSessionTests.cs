@@ -154,6 +154,47 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [Test]
+        public void Window_WhenEdgesInterleave_WritesOnlySelectedPairAndRejectsCrossing()
+        {
+            var action = ScriptableObject.CreateInstance<ActionClipDefinition>();
+            try
+            {
+                using var data = new SerializedObject(action);
+                data.FindProperty("_clip").objectReferenceValue = _clip;
+                var cues = data.FindProperty("_markers");
+                cues.arraySize = 4;
+                var names = new[] { "attack+", "input+", "attack-", "input-" };
+                for (int i = 0; i < names.Length; i++)
+                {
+                    var item = cues.GetArrayElementAtIndex(i);
+                    item.FindPropertyRelative("Id").stringValue = names[i];
+                    item.FindPropertyRelative("Progress").floatValue = (i + 1) * .2f;
+                }
+                data.ApplyModifiedPropertiesWithoutUndo();
+                bool Pair(int start, int end, double a, double b) =>
+                    ActionClipDefinitionEditor.TryWriteSource(data, start, a, b, out _, end);
+                var initial = action.ReadMarkers();
+                Assert.That(Pair(0, 2, .45, .7), Is.False);
+                Assert.That(Pair(0, 2, .1, .35), Is.False);
+                Assert.That(Pair(1, 0, .25, .7), Is.False);
+                Assert.That(Pair(1, 4, .25, .7), Is.False);
+                Assert.That(data.hasModifiedProperties, Is.False);
+                CollectionAssert.AreEqual(initial, action.ReadMarkers());
+                Assert.That(Pair(0, 2, .125, .625), Is.True);
+                Assert.That(action.ReadMarkers()[1], Is.EqualTo(initial[1]));
+                Assert.That(action.ReadMarkers()[3], Is.EqualTo(initial[3]));
+                Assert.That(Pair(1, 3, .375, .875), Is.True);
+                CollectionAssert.AreEqual(names, action.ReadMarkers().Select(m => m.Id));
+                CollectionAssert.AreEqual(new[] { .125, .375, .625, .875 }, action.ReadMarkers().Select(m => m.Progress));
+            }
+            finally
+            {
+                Undo.ClearUndo(action);
+                Object.DestroyImmediate(action);
+            }
+        }
+
         [TestCase(0)]
         [TestCase(1)]
         public void LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity(int endpoint)
