@@ -1,5 +1,5 @@
 # 任务索引
-当前推进 Locomotion 专项。碰撞后地速与首帧重启已进入隔离回归，见 [LOC-MOVE-11～15](../Testing/LocomotionMotionFeedback/README.md)。完成运动宿主与路线验收后，进入 ACD 动画 Clip 定义。见 [27 章盘点与交接](../Testing/KVCheckpoint/README.md)。
+当前推进 ACD 动画 Clip 定义。见 [Locomotion 交接](../Testing/LocomotionTurnCollision/README.md)、[ACD 读回](../Testing/ActionClipRoundTrip/README.md) 和 [ACD 重播与提示](../Testing/ActionClipReplay/README.md)。
 
 | 编号 | 任务 | 状态 |
 | --- | --- | --- |
@@ -96,3 +96,8 @@
 ### ACD-MOVE-01～05 · 资产读回与角色播放
 
 [完成现有 ActionClipDefinition 的磁盘读回、预览模型选择和 Starter 刺拳 A/B](../Testing/ActionClipRoundTrip/README.md)。下一批用第二条已有动作验证配置复用和同片重播失效，再决定是否需要独立的源域事件和动作窗口。足部接触继续保留 Unknown。
+
+### ACD-MOVE-06～10 · 两个动作的重播与提示时刻
+Codex 基于 #75 的 e62eb1f，验证双动作复用、重播与重入、素材时间反查和 Starter 双拳。改动范围为既有动作入口、预览 Inspector、对应测试与本批证据。保持 SO 字段、公共接口和 GUID。按隔离复现、全量回归、私有模型对照顺序执行，回退用本批独立提交。
+
+[06～10 证据](../Testing/ActionClipReplay/README.md)。下一批 11～15 先测 30/60/120 Hz，再测不均匀长帧、暂停恢复、裁剪边界与零速平台，最后用双拳复核交付误差。保留固定动作时间和跟随素材姿势两类需求，暂不扩 SO。

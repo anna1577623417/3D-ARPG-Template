@@ -1,0 +1,11 @@
+PASS 29936 vertices, 121 matching pose pairs
+Jab A step 30 source error ms 162.5
+Cross A step 75 source error ms 140.62
+Jab B step 41 source error ms 18.24
+Cross B step 87 source error ms 14.38
+codec_name=h264
+width=720
+height=1160
+r_frame_rate=60/1
+duration=8.000000
+nb_frames=480
