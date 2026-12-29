@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.1655123">
+  <test-suite type="TestSuite" id="1103" name="Project" fullname="Project" runstate="Runnable" testcasecount="78" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.165512" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1201" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-overlap.8olpxcq3/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="77" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.155895" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18091" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1202" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.155044" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1203" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.154530" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1204" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.153981" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1111" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.148361" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1160" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.141172" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1158" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(True)" methodname="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1728316238" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.087480" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1159" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(False)" methodname="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="73230613" result="Passed" start-time="2026-12-29 19:07:20Z" end-time="2026-12-29 19:07:20Z" duration="0.039900" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdOverlap/Recovery.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

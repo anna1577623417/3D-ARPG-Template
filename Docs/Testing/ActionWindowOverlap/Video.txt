@@ -1,0 +1,7 @@
+PASS 29936 vertices, 121 matching pose pairs
+codec_name=h264
+width=720
+height=1160
+r_frame_rate=60/1
+duration=8.000000
+nb_frames=480

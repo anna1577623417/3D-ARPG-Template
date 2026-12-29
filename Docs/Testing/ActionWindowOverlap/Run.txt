@@ -1,0 +1,32 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-overlap.8olpxcq3Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-overlap.8olpxcq3Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-overlap.8olpxcq3Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=242
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-overlap.8olpxcq3Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Fault exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-overlap.8olpxcq3Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Recovery exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-overlap.8olpxcq3Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 319 ms - Tests.dll (net8.0)
+7af24d0c3d52b4443b1daf1321987ad60cc6767db711aca9f4eb49c53ce8ee06  Adjacent.log
+b186bacb9d7e711d934c6e19b1f5b800b03904691078a9c1354ac1ab59314b67  Capture.log
+b4b139406a754d7f08ec9d5bbad43f25c7217b941c2a967f2e1224fa77a541ce  Dotnet.log
+aa4f7b5b4820fd02638dfc2243f298139c7b3f2c8d466eefd23e2890101fd914  EditMode.log
+633e1db6de6358a0fa89fa1a3f02becf410783f8bdb25e459f36480b9649b6bd  Fault.log
+8149ac2c3f4eb78b6d03c68d4ef38a0381276cc88da8440b0c51efcd0e920406  PlayMode.log
+4a1e1b9d96d93daca5107ed151b3fe67526e3a8d0b6db442a3e24c8a1509ec8f  Prepare.log
+e5b9a80005a285ad646f11195d128d24607b60b9da31568670e478afdb1cb324  Recovery.log
+147de739c63ddb91d78eb49a0b68e2a3a8e9e27bacb6d760efcf4f968a9ac9c7  Restore.log
+5524280d28ef47118cd6905eaebcc5562c0a4200aed18e53976296a8ba1dc58c  Starter-Punch-Attack-and-Combo-Windows.mp4
