@@ -122,3 +122,6 @@ Codex 基于 #78，[已完成双窗口对照及取消重入故障验证](../Test
 Codex 从 #79 的 51e8926 验证窗内记录、边界、重复消费、取消与切换，以及由测试按键驱动的 Starter 双拳。测试代码限现有 PlayMode 动画程序集，证据归入 Docs/Testing，私有角色另存。保留正式运行时、SO、GUID。以本批提交为回退单位。
 
 [26～30 实测](../Testing/ActionBufferedInput/README.md) 已完成。下一批 ACD-MOVE-31～35 依次复现长帧漏按、按时间戳拆步、核对开闭边界、验证暂停取消与跨完成只消费一次、Starter 同时刻按键对照。仍限定实验，暂不新增正式输入系统或 SO 字段。
+
+### ACD-MOVE-31～35 · 长帧内的按键时间
+Codex 从 #80 的 8f99c47 在 PlayMode/Animation 的 ActionWindowProbe 和 ClipPlaybackTests 验证帧末误判、单个事件时间戳、半开边界、暂停取消与跨动作隔离。Starter 真实播放与回归证据进入 Docs/Testing，素材留在私库。保留运行时、SO、GUID，按本批提交逆序回退。

@@ -1779,6 +1779,129 @@ namespace Arpg.Tests.Animation
             player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
                 new[] { (.25, "input+"), (.75, "input-") });
 
+        [TestCase(.875, .5, false, true)]
+        [TestCase(.5, .125, true, false)]
+        [TestCase(.875, .25, false, true)]
+        [TestCase(.875, .749, false, true)]
+        [TestCase(.875, .75, false, false)]
+        [TestCase(.25, .25, true, true)]
+        [TestCase(.875, .875, false, false)]
+        public void TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(
+            double end, double press, bool polled, bool expected)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            long baseline = StartInputTest(player);
+            Assert.That(player.Advance(baseline, end), Is.True);
+            Assert.That(probe.TryPress(baseline), Is.EqualTo(polled));
+            Assert.That(player.Cancel(baseline), Is.True);
+
+            int consumed = 0;
+            probe.FollowUp += _ => consumed++;
+            var cues = new List<string>();
+            player.Marker += (_, cue) => cues.Add(cue);
+            long id = StartInputTest(player);
+            Assert.That(probe.AdvanceWithPress(id, end, press), Is.EqualTo(expected));
+            Assert.That(binding.Current.ElapsedSeconds, Is.EqualTo(end).Within(1e-12));
+            Assert.That(probe.Pending, Is.EqualTo(expected));
+            Assert.That(player.Advance(id, 1 - end), Is.True);
+            Assert.That(cues, Is.EqualTo(new[] { "input+", "input-" }));
+            Assert.That(consumed, Is.EqualTo(expected ? 1 : 0));
+        }
+
+        [TestCase(-.01, 0)]
+        [TestCase(double.PositiveInfinity, .1)]
+        [TestCase(double.NaN, .1)]
+        [TestCase(.8, -.1)]
+        [TestCase(.8, .81)]
+        [TestCase(.8, double.NaN)]
+        public void TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(double step, double offset)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            long id = StartInputTest(player);
+            Assert.Throws<ArgumentOutOfRangeException>(() => probe.AdvanceWithPress(id, step, offset));
+            Assert.That(binding.Current.ElapsedSeconds, Is.Zero);
+            Assert.That(probe.Input || probe.Pending, Is.False);
+        }
+
+        [Test]
+        public void TimestampedInput_WhenPaused_IgnoresPressAndPreservesClock()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            int consumed = 0;
+            probe.FollowUp += _ => consumed++;
+            long id = StartInputTest(player);
+            Assert.That(player.Advance(id, .25), Is.True);
+            Assert.That(binding.TrySetPaused(id, true, out _), Is.True);
+            Assert.That(probe.AdvanceWithPress(id, 2, .25), Is.False);
+            Assert.That(binding.Current.ElapsedSeconds, Is.EqualTo(.25));
+            Assert.That(probe.Pending, Is.False);
+            Assert.That(binding.TrySetPaused(id, false, out _), Is.True);
+            Assert.That(probe.AdvanceWithPress(id, .625, 0), Is.True);
+            Assert.That(binding.Current.ElapsedSeconds, Is.EqualTo(.875));
+            Assert.That(probe.AdvanceWithPress(id, .125, .125), Is.False);
+            Assert.That(consumed, Is.EqualTo(1));
+        }
+
+        [TestCase(.25, false)]
+        [TestCase(.75, true)]
+        public void TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement(
+            double cancelAt, bool admitted)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            long id = StartInputTest(player);
+            long next = 0;
+            probe.FollowUp += _ => Assert.Fail("Cancelled input escaped");
+            player.Marker += (owner, cue) =>
+            {
+                if (owner != id || cue != (cancelAt == .25 ? "input+" : "input-")) return;
+                Assert.That(player.Cancel(id), Is.True);
+                next = StartInputTest(player);
+            };
+            Assert.That(probe.AdvanceWithPress(id, .875, .5), Is.EqualTo(admitted));
+            Assert.That(probe.Pending, Is.False);
+            Assert.That(next, Is.GreaterThan(id));
+            Assert.That(probe.AdvanceWithPress(id, .5, .25), Is.False);
+            Assert.That(binding.Current.Id, Is.EqualTo(next));
+            Assert.That(binding.Current.ElapsedSeconds, Is.Zero);
+        }
+
+        [TestCase(.5, true)]
+        [TestCase(1, false)]
+        [TestCase(1.125, false)]
+        public void TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner(double press, bool expected)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            int consumed = 0;
+            long first = StartInputTest(player);
+            probe.FollowUp += id =>
+            {
+                Assert.That(id, Is.EqualTo(first));
+                consumed++;
+                StartInputTest(player);
+            };
+            Assert.That(probe.AdvanceWithPress(first, 1.5, press), Is.EqualTo(expected));
+            Assert.That(probe.AdvanceWithPress(first, .5, .25), Is.False);
+            Assert.That(consumed, Is.EqualTo(expected ? 1 : 0));
+            Assert.That(binding.Current.Id == first, Is.EqualTo(!expected));
+            Assert.That(binding.Current.ElapsedSeconds, Is.EqualTo(expected ? 0 : 1));
+            Assert.That(probe.Pending, Is.False);
+        }
+
         [TestCase(.125, false)]
         [TestCase(.25, true)]
         [TestCase(.5, true)]
