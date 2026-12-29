@@ -1,0 +1,34 @@
+Unity 6000.7.0b11 (9a8d8be46479)   9df053a8b9ef7529756292c72c6508c96256058c
+Unity -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+License exit 198
+No valid Unity Editor license found. Please activate your license.
+Before exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Recovery exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=242
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    20, Skipped:     0, Total:    20, Duration: 91 ms - Tests.dll (net8.0)
+dd2977a94575a1a473b815766e25a7cd794e46a8fe682537b70e18e9f58aa193  Before.log
+cc0b7e851c07d7c8e2247bf60b89d8464851ae6f92c8af57c9eae56118a3971b  Capture.log
+093fc1f2e516098fdc04937b24995f07ed7e62fe37a1b079a088fa01c5c3a416  Dotnet.log
+bf35ddf9b89f054907104f5a2c3a78f4176e69064fa62cd59a0c9ae330b677f6  EditMode.log
+54f2af0c3e4237c91b6932fd6d345b8679bea4115f82305b6e70c4ddfa88260f  License.log
+22cede48739ed8121b49ddc0c054219df2f2f28333f0e73b3ecffa8204d57787  PlayMode.log
+c73d765a9ec14a82739b08735bb7adb948a63650051e574640a3c67e5958ceae  Prepare.log
+53ded6ce95aef139952fa8b169d20c85c001db10a6341aa46dbfe17930b37ccf  Recovery.log
+bcb35a025bdfc0a947c34d39b5c7ae03355c2b15469f0878750b7321bd18b1c2  Restore.log
