@@ -1776,6 +1776,37 @@ namespace Arpg.Tests.Animation
         }
 
         [Test]
+        public void RuntimeBinding_WhenPausedOnHeldPose_SeparatesClockPauseFromZeroRate()
+        {
+            var binding = _target.AddComponent<ActionKineVanceBinding>();
+            long id = binding.StartOrReplace(_first, 1, .25, .75,
+                new[] { (0d, 1d), (.25, 0d), (.75, 0d), (1d, 1d) },
+                new[] { (.25, "hold"), (.5, "during"), (.75, "leave"), (1d, "end") }).Snapshot.Id;
+            AssertPoseY(.5f);
+            Assert.That(binding.TryAdvance(id, .25, out var start), Is.True);
+            Assert.That(start.Markers.Length, Is.EqualTo(1));
+            Assert.That(start.Markers[0].Id, Is.EqualTo("hold"));
+            AssertPoseY(1);
+            Assert.That(binding.TrySetPaused(id, true, out _), Is.True);
+            Assert.That(binding.TryAdvance(id, 3, out var paused), Is.True);
+            Assert.That(paused.Snapshot.Progress, Is.EqualTo(.25));
+            Assert.That(paused.Markers.Length, Is.Zero);
+            AssertPoseY(1);
+            Assert.That(binding.TrySetPaused(id, false, out _), Is.True);
+            Assert.That(binding.TryAdvance(id, .5, out var resumed), Is.True);
+            Assert.That(resumed.Snapshot.Progress, Is.EqualTo(.75));
+            Assert.That(resumed.Markers.Length, Is.EqualTo(2));
+            Assert.That(resumed.Markers[0].Id, Is.EqualTo("during"));
+            Assert.That(resumed.Markers[1].Id, Is.EqualTo("leave"));
+            AssertPoseY(1);
+            Assert.That(binding.TryAdvance(id, 1, out var terminal), Is.True);
+            Assert.That(terminal.Markers.Length, Is.EqualTo(1));
+            Assert.That(terminal.Markers[0].Id, Is.EqualTo("end"));
+            Assert.That(terminal.Snapshot.Status, Is.EqualTo(ActionClock.State.Completed));
+            AssertPoseY(1.5f);
+        }
+
+        [Test]
         public void RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose()
         {
             var binding = _target.AddComponent<ActionKineVanceBinding>();

@@ -26,6 +26,96 @@ namespace Arpg.Tests.Animation
         [TearDown]
         public void TearDown() => Object.DestroyImmediate(_clip);
 
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick(int hz)
+        {
+            var rates = new[] { (0d, .25), (1d, 1.75) };
+            var map = new ActionClipTimeMap(1, 0, 1, rates);
+            Assert.That(ActionClipDefinitionEditor.TryLocateSource(map, rates, .5, out var located, out _), Is.True);
+            double marker = ActionClipDefinitionEditor.MarkerProgress(located);
+            var cursor = new ActionMarkerCursor(new[] { (marker, "peak") });
+            long session = cursor.Restart();
+            int delivered = -1;
+            for (int i = 0; i <= hz; i++)
+            {
+                if (cursor.Advance(session, i / (double)hz).Length == 0)
+                    continue;
+                Assert.That(delivered, Is.EqualTo(-1));
+                delivered = i;
+            }
+            Assert.That(delivered, Is.EqualTo(hz * 2 / 3));
+        }
+
+        [Test]
+        public void MarkerProgress_WhenRounding_UsesAdjacentFloatAndPreservesEndpoints()
+        {
+            Assert.That(ActionClipDefinitionEditor.MarkerProgress(0), Is.Zero);
+            Assert.That(ActionClipDefinitionEditor.MarkerProgress(1), Is.EqualTo(1));
+            Assert.That(ActionClipDefinitionEditor.MarkerProgress(double.Epsilon), Is.GreaterThan(0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ActionClipDefinitionEditor.MarkerProgress(double.NaN));
+            for (int i = 1; i < 1000; i++)
+            {
+                double time = i / 1000d;
+                float saved = ActionClipDefinitionEditor.MarkerProgress(time);
+                Assert.That(saved, Is.LessThanOrEqualTo(time));
+                Assert.That(BitConverter.Int32BitsToSingle(BitConverter.SingleToInt32Bits(saved) + 1),
+                    Is.GreaterThan(time));
+            }
+        }
+
+        [Test]
+        public void SetMarker_WhenSourceIsCropped_RejectsReorderingAndSupportsUndo()
+        {
+            var action = ScriptableObject.CreateInstance<ActionClipDefinition>();
+            try
+            {
+                using var data = new SerializedObject(action);
+                data.FindProperty("_clip").objectReferenceValue = _clip;
+                data.FindProperty("_from").floatValue = .25f;
+                data.FindProperty("_to").floatValue = .75f;
+                var cues = data.FindProperty("_markers");
+                cues.arraySize = 2;
+                for (int i = 0; i < 2; i++)
+                {
+                    var cue = cues.GetArrayElementAtIndex(i);
+                    cue.FindPropertyRelative("Id").stringValue = "cue" + i;
+                    cue.FindPropertyRelative("Progress").floatValue = i == 0 ? .25f : .75f;
+                }
+                data.ApplyModifiedPropertiesWithoutUndo();
+                Assert.That(ActionClipDefinitionEditor.TrySetMarker(data, 0, .8, out _), Is.False);
+                Assert.That(ActionClipDefinitionEditor.TrySetMarker(data, 0, .75, out _), Is.False);
+                Assert.That(ActionClipDefinitionEditor.TrySetMarker(data, 1, .25, out _), Is.False);
+                Assert.That(action.ReadMarkers()[0].Progress, Is.EqualTo(.25));
+                Assert.That(action.ReadMarkers()[1].Progress, Is.EqualTo(.75));
+                Undo.IncrementCurrentGroup();
+                Assert.That(ActionClipDefinitionEditor.TrySetMarker(data, 0, .5, out var error), Is.True, error);
+                Assert.That(action.ReadMarkers()[0].Progress, Is.EqualTo(.5));
+                Undo.FlushUndoRecordObjects();
+                Undo.PerformUndo();
+                Assert.That(action.ReadMarkers()[0].Progress, Is.EqualTo(.25));
+            }
+            finally
+            {
+                Undo.ClearUndo(action);
+                Object.DestroyImmediate(action);
+            }
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity(int endpoint)
+        {
+            var rates = endpoint == 0
+                ? new[] { (0d, 0d), (.5, 0d), (1d, 1d) }
+                : new[] { (0d, 1d), (.5, 0d), (1d, 0d) };
+            var map = new ActionClipTimeMap(1, .25, .75, rates);
+            Assert.That(ActionClipDefinitionEditor.TryLocateSource(map, rates, map.SampleSeconds(endpoint),
+                out _, out var error), Is.False);
+            StringAssert.Contains("held", error);
+        }
+
         [TestCase(.5, 0)]
         [TestCase(1, 2d / 3)]
         [TestCase(1.5, 1)]
