@@ -14,6 +14,7 @@ namespace Arpg.Editor.Animation
         private ActionClipTimeMap _map;
         private float _progress;
         private double _sourceQuery;
+        private double _windowEnd;
         private string _lookupError;
         private (double Progress, string Id)[] _markers;
         private GameObject _previewModel;
@@ -94,21 +95,47 @@ namespace Arpg.Editor.Animation
 
         internal static bool TrySetMarker(SerializedObject data, int index, double seconds, out string error)
         {
+            return TryWriteSource(data, index, seconds, null, out error);
+        }
+
+        internal static bool TryWriteSource(SerializedObject data, int index, double seconds, double? endSeconds,
+            out string error)
+        {
             var action = (ActionClipDefinition)data.targetObject;
-            if (!TryLocateSource(action.CreatePreviewMap(), action.ReadRates(), seconds, out var located, out error))
+            var map = action.CreatePreviewMap();
+            var rates = action.ReadRates();
+            if (!TryLocateSource(map, rates, seconds, out var located, out error))
                 return false;
 
             float proposed = MarkerProgress(located);
             var markers = data.FindProperty("_markers");
+            int last = index;
+            float end = proposed;
+            if (endSeconds.HasValue)
+            {
+                last++;
+                if (!TryLocateSource(map, rates, endSeconds.Value, out var exit, out error))
+                    return false;
+                end = MarkerProgress(exit);
+                if (last >= markers.arraySize || end <= proposed)
+                {
+                    error = "Choose two adjacent markers and distinct increasing times after storage.";
+                    return false;
+                }
+            }
+
             SerializedProperty At(int i) => markers.GetArrayElementAtIndex(i).FindPropertyRelative("Progress");
             if ((index > 0 && proposed < At(index - 1).floatValue) ||
-                (index + 1 < markers.arraySize && proposed > At(index + 1).floatValue))
+                (last + 1 < markers.arraySize && end > At(last + 1).floatValue))
             {
                 error = "This change would reorder markers. Adjust the adjacent markers first.";
                 return false;
             }
 
+            // Validate both edges before the first edit. Apply once for a single Undo.
             At(index).floatValue = proposed;
+            if (last != index)
+                At(last).floatValue = end;
             data.ApplyModifiedProperties();
             return true;
         }
@@ -132,6 +159,7 @@ namespace Arpg.Editor.Animation
                     _map = action.CreatePreviewMap();
                     _markers = action.ReadMarkers();
                     _sourceQuery = _map.SampleSeconds(_progress);
+                    _windowEnd = _map.SampleSeconds(1);
                     var source = _previewModel ? _previewModel :
                         AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GetAssetPath(action.Clip));
                     _preview = new ClipPreviewSession(action.Clip, source);
@@ -154,13 +182,21 @@ namespace Arpg.Editor.Animation
             if (_lookupError != null)
                 EditorGUILayout.HelpBox(_lookupError, MessageType.Warning);
             EditorGUILayout.HelpBox("Set from source writes the source second above to one marker. It may round down by one float step. Recheck after editing rates or crop.", MessageType.Info);
+            if (_markers.Length >= 2)
+            {
+                EditorGUILayout.HelpBox("Pair uses Find source second as start and the next marker as exit. Only their times change.", MessageType.Info);
+                _windowEnd = EditorGUILayout.DoubleField("Window end (source s)", _windowEnd);
+            }
             for (int i = 0; i < _markers.Length; i++)
             {
                 var marker = _markers[i];
                 if (GUILayout.Button($"{marker.Id}   {marker.Progress:P2}   Action {marker.Progress * action.Duration:F3}s   Source {_map.SampleSeconds(marker.Progress):F3}s"))
                     _progress = (float)marker.Progress;
-                if (GUILayout.Button($"Set {marker.Id} from source ({_sourceQuery:F6}s)") &&
-                    TrySetMarker(serializedObject, i, _sourceQuery, out _lookupError))
+                bool single = GUILayout.Button($"Set {marker.Id} from source ({_sourceQuery:F6}s)");
+                bool pair = i + 1 < _markers.Length &&
+                    GUILayout.Button($"Set pair #{i + 1}: {marker.Id} → {_markers[i + 1].Id}");
+                if ((single || pair) &&
+                    TryWriteSource(serializedObject, i, _sourceQuery, pair ? _windowEnd : (double?)null, out _lookupError))
                 {
                     _markers = action.ReadMarkers();
                     _progress = (float)_markers[i].Progress;

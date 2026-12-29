@@ -1775,6 +1775,58 @@ namespace Arpg.Tests.Animation
             AssertPoseY(0.5f);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void Window_WhenInterruptedInside_CleansUpAndIsolatesReplay(bool disable)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            long open = 0;
+            var log = new List<(long, string)>();
+            player.Marker += (id, cue) =>
+            {
+                log.Add((id, cue));
+                Assert.That(open, Is.EqualTo(cue == "enter" ? 0 : id));
+                open = cue == "enter" ? id : 0;
+            };
+            player.Finished += state =>
+            {
+                // Consumer owns the window. Cancellation does not synthesize future markers.
+                if (open == state.Id)
+                    open = 0;
+                log.Add((state.Id, state.Status.ToString()));
+            };
+            long Start() => player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
+                new[] { (.25, "enter"), (.5, "exit") });
+            long first = Start();
+            Assert.That(player.Advance(first, .25), Is.True);
+            Assert.That(binding.TrySetPaused(first, true, out _), Is.True);
+            Assert.That(player.Advance(first, 2), Is.True);
+            Assert.That(open, Is.EqualTo(first));
+            Assert.That(log.Count, Is.EqualTo(1));
+            if (disable)
+            {
+                player.enabled = false;
+                player.enabled = true;
+            }
+            else
+                Assert.That(player.Cancel(first), Is.True);
+            Assert.That(open, Is.Zero);
+            long replay = Start();
+            Assert.That(replay, Is.GreaterThan(first));
+            Assert.That(player.Cancel(first), Is.False);
+            Assert.That(player.Advance(first, 1), Is.False);
+            Assert.That(player.Advance(replay, .875), Is.True);
+            Assert.That(open, Is.Zero);
+            Assert.That(player.Advance(replay, .125), Is.True);
+            CollectionAssert.AreEqual(new[]
+            {
+                (first, "enter"), (first, "Cancelled"),
+                (replay, "enter"), (replay, "exit"), (replay, "Completed")
+            }, log);
+        }
+
         [Test]
         public void RuntimeBinding_WhenPausedOnHeldPose_SeparatesClockPauseFromZeroRate()
         {
