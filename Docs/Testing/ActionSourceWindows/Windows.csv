@@ -1,0 +1,13 @@
+clip,hz,mode,openTick,closeTick,activeTicks,peakInside,maxEdgeErrorMs
+Jab,30,A,13,18,5,False,157.389
+Jab,30,B,19,22,3,True,24.611
+Cross,30,A,6,10,4,False,143.333
+Cross,30,B,11,15,4,True,2.5
+Jab,60,A,26,35,9,False,157.389
+Jab,60,B,37,44,7,True,15.111
+Cross,60,A,12,19,7,False,155.625
+Cross,60,B,22,30,8,True,2.5
+Jab,120,A,52,69,17,False,157.389
+Jab,120,B,74,87,13,True,7.458
+Cross,120,A,23,38,15,False,155.625
+Cross,120,B,44,60,16,True,2.5

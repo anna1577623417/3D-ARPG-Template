@@ -103,6 +103,57 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [Test]
+        public void Window_WhenWarped_WritesBothOrNeitherAndUndoesTogether()
+        {
+            var action = ScriptableObject.CreateInstance<ActionClipDefinition>();
+            try
+            {
+                using var data = new SerializedObject(action);
+                data.FindProperty("_clip").objectReferenceValue = _clip;
+                data.FindProperty("_from").floatValue = .25f;
+                data.FindProperty("_to").floatValue = .75f;
+                var rates = data.FindProperty("_rates");
+                rates.GetArrayElementAtIndex(0).FindPropertyRelative("Rate").floatValue = .25f;
+                rates.GetArrayElementAtIndex(1).FindPropertyRelative("Rate").floatValue = 1.75f;
+                var cues = data.FindProperty("_markers");
+                cues.arraySize = 4;
+                for (int i = 0; i < 4; i++)
+                {
+                    var item = cues.GetArrayElementAtIndex(i);
+                    item.FindPropertyRelative("Id").stringValue = "edge" + i;
+                    item.FindPropertyRelative("Progress").floatValue = (i + 1) * .2f;
+                }
+                data.ApplyModifiedPropertiesWithoutUndo();
+                var original = action.ReadMarkers();
+                var map = action.CreatePreviewMap();
+                bool Set(double a, double b) =>
+                    ActionClipDefinitionEditor.TryWriteSource(data, 1, a, b, out _);
+                Assert.That(Set(.4, .8), Is.False);
+                Assert.That(Set(.5, .4), Is.False);
+                Assert.That(Set(.4, .4 + 1e-12), Is.False);
+                Assert.That(Set(.25, .5), Is.False);
+                Assert.That(Set(.4, .75), Is.False);
+                Assert.That(data.hasModifiedProperties, Is.False);
+                CollectionAssert.AreEqual(original, action.ReadMarkers());
+                Undo.IncrementCurrentGroup();
+                Assert.That(Set(.4, .5), Is.True);
+                var updated = action.ReadMarkers();
+                Assert.That(updated[0], Is.EqualTo(original[0]));
+                Assert.That(updated[3], Is.EqualTo(original[3]));
+                Assert.That(map.SampleSeconds(updated[1].Progress), Is.EqualTo(.4).Within(1e-7));
+                Assert.That(map.SampleSeconds(updated[2].Progress), Is.EqualTo(.5).Within(1e-7));
+                Undo.FlushUndoRecordObjects();
+                Undo.PerformUndo();
+                CollectionAssert.AreEqual(original, action.ReadMarkers());
+            }
+            finally
+            {
+                Undo.ClearUndo(action);
+                Object.DestroyImmediate(action);
+            }
+        }
+
         [TestCase(0)]
         [TestCase(1)]
         public void LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity(int endpoint)

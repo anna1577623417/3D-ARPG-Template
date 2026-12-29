@@ -106,3 +106,8 @@ Codex 基于 #75 的 e62eb1f，验证双动作复用、重播与重入、素材�
 Codex 从 #76 的 20da68e 出发。既有 Inspector 增加可撤销的素材提示写入，测试覆盖 30/60/120 Hz、长帧、暂停和裁剪停顿，复测 Starter 两拳。限 Editor、测试和本批证据，不改共享资产、运行时、SO 格式或 GUID。可独立撤销本批提交。
 
 [11～15 实测](../Testing/ActionMarkerPrecision/README.md) 已完成。下一批 ACD-MOVE-16～20 以独立实验验证素材窗口两端映射、长帧一次跨过整个窗口、暂停取消时退出、重播隔离和 Starter 双拳窗口对照。先复用点标记，评估缺口后再决定是否扩展 SO。
+
+### ACD-MOVE-16～20 · 双标记窗口实验
+Codex 基于 #77 的 0a7221b。沿用相邻的两个 Marker，验证编辑器成对写入、长帧跨越、暂停与终止、重播隔离及 Starter 双拳。限原 Inspector、测试及证据。无运行时或 SO 变更，独立提交回退。
+
+[16～20 实测](../Testing/ActionSourceWindows/README.md)。下一批 ACD-MOVE-21～25 验证相邻窗口同刻交接、重叠窗口独立关闭、长帧有效区间、取消重入清理、Starter 双窗口对照。保持在独立实验范围。

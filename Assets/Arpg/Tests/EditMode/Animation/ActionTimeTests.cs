@@ -8,6 +8,23 @@ namespace Arpg.Tests.Animation
 {
     public class ActionTimeTests
     {
+        [TestCase(0d, 1d)]
+        [TestCase(.25, .5)]
+        [TestCase(.375, .125)]
+        public void Window_WhenTickSpansBothEdges_EmitsEnterThenExitOnce(double before, double delta)
+        {
+            var cursor = new ActionMarkerCursor(new[] { (.375, "enter"), (.5, "exit") });
+            long id = cursor.Restart();
+            var events = new List<string>();
+            foreach (double t in new[] { before, before, before + delta, before + delta, 1 })
+            {
+                foreach (var cue in cursor.Advance(id, t))
+                    events.Add(cue.Id);
+                Assert.That(events.Count, Is.EqualTo(t < .375 ? 0 : t < .5 ? 1 : 2));
+            }
+            CollectionAssert.AreEqual(new[] { "enter", "exit" }, events);
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]

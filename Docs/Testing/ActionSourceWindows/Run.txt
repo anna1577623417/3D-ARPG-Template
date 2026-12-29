@@ -1,0 +1,24 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-window.1rVaX7lBUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-window.1rVaX7lBUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-window.1rVaX7lBUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=242
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/acd-window.1rVaX7lBUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    26, Skipped:     0, Total:    26, Duration: 544 ms - Tests.dll (net8.0)
+cd33a57cc035a25b57444299b8276249890532da4a0646de3c17801cb3eb7726  Capture.log
+58bb543274717b6fd8e186e6af9d2264e3ac42f36df439fd4ece09d8461ac697  Dotnet.log
+398ed8a7b7cc79e978780d103927cc2a356f0290e6335f98a3b96bc2cac010c3  EditMode.log
+de2781c5c01c70be7a51974289b70ebc42b108e46c7cf5eff579e82b39ce4cd3  PlayMode.log
+756462277987992e12a00c335a6a10d4cf8f843a8a90bfe475e847d61144eb2b  Prepare.log
+d0a561b38c7d3d78c60224018e843b850ed9f42f26059206f6d5416fefbce21f  Restore.log
+ced988a2452fdc830b5254e3d4e121c79e77a6c5906fd169b7e8aef0d69dc4d1  WindowCursor.log
+5866874cbd0db52ebe0566941a3a4bc9b4d497e8411debc7ff28f59d0e6c5e79  Starter-Punch-Source-Windows.mp4
