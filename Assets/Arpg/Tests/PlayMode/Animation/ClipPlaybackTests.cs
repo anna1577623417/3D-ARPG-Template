@@ -232,6 +232,120 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [Test]
+        public void Advance_WhenMarkerReentersSameAction_PreservesPendingCuesAndClock()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var events = new List<string>();
+            bool nested = false;
+            player.Marker += (id, cue) =>
+            {
+                events.Add(cue);
+                if (cue == "left")
+                    nested = player.Advance(id, 1);
+            };
+            player.Finished += _ => events.Add("finished");
+            long current = player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
+                new[] { (.25, "left"), (.25, "right"), (.5, "middle"), (1d, "end") });
+            Assert.That(player.Advance(current, .5), Is.True);
+            CollectionAssert.AreEqual(new[] { "left", "right", "middle" }, events);
+            Assert.That(nested, Is.False);
+            AssertPoseY(1);
+            Assert.That(player.Advance(current, .5), Is.True);
+            CollectionAssert.AreEqual(new[] { "left", "right", "middle", "end", "finished" }, events);
+        }
+
+        [Test]
+        public void Advance_WhenMarkerListenerThrows_ReleasesReentryGuard()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            player.Marker += (_, _) => throw new InvalidOperationException("listener");
+            long id = player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) }, new[] { (.25, "cue") });
+            Assert.Throws<InvalidOperationException>(() => player.Advance(id, .25));
+            Assert.That(player.Advance(id, .5), Is.True);
+            AssertPoseY(1.5f);
+            Assert.That(player.Cancel(id), Is.True);
+        }
+
+        [Test]
+        public void StartAction_WhenReplayedFromCancelAndChainedOnFinish_IsolatesEachRun()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var first = CreateDefinition(_first, 1);
+            var second = CreateDefinition(_second, 2);
+            try
+            {
+                var events = new List<(long, string)>();
+                long replay = 0, followUp = 0;
+                player.Marker += (id, cue) =>
+                {
+                    events.Add((id, cue));
+                    if (cue == "cue" && replay == 0)
+                        Assert.That(player.Cancel(id), Is.True);
+                };
+                player.Finished += result =>
+                {
+                    events.Add((result.Id, result.Status.ToString()));
+                    if (result.Status == ActionClock.State.Cancelled)
+                        replay = player.StartAction(first);
+                    else if (result.Id == replay)
+                        followUp = player.StartAction(second);
+                };
+
+                long original = player.StartAction(first);
+                // The same advance covers two cues. Cancelling on the first must discard the second.
+                Assert.That(player.Advance(original, .75), Is.True);
+                Assert.That(replay, Is.GreaterThan(original));
+                Assert.That(player.Advance(original, 1), Is.False);
+                Assert.That(player.Cancel(original), Is.False);
+                AssertPoseY(0);
+                Assert.That(player.Advance(replay, .5), Is.True);
+                AssertPoseY(1);
+                Assert.That(player.Advance(replay, 0), Is.True);
+                Assert.That(player.Advance(replay, .5), Is.True);
+                Assert.That(followUp, Is.GreaterThan(replay));
+                Assert.That(player.Advance(replay, 1), Is.False);
+                Assert.That(player.Cancel(replay), Is.False);
+                AssertPoseY(4);
+                Assert.That(player.Advance(followUp, 1), Is.True);
+                AssertPoseY(3);
+                Assert.That(player.Advance(followUp, 1), Is.True);
+                CollectionAssert.AreEqual(new[]
+                {
+                    (original, "start"), (original, "cue"), (original, "Cancelled"),
+                    (replay, "start"), (replay, "cue"), (replay, "late"), (replay, "end"), (replay, "Completed"),
+                    (followUp, "start"), (followUp, "cue"), (followUp, "late"), (followUp, "end"), (followUp, "Completed")
+                }, events);
+            }
+            finally
+            {
+                Object.DestroyImmediate(first);
+                Object.DestroyImmediate(second);
+            }
+        }
+
+        private static ActionClipDefinition CreateDefinition(AnimationClip clip, float duration)
+        {
+            var definition = ScriptableObject.CreateInstance<ActionClipDefinition>();
+            using var data = new SerializedObject(definition);
+            data.FindProperty("_clip").objectReferenceValue = clip;
+            data.FindProperty("_duration").floatValue = duration;
+            var markers = data.FindProperty("_markers");
+            var cues = new[] { (0f, "start"), (.5f, "cue"), (.75f, "late"), (1f, "end") };
+            markers.arraySize = cues.Length;
+            for (int i = 0; i < cues.Length; i++)
+            {
+                var marker = markers.GetArrayElementAtIndex(i);
+                marker.FindPropertyRelative("Progress").floatValue = cues[i].Item1;
+                marker.FindPropertyRelative("Id").stringValue = cues[i].Item2;
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            return definition;
+        }
+
         [UnityTest]
         public IEnumerator CharacterPreview_WhenBlockedDuringAction_ResumesFromCollisionResult()
         {

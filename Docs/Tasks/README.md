@@ -96,3 +96,6 @@
 ### ACD-MOVE-01～05 · 资产读回与角色播放
 
 [完成现有 ActionClipDefinition 的磁盘读回、预览模型选择和 Starter 刺拳 A/B](../Testing/ActionClipRoundTrip/README.md)。下一批用第二条已有动作验证配置复用和同片重播失效，再决定是否需要独立的源域事件和动作窗口。足部接触继续保留 Unknown。
+
+### ACD-MOVE-06～10 · 两个动作的重播与提示时刻
+Codex 基于 #75 的 e62eb1f，验证双动作复用、重播与重入、素材时间反查和 Starter 双拳。改动范围为既有动作入口、预览 Inspector、对应测试与本批证据。保持 SO 字段、公共接口和 GUID。按隔离复现、全量回归、私有模型对照顺序执行，回退用本批独立提交。

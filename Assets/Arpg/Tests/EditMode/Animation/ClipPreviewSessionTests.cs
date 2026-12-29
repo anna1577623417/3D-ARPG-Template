@@ -26,6 +26,31 @@ namespace Arpg.Tests.Animation
         [TearDown]
         public void TearDown() => Object.DestroyImmediate(_clip);
 
+        [TestCase(.5, 0)]
+        [TestCase(1, 2d / 3)]
+        [TestCase(1.5, 1)]
+        public void LocateSource_WhenWarped_InvertsCroppedPreview(double source, double expected)
+        {
+            var rates = new[] { (0d, .25), (1d, 1.75) };
+            var map = new ActionClipTimeMap(2, .25, .75, rates);
+            Assert.That(ActionClipDefinitionEditor.TryLocateSource(map, rates, source, out var progress, out var error),
+                Is.True, error);
+            Assert.That(progress, Is.EqualTo(expected).Within(1e-10));
+            Assert.That(map.SampleSeconds(progress), Is.EqualTo(source).Within(1e-10));
+        }
+
+        [TestCase(.49)]
+        [TestCase(1)]
+        [TestCase(1.51)]
+        [TestCase(double.NaN)]
+        public void LocateSource_WhenOutsideCropOrOnHold_RequiresManualChoice(double source)
+        {
+            var rates = new[] { (0d, 1d), (.25, 0d), (.75, 0d), (1d, 1d) };
+            var map = new ActionClipTimeMap(2, .25, .75, rates);
+            Assert.That(ActionClipDefinitionEditor.TryLocateSource(map, rates, source, out _, out var error), Is.False);
+            Assert.That(error, Is.Not.Empty);
+        }
+
         [Test]
         public void QuickJab_WhenPreviewed_SamplesCroppedWarpedPoseInIsolatedScene()
         {
