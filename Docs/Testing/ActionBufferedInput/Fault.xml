@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Failed(Child)" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.1228138">
+  <test-suite type="TestSuite" id="1113" name="Project" fullname="Project" runstate="Runnable" testcasecount="87" result="Failed" site="Child" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.122814" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1221" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-input.Pu0uKJCa/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.113889" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21393" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1222" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.113237" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1223" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.112921" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1224" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="86" result="Failed" site="Child" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.112658" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1119" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="63" result="Failed" site="Child" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.111477" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1165" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.102039" total="6" passed="3" failed="3" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1159" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.125d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.125d,False)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1052956007" result="Passed" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.043133" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1160" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.25d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.25d,True)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="300078548" result="Failed" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.006641" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow (System.Double at, System.Boolean accepted) [0x000af] in /dev/shm/acd-input.Pu0uKJCa/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1807
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1161" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.5d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.5d,True)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1605453349" result="Failed" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.001611" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow (System.Double at, System.Boolean accepted) [0x000af] in /dev/shm/acd-input.Pu0uKJCa/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1807
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1162" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.749d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.749d,True)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="517968084" result="Failed" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.001895" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow (System.Double at, System.Boolean accepted) [0x000af] in /dev/shm/acd-input.Pu0uKJCa/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1807
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1163" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.75d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.75d,False)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1214769674" result="Passed" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.001373" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1164" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.875d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.875d,False)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1682685567" result="Passed" start-time="2026-12-29 23:13:07Z" end-time="2026-12-29 23:13:07Z" duration="0.001515" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdInput/Fault.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

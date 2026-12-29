@@ -117,3 +117,8 @@ Codex 基于 #78 的 6173f0b，限定既有 Inspector、动画测试程序集及
 
 ### ACD-MOVE-21～25 · 攻击与输入双窗口
 Codex 基于 #78，[已完成双窗口对照及取消重入故障验证](../Testing/ActionWindowOverlap/README.md)。下一批 26～30 在测试程序集依次验证窗内单次锁存、窗外与边界输入、重复按键只消费一次、取消及换动作清空、Starter 按输入接第二拳与不接拳对照。未授权扩展 SO 或正式战斗系统。
+
+### ACD-MOVE-26～30 · 单次输入与接拳
+Codex 从 #79 的 51e8926 验证窗内记录、边界、重复消费、取消与切换，以及由测试按键驱动的 Starter 双拳。测试代码限现有 PlayMode 动画程序集，证据归入 Docs/Testing，私有角色另存。保留正式运行时、SO、GUID。以本批提交为回退单位。
+
+[26～30 实测](../Testing/ActionBufferedInput/README.md) 已完成。下一批 ACD-MOVE-31～35 依次复现长帧漏按、按时间戳拆步、核对开闭边界、验证暂停取消与跨完成只消费一次、Starter 同时刻按键对照。仍限定实验，暂不新增正式输入系统或 SO 字段。
