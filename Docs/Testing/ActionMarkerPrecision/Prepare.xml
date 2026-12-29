@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 18:31:13Z" end-time="2026-12-29 18:31:14Z" duration="0.2299791">
+  <test-suite type="TestSuite" id="1000" name="Project" fullname="Project" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-29 18:31:13Z" end-time="2026-12-29 18:31:14Z" duration="0.229979" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1073" name="Arpg.EditMode.Tests.Animation.dll" fullname="/dev/shm/acd-precision.wARoq1rb/Library/ScriptAssemblies/Arpg.EditMode.Tests.Animation.dll" runstate="Runnable" testcasecount="40" result="Passed" start-time="2026-12-29 18:31:13Z" end-time="2026-12-29 18:31:14Z" duration="0.218472" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9363" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1022" name="PreparePunches" fullname="PreparePunches" classname="PreparePunches" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 18:31:13Z" end-time="2026-12-29 18:31:14Z" duration="0.216379" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1023" name="PrepareStarterPunches" fullname="PreparePunches.PrepareStarterPunches" methodname="PrepareStarterPunches" classname="PreparePunches" runstate="Runnable" seed="1011205679" result="Passed" start-time="2026-12-29 18:31:13Z" end-time="2026-12-29 18:31:14Z" duration="0.198706" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdPrecision/Prepare.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

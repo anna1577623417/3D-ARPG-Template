@@ -8,6 +8,30 @@ namespace Arpg.Tests.Animation
 {
     public class ActionTimeTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void Advance_WhenTicksStallAndRepeat_DeliversEveryCrossedCueOnce(int hz)
+        {
+            var cursor = new ActionMarkerCursor(new[]
+            {
+                (0d, "start"), (.25, "left"), (.25, "right"), (.500000001, "afterHalf"),
+                (.6, "windup"), (.75, "release"), (1d, "end")
+            });
+            long id = cursor.Restart();
+            var delivered = new List<string>();
+            // Half a second in one tick, the same sample twice, then an irregular catch-up.
+            foreach (int tick in new[] { 0, 1, hz / 2, hz / 2, hz / 2 + 1, hz - 1, hz, hz })
+            {
+                foreach (var cue in cursor.Advance(id, (double)tick / hz))
+                    delivered.Add(cue.Id);
+                if (tick == hz / 2)
+                    CollectionAssert.AreEqual(new[] { "start", "left", "right" }, delivered);
+            }
+            CollectionAssert.AreEqual(new[] { "start", "left", "right", "afterHalf", "windup", "release", "end" },
+                delivered);
+        }
+
         [Test]
         public void SampleSeconds_IntegratesResearchCurveAndFitsClipRange()
         {

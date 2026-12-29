@@ -1,0 +1,32 @@
+Unity 6000.7.0b11 (9a8d8be46479)   a377d89afb99e25d68a21e7caef7a1c0430f0c7b
+Unity -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+Before exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Recovery exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=242
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    23, Skipped:     0, Total:    23, Duration: 187 ms - Tests.dll (net8.0)
+ab3d9c83de98ba166d6218d61551d8c6f35d63bc3854b4141a0988170c290b39  Before.log
+5bb72ac72b1aca2913375b5c4dc7c1c687c6e369b9f33dfcd21c5110e143c9a6  Capture.log
+61d8b436b8f2bf116ddaf75b996f40bf0a57e0104272f1817f0c8905797f9c0c  Dotnet.log
+a6c29897c0c9910dc02b6c883bec3bdde0a60f4308ecd06bf0633d26faea4606  EditMode.log
+53f4cf8523a1af803a41ec2a850237045e74307530cf8a262f934a97383e87fa  PlayMode.log
+c0f16a6797f83e86b10be5978cfb0d5063b3b72fb0ee84f45eeb1a1a65912e1e  Prepare.log
+2e7b44aeecde4a9ff62568254112ad69d6e5c007161e2411674cd0be0944c01e  Recovery.log
+9d4baea970f03067bc46a80a6803738f66f716d9058a1029b2ae63a807d3ea23  Restore.log
+4c153190d5ce0327740cb61e1e4a5563d2d9d80984d5084a34b462c4d1b9b11b  Starter-Punch-Marker-Frame-Precision.mp4

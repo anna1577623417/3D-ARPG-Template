@@ -19,15 +19,18 @@ namespace Arpg.Editor.Animation
         private GameObject _previewModel;
         private string _previewError;
 
+        private void OnEnable() => Undo.undoRedoPerformed += InvalidatePreview;
+
         private void OnDisable()
         {
-            _preview?.Dispose();
-            _preview = null;
+            Undo.undoRedoPerformed -= InvalidatePreview;
+            InvalidatePreview();
         }
 
         private void InvalidatePreview()
         {
-            OnDisable();
+            _preview?.Dispose();
+            _preview = null;
             _previewError = null;
             _lookupError = null;
         }
@@ -75,6 +78,41 @@ namespace Arpg.Editor.Animation
             return true;
         }
 
+        // Runtime compares double progress against a stored float. Rounding a source cue up
+        // can miss an exact tick. Bias only this explicit authoring operation by < 1 float ULP.
+        internal static float MarkerProgress(double located)
+        {
+            if (!(located >= 0 && located <= 1))
+                throw new ArgumentOutOfRangeException(nameof(located));
+            float rounded = (float)located;
+            if (located > 0 && rounded <= float.Epsilon)
+                return float.Epsilon;
+            return rounded > located
+                ? BitConverter.Int32BitsToSingle(BitConverter.SingleToInt32Bits(rounded) - 1)
+                : rounded;
+        }
+
+        internal static bool TrySetMarker(SerializedObject data, int index, double seconds, out string error)
+        {
+            var action = (ActionClipDefinition)data.targetObject;
+            if (!TryLocateSource(action.CreatePreviewMap(), action.ReadRates(), seconds, out var located, out error))
+                return false;
+
+            float proposed = MarkerProgress(located);
+            var markers = data.FindProperty("_markers");
+            SerializedProperty At(int i) => markers.GetArrayElementAtIndex(i).FindPropertyRelative("Progress");
+            if ((index > 0 && proposed < At(index - 1).floatValue) ||
+                (index + 1 < markers.arraySize && proposed > At(index + 1).floatValue))
+            {
+                error = "This change would reorder markers. Adjust the adjacent markers first.";
+                return false;
+            }
+
+            At(index).floatValue = proposed;
+            data.ApplyModifiedProperties();
+            return true;
+        }
+
         public override void OnInspectorGUI()
         {
             if (DrawDefaultInspector())
@@ -115,10 +153,18 @@ namespace Arpg.Editor.Animation
                 _progress = (float)located;
             if (_lookupError != null)
                 EditorGUILayout.HelpBox(_lookupError, MessageType.Warning);
-            foreach (var marker in _markers)
+            EditorGUILayout.HelpBox("Set from source writes the source second above to one marker. It may round down by one float step. Recheck after editing rates or crop.", MessageType.Info);
+            for (int i = 0; i < _markers.Length; i++)
             {
+                var marker = _markers[i];
                 if (GUILayout.Button($"{marker.Id}   {marker.Progress:P2}   Action {marker.Progress * action.Duration:F3}s   Source {_map.SampleSeconds(marker.Progress):F3}s"))
                     _progress = (float)marker.Progress;
+                if (GUILayout.Button($"Set {marker.Id} from source ({_sourceQuery:F6}s)") &&
+                    TrySetMarker(serializedObject, i, _sourceQuery, out _lookupError))
+                {
+                    _markers = action.ReadMarkers();
+                    _progress = (float)_markers[i].Progress;
+                }
             }
             _progress = EditorGUILayout.Slider("Action progress", _progress, 0, 1);
             float seconds = (float)_map.SampleSeconds(_progress);

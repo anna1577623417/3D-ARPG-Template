@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 18:30:07Z" end-time="2026-12-29 18:30:08Z" duration="0.1386526">
+  <test-suite type="TestSuite" id="1000" name="Project" fullname="Project" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-29 18:30:07Z" end-time="2026-12-29 18:30:08Z" duration="0.138653" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1071" name="Arpg.EditMode.Tests.Animation.dll" fullname="/dev/shm/acd-precision.wARoq1rb/Library/ScriptAssemblies/Arpg.EditMode.Tests.Animation.dll" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.122372" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8457" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1072" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.121709" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1073" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.121341" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1074" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.120949" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1044" name="ClipPreviewSessionTests" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.119197" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1053" name="LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.059573" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1051" name="LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity(0)" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity(0)" methodname="LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" seed="644484008" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.053462" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1052" name="LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity(1)" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity(1)" methodname="LocateSource_WhenHoldTouchesCropBoundary_RejectsAmbiguity" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" seed="2087202775" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.000404" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1049" name="MarkerProgress_WhenRounding_UsesAdjacentFloatAndPreservesEndpoints" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.MarkerProgress_WhenRounding_UsesAdjacentFloatAndPreservesEndpoints" methodname="MarkerProgress_WhenRounding_UsesAdjacentFloatAndPreservesEndpoints" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" seed="313366642" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.014885" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1048" name="MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.002987" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1045" name="MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick(30)" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick(30)" methodname="MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" seed="1370750955" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.001980" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick(60)" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick(60)" methodname="MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" seed="1233197489" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.000151" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1047" name="MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick(120)" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick(120)" methodname="MarkerProgress_WhenWarpedPeakFallsOnTick_DeliversAtThatTick" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" seed="287438045" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.000095" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1050" name="SetMarker_WhenSourceIsCropped_RejectsReorderingAndSupportsUndo" fullname="Arpg.Tests.Animation.ClipPreviewSessionTests.SetMarker_WhenSourceIsCropped_RejectsReorderingAndSupportsUndo" methodname="SetMarker_WhenSourceIsCropped_RejectsReorderingAndSupportsUndo" classname="Arpg.Tests.Animation.ClipPreviewSessionTests" runstate="Runnable" seed="17977585" result="Passed" start-time="2026-12-29 18:30:08Z" end-time="2026-12-29 18:30:08Z" duration="0.027571" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdPrecision/Recovery.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
