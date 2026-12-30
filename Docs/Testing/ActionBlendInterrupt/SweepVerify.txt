@@ -1,0 +1,2 @@
+30 trials, 45450 bone records, 120 cues, 90 terminal events verified. Paused and uninterrupted trajectories agree after removing the hold.
+identical control and 100ms mesh streams
