@@ -194,3 +194,6 @@ Codex 基于 #93 9cb1bc4，按 WP04～06 与用户授权执行 10 Move。限 Ani
 Codex 从 #94 05abb62 按 WP07、08、10 复演。限原 AnimationLab、PlayMode 测试与报告，Starter、UAL 和 GASP 隔离采集。目标是同角色跑攻交接、反例、换片重启与跳跃边界。不修改公共运行时、SO 结构和素材。两轮修复上限，按提交逆序回退。
 
 [21～30 联合验收](../Testing/KvRouteAcceptance/README.md) · 沙盒累计 8/10，下一批优先核对 ACD 现有字段与正式消费者，保留第 5、10 项未决。
+
+### KV · Move 31～40 ACD 消费验收
+Codex 从 #95 407b9fe 核对 ACD-R036～038、047、051 与现有角色入口，限定动画 PlayMode 测试与报告。测试替换、裁剪、停帧、标记窗口、中断及预览一致性。仅隔离工程采集 Starter，无序列化改动。两轮修复、120 分钟，按提交逆序回退。
