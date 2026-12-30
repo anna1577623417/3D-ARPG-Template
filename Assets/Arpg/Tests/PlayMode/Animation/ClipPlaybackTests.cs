@@ -1775,6 +1775,72 @@ namespace Arpg.Tests.Animation
             AssertPoseY(0.5f);
         }
 
+        [TestCase(0f)]
+        [TestCase(.05f)]
+        [TestCase(.1f)]
+        [TestCase(.2f)]
+        public void PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(float fade)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            player.ConfigureTransitions(fade, 0, 0);
+            var rate = new[] { (0d, 1d), (1d, 1d) };
+            var cues = new List<string>();
+            player.Marker += (_, cue) => cues.Add(cue);
+            long first = player.StartClip(_first, 1, 0, 1, rate, new[] { (1d, "release") });
+            long second = 0;
+            player.Finished += result =>
+            {
+                if (result.Id != first) return;
+                AssertPoseY(2);
+                second = player.StartClip(_second, 1, 0, 1, rate,
+                    new[] { (0d, "begin"), (.025d, "strike"), (1d, "end") });
+            };
+            Assert.That(player.Advance(first, 1), Is.True);
+            AssertPoseY(fade == 0 ? 4 : 2);
+            Assert.That(cues, Is.EqualTo(new[] { "release", "begin" }));
+            Assert.That(player.Advance(first, 1), Is.False);
+            double half = fade > 0 ? fade / 2d : .025;
+            Assert.That(player.Advance(second, half), Is.True);
+            Assert.That(cues, Is.EqualTo(new[] { "release", "begin", "strike" }));
+            float incoming = 4 - 2 * (float)half;
+            AssertPoseY(fade > 0 ? (2 + incoming) * .5f : incoming);
+            Assert.That(player.Advance(second, half), Is.True);
+            AssertPoseY(4 - 4 * (float)half);
+            Assert.That(player.Advance(second, 1 - 2 * half), Is.True);
+            Assert.That(cues, Is.EqualTo(new[] { "release", "begin", "strike", "end" }));
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(bool throws)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            player.ConfigureTransitions(.1f, 0, 0);
+            long first = StartInputTest(player);
+            if (throws)
+            {
+                player.Finished += _ => throw new InvalidOperationException("test listener");
+                Assert.Throws<InvalidOperationException>(() => player.Advance(first, 1));
+            }
+            else Assert.That(player.Advance(first, 1), Is.True);
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
+        [Test]
+        public void PunchHandoff_WhenCancelled_DoesNotRetainStationaryPose()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            player.ConfigureTransitions(.1f, 0, 0);
+            long first = StartInputTest(player);
+            Assert.That(player.Advance(first, .5), Is.True);
+            Assert.That(player.Cancel(first), Is.True);
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
         private long StartInputTest(CharacterActionPlayer player) =>
             player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
                 new[] { (.25, "input+"), (.75, "input-") });
