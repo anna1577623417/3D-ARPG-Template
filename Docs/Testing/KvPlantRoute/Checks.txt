@@ -1,0 +1,59 @@
+PASS baseline and 510 inputs
+A minimum cm 2.567 penetration over 1mm 0
+58 peak angle 31.4 m 3.879 [(59, 69, 68.75), (74, 79, 0.26), (82, 85, 0.42), (88, 93, 28.7)]
+108 peak angle 35.0 m 5.281 [(107, 109, 3.04)]
+160 peak angle 43.9 m 5.292 [(178, 180, 3.21)]
+194 peak angle 35.8 m 5.836 [(201, 204, 0.49), (211, 214, 2.41), (220, 223, 0.49)]
+228 peak angle 33.1 m 5.148 []
+286 peak angle 36.1 m 5.682 [(286, 290, 5.75)]
+341 peak angle 27.5 m 1.581 [(347, 349, 33.18)]
+422 peak angle 30.1 m 1.41 [(422, 424, 2.56)]
+B minimum cm 0.3 penetration over 1mm 0
+58 peak angle 29.6 m 3.879 [(60, 64, 11.77), (69, 73, 0.25), (76, 80, 0.52), (84, 92, 20.92), (97, 100, 3.34)]
+108 peak angle 35.0 m 5.281 [(106, 109, 2.71)]
+160 peak angle 43.9 m 5.292 [(176, 178, 3.21)]
+194 peak angle 36.9 m 5.836 [(199, 202, 0.67), (208, 212, 3.14), (218, 221, 0.67)]
+228 peak angle 33.1 m 5.148 []
+286 peak angle 41.3 m 5.665 [(284, 287, 0.87), (314, 316, 2.2)]
+341 peak angle 30.9 m 0.723 [(337, 341, 1.66)]
+422 peak angle 30.1 m 1.41 [(422, 424, 2.56)]
+PASS turn exits
+A 58 foot-intervals 23 mean cm 4.47
+A 108 foot-intervals 2 mean cm 1.53
+A 160 foot-intervals 2 mean cm 1.62
+A 228 foot-intervals 0 mean cm Unknown
+A 289 foot-intervals 3 mean cm 11.5
+A 341 foot-intervals 2 mean cm 16.6
+A 422 foot-intervals 2 mean cm 1.29
+A 341 brake until 355 distance cm 158.13
+A 422 brake until 435 distance cm 140.97
+B 58 foot-intervals 20 mean cm 1.75
+B 108 foot-intervals 2 mean cm 1.57
+B 160 foot-intervals 2 mean cm 1.62
+B 228 foot-intervals 1 mean cm 1.73
+B 289 foot-intervals 2 mean cm 1.13
+B 341 foot-intervals 1 mean cm 2.36
+B 422 foot-intervals 2 mean cm 1.29
+B 341 brake until 350 distance cm 72.31
+B 422 brake until 435 distance cm 140.97
+group A
+59 69 lowest surface across frames cm [6.989999771118164, 5.170000076293945, 4.199999809265137, 3.3499999046325684, 2.9600000381469727, 2.569999933242798, 4.199999809265137, 5.800000190734863, 6.420000076293945, 6.75, 6.619999885559082]
+88 93 lowest surface across frames cm [6.739999771118164, 5.429999828338623, 4.28000020980835, 3.369999885559082, 2.5999999046325684, 4.909999847412109]
+201 204 lowest surface across frames cm [6.369999885559082, 5.960000038146973, 5.659999847412109, 5.989999771118164]
+211 214 lowest surface across frames cm [5.929999828338623, 5.639999866485596, 5.860000133514404, 6.789999961853027]
+347 349 lowest surface across frames cm [5.849999904632568, 5.239999771118164, 6.820000171661377]
+422 424 lowest surface across frames cm [4.809999942779541, 4.440000057220459, 6.039999961853027]
+raw band upper limit cm 6.64 blend peak cm 49.495
+raw band upper limit cm 7.14 blend peak cm 68.748
+raw band upper limit cm 7.64 blend peak cm 68.498
+group B
+59 69 lowest surface across frames cm [1.8300000429153442, 0.30000001192092896, 0.30000001192092896, 0.30000001192092896, 0.30000001192092896, 0.30000001192092896, 2.119999885559082, 4.079999923706055, 3.2699999809265137, 2.240000009536743, 1.6200000047683716]
+88 93 lowest surface across frames cm [1.2000000476837158, 0.7699999809265137, 0.3499999940395355, 0.30000001192092896, 0.4099999964237213, 6.159999847412109]
+201 204 lowest surface across frames cm [0.30000001192092896, 0.9200000166893005, 3.0999999046325684, 11.600000381469727]
+211 214 lowest surface across frames cm [0.7400000095367432, 1.7000000476837158, 7.78000020980835, 9.380000114440918]
+347 349 lowest surface across frames cm [5.570000171661377, 5.630000114440918, 5.590000152587891]
+422 424 lowest surface across frames cm [0.30000001192092896, 0.30000001192092896, 0.699999988079071]
+raw band upper limit cm 6.64 blend peak cm 18.09
+raw band upper limit cm 7.14 blend peak cm 20.922
+raw band upper limit cm 7.64 blend peak cm 20.558
+PASS measured clearance, distance, exits

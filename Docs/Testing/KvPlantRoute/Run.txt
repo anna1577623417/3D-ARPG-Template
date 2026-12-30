@@ -1,0 +1,16 @@
+Dotnet exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 231 ms - Tests.dll (net8.0)
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Plant exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+b7e27ac89ff7ac2635966924406f5a4f0e5126b99a8778bac9c08717aaa0398e  Dotnet.log
+7d3ff547ea64dcadead8bb6ab86a568abc3bb33c6cf34e2c54520ebb2b752329  EditMode.log
+9b076b7fa0bdedaa27db6c308f63535a58356df596bc066e51eec4cd313229d4  Plant.log
+2d579e2e18dfb4b143e6dc1c464aedde0222c1d7c367c83692927867a8ff9a77  PlayMode.log
+5d69a9a6c6335a41fcfb86861d7aa362b6787507693fe5b5bae27a3797c52c51  Probe.log
+038edf92c4b936a57007f8df144b9a3f6edc359fbead245c3d31368677df9f02  Restore.log
+1413f07b0472ac120c7c47743b254dcd7887a6dc3adb5368afc66ee57f202850  Trial/Plant.log
