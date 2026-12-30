@@ -12,6 +12,59 @@ namespace Arpg.Tests.Animation
 {
     public sealed class LocomotionFeedbackTests
     {
+        [Test]
+        public void RunCurve_ClosesPoseAndTangentWithoutChangingSourceOrInterior()
+        {
+            float[] original = { 1, 2, 3, 5, 7, 6, 5, 4, 3 };
+            var curve = LocomotionRoute.CycleCurve(original, 30);
+            Assert.That(curve.Evaluate(0), Is.EqualTo(2));
+            Assert.That(curve.Evaluate(8f / 30), Is.EqualTo(curve.Evaluate(0)));
+            Assert.That(curve[0].outTangent, Is.EqualTo(curve[8].inTangent));
+            Assert.That(curve.Evaluate(4f / 30), Is.EqualTo(7).Within(.0001));
+            CollectionAssert.AreEqual(new float[] { 1, 2, 3, 5, 7, 6, 5, 4, 3 }, original);
+        }
+
+        [Test]
+        public void MatchEntry_PrefersSameSwingDirectionAndChecksBothFeet()
+        {
+            Quaternion[] Pose(float degrees)
+            {
+                var pose = new Quaternion[6];
+                for (int i = 0; i < 6; i++) pose[i] = Quaternion.identity;
+                pose[5] = Quaternion.Euler(degrees, 0, 0);
+                return pose;
+            }
+            var current = Pose(0);
+            var previous = Pose(-15);
+            Assert.That(LocomotionRoute.LegCost(previous, current, previous, current), Is.Zero);
+            Assert.That(LocomotionRoute.LegCost(previous, current, Pose(15), current), Is.GreaterThan(800));
+            var wrongLeft = Pose(0);
+            wrongLeft[0] = Quaternion.Euler(80, 0, 0);
+            Assert.That(LocomotionRoute.LegCost(previous, current, previous, wrongLeft), Is.GreaterThan(6000));
+        }
+
+        [Test]
+        public void MatchEntry_ReanchorsOnlyOnceAndAddsTheNextResolvedStep()
+        {
+            var route = new LocomotionRoute((_, _, foot) => foot == Foot.Left);
+            route.Select(true, 90, 0, Foot.Unknown, false);
+            Assert.Throws<System.ArgumentException>(() => route.MatchEntry(Foot.Right, 0));
+            Assert.That(route.Variant, Is.EqualTo(Foot.Left));
+            route.Select(true, 90, 90, Foot.Unknown, true);
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => route.MatchEntry(Foot.Unknown, double.NaN));
+            route.MatchEntry(Foot.Unknown, .875);
+            var actor = new GameObject("Phase anchor");
+            try
+            {
+                actor.transform.position = Vector3.up * 80;
+                route.Move(actor.AddComponent<CharacterController>(), 0, .5f * Vector3.forward, .1f, 2);
+                route.Select(true, 90, 90, Foot.Left, false);
+                Assert.Throws<System.InvalidOperationException>(() => route.MatchEntry(Foot.Unknown, 0));
+                Assert.That(route.Phase, Is.EqualTo(.125).Within(.0001));
+            }
+            finally { Object.DestroyImmediate(actor); }
+        }
+
         [TestCase(90, true)]
         [TestCase(-90, false)]
         [TestCase(180, true)]
