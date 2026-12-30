@@ -420,6 +420,83 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [Test]
+        public void CharacterRoute_WhenDefinitionChanges_ReopensAtNewTempoAndRestoresGait()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using (var setup = new SerializedObject(player))
+            {
+                setup.FindProperty("_walk").objectReferenceValue = _first;
+                setup.FindProperty("_run").objectReferenceValue = _second;
+                setup.ApplyModifiedPropertiesWithoutUndo();
+            }
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            var events = new List<string>();
+            player.Marker += (_, cue) => events.Add(cue);
+            player.Finished += _ => events.Add("finished");
+            Assert.That(player.SampleLocomotion(1, 0), Is.True);
+            AssertPoseY(4);
+
+            string path = AssetDatabase.GenerateUniqueAssetPath(LabPath + "SO_CharacterRoute.asset");
+            var action = CreateDefinition(_first, 1);
+            try
+            {
+                AssetDatabase.CreateAsset(action, path);
+                void Reopen(AnimationClip clip, float duration)
+                {
+                    using (var data = new SerializedObject(action))
+                    {
+                        data.FindProperty("_clip").objectReferenceValue = clip;
+                        data.FindProperty("_duration").floatValue = duration;
+                        data.ApplyModifiedPropertiesWithoutUndo();
+                    }
+                    AssetDatabase.SaveAssetIfDirty(action);
+                    Resources.UnloadAsset(action);
+                    action = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(path);
+                    Assert.That(action.Clip, Is.EqualTo(clip));
+                    Assert.That(action.Duration, Is.EqualTo(duration));
+                }
+
+                foreach (float seconds in new[] { 1f, 2f })
+                {
+                    Reopen(_first, seconds);
+                    long id = player.StartAction(action);
+                    Assert.That(player.Advance(id, .5), Is.True);
+                    AssertPoseY(1 / seconds);
+                    Assert.That(player.SampleLocomotion(0, .75), Is.False);
+                    Assert.That(player.Advance(id, seconds - .5), Is.True);
+                    CollectionAssert.AreEqual(new[] { "start", "cue", "late", "end", "finished" }, events);
+                    events.Clear();
+                    AssertPoseY(4);
+                }
+
+                long previous = binding.Current.Id;
+                Reopen(null, 1);
+                Assert.Throws<ArgumentNullException>(() => player.StartAction(action));
+                Reopen(_second, 0);
+                Assert.Throws<ArgumentOutOfRangeException>(() => player.StartAction(action));
+                Assert.That(events, Is.Empty);
+                Assert.That(binding.Current.Id, Is.EqualTo(previous));
+                AssertPoseY(4);
+                Assert.That(player.SampleLocomotion(0, .25), Is.True);
+                AssertPoseY(.5f);
+
+                Reopen(_second, 1);
+                long next = player.StartAction(action);
+                Assert.That(next, Is.GreaterThan(previous));
+                AssertPoseY(4);
+                Assert.That(player.Advance(previous, .5), Is.False);
+                Assert.That(player.Cancel(next), Is.True);
+                CollectionAssert.AreEqual(new[] { "start", "finished" }, events);
+                AssertPoseY(.5f);
+            }
+            finally
+            {
+                AssetDatabase.DeleteAsset(path);
+            }
+        }
+
         private static ActionClipDefinition CreateDefinition(AnimationClip clip, float duration)
         {
             var definition = ScriptableObject.CreateInstance<ActionClipDefinition>();

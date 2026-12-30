@@ -159,3 +159,6 @@ Codex 基于 #85 的 b248d1b，在 PlayMode/Animation 的 ClipPlaybackTests 补�
 Codex 基于 #86 的 9e72861，验证片长精度、边界事件、不同步长和 Starter 前伸。仅在 Editor/Animation 的 ActionClipDefinitionEditor 增加只读理想采样网格提示，覆盖同模块 EditMode 和 PlayMode 测试。保留运行时比较、SO 字段、现有写入方式与 GUID。Docs/Testing 留证，按提交逆序回退。
 
 [61～65 实测](../Testing/ActionMarkerBoundary/README.md) 已有绝对采样网格提示，保持运行时严格比较。原建议 ACD-MOVE-66～70 暂缓，候选内容包括多频率并排预估、比较相邻浮点值、检查相邻窗口冲突、验证已有显式写入与撤销、用 Starter 复查拳峰及长帧。保持只读建议，未经批准不调整全局时钟。
+
+### KV-ARCH-REVIEW-01～05、角色入口 06～10 · 一批十步
+Codex 基于 #88 的 7da61f7，先查五组边界，再以同一入口核对运动回执、资产替换、两个节奏、非法配置和攻击恢复。限定现有测试和角色接线、Docs/Testing、任务与蓝图索引，隔离素材，不动 SO 字段、程序集、公共契约或原始资料。按提交逆序撤回。
