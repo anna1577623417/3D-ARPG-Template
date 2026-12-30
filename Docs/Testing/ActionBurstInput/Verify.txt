@@ -1,0 +1,2 @@
+Window [0.6384983,0.8646796)
+24 trials, 66 input records, 3384 display samples including held frames

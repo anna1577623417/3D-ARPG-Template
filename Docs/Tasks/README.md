@@ -130,3 +130,5 @@ Codex 从 #80 的 8f99c47 在 PlayMode/Animation 的 ActionWindowProbe 和 ClipP
 
 ### ACD-MOVE-36～40 · 同帧多按
 Codex 基于 #81 的 7f91b96，限定 PlayMode/Animation 既有 ActionWindowProbe 和 ClipPlaybackTests。验证按键批次、事件去重、无效批次拒绝、动作归属及 Starter 对照。保留 Runtime、SO、资产和 GUID。证据归入 Docs/Testing，私有素材隔离。按本批提交逆序回退。
+
+[36～40 实测](../Testing/ActionBurstInput/README.md) 已完成。下一批 ACD-MOVE-41～45 建议测刺拳接直拳的交接姿态、现有过渡参数短中长三档、拳峰时刻及伸展距离、足部与 Marker 一致性、Starter 直接切换与候选过渡对照。暂不将输入实验写入 Runtime 或 ACD 资产。
