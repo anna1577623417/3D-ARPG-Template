@@ -1,0 +1,9 @@
+[STREAM]
+codec_name=h264
+width=720
+height=1232
+r_frame_rate=30/1
+duration=51.000000
+nb_frames=1530
+[/STREAM]
+c40e4d995bb746220a009309513ab2dbb1dd69f97b5b35df856ac75a4568f902  Starter-Start-Turn-Reverse-Restart.mp4

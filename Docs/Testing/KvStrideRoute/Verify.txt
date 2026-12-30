@@ -1,0 +1,16 @@
+Matched 510 ticks including movement, facing, selected clips and phase. Change ticks: [24, 56, 108, 142, 160, 194, 228, 271, 289, 332, 341, 356, 386, 422, 456, 467, 497]
+Cut 1 frame window, mean peak / worst (degrees) 70.704 132.381
+Cut 5 frame window, mean peak / worst (degrees) 71.081 132.381
+Fade 1 frame window, mean peak / worst (degrees) 15.007 26.38
+Fade 5 frame window, mean peak / worst (degrees) 24.033 38.217
+Repress 356, first speed > 0.01 m/s 358
+Fade Turn_L_090_Lfoot 108 141 yaw 90.0 out 0.1716
+Fade Turn_R_090_Rfoot 160 193 yaw -90.0 out 0.1716
+Fade Turn_L_180_Lfoot 228 270 yaw 180.0 out 0.1716  lateral 0.0000 mm, 1 reversal
+Fade Turn_R_180_Rfoot 289 331 yaw -180.0 out 0.1716  lateral 0.0006 mm, 1 reversal
+OppositeFoot Turn_L_090_Rfoot 108 141 yaw 90.0 out 0.1716
+OppositeFoot Turn_R_090_Lfoot 160 193 yaw -90.0 out 0.1716
+OppositeFoot Turn_L_180_Rfoot 228 270 yaw 180.0 out 0.1716  lateral 0.0000 mm, 1 reversal
+OppositeFoot Turn_R_180_Lfoot 289 331 yaw -180.0 out 0.1716  lateral 0.0006 mm, 1 reversal
+wall 34 blocked ticks before reversal
+missing specialized clips: travel, reverse, idle PASS
