@@ -1,0 +1,19 @@
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Probe exit 0
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Dotnet exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 84 ms - Tests.dll (net8.0)
+72616574762e52add35183cccda37237e05f2bb7c8b115886ece17c74cd2897e  Capture.log
+4eae2fa419eb391176ce3e8394d399f3c7474622601c3999aaa2a60faeeef469  Dotnet.log
+e38cc170a6a71b97dbf9d3548f9c8cf878b0f612b4003cedf826d66cd95c2537  EditMode.log
+765ece242586eb858677d9666942bc3573be2dd8d5ab1281cbe46f7af3748c5d  PlayMode.log
+cc18b932f0528caf3381418bea707f3f976129cf6d41ebebd21c10b5ac92d0a3  Probe.log
+ebcb39d626501e59f71f613ab64fc812cfc6035fc1ca9c92be01ba72d6ad1f7e  Restore.log
+a7988e30d529a7ede9baf81956d96a8a8e3d8aca8587f03d9d0b942b1d078169  PhaseOnly/Capture.log
+a1a8aa200bea7e91db7902547c3bf81de776881a31bf800daaca360f30e72eee  Starter-Run-Stride-Continuity.mp4

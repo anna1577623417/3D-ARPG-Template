@@ -1,0 +1,9 @@
+[STREAM]
+codec_name=h264
+width=720
+height=1232
+r_frame_rate=30/1
+duration=51.000000
+nb_frames=1530
+[/STREAM]
+a1a8aa200bea7e91db7902547c3bf81de776881a31bf800daaca360f30e72eee  Starter-Run-Stride-Continuity.mp4
