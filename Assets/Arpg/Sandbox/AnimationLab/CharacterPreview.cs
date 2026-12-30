@@ -36,6 +36,38 @@ namespace Arpg.Sandbox.Animation
         public string Motion { get; private set; } = "Gait";
         public string LastMarker { get; private set; } = "";
 
+        private readonly bool _borrowed;
+        private int _lastRouteTick = -1;
+
+        // The route host must release its graph before lending this actor.
+        internal CharacterPreview(CharacterActionPlayer actor, ActionClipDefinition first,
+            ActionClipDefinition next, AvatarMask mask, float speed, double phase)
+        {
+            _player = actor;
+            _punch = first;
+            _jab = next;
+            _upperBody = mask;
+            _borrowed = true;
+            if (!Sample(speed, phase))
+                throw new InvalidOperationException("The actor cannot accept route playback.");
+            _player.Finished += OnFinished;
+            _player.Marker += OnMarker;
+        }
+
+        // Movement has already been applied. Keep receiving phase even during exclusive playback.
+        internal void StepRoute(int tick, LocomotionRoute route, double seconds)
+        {
+            if (tick <= _lastRouteTick || tick != route.LastTick)
+                throw new InvalidOperationException("Expected a new resolved route tick.");
+            if (!(seconds > 0) || double.IsInfinity(seconds))
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            _lastRouteTick = tick;
+            _resolvedMovement = Sample(route.Speed, route.Phase, seconds)
+                ? null : (route.Speed, route.Phase);
+            if (_active != 0)
+                _player.Advance(_active, seconds);
+        }
+
         internal CharacterPreview(Transform parent, CharacterActionPlayer prefab,
             ActionClipDefinition punch, ActionClipDefinition jab, AvatarMask upperBody)
         {
@@ -111,6 +143,7 @@ namespace Arpg.Sandbox.Animation
 
         private void OnFinished(ActionClock.Snapshot result)
         {
+            if (result.Id != _active) return;
             if (_queueJab && result.Status == ActionClock.State.Completed)
             {
                 _queueJab = false;
@@ -201,6 +234,8 @@ namespace Arpg.Sandbox.Animation
                 return;
             _player.Finished -= OnFinished;
             _player.Marker -= OnMarker;
+            if (_borrowed)
+                return;
             _player.gameObject.SetActive(false);
             Object.Destroy(_player.gameObject);
         }
