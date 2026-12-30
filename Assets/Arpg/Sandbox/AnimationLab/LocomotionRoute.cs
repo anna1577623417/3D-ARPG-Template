@@ -101,6 +101,42 @@ namespace Arpg.Sandbox.Animation
                 Enter(Stage.Travel);
         }
 
+        // Keep the two contact centres aligned when stance durations differ.
+        internal static double AlignSupport(double strike, double duration, double referenceDuration)
+        {
+            if (!(strike >= 0 && strike < 1 && duration > 0 && duration <= 1 &&
+                  referenceDuration > 0 && referenceDuration <= 1))
+                throw new ArgumentOutOfRangeException(nameof(duration));
+            double phase = strike + (duration - referenceDuration) * .5;
+            return phase - Math.Floor(phase);
+        }
+
+        // Estimate advance along the requested direction, including the sideways component.
+        internal static float BlendedStride(Vector3 run, Vector3 walk, float weight, Vector3 direction)
+        {
+            var axis = Vector3.ProjectOnPlane(direction, Vector3.up).normalized;
+            float stride = Vector3.Dot(Vector3.Lerp(run, walk, weight), axis);
+            if (!(weight >= 0 && weight <= 1 && stride > 0 && float.IsFinite(stride)))
+                throw new ArgumentException("Expected a forward projected stride.");
+            return stride;
+        }
+
+        // Reject long pre-roll as well as a cut into an already stopped pose.
+        internal static bool BrakingEntry(float speed, float entrySpeed, float remaining, float budget)
+        {
+            return speed > 0 && float.IsFinite(speed) && entrySpeed >= .75f * speed &&
+                entrySpeed <= 1.25f * speed && budget > 0 && float.IsFinite(budget) &&
+                remaining > 0 && remaining <= budget;
+        }
+
+        // Grounded sandbox only. Never lower the visual below the measured clearance.
+        internal static float VisualDrop(float clearance, float calibration)
+        {
+            if (!float.IsFinite(clearance) || !float.IsFinite(calibration) || calibration < 0)
+                throw new ArgumentOutOfRangeException(nameof(calibration));
+            return Mathf.Clamp(clearance, 0, calibration);
+        }
+
         // Work on a sampled copy. The last key represents the same instant as the first.
         // Quaternion channels must be hemisphere-aligned before component interpolation.
         internal static AnimationCurve CycleCurve(float[] samples, float fps)

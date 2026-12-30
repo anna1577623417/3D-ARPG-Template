@@ -13,6 +13,42 @@ namespace Arpg.Tests.Animation
     public sealed class LocomotionFeedbackTests
     {
         [Test]
+        public void SupportCentersAlignAcrossWrap()
+        {
+            Assert.That(LocomotionRoute.AlignSupport(.95, .5, .2), Is.EqualTo(.10).Within(1e-6));
+            Assert.That(LocomotionRoute.AlignSupport(0, .2, .5), Is.EqualTo(.85).Within(1e-6));
+        }
+
+        [Test]
+        public void StrideUsesProjectedDistanceOnBothDiagonals()
+        {
+            foreach (int sign in new[] { -1, 1 })
+            {
+                var walk = new Vector3(sign, 0, 1);
+                Assert.That(LocomotionRoute.BlendedStride(Vector3.forward * 3, walk, 1, walk),
+                    Is.EqualTo(Mathf.Sqrt(2)).Within(.00001));
+                Assert.That(LocomotionRoute.BlendedStride(Vector3.forward * 3, walk, .5f, Vector3.forward),
+                    Is.EqualTo(2).Within(.00001));
+            }
+        }
+
+        [Test]
+        public void StopEntryLimitsDistanceWithoutJumpingToRest()
+        {
+            Assert.IsFalse(LocomotionRoute.BrakingEntry(5, 5, 1.58f, 1));
+            Assert.IsFalse(LocomotionRoute.BrakingEntry(5, .1f, .05f, 1));
+            Assert.IsTrue(LocomotionRoute.BrakingEntry(5, 4, .6f, 1));
+        }
+
+        [Test]
+        public void ClearanceLimitsPresentationOnly()
+        {
+            Assert.That(LocomotionRoute.VisualDrop(.025f, .0564f), Is.EqualTo(.025f));
+            Assert.That(LocomotionRoute.VisualDrop(.15f, .0564f), Is.EqualTo(.0564f));
+            Assert.That(LocomotionRoute.VisualDrop(-.01f, .0564f), Is.Zero);
+        }
+
+        [Test]
         public void RunCurve_ClosesPoseAndTangentWithoutChangingSourceOrInterior()
         {
             float[] original = { 1, 2, 3, 5, 7, 6, 5, 4, 3 };
