@@ -197,3 +197,5 @@ Codex 从 #94 05abb62 按 WP07、08、10 复演。限原 AnimationLab、PlayMode
 
 ### KV · Move 31～40 ACD 消费验收
 Codex 从 #95 407b9fe 核对 ACD-R036～038、047、051 与现有角色入口，限定动画 PlayMode 测试与报告。测试替换、裁剪、停帧、标记窗口、中断及预览一致性。仅隔离工程采集 Starter，无序列化改动。两轮修复、120 分钟，按提交逆序回退。
+
+[31～40 验收](../Testing/KvAcdConsumers/README.md) · 新增停帧改片回归，素材动作与标记时间错位可复现。下一批先验证反查和提示，不改 SO。
