@@ -1,0 +1,38 @@
+Verified per-frame summaries, 54 trials. No initial switch included in reference velocities.
+Hz,fadeMs,curve,lastIntervalMps,maxErrorMps,maxTickAfterHandoff,peakTick,peakZcm
+30,50,Linear,2.110718,4.759435,1,11,71.011573
+30,50,Smooth,1.654263,5.168474,1,11,71.011573
+30,100,Linear,0.94621,3.89933,1,11,71.011573
+30,100,Smooth,0.7387,3.921238,1,11,71.011573
+30,150,Linear,0.875819,3.93223,1,11,71.011573
+30,150,Smooth,0.269923,3.961489,1,11,71.011573
+30,200,Linear,1.487561,3.949073,1,11,71.011573
+30,200,Smooth,0.658679,3.977676,1,11,71.011573
+60,50,Linear,4.221435,5.523861,1,22,71.011573
+60,50,Smooth,3.308527,6.142473,2,22,71.011573
+60,100,Linear,1.403036,4.471778,1,22,71.011573
+60,100,Smooth,0.626466,4.759755,2,22,71.011573
+60,150,Linear,1.751638,4.46704,1,22,71.011573
+60,150,Smooth,0.539845,4.841405,2,22,71.011573
+60,200,Linear,1.519894,4.465113,1,22,71.011573
+60,200,Smooth,0.357701,4.874209,2,22,71.011573
+120,50,Linear,4.322652,6.092557,1,43,71.189153
+120,50,Smooth,1.938705,6.402405,3,43,71.189153
+120,100,Linear,1.636434,4.857312,1,43,71.189153
+120,100,Smooth,0.387329,4.835844,4,43,71.189153
+120,150,Linear,1.856475,4.824435,1,43,71.189153
+120,150,Smooth,0.304088,4.935921,4,43,71.189153
+120,200,Linear,1.507117,4.808117,1,43,71.189153
+120,200,Smooth,0.182893,4.977901,4,43,71.189153
+30 Hz LeftHand peak step 31.014 cm, 9.304 m/s at 0.2667..0.3000 s
+  max same-time position delta vs 120 Hz 0.00000 cm
+30 Hz RightHand peak step 80.220 cm, 24.066 m/s at 0.3000..0.3333 s
+  max same-time position delta vs 120 Hz 0.00000 cm
+60 Hz LeftHand peak step 19.148 cm, 11.489 m/s at 0.3167..0.3333 s
+  max same-time position delta vs 120 Hz 0.00000 cm
+60 Hz RightHand peak step 42.482 cm, 25.489 m/s at 0.3167..0.3333 s
+  max same-time position delta vs 120 Hz 0.00000 cm
+120 Hz LeftHand peak step 9.840 cm, 11.808 m/s at 0.2583..0.2667 s
+  max same-time position delta vs 120 Hz 0.00000 cm
+120 Hz RightHand peak step 24.270 cm, 29.123 m/s at 0.3083..0.3167 s
+  max same-time position delta vs 120 Hz 0.00000 cm
