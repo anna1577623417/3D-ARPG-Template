@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Arpg.Gameplay.Action;
 using Arpg.Integration.ActionAnimation;
 
@@ -46,6 +47,61 @@ namespace Arpg.Tests.Animation
             if (pressOffset < stepSeconds && _player && _binding.Current.Id == id)
                 _player.Advance(id, stepSeconds - pressOffset);
             return accepted;
+        }
+
+        // Positive identities are scoped to one action. Equal timestamps keep delivery order.
+        // Return the first admitted event ID (zero if none), not a promise of consumption.
+        private readonly HashSet<long> _seenPresses = new HashSet<long>();
+        private long _pressOwner;
+
+        public long AdvanceWithPresses(long id, double stepSeconds, params (long Id, double Offset)[] presses)
+        {
+            if (!(stepSeconds >= 0) || double.IsInfinity(stepSeconds))
+                throw new ArgumentOutOfRangeException(nameof(stepSeconds));
+            if (presses == null)
+                throw new ArgumentNullException(nameof(presses));
+
+            // Freeze before validating: marker listeners can mutate the caller's array.
+            var batch = ((long Id, double Offset)[])presses.Clone();
+            double previous = 0;
+            foreach (var press in batch)
+            {
+                if (press.Id <= 0 || !(press.Offset >= previous && press.Offset <= stepSeconds))
+                    throw new ArgumentOutOfRangeException(nameof(presses));
+                previous = press.Offset;
+            }
+
+            bool OwnsStep() => _player && _binding && _binding.Current.Id == id &&
+                (_binding.Current.Status == ActionClock.State.Running ||
+                 _binding.Current.Status == ActionClock.State.Paused);
+            if (!OwnsStep())
+                return 0;
+            if (_pressOwner != id)
+            {
+                _seenPresses.Clear();
+                _pressOwner = id;
+            }
+
+            long admitted = 0;
+            double cursor = 0;
+            foreach (var press in batch)
+            {
+                if (_seenPresses.Contains(press.Id))
+                    continue;
+                if (press.Offset > cursor && !_player.Advance(id, press.Offset - cursor))
+                    return admitted;
+                if (!OwnsStep())
+                    return admitted;
+                cursor = press.Offset;
+                // Remember rejected events too. A retry must not acquire a later window.
+                _seenPresses.Add(press.Id);
+                if (TryPress(id))
+                    admitted = press.Id;
+            }
+
+            if (cursor < stepSeconds)
+                _player.Advance(id, stepSeconds - cursor);
+            return admitted;
         }
 
         public ActionWindowProbe(CharacterActionPlayer player)
