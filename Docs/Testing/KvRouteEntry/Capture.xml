@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 09:07:56Z" end-time="2026-12-30 09:08:08Z" duration="11.9605006">
+  <test-suite type="TestSuite" id="1193" name="Project" fullname="Project" runstate="Runnable" testcasecount="151" result="Passed" start-time="2026-12-30 09:07:56Z" end-time="2026-12-30 09:08:08Z" duration="11.960501" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1381" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/kvroute.hQOiWZOf/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="150" result="Passed" start-time="2026-12-30 09:07:56Z" end-time="2026-12-30 09:08:08Z" duration="11.911381" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="58125" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1199" name="StarterRoute" fullname="StarterRoute" classname="StarterRoute" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 09:07:56Z" end-time="2026-12-30 09:08:08Z" duration="11.867921" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1200" name="RunPunchAndReturn" fullname="StarterRoute.RunPunchAndReturn" methodname="RunPunchAndReturn" classname="StarterRoute" runstate="Runnable" seed="1062394820" result="Passed" start-time="2026-12-30 09:07:56Z" end-time="2026-12-30 09:08:08Z" duration="11.837883" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[NATIVE UAL PUNCH duration=0.866666734 wristTravel=0.4021614 poseSamples=53
+Starter route ticks=24 end=112 distance=18.42428
+Starter route ticks=36 end=124 distance=16.49335
+Saving results to: /workspace/locomotion-evidence/KvRoute/Capture.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
