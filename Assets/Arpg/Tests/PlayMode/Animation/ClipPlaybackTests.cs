@@ -1841,6 +1841,157 @@ namespace Arpg.Tests.Animation
             Assert.That(_animator.hasBoundPlayables, Is.False);
         }
 
+        private CharacterActionPlayer BeginInterruptedFade(out long secondId)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            player.ConfigureTransitions(.25f, 0, 0);
+            var rate = new[] { (0d, 1d), (1d, 1d) };
+            long first = player.StartClip(_first, 1, 0, 1, rate, Array.Empty<(double, string)>());
+            long second = 0;
+            player.Finished += result =>
+            {
+                if (result.Id == first)
+                    second = player.StartClip(_second, 1, 0, 1, rate,
+                        new[] { (.125, "interrupt"), (.1875, "old") });
+            };
+            Assert.That(player.Advance(first, 1), Is.True);
+            Assert.That(player.Advance(second, .0625), Is.True);
+            AssertPoseY(2.46875f); // 75% of 2 plus 25% of 3.875
+            secondId = second;
+            return player;
+        }
+
+        [Test]
+        public void BlendInterrupt_WhenPaused_FreezesWeightsClockAndMarkers()
+        {
+            var player = BeginInterruptedFade(out long second);
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            var cues = new List<string>();
+            player.Marker += (_, cue) => cues.Add(cue);
+            Assert.That(binding.TrySetPaused(second, true, out _), Is.True);
+            Assert.That(player.Advance(second, 4), Is.True);
+            Assert.That(binding.Current.ElapsedSeconds, Is.EqualTo(.0625));
+            AssertPoseY(2.46875f);
+            Assert.That(cues, Is.Empty);
+            Assert.That(binding.TrySetPaused(second, false, out _), Is.True);
+            Assert.That(player.Advance(second, .0625), Is.True);
+            AssertPoseY(2.875f);
+            Assert.That(cues, Is.EqualTo(new[] { "interrupt" }));
+            Assert.That(player.Advance(second, .125), Is.True);
+            AssertPoseY(3.5f);
+            Assert.That(cues, Is.EqualTo(new[] { "interrupt", "old" }));
+        }
+
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(bool blend, bool paused)
+        {
+            var player = BeginInterruptedFade(out long second);
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            if (paused)
+                Assert.That(binding.TrySetPaused(second, true, out _), Is.True);
+            player.ConfigureTransitions(blend ? .25f : 0, 0, 0);
+            long third = 0;
+            var cues = new List<string>();
+            player.Marker += (_, cue) => cues.Add(cue);
+            player.Finished += result =>
+            {
+                if (result.Id != second) return;
+                Assert.That(result.Status, Is.EqualTo(ActionClock.State.Cancelled));
+                third = StartInputTest(player);
+            };
+            Assert.That(player.Cancel(second), Is.True);
+            Assert.That(third, Is.GreaterThan(second));
+            AssertPoseY(blend ? 2.46875f : 0);
+            Assert.That(player.Cancel(second), Is.False);
+            Assert.That(player.Advance(second, 1), Is.False);
+            Assert.That(player.Advance(third, .0625), Is.True);
+            // The oldest source expires on its original deadline, not a fresh .25 seconds.
+            AssertPoseY(blend ? 2f * .5f + 3.875f * .1875f + .125f * .3125f : .125f);
+            Assert.That(player.Advance(third, .1875), Is.True);
+            AssertPoseY(.5f);
+            Assert.That(player.Advance(third, .75), Is.True);
+            Assert.That(cues, Is.EqualTo(new[] { "input+", "input-" }));
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(bool throws)
+        {
+            var player = BeginInterruptedFade(out long second);
+            int cancellations = 0;
+            player.Finished += result =>
+            {
+                Assert.That(result.Status, Is.EqualTo(ActionClock.State.Cancelled));
+                cancellations++;
+                if (throws) throw new InvalidOperationException("cancel listener");
+            };
+            if (throws)
+                Assert.Throws<InvalidOperationException>(() => player.Cancel(second));
+            else Assert.That(player.Cancel(second), Is.True);
+            Assert.That(player.Cancel(second), Is.False);
+            Assert.That(cancellations, Is.EqualTo(1));
+            Assert.That(_animator.hasBoundPlayables, Is.False);
+        }
+
+        [Test]
+        public void BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch()
+        {
+            var player = BeginInterruptedFade(out long second);
+            var cues = new List<string>();
+            long third = 0;
+            player.Finished += result =>
+            {
+                if (result.Id == second) third = StartInputTest(player);
+            };
+            player.Marker += (id, cue) =>
+            {
+                cues.Add(cue);
+                if (id == second && cue == "interrupt")
+                    Assert.That(player.Cancel(id), Is.True);
+            };
+            Assert.That(player.Advance(second, .125), Is.True);
+            AssertPoseY(2 * .25f + 3.625f * .75f);
+            Assert.That(player.Advance(third, 1), Is.True);
+            Assert.That(cues, Is.EqualTo(new[] { "interrupt", "input+", "input-" }));
+        }
+
+        [UnityTest]
+        public IEnumerator BlendInterrupt_WhenRepeated_RetiresGraphsAfterFrameEnd()
+        {
+            _playback.Dispose();
+            int before = UnityEditor.Playables.Utility.GetAllGraphs().Length;
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            player.ConfigureTransitions(.125f, 0, 0);
+            long active = 0;
+            bool chain = false;
+            player.Finished += result =>
+            {
+                if (chain) active = StartInputTest(player);
+            };
+            for (int cycle = 0; cycle < 32; cycle++)
+            {
+                active = StartInputTest(player);
+                chain = true;
+                for (int n = 0; n < 6; n++)
+                {
+                    long old = active;
+                    Assert.That(player.Advance(old, .03125), Is.True);
+                    Assert.That(player.Cancel(old), Is.True);
+                    Assert.That(active, Is.GreaterThan(old));
+                    Assert.That(_animator.hasBoundPlayables, Is.True);
+                }
+                chain = false;
+                Assert.That(player.Cancel(active), Is.True);
+                Assert.That(_animator.hasBoundPlayables, Is.False);
+            }
+            yield return null;
+            Assert.That(UnityEditor.Playables.Utility.GetAllGraphs().Length, Is.EqualTo(before));
+        }
+
         private long StartInputTest(CharacterActionPlayer player) =>
             player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
                 new[] { (.25, "input+"), (.75, "input-") });
