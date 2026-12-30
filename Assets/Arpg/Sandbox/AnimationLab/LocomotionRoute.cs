@@ -15,6 +15,7 @@ namespace Arpg.Sandbox.Animation
         private float _goal;
         private bool _held;
         private int _lastTick = -1;
+        internal int LastTick => _lastTick;
 
         internal Stage Current { get; private set; }
         internal int Generation { get; private set; }

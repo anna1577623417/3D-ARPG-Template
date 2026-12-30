@@ -12,6 +12,51 @@ namespace Arpg.Tests.Animation
 {
     public sealed class LocomotionFeedbackTests
     {
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        public void BorrowedRoute_UsesLatestStepOnceAndKeepsActor(bool cancel, bool chain)
+        {
+            const string root = "Assets/Arpg/Content/Characters/RobotExpressive/";
+            var actor = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root + "PF_RobotExpressive.prefab"));
+            try
+            {
+                actor.transform.position = Vector3.up * 80;
+                var motor = actor.AddComponent<CharacterController>();
+                var player = actor.GetComponent<CharacterActionPlayer>();
+                var punch = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(root + "SO_Punch.asset");
+                var route = new LocomotionRoute((_, _, _) => false);
+                route.Select(true, 0, 0, Foot.Left, false);
+                int done = 0;
+                player.Finished += _ => done++;
+                using (var session = new CharacterPreview(player, punch, punch, null, 4, .25))
+                {
+                    Assert.IsTrue(session.Punch(chain));
+                    route.Move(motor, 0, Vector3.forward * .1f, .1f, 1);
+                    session.StepRoute(0, route, .1);
+                    Assert.Throws<System.InvalidOperationException>(() => session.StepRoute(0, route, .1));
+                    route.Move(motor, 1, Vector3.zero, .1f, 1);
+                    session.StepRoute(1, route, cancel ? .1 : 1);
+                    if (cancel) Assert.IsTrue(session.Cancel());
+                    if (chain)
+                    {
+                        Assert.AreEqual(1, done);
+                        Assert.IsFalse(session.Punch(false));
+                        route.Move(motor, 2, Vector3.back * .2f, .1f, 1);
+                        var position = actor.transform.position;
+                        session.StepRoute(2, route, 1);
+                        Assert.AreEqual(position, actor.transform.position);
+                    }
+                    Assert.AreEqual(chain ? 2 : 1, done);
+                    Assert.AreEqual("Gait", session.Motion);
+                    Assert.AreEqual(route.Phase, session.Phase, 1e-6);
+                    Assert.AreEqual(route.Speed, session.Speed);
+                }
+                Assert.IsTrue(actor.activeSelf);
+            }
+            finally { Object.DestroyImmediate(actor); }
+        }
+
         [Test]
         public void SupportCentersAlignAcrossWrap()
         {
