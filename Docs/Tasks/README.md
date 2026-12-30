@@ -155,3 +155,5 @@ Codex 基于 #85 的 b248d1b，在 PlayMode/Animation 的 ClipPlaybackTests 补�
 
 ### ACD-MOVE-61～65 · Marker 的采样边界
 Codex 基于 #86 的 9e72861，验证片长精度、边界事件、不同步长和 Starter 前伸。仅在 Editor/Animation 的 ActionClipDefinitionEditor 增加只读理想采样网格提示，覆盖同模块 EditMode 和 PlayMode 测试。保留运行时比较、SO 字段、现有写入方式与 GUID。Docs/Testing 留证，按提交逆序回退。
+
+[61～65 实测](../Testing/ActionMarkerBoundary/README.md) 已有绝对采样网格提示，保持运行时严格比较。下一批 ACD-MOVE-66～70 建议实现多频率并排预估、比较相邻浮点值、检查相邻窗口冲突、验证已有显式写入与撤销、用 Starter 复查拳峰及长帧。保持只读建议，未经批准不调整全局时钟。
