@@ -1,0 +1,31 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+Focus exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Fault exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=273
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 260 ms - Tests.dll (net8.0)
+9cb7f14ee57fbd2b54fb62e6eb9bb851c9bb0900047821cddee6a2d340b2872b  Capture.log
+5020b3cfa0876e3c36f1f5c280b5b72b4503a80224d0b78c1ca14bb2394016fa  Dotnet.log
+52d8b70ce2833898b43d9bb6991961359e6735a3d98256db084ffd868771564a  EditMode.log
+1347380c577f6247233ffde2ff9d93fbace2398e9357405a8fa00de9b816cb74  Fault.log
+0bf91262878b156e1c80d83898c3323064d3b2272116a1b27591b5271f81231e  Focus.log
+97c41270b38da61dc6ed6eb8cd949408ba742af6ce0773670553f01bccbc571d  PlayMode.log
+9cdc937a5579723836562219983625cf4435570af85686e87b7457ea1800b62e  Prepare.log
+43f3c07f431dcd90b3c7ba0e630229ef8a6f33504848798f216a584aeb6d0e2c  Restore.log
+57240773be1f644e5b2780b39b91cfe6ed230707b5bb36321fcce5ce89efa09b  Starter-Hook-Blend-Speed.mp4

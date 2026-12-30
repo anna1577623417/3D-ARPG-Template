@@ -28,6 +28,54 @@ namespace Arpg.Tests.Animation
         private ClipPlayback _playback;
         private Scene _labScene;
 
+        internal static void EnableSmoothBlendCurve(ClipPlayback instance)
+        {
+            var property = typeof(ClipPlayback).GetProperty("SmoothPoseFadeExperiment",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.That(property, Is.Not.Null);
+            property.SetValue(instance, true);
+        }
+
+        [TestCase(false, 1f, 3f)]
+        [TestCase(true, .625f, 3.375f)]
+        public void BlendCurveTracksFrozenSourcesWithoutAdvancingClip(bool smooth, float quarter, float threeQuarters)
+        {
+            if (smooth)
+                EnableSmoothBlendCurve(_playback);
+            _playback.Play(_first);
+            _playback.PlayFromCurrentPose(_second, .125f);
+            AssertPoseY(0);
+            _playback.AdvancePoseFade(.03125);
+            AssertPoseY(quarter);
+            _playback.AdvancePoseFade(0);
+            AssertPoseY(quarter);
+            _playback.AdvancePoseFade(.03125);
+            AssertPoseY(2);
+            _playback.AdvancePoseFade(.03125);
+            AssertPoseY(threeQuarters);
+            _playback.AdvancePoseFade(.0625);
+            AssertPoseY(4);
+            Assert.That(_playback.TimeSeconds, Is.Zero);
+        }
+
+        [Test]
+        public void BlendCurveRebasesFromVisiblePoseWithoutExtendingOlderSource()
+        {
+            EnableSmoothBlendCurve(_playback);
+            _playback.Play(_second);
+            _playback.PlayFromCurrentPose(_first, .125f);
+            _playback.AdvancePoseFade(.0625);
+            AssertPoseY(2);
+            _playback.PlayFromCurrentPose(_first, .125f);
+            AssertPoseY(2);
+            _playback.AdvancePoseFade(.03125);
+            AssertPoseY(1);
+            _playback.AdvancePoseFade(.03125);
+            AssertPoseY(0);
+            _playback.AdvancePoseFade(.125);
+            AssertPoseY(0);
+        }
+
         [SetUp]
         public void SetUp()
         {

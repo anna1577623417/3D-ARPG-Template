@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.1271894">
+  <test-suite type="TestSuite" id="1182" name="Project" fullname="Project" runstate="Runnable" testcasecount="143" result="Failed" site="Child" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.127189" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1359" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-curve.dLtIkXbw/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="142" result="Failed" site="Child" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.107945" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="44953" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1360" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="142" result="Failed" site="Child" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.107051" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1361" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="142" result="Failed" site="Child" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.106446" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1362" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="142" result="Failed" site="Child" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.105932" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1188" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="119" result="Failed" site="Child" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.104046" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1192" name="BlendCurveRebasesFromVisiblePoseWithoutExtendingOlderSource" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveRebasesFromVisiblePoseWithoutExtendingOlderSource" methodname="BlendCurveRebasesFromVisiblePoseWithoutExtendingOlderSource" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1999250367" result="Passed" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.048656" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1191" name="BlendCurveTracksFrozenSourcesWithoutAdvancingClip" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.016878" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1189" name="BlendCurveTracksFrozenSourcesWithoutAdvancingClip(False,1.0f,3.0f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip(False,1.0f,3.0f)" methodname="BlendCurveTracksFrozenSourcesWithoutAdvancingClip" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1745866504" result="Failed" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.010374" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 1.0f +/- 0.00100000005f
+  But was:  0.625f
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-curve.dLtIkXbw/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2714
+at Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip (System.Boolean smooth, System.Single quarter, System.Single threeQuarters) [0x00054] in /dev/shm/acd-curve.dLtIkXbw/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:49
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1190" name="BlendCurveTracksFrozenSourcesWithoutAdvancingClip(True,0.625f,3.375f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip(True,0.625f,3.375f)" methodname="BlendCurveTracksFrozenSourcesWithoutAdvancingClip" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="50446602" result="Failed" start-time="2026-12-30 05:43:05Z" end-time="2026-12-30 05:43:05Z" duration="0.002622" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 0.625f +/- 0.00100000005f
+  But was:  1.0f
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-curve.dLtIkXbw/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2714
+at Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip (System.Boolean smooth, System.Single quarter, System.Single threeQuarters) [0x00054] in /dev/shm/acd-curve.dLtIkXbw/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:49
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdCurve/Fault.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
