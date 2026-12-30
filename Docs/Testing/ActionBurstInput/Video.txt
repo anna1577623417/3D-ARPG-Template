@@ -1,0 +1,8 @@
+Verified identical 60 pre-handoff poses, A holds and B changes after completion
+Vertices 29936 Mesh samples 242
+codec_name=h264
+width=768
+height=1160
+r_frame_rate=60/1
+duration=8.000000
+nb_frames=480

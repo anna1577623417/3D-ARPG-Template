@@ -127,3 +127,8 @@ Codex 从 #79 的 51e8926 验证窗内记录、边界、重复消费、取消与
 Codex 从 #80 的 8f99c47 在 PlayMode/Animation 的 ActionWindowProbe 和 ClipPlaybackTests 验证帧末误判、单个事件时间戳、半开边界、暂停取消与跨动作隔离。Starter 真实播放与回归证据进入 Docs/Testing，素材留在私库。保留运行时、SO、GUID，按本批提交逆序回退。
 
 [31～35 实测](../Testing/ActionTimestampedInput/README.md) 已完成。下一批 ACD-MOVE-36～40 建议限定 PlayMode 实验，依次验证同帧多按、同刻排序与事件去重、乱序非法时间戳无部分推进、取消及接管时未处理输入的归属、Starter 首次按早再按准与重复按键对照。尚未批准正式输入契约。
+
+### ACD-MOVE-36～40 · 同帧多按
+Codex 基于 #81 的 7f91b96，限定 PlayMode/Animation 既有 ActionWindowProbe 和 ClipPlaybackTests。验证按键批次、事件去重、无效批次拒绝、动作归属及 Starter 对照。保留 Runtime、SO、资产和 GUID。证据归入 Docs/Testing，私有素材隔离。按本批提交逆序回退。
+
+[36～40 实测](../Testing/ActionBurstInput/README.md) 已完成。下一批 ACD-MOVE-41～45 建议测刺拳接直拳的交接姿态、现有过渡参数短中长三档、拳峰时刻及伸展距离、足部与 Marker 一致性、Starter 直接切换与候选过渡对照。暂不将输入实验写入 Runtime 或 ACD 资产。

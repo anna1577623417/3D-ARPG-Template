@@ -1779,6 +1779,152 @@ namespace Arpg.Tests.Animation
             player.StartClip(_first, 1, 0, 1, new[] { (0d, 1d), (1d, 1d) },
                 new[] { (.25, "input+"), (.75, "input-") });
 
+        [TestCase(.125, .5, .625, 2)]
+        [TestCase(.25, .5, .749, 1)]
+        [TestCase(.125, .24, .25, 3)]
+        [TestCase(.125, .75, .875, 0)]
+        [TestCase(.25, .25, .25, 1)]
+        [TestCase(.75, .75, .75, 0)]
+        public void BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(
+            double first, double second, double third, int expected)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using var probe = new ActionWindowProbe(player);
+            var cues = new List<string>();
+            player.Marker += (_, cue) => cues.Add(cue);
+            int consumed = 0;
+            probe.FollowUp += _ => consumed++;
+            long id = StartInputTest(player);
+            long winner = probe.AdvanceWithPresses(id, .875, (1, first), (2, second), (3, third));
+            Assert.That(winner, Is.EqualTo(expected));
+            Assert.That(probe.Pending, Is.EqualTo(expected != 0));
+            Assert.That(probe.Input, Is.False);
+            Assert.That(cues, Is.EqualTo(new[] { "input+", "input-" }));
+            Assert.That(probe.AdvanceWithPresses(id, .125), Is.Zero);
+            Assert.That(consumed, Is.EqualTo(expected == 0 ? 0 : 1));
+            Assert.That(probe.Pending, Is.False);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder(bool split)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using var probe = new ActionWindowProbe(player);
+            long id = StartInputTest(player);
+            if (split)
+                Assert.That(probe.AdvanceWithPresses(id, .125, (7, .125)), Is.Zero);
+            double at = split ? .125 : .25;
+            long winner = probe.AdvanceWithPresses(id, .5, (7, split ? 0 : .125), (7, at), (9, at), (3, at));
+            Assert.That(winner, Is.EqualTo(9));
+            Assert.That(probe.Pending, Is.True);
+            Assert.That(player.Cancel(id), Is.True);
+            long next = StartInputTest(player);
+            Assert.That(probe.AdvanceWithPresses(next, .5, (7, .25)), Is.EqualTo(7));
+        }
+
+        [TestCase(.125, 2)]
+        [TestCase(.625, 0)]
+        [TestCase(.625, -1)]
+        [TestCase(.875, 2)]
+        [TestCase(double.NaN, 2)]
+        [TestCase(double.PositiveInfinity, 2)]
+        public void BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(double tail, long eventId)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            long id = StartInputTest(player);
+            int cues = 0;
+            player.Marker += (_, __) => cues++;
+            Assert.Throws<ArgumentOutOfRangeException>(() =>
+                probe.AdvanceWithPresses(id, .75, (1, .25), (eventId, tail)));
+            Assert.That(binding.Current.ElapsedSeconds, Is.Zero);
+            Assert.That(cues, Is.Zero);
+            Assert.That(probe.Pending, Is.False);
+            Assert.That(probe.AdvanceWithPresses(id, .75, (1, .25)), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void BurstInput_WhenMarkerMutatesCallerArray_UsesValidatedSnapshot()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            using var probe = new ActionWindowProbe(player);
+            long id = StartInputTest(player);
+            var events = new[] { (1L, .125), (2L, .5), (3L, .625) };
+            player.Marker += (_, __) => events[2] = (4L, double.NaN);
+            Assert.That(probe.AdvanceWithPresses(id, .875, events), Is.EqualTo(2));
+            Assert.That(double.IsNaN(events[2].Item2), Is.True);
+        }
+
+        [TestCase("input+", 0)]
+        [TestCase("input-", 1)]
+        public void BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement(string cue, int admitted)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            probe.FollowUp += _ => Assert.Fail("Cancelled burst escaped");
+            long id = StartInputTest(player);
+            long next = 0;
+            player.Marker += (owner, marker) =>
+            {
+                if (owner != id || marker != cue) return;
+                Assert.That(player.Cancel(owner), Is.True);
+                next = StartInputTest(player);
+            };
+            Assert.That(probe.AdvanceWithPresses(id, 1.25, (1, .25), (2, .75), (3, 1.125)), Is.EqualTo(admitted));
+            Assert.That(next, Is.GreaterThan(id));
+            Assert.That(binding.Current.ElapsedSeconds, Is.Zero);
+            Assert.That(probe.Pending, Is.False);
+            Assert.That(probe.AdvanceWithPresses(next, .5, (3, .25)), Is.EqualTo(3));
+        }
+
+        [Test]
+        public void BurstInput_WhenCompletedMidBatch_DoesNotForwardEventsOrAdvanceNewOwner()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            long id = StartInputTest(player);
+            int consumed = 0;
+            probe.FollowUp += owner =>
+            {
+                Assert.That(owner, Is.EqualTo(id));
+                consumed++;
+                StartInputTest(player);
+            };
+            Assert.That(probe.AdvanceWithPresses(id, 1.75, (1, .5), (2, 1), (3, 1.5)), Is.EqualTo(1));
+            Assert.That(consumed, Is.EqualTo(1));
+            Assert.That(probe.AdvanceWithPresses(id, .5, (3, .25)), Is.Zero);
+            Assert.That(binding.Current.ElapsedSeconds, Is.Zero);
+            Assert.That(probe.Pending, Is.False);
+            Assert.That(player.Advance(binding.Current.Id, 1), Is.True);
+            Assert.That(consumed, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void BurstInput_WhenPaused_DoesNotReplayIgnoredEventsOnResume()
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var binding = _target.GetComponent<ActionKineVanceBinding>();
+            using var probe = new ActionWindowProbe(player);
+            long id = StartInputTest(player);
+            Assert.That(player.Advance(id, .25), Is.True);
+            Assert.That(binding.TrySetPaused(id, true, out _), Is.True);
+            Assert.That(probe.AdvanceWithPresses(id, .5, (1, 0), (2, .125)), Is.Zero);
+            Assert.That(binding.Current.ElapsedSeconds, Is.EqualTo(.25));
+            Assert.That(binding.TrySetPaused(id, false, out _), Is.True);
+            Assert.That(probe.AdvanceWithPresses(id, .25, (2, 0), (1, .125), (3, .25)), Is.EqualTo(3));
+        }
+
         [TestCase(.875, .5, false, true)]
         [TestCase(.5, .125, true, false)]
         [TestCase(.875, .25, false, true)]
