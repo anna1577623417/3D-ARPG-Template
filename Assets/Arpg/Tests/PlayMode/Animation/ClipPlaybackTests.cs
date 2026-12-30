@@ -221,6 +221,73 @@ namespace Arpg.Tests.Animation
         public IEnumerator CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement() =>
             CheckResolvedMovement(true);
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DefinitionEdit_DuringSourceHold_OnlyAffectsNextPlay(bool cancel)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var action = CreateDefinition(_first, 1);
+            try
+            {
+                using var data = new SerializedObject(action);
+                data.FindProperty("_from").floatValue = .125f;
+                data.FindProperty("_to").floatValue = .875f;
+                var rates = data.FindProperty("_rates");
+                rates.arraySize = 4;
+                for (int i = 0; i < 4; i++)
+                {
+                    var knot = rates.GetArrayElementAtIndex(i);
+                    knot.FindPropertyRelative("Progress").floatValue = new[] { 0f, .25f, .75f, 1f }[i];
+                    knot.FindPropertyRelative("Rate").floatValue = i == 0 || i == 3 ? 1 : 0;
+                }
+                data.ApplyModifiedPropertiesWithoutUndo();
+                var preview = action.CreatePreviewMap();
+                var events = new List<string>();
+                player.Marker += (_, cue) => events.Add(cue);
+                player.Finished += result => events.Add(result.Status.ToString());
+                long first = player.StartAction(action);
+                player.Advance(first, .25);
+                AssertPoseY(1);
+
+                data.FindProperty("_clip").objectReferenceValue = _second;
+                data.FindProperty("_duration").floatValue = 2;
+                data.FindProperty("_markers").GetArrayElementAtIndex(1)
+                    .FindPropertyRelative("Id").stringValue = "new";
+                data.ApplyModifiedPropertiesWithoutUndo();
+                player.Advance(first, .25);
+                AssertPoseY((float)preview.SampleSeconds(.5) * 2);
+                CollectionAssert.AreEqual(new[] { "start", "cue" }, events);
+                if (cancel)
+                {
+                    Assert.IsTrue(player.Cancel(first));
+                    CollectionAssert.AreEqual(new[] { "start", "cue", "Cancelled" }, events);
+                }
+                else
+                {
+                    player.Advance(first, .25);
+                    AssertPoseY(1);
+                    player.Advance(first, .25);
+                    CollectionAssert.AreEqual(new[] { "start", "cue", "late", "end", "Completed" }, events);
+                }
+
+                events.Clear();
+                long next = player.StartAction(action);
+                Assert.IsFalse(player.Advance(first, 1));
+                Assert.IsFalse(player.Cancel(first));
+                player.Advance(next, .5);
+                AssertPoseY(3);
+                CollectionAssert.AreEqual(new[] { "start" }, events);
+                player.Advance(next, .5);
+                CollectionAssert.AreEqual(new[] { "start", "new" }, events);
+                Assert.IsTrue(player.Cancel(next));
+            }
+            finally
+            {
+                Object.DestroyImmediate(action);
+            }
+        }
+
         [Test]
         public void ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder()
         {
