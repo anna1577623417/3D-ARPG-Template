@@ -1,0 +1,9 @@
+[STREAM]
+codec_name=h264
+width=720
+height=1280
+duration=9.500000
+nb_frames=285
+[/STREAM]
+4e7aabd456d5094b2f925b98159b8ef44e8dd9fd3cffef5df5f4796c06c7647f  Starter-Run-Foot-Slip.mp4
+b1cff346aee8b24d36a68eb77b9592a192cb0b1820223978133bde7e1066a606  Starter-Slip.html

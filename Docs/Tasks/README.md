@@ -174,3 +174,8 @@ Codex 从 #89 的 ffec58f 执行用户授权的十步，按 WP04～06 在既有 
 Codex 基于 #90 ca307e2，暂停 21～30，按用户反馈检查旧片 26～30 s 与 37～41 s。限定 AnimationLab 内部、既有 PlayMode 测试及报告。验证同一输入下的六关节与双脚连续性，保留原始片和正式角色契约。按提交逆序回退。
 
 [跑步跨圈与转向交接复查](../Testing/KvStrideContinuity/README.md) · 已提交对照实验，F171 与足底表现待人工复验。
+
+### KV · Visual Debugger 滑步
+基于 #91 ca85ce3，按用户指示独立检查 Starter 平地 Run 支撑期鞋底漂移与相位速度。仅改 Scripts、Docs 和私有复演附件，不修改运行角色或控制器。回退本次提交即可撤销。
+
+[滑步检测与故障注入结果](../Testing/KvSlipDebugger/README.md) · 下一步复核脚底离地高度和右脚横向偏移。
