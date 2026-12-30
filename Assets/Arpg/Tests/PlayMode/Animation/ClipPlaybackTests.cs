@@ -280,6 +280,31 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [TestCase(14d / 30)]
+        [TestCase(.6)]
+        public void DurationScalingPreservesPoseAndRelativeMarkerOrder(double duration)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var events = new List<string>();
+            player.Marker += (_, cue) => events.Add(cue);
+            player.Finished += _ => events.Add("finished");
+            long id = player.StartClip(_first, duration, 0, 1, new[] { (0d, 1d), (1d, 1d) },
+                new[] { (.25, "early"), (.75, "late") });
+            Assert.That(player.Advance(id, duration * .24), Is.True);
+            Assert.That(events, Is.Empty);
+            AssertPoseY(.48f);
+            Assert.That(player.Advance(id, duration * .5), Is.True);
+            CollectionAssert.AreEqual(new[] { "early" }, events);
+            AssertPoseY(1.48f);
+            Assert.That(player.Advance(id, duration * .02), Is.True);
+            CollectionAssert.AreEqual(new[] { "early", "late" }, events);
+            AssertPoseY(1.52f);
+            Assert.That(player.Advance(id, duration), Is.True);
+            CollectionAssert.AreEqual(new[] { "early", "late", "finished" }, events);
+            Assert.That(player.Advance(id, duration), Is.False);
+        }
+
         [Test]
         public void Advance_WhenMarkerReentersSameAction_PreservesPendingCuesAndClock()
         {

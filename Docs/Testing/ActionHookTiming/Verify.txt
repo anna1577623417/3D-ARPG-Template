@@ -1,0 +1,19 @@
+Source Chest maxDeltaMm 0.0 speedAtWristPeak 0.9169
+Source Hips maxDeltaMm 0.0 speedAtWristPeak 2.4662
+Source LeftHand maxDeltaMm 0.0 speedAtWristPeak 13.7888
+Source RightHand maxDeltaMm 0.0 speedAtWristPeak 39.4345
+Source RightLowerArm maxDeltaMm 0.0 speedAtWristPeak 25.5995
+Source RightUpperArm maxDeltaMm 0.0 speedAtWristPeak 6.9898
+Timed Chest maxDeltaMm 0.0 speedAtWristPeak 0.7131
+Timed Hips maxDeltaMm 0.0 speedAtWristPeak 1.9182
+Timed LeftHand maxDeltaMm 0.0 speedAtWristPeak 10.7247
+Timed RightHand maxDeltaMm 0.0 speedAtWristPeak 30.6713
+Timed RightLowerArm maxDeltaMm 0.0 speedAtWristPeak 19.9107
+Timed RightUpperArm maxDeltaMm 0.0 speedAtWristPeak 5.4365
+Seek Chest maxDeltaMm 0.0 speedAtWristPeak 0.9169
+Seek Hips maxDeltaMm 0.0 speedAtWristPeak 2.4662
+Seek LeftHand maxDeltaMm 0.0 speedAtWristPeak 13.7888
+Seek RightHand maxDeltaMm 0.0 speedAtWristPeak 39.4345
+Seek RightLowerArm maxDeltaMm 0.0 speedAtWristPeak 25.5995
+Seek RightUpperArm maxDeltaMm 0.0 speedAtWristPeak 6.9898
+PASS 421 phases, six bones, two clocks vs direct seek, eight marker/completion sequences
