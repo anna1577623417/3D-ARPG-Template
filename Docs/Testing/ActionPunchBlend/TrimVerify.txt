@@ -1,0 +1,1 @@
+Verified 12 Starter trials, 25560 bone observations and 96 marker times, including terminal pose before synchronous handoff.

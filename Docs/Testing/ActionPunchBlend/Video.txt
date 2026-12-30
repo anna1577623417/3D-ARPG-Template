@@ -1,0 +1,10 @@
+Identical pre-handoff meshes, mesh convergence verified from tick 74
+Vertices 29936 Mesh samples 484
+Identical pre-handoff meshes, mesh convergence verified from tick 74
+Vertices 29936 Mesh samples 484
+codec_name=h264
+width=768
+height=1232
+r_frame_rate=60/1
+duration=16.000000
+nb_frames=960
