@@ -1,0 +1,1 @@
+12 trials, 18180 bone records, 48 cues, 36 terminal events verified. Paused and uninterrupted trajectories agree after removing the hold.

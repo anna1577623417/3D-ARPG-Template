@@ -137,3 +137,8 @@ Codex 基于 #81 的 7f91b96，限定 PlayMode/Animation 既有 ActionWindowProb
 Codex 基于 #82 的 91beb89。复用既有 ConfigureTransitions 与完成回调，先在 PlayMode/Animation 的 ClipPlaybackTests 核对静止角色的姿态继承。若证实旧图过早释放，仅修复 Integration/Animation/CharacterActionPlayer 的同步交接。对照 0、50、100、200 ms，记录角色姿态、拳峰、足部、Marker 与图释放，证据归入 Docs/Testing。私有模型隔离，保留 SO、运行时公开接口、输入逻辑和 GUID，按提交逆序回退。
 
 [41～45 实测](../Testing/ActionPunchBlend/README.md) 修复静止角色完成回调中过早释放动画图。完整刺拳交接无需额外混合，裁剪实验以 100 ms 为候选。下一批 ACD-MOVE-46～50 建议依次验证混合中暂停恢复、取消退场、第三动作提前接管、旧标记隔离与动画图回收、Starter 连续中断对照。未更改默认时长。
+
+### ACD-MOVE-46～50 · 混合中断与同步接管
+Codex 从 #83 的 11e19b3 复用 CharacterActionPlayer 的 Cancel、Finished 和既有过渡。先在 PlayMode/Animation 的 ClipPlaybackTests 验证暂停、取消、连续接管、标记和动画图生命周期。只在已复现时调整 Integration/Animation 的静止角色交接，保持公开接口、SO、默认过渡和 GUID。Starter 采用隔离副本，证据归入 Docs/Testing。逆序按提交回退。
+
+[46～50 实测](../Testing/ActionBlendInterrupt/README.md) 修复静止角色同步取消接管。下一批 ACD-MOVE-51～55 建议测无混合参考轨迹、混合末端速度变化、线性与缓入缓出实验、拳峰与足部偏差、Starter 同时刻对照。先在实验中验证，保留默认过渡。
