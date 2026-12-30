@@ -142,3 +142,6 @@ Codex 基于 #82 的 91beb89。复用既有 ConfigureTransitions 与完成回调
 Codex 从 #83 的 11e19b3 复用 CharacterActionPlayer 的 Cancel、Finished 和既有过渡。先在 PlayMode/Animation 的 ClipPlaybackTests 验证暂停、取消、连续接管、标记和动画图生命周期。只在已复现时调整 Integration/Animation 的静止角色交接，保持公开接口、SO、默认过渡和 GUID。Starter 采用隔离副本，证据归入 Docs/Testing。逆序按提交回退。
 
 [46～50 实测](../Testing/ActionBlendInterrupt/README.md) 修复静止角色同步取消接管。下一批 ACD-MOVE-51～55 建议测无混合参考轨迹、混合末端速度变化、线性与缓入缓出实验、拳峰与足部偏差、Starter 同时刻对照。先在实验中验证，保留默认过渡。
+
+### ACD-MOVE-51～55 · 混合曲线与腕部速度
+Codex 从 #84 的 069e302 继续。复用 ClipPlayback、PlayMode/Animation 下的 ClipPlaybackTests，在 Editor 内按实例试验残余权重曲线。保留 Player、默认线性、公开接口、SO 和 GUID。以无混合为速度参考，检查混合末端、拳峰、足部、事件和暂停，Starter 隔离采集。证据归入 Docs/Testing，逆序按提交回退。
