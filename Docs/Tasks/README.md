@@ -147,3 +147,6 @@ Codex 从 #83 的 11e19b3 复用 CharacterActionPlayer 的 Cancel、Finished 和
 Codex 从 #84 的 069e302 继续。复用 ClipPlayback、PlayMode/Animation 下的 ClipPlaybackTests，在 Editor 内按实例试验残余权重曲线。保留 Player、默认线性、公开接口、SO 和 GUID。以无混合为速度参考，检查混合末端、拳峰、足部、事件和暂停，Starter 隔离采集。证据归入 Docs/Testing，逆序按提交回退。
 
 [51～55 实测](../Testing/ActionBlendCurves/README.md) 保留线性默认。下一批 ACD-MOVE-56～60 建议按顺序核对勾拳源时长与播放倍率、定位 300～333 ms 右腕高速段、对照原时长与 0.6 秒、复核标记与拳峰相对时序、输出 Starter 对照并决定是否调整单动作配置。
+
+### ACD-MOVE-56～60 · 勾拳时长与标记
+Codex 基于 #85 的 b248d1b，在 PlayMode/Animation 的 ClipPlaybackTests 补时长缩放回归，Starter 隔离对照源时长与 600 ms，测高速段、拳峰、标记及同相位轨迹。只改测试与文档，证据在 Docs/Testing，逆序按提交回退。
