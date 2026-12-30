@@ -280,6 +280,26 @@ namespace Arpg.Tests.Animation
             }
         }
 
+        [TestCase(.6, .6, 18)]
+        [TestCase((double).6f, .6, 19)]
+        [TestCase(.6, (double).6f, 19)]
+        [TestCase((double).6f, (double).6f, 19)]
+        public void MarkerBoundary_SeparatesDurationFromMarkerPrecision(double duration, double progress, int expected)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var delivered = new List<int>();
+            int tick = 0;
+            player.Marker += (_, _) => delivered.Add(tick);
+            long id = player.StartClip(_first, duration, 0, 1, new[] { (0d, 1d), (1d, 1d) },
+                new[] { (progress, "peak") });
+            for (tick = 1; tick <= 20; tick++)
+                Assert.That(player.Advance(id, tick / 50d - (tick - 1) / 50d), Is.True);
+            tick++;
+            Assert.That(player.Advance(id, 1), Is.True);
+            CollectionAssert.AreEqual(new[] { expected }, delivered);
+        }
+
         [TestCase(14d / 30)]
         [TestCase(.6)]
         public void DurationScalingPreservesPoseAndRelativeMarkerOrder(double duration)

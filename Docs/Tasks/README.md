@@ -152,3 +152,6 @@ Codex 从 #84 的 069e302 继续。复用 ClipPlayback、PlayMode/Animation 下�
 Codex 基于 #85 的 b248d1b，在 PlayMode/Animation 的 ClipPlaybackTests 补时长缩放回归，Starter 隔离对照源时长与 600 ms，测高速段、拳峰、标记及同相位轨迹。只改测试与文档，证据在 Docs/Testing，逆序按提交回退。
 
 [56～60 实测](../Testing/ActionHookTiming/README.md) 暂留勾拳 600 ms 实验配置。ACD-MOVE-61～65 建议核对 clip.length 与整数帧时长、复现临界 Marker、对照不同步长、在 Starter 上比较 60% 前伸探针与实际交付、确定编辑器是否需显示帧偏差。未批准更改运行时时钟语义。
+
+### ACD-MOVE-61～65 · Marker 的采样边界
+Codex 基于 #86 的 9e72861，验证片长精度、边界事件、不同步长和 Starter 前伸。仅在 Editor/Animation 的 ActionClipDefinitionEditor 增加只读理想采样网格提示，覆盖同模块 EditMode 和 PlayMode 测试。保留运行时比较、SO 字段、现有写入方式与 GUID。Docs/Testing 留证，按提交逆序回退。
