@@ -1,0 +1,21 @@
+Unity 6000.7.0b11 -batchmode -nographics -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Probe exit 0
+Capture exit 0
+NATIVE UAL PUNCH duration=0.866666734 wristTravel=0.4021614 poseSamples=53
+Starter route ticks=24 end=112 distance=18.42428
+Starter route ticks=36 end=124 distance=16.49335
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Dotnet exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 203 ms - Tests.dll (net8.0)
+2e04d257cc0c6d8954a8b7562a2e5be5d435f33dcb67493089ed6a063fa51769  Capture.log
+9a4319a1cca3c9b0045b885f96901c517f90e237453a4f2244d8e4131a6f4894  Dotnet.log
+9fa68a8cb6277e1fc7e059cf8a78908f073da1f691f0975daeec28b2186ed628  EditMode.log
+b60005dee15d356ec84373eca9fdd1ca48fd46574b606f1c3ec99a879b3b16d7  PlayMode.log
+0f3d6b79d0c26544ce46ab492427ac605c260989a55c95e217e20612fc6938f7  Probe.log
+dff840a0fb5951d6f99540e8dba267afae272b5aad0011fe512a921bc6f31eb6  Restore.log
+de2ed338494284c47e43430f4e885904f771a996fc7efdba69a638be63c1bbdb  Starter-Run-Punch-Recovery.mp4
