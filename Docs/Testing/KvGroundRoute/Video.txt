@@ -1,0 +1,8 @@
+[STREAM]
+width=720
+height=1280
+duration=51.000000
+nb_frames=1530
+[/STREAM]
+075a321265b583dd4d2cced09d47e7ed6cce02ff53de0eb66886ddf0d43dbcf8  Starter-Ground-Clearance-Turn-Stop.mp4
+2c868d3e13d503cfcf2b0f61a5507f7e7d88809aa72ec36f0202b3a5ae82b662  Starter-Ground.html

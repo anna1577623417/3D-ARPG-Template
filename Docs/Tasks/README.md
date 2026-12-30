@@ -179,3 +179,8 @@ Codex 基于 #90 ca307e2，暂停 21～30，按用户反馈检查旧片 26～30 
 基于 #91 ca85ce3，按用户指示独立检查 Starter 平地 Run 支撑期鞋底漂移与相位速度。仅改 Scripts、Docs 和私有复演附件，不修改运行角色或控制器。回退本次提交即可撤销。
 
 [滑步检测与故障注入结果](../Testing/KvSlipDebugger/README.md) · 下一步复核脚底离地高度和右脚横向偏移。
+
+### KV · Visual Debugger 路线检查
+基于 #92 2bb9188。按用户指示定位悬空、拆分左右脚偏差，并在原路线复测起停与转向。限离线 Scripts、Docs 和私库隔离采集，保持运行时与资产不变。按提交逆序撤回。
+
+[地面高度与移动路线复验](../Testing/KvGroundRoute/README.md) · 后续优先 F59 斜走混合、F347 急停。

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 16:30:47Z" end-time="2026-12-30 16:31:04Z" duration="16.2659495">
+  <test-suite type="TestSuite" id="1213" name="Project" fullname="Project" runstate="Runnable" testcasecount="168" result="Passed" start-time="2026-12-30 16:30:47Z" end-time="2026-12-30 16:31:04Z" duration="16.265950" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1421" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/kvground03/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="167" result="Passed" start-time="2026-12-30 16:30:47Z" end-time="2026-12-30 16:31:04Z" duration="16.254442" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="80834" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1219" name="GroundCapture" fullname="GroundCapture" classname="GroundCapture" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 16:30:47Z" end-time="2026-12-30 16:31:01Z" duration="13.193038" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1220" name="Replay" fullname="GroundCapture.Replay" methodname="Replay" classname="GroundCapture" runstate="Runnable" seed="752610664" result="Passed" start-time="2026-12-30 16:30:47Z" end-time="2026-12-30 16:31:01Z" duration="13.177771" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1221" name="GroundCaptureHeight" fullname="GroundCaptureHeight" classname="GroundCaptureHeight" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 16:31:01Z" end-time="2026-12-30 16:31:04Z" duration="3.053777" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1222" name="FlatRun" fullname="GroundCaptureHeight.FlatRun" methodname="FlatRun" classname="GroundCaptureHeight" runstate="Runnable" seed="148030327" result="Passed" start-time="2026-12-30 16:31:01Z" end-time="2026-12-30 16:31:04Z" duration="3.047341" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: /workspace/locomotion-evidence/KvGround/Ground.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
