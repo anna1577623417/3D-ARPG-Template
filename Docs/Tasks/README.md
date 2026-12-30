@@ -169,3 +169,8 @@ Codex 基于 #88 的 7da61f7，先查五组边界，再以同一入口核对运�
 Codex 从 #89 的 ffec58f 执行用户授权的十步，按 WP04～06 在既有 AnimationLab 内实现内部路线选择与实移采样，PlayMode 复验，Docs/Testing 归档。依赖方向、序列化和产品接口不变，测试友元仅限现有 PlayMode 动画程序集。Starter 与受限素材在隔离工程使用。撤回本批提交恢复 #89。
 
 [11～20 实测和剩余范围](../Testing/KvStrideRoute/README.md) · 下一批 21～30 接攻击交接、三条反例及主路线复演。收拳提前释放腿部仍为实验候选。
+
+### KV · 跑步接缝和转向交接修复
+Codex 基于 #90 ca307e2，暂停 21～30，按用户反馈检查旧片 26～30 s 与 37～41 s。限定 AnimationLab 内部、既有 PlayMode 测试及报告。验证同一输入下的六关节与双脚连续性，保留原始片和正式角色契约。按提交逆序回退。
+
+[跑步跨圈与转向交接复查](../Testing/KvStrideContinuity/README.md) · 已提交对照实验，F171 与足底表现待人工复验。

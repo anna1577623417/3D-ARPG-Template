@@ -1,0 +1,24 @@
+510 previous Fade frames reproduced, identical commands and generation ticks
+135 195 Cut heading [150, 159, 162, 177, 183, 193, 195] intervals [9, 3, 15, 6, 10, 2]
+135 195 Fade heading [138, 147, 157, 166, 172, 179, 186, 194] intervals [9, 10, 9, 6, 7, 7, 8]
+300 360 Cut fixed 0 [308, 316, 322, 330, 333, 340, 342, 358] intervals [8, 6, 8, 3, 7, 2, 16]
+300 360 Fade fixed 0 [304, 312, 318, 326, 335, 345] intervals [8, 6, 8, 9, 10]
+155 168 Cut fixed 90 [159, 162, 167] intervals [3, 5]
+155 168 Fade fixed 90 [157, 166] intervals [9]
+327 344 Cut fixed 0 [330, 333, 340, 342] intervals [3, 7, 2]
+327 344 Fade fixed 0 [335] intervals []
+turn 305 heading 116.6 world dZ cm -43.5
+turn 306 heading 103.5 world dZ cm -60.9
+turn 307 heading 90.0 world dZ cm -72.7
+turn 308 heading 76.5 world dZ cm -70.1
+turn 309 heading 63.4 world dZ cm -50.3
+turn 310 heading 50.7 world dZ cm -27.4
+turn 311 heading 38.9 world dZ cm 2.5
+entry 142 79.92 24.51
+entry 160 77.45 11.23
+entry 194 77.33 19.76
+entry 332 97.16 21.45
+entry 341 90.61 12.14
+Fade repeat wraps 8 peak angle 25.959
+Cut repeat wraps 9 peak angle 39.665
+PASS measured spacing on turn / straight travel axes, seam pose error and repeat wraps only
