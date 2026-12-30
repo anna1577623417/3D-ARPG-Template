@@ -1,6 +1,10 @@
 #if UNITY_EDITOR
 using Arpg.Integration.ActionAnimation;
 using NUnit.Framework;
+using Arpg.Presentation.Animation;
+using Arpg.Sandbox.Animation;
+using Foot = Arpg.Sandbox.Animation.LocomotionRoute.Foot;
+using Stage = Arpg.Sandbox.Animation.LocomotionRoute.Stage;
 using UnityEditor;
 using UnityEngine;
 
@@ -8,6 +12,128 @@ namespace Arpg.Tests.Animation
 {
     public sealed class LocomotionFeedbackTests
     {
+        [TestCase(90, true)]
+        [TestCase(-90, false)]
+        [TestCase(180, true)]
+        [TestCase(-180, false)]
+        [TestCase(90, false)]
+        [TestCase(-90, true)]
+        [TestCase(180, false)]
+        [TestCase(-180, true)]
+        public void Route_SeparatesStandingAndMovingTurns(int degrees, bool left)
+        {
+            var route = new LocomotionRoute((_, _, _) => true);
+            var foot = left ? Foot.Left : Foot.Right;
+            route.Select(true, degrees, 0, foot, false);
+            Assert.That(route.Current, Is.EqualTo(Stage.TurnStart));
+            route.Select(true, degrees, degrees, foot, true);
+            Assert.That(route.Current, Is.EqualTo(Stage.Travel));
+            var body = new GameObject("Turning");
+            try
+            {
+                body.transform.position = Vector3.up * 80;
+                var motor = body.AddComponent<CharacterController>();
+                route.Move(motor, 0, Vector3.forward * .1f, .02f, 2);
+                route.Select(true, 2 * degrees, degrees, foot, false);
+                Assert.That(route.Current, Is.EqualTo(Mathf.Abs(degrees) == 180 ? Stage.Reverse : Stage.Corner));
+                Assert.That(route.Degrees, Is.EqualTo(degrees));
+                Assert.That(route.Variant, Is.EqualTo(foot));
+                int generation = route.Generation;
+                for (int i = 0; i < 120; i++)
+                    route.Select(true, 2 * degrees, degrees + degrees * i / 120f, Foot.Unknown, false);
+                Assert.That(route.Generation, Is.EqualTo(generation));
+                route.Select(true, 2 * degrees, 2 * degrees, foot, true);
+                Assert.That(route.Current, Is.EqualTo(Stage.Travel));
+            }
+            finally { Object.DestroyImmediate(body); }
+        }
+
+        [TestCase(1)]
+        [TestCase(5)]
+        [TestCase(9)]
+        public void Route_StopCanBeInterruptedBeforeTheLastFrame(int restart)
+        {
+            var body = new GameObject("Restart");
+            try
+            {
+                body.transform.position = Vector3.up * 80;
+                var motor = body.AddComponent<CharacterController>();
+                var route = new LocomotionRoute((_, _, _) => true);
+                route.Select(true, 0, 0, Foot.Left, false);
+                Assert.That(route.Current, Is.EqualTo(Stage.Start));
+                route.Move(motor, 0, Vector3.forward * .25f, .05f, 2);
+                for (int i = 1; i <= restart; i++)
+                {
+                    route.Select(false, 0, 0, Foot.Right, false);
+                    Assert.That(route.Current, Is.EqualTo(Stage.Stop));
+                    route.Move(motor, i, i < 8 ? Vector3.forward * .1f : Vector3.zero, .05f, 2);
+                }
+                int generation = route.Generation;
+                route.Select(true, 0, 0, Foot.Left, false);
+                Assert.That(route.Current, Is.EqualTo(restart < 8 ? Stage.Travel : Stage.Start));
+                Assert.That(route.Generation, Is.EqualTo(generation + 1));
+                route.Select(true, 0, 0, Foot.Right, false);
+                Assert.That(route.Generation, Is.EqualTo(generation + 1));
+            }
+            finally { Object.DestroyImmediate(body); }
+        }
+
+        [Test]
+        public void Route_MissingVariantsAndShortPressDoNotTrapTheActor()
+        {
+            var route = new LocomotionRoute((stage, _, foot) => stage == Stage.Start && foot == Foot.Right);
+            route.Select(true, 0, 0, Foot.Left, false);
+            Assert.That(route.Variant, Is.EqualTo(Foot.Right));
+            Assert.IsTrue(route.Fallback);
+            route.Select(false, 0, 0, Foot.Unknown, false);
+            Assert.That(route.Current, Is.EqualTo(Stage.Idle));
+            route.Select(true, 180, 0, Foot.Unknown, false);
+            Assert.That(route.Current, Is.EqualTo(Stage.Travel));
+            Assert.IsTrue(route.Fallback);
+            Assert.That(route.Degrees, Is.Zero);
+        }
+
+        [Test]
+        public void Route_BlendsBothSidesAcrossWrapAndRejectsRepeatedReceipts()
+        {
+            var body = new GameObject("Stride", typeof(Animator), typeof(CharacterController));
+            try
+            {
+                body.transform.position = Vector3.up * 80;
+                var motor = body.GetComponent<CharacterController>();
+                var route = new LocomotionRoute((_, _, _) => true);
+                route.Select(true, 0, 0, Foot.Unknown, false);
+                route.Select(true, 0, 0, Foot.Unknown, true);
+                var playback = new ClipPlayback(body.GetComponent<Animator>());
+                const string lab = "Assets/Arpg/Sandbox/AnimationLab/";
+                AnimationClip Load(string name) => AssetDatabase.LoadAssetAtPath<AnimationClip>(lab + name);
+                var left = Load("ANIM_MarkerRise.anim");
+                var right = Load("ANIM_MarkerDrop.anim");
+                var run = Object.Instantiate(left);
+                try
+                {
+                    var samples = new[] { (-1f, left), (0f, run), (1f, right) };
+                    var cycle = new GaitCycle(0, .5, .2, .7);
+                    var cycles = new[] { cycle, cycle, cycle };
+                    for (int i = 0; i < 5; i++)
+                    {
+                        route.Move(motor, i, Vector3.forward * .25f, .1f, 1);
+                        route.SampleTravel(playback, samples, cycles, i % 2 == 0 ? -1 : 1, 1, 4);
+                        Assert.That(playback.GetInputWeight(1), Is.EqualTo(.5f).Within(.001f));
+                        Assert.That(playback.GetInputWeight(i % 2 == 0 ? 0 : 2), Is.EqualTo(.5f).Within(.001f));
+                        Assert.That(route.Phase, Is.EqualTo((i + 1) * .25 % 1).Within(.001));
+                    }
+                    var before = body.transform.position;
+                    Assert.Throws<System.InvalidOperationException>(() => route.Move(motor, 4, Vector3.right, .1f, 1));
+                    Assert.That(body.transform.position, Is.EqualTo(before));
+                    Assert.That(cycle.IsLeftSupporting(0), Is.True);
+                    Assert.That(cycle.IsRightSupporting(.5), Is.True);
+                }
+                finally { playback.Dispose(); Object.DestroyImmediate(run); }
+            }
+            finally { Object.DestroyImmediate(body); }
+        }
+
         [TestCase(1, TestName = "Locomotion_WhenReversedAfterFirstBlockedTick_ResumesFromActualSpeed")]
         [TestCase(5, TestName = "Locomotion_WhenReversedAfterFiveBlockedTicks_ResumesFromActualSpeed")]
         [TestCase(15, TestName = "Locomotion_WhenReversedAfterFifteenBlockedTicks_ResumesFromActualSpeed")]

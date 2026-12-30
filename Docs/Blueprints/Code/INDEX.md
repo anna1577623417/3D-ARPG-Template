@@ -25,3 +25,5 @@ Unity 工程以 [ADR 002](../../ADR/002-unity-6-7.md) 批准的 Unity 6.7 与 `P
 ## KV 角色入口与移动主路线 · Proposed
 
 [任务与决议来源](../../Tasks/KV-Architecture-Roadmap.md) · [01～10 功能地图、角色时钟及验收](../../Testing/KvRouteEntry/README.md)。复用现有角色入口，未批准新的公共契约。
+
+[11～20 平地移动与方向切换](../../Testing/KvStrideRoute/README.md) · AnimationLab 内部实现，尚未迁入正式角色。

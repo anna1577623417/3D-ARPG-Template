@@ -1,0 +1,20 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <absolute> -runTests -testPlatform <mode> -testResults <mode>.xml -logFile <mode>.log
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Probe exit 0
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Dotnet exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 87 ms - Tests.dll (net8.0)
+9878e6c56e3a389fb74ce3cafae42238ffef400bb346b87dfc6862f66817554e  Capture.log
+334b0280e3b542add099d8589216541ddae1a7c43d7422bf4499782edd405fdc  Dotnet.log
+6dfc58668e5b9212c0dadf1b6831fe83b239ef36f6a9a465757d2712b0987b3a  EditMode.log
+f6965b2b506ce3b55757736e81646fc05ce85ec26aceeea3e5aab09c52c6478e  PlayMode.log
+675714827bba4939bb92dddac101bfc4e50f276aefc935b8dae00a87eb63539f  Probe.log
+b0e49bdeb916285333fbfa67ea6988ff9111c82f51b4d2f2b6d3d0cec48f0f39  Restore.log
+1a774f2714890ef91509bf6abee8a2a0f20cf44aa8ed592a739b1488c06f54a2  First/Capture.log
+c40e4d995bb746220a009309513ab2dbb1dd69f97b5b35df856ac75a4568f902  Starter-Start-Turn-Reverse-Restart.mp4
