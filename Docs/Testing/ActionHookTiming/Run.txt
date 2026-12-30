@@ -1,0 +1,17 @@
+Unity 6000.7.0b11 -batchmode -nographics -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter hook meshes=66 length=0.4666667 rate=30
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Dotnet exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 259 ms - Tests.dll (net8.0)
+c025561067f992d3f6c1c77515b76fd3c4c354eca39779ce18252460d724eaec  Capture.log
+544a5aa85b8a2a05c27f0ad918a3cbd5cc21b1984f375f583d22163c7aa815bc  Dotnet.log
+e7c437ed75b0811a7cedeebbfbf85e349c85e276cd598f12780bed5e6d060866  EditMode.log
+4964210d03706b339c3e79c5daedda592034c9a9afd0238f273c1ef380d8bcb0  PlayMode.log
+ea5e0a9129f2f71e116ab195b69b9abe2212784087661018dc8284f601eca2d2  Restore.log
+9295764c169015196a1e0dbe753da730a4652239cb392d88878168ab36cca2e8  Starter-Hook-Duration.mp4

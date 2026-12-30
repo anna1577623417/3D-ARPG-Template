@@ -150,3 +150,5 @@ Codex 从 #84 的 069e302 继续。复用 ClipPlayback、PlayMode/Animation 下�
 
 ### ACD-MOVE-56～60 · 勾拳时长与标记
 Codex 基于 #85 的 b248d1b，在 PlayMode/Animation 的 ClipPlaybackTests 补时长缩放回归，Starter 隔离对照源时长与 600 ms，测高速段、拳峰、标记及同相位轨迹。只改测试与文档，证据在 Docs/Testing，逆序按提交回退。
+
+[56～60 实测](../Testing/ActionHookTiming/README.md) 暂留勾拳 600 ms 实验配置。ACD-MOVE-61～65 建议核对 clip.length 与整数帧时长、复现临界 Marker、对照不同步长、在 Starter 上比较 60% 前伸探针与实际交付、确定编辑器是否需显示帧偏差。未批准更改运行时时钟语义。

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 07:25:51Z" end-time="2026-12-30 07:25:54Z" duration="2.9101276">
+  <test-suite type="TestSuite" id="1187" name="Project" fullname="Project" runstate="Runnable" testcasecount="146" result="Passed" start-time="2026-12-30 07:25:51Z" end-time="2026-12-30 07:25:54Z" duration="2.910128" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1369" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-hook.EMOC7PcL/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="145" result="Passed" start-time="2026-12-30 07:25:51Z" end-time="2026-12-30 07:25:54Z" duration="2.890732" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="50318" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1193" name="HookClock" fullname="HookClock" classname="HookClock" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 07:25:51Z" end-time="2026-12-30 07:25:54Z" duration="2.885881" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1194" name="SampleHookTiming" fullname="HookClock.SampleHookTiming" methodname="SampleHookTiming" classname="HookClock" runstate="Runnable" seed="1004395657" result="Passed" start-time="2026-12-30 07:25:51Z" end-time="2026-12-30 07:25:54Z" duration="2.833823" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Starter hook meshes=66 length=0.4666667 rate=30
+Saving results to: /workspace/locomotion-evidence/AcdHook/Capture.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
