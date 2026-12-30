@@ -1,0 +1,17 @@
+Unity 6000.7.0b11 -batchmode -nographics -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Capture exit 0
+Starter marker grid runs=150 meshes=62 clip=0.46666669845581055
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Dotnet exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 230 ms - Tests.dll (net8.0)
+ad1e1806be8d311e4d0ed439a037369733029aff1f69889aa9b6302fd6b2f3d0  Capture.log
+3a41f1b67452c8e9bb4f05a86e65d9fd9f5bceea194cb5598e71dfe769e467d4  Dotnet.log
+834b6ea22700830ef01d8b01f0101072917106e15a80dc22cde54484ab627d61  EditMode.log
+4969eda8be26d268736efdda5f32ad88d90818682b828e0795d7cabc435a5a45  PlayMode.log
+004d7bcd740aa3d5231f2218a8a1047c9ab4fa9f7a28afd60b011b78ffcd39c5  Restore.log
+5a97d287c1421751d5d3db4c993ee81c342aa14af40b5290d8d667779cadf20b  Starter-Hook-Marker-Delivery.mp4

@@ -1,0 +1,8 @@
+62 meshes 29936 vertices; max corresponding vertex delta (mm) 0.015116359
+codec_name=h264
+width=768
+height=1216
+r_frame_rate=50/1
+duration=9.000000
+nb_frames=450
+ffmpeg decode exit 0

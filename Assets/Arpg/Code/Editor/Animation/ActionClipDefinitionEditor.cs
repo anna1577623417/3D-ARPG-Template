@@ -16,6 +16,7 @@ namespace Arpg.Editor.Animation
         private double _sourceQuery;
         private double _windowEnd;
         private int _exitChoice;
+        private int _sampleHz = 60;
         private string[] _exitLabels;
         private string _lookupError;
         private (double Progress, string Id)[] _markers;
@@ -143,6 +144,28 @@ namespace Arpg.Editor.Animation
             return true;
         }
 
+        // Absolute tick grid starting at zero. Compare progress in the same order as
+        // ActionClock + ActionMarkerCursor. Ceil(duration * progress * hz) can disagree.
+        internal static int? FirstMarkerTick(double duration, double progress, int hz)
+        {
+            if (hz <= 0 || !(duration > 0) || double.IsInfinity(duration) || !(progress >= 0 && progress <= 1))
+                throw new ArgumentOutOfRangeException();
+            if (progress == 0)
+                return 0;
+            int low = 0, high = int.MaxValue;
+            if (high / (double)hz / duration < progress)
+                return null;
+            while (high - low > 1)
+            {
+                int mid = low + (high - low) / 2;
+                if (mid / (double)hz / duration >= progress)
+                    high = mid;
+                else
+                    low = mid;
+            }
+            return high;
+        }
+
         public override void OnInspectorGUI()
         {
             if (DrawDefaultInspector())
@@ -196,11 +219,25 @@ namespace Arpg.Editor.Animation
                 _exitChoice = EditorGUILayout.Popup("Exit marker", _exitChoice, _exitLabels);
                 _windowEnd = EditorGUILayout.DoubleField("Window end (source s)", _windowEnd);
             }
+            if (_markers.Length > 0)
+            {
+                _sampleHz = Mathf.Clamp(EditorGUILayout.DelayedIntField("Sample grid (Hz)", _sampleHz), 1, 1000);
+                EditorGUILayout.HelpBox("Estimate from tick 0 on an absolute time grid. Delay is relative to the stored marker. Accumulated or uneven steps can differ.", MessageType.Info);
+            }
             for (int i = 0; i < _markers.Length; i++)
             {
                 var marker = _markers[i];
                 if (GUILayout.Button($"{marker.Id}   {marker.Progress:P2}   Action {marker.Progress * action.Duration:F3}s   Source {_map.SampleSeconds(marker.Progress):F3}s"))
                     _progress = (float)marker.Progress;
+                var tick = FirstMarkerTick(action.Duration, marker.Progress, _sampleHz);
+                if (tick.HasValue)
+                {
+                    double sampled = tick.Value / (double)_sampleHz;
+                    double delayMs = Math.Max(0, sampled - marker.Progress * action.Duration) * 1000;
+                    EditorGUILayout.LabelField($"Tick {tick.Value}   {sampled:F6} s   Delay {delayMs:F3} ms");
+                }
+                else
+                    EditorGUILayout.LabelField("Outside supported tick range");
                 bool single = GUILayout.Button($"Set {marker.Id} from source ({_sourceQuery:F6}s)");
                 int last = _exitChoice == 0 ? i + 1 : _exitChoice - 1;
                 bool pair = i < last && last < _markers.Length &&

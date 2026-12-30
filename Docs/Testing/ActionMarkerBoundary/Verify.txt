@@ -1,0 +1,1 @@
+150 runs 7764 samples, 450 markers, 150 completions, 30 multi-event ticks; 90 ideal grid marker predictions checked

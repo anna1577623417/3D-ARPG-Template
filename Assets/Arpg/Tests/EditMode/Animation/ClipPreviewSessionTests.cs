@@ -26,6 +26,31 @@ namespace Arpg.Tests.Animation
         [TearDown]
         public void TearDown() => Object.DestroyImmediate(_clip);
 
+        [TestCase(.6, .6, 50, 18)]
+        [TestCase((double).6f, .6, 50, 19)]
+        [TestCase(.6, (double).6f, 50, 19)]
+        [TestCase((double).4666667f, .25, 60, 8)]
+        [TestCase((double).4666667f, .75, 60, 22)]
+        [TestCase(14d / 30, .25, 60, 7)]
+        [TestCase(1, 0, 30, 0)]
+        [TestCase((double).6f, 1, 60, 37)]
+        public void FirstMarkerTick_UsesStoredThresholdAndAbsoluteTime(double duration, double progress, int hz, int expected)
+        {
+            Assert.That(ActionClipDefinitionEditor.FirstMarkerTick(duration, progress, hz), Is.EqualTo(expected));
+            var cursor = new ActionMarkerCursor(new[] { (progress, "probe") });
+            long id = cursor.Restart();
+            for (int i = 0; i <= expected; i++)
+                Assert.That(cursor.Advance(id, Math.Min(1, i / (double)hz / duration)).Length,
+                    Is.EqualTo(i == expected ? 1 : 0));
+        }
+
+        [Test]
+        public void FirstMarkerTick_RejectsInvalidGridAndHandlesOutOfRangeTimes()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => ActionClipDefinitionEditor.FirstMarkerTick(1, .5, 0));
+            Assert.That(ActionClipDefinitionEditor.FirstMarkerTick(float.MaxValue, 1, 60), Is.Null);
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]
