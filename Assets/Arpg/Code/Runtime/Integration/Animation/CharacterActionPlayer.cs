@@ -225,12 +225,18 @@ namespace Arpg.Integration.ActionAnimation
             bool masked = _masked;
             _masked = false;
             _activeId = 0;
+            // A stationary follow-up started in Finished needs the outgoing mixer until
+            // PlayFromCurrentPose can take ownership. Leave cuts and cancellation unchanged.
+            bool retainPose = !_resumeMovement && snapshot.Status == ActionClock.State.Completed &&
+                _enterSeconds > 0 && Finished != null;
             if (_binding)
-                _binding.ReleaseTerminal(snapshot.Id, _resumeMovement ? _playback : null);
+                _binding.ReleaseTerminal(snapshot.Id, _resumeMovement || retainPose ? _playback : null);
             try { Finished?.Invoke(snapshot); }
             finally
             {
                 // A subscriber can start another clip or destroy the actor during delivery.
+                if (retainPose && _activeId == 0 && !_resumeMovement)
+                    _playback?.Stop();
                 if (this && isActiveAndEnabled && _binding && _binding.isActiveAndEnabled &&
                     _activeId == 0 && _resumeMovement)
                 {

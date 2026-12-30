@@ -132,3 +132,8 @@ Codex 从 #80 的 8f99c47 在 PlayMode/Animation 的 ActionWindowProbe 和 ClipP
 Codex 基于 #81 的 7f91b96，限定 PlayMode/Animation 既有 ActionWindowProbe 和 ClipPlaybackTests。验证按键批次、事件去重、无效批次拒绝、动作归属及 Starter 对照。保留 Runtime、SO、资产和 GUID。证据归入 Docs/Testing，私有素材隔离。按本批提交逆序回退。
 
 [36～40 实测](../Testing/ActionBurstInput/README.md) 已完成。下一批 ACD-MOVE-41～45 建议测刺拳接直拳的交接姿态、现有过渡参数短中长三档、拳峰时刻及伸展距离、足部与 Marker 一致性、Starter 直接切换与候选过渡对照。暂不将输入实验写入 Runtime 或 ACD 资产。
+
+### ACD-MOVE-41～45 · 刺拳交接与过渡时长
+Codex 基于 #82 的 91beb89。复用既有 ConfigureTransitions 与完成回调，先在 PlayMode/Animation 的 ClipPlaybackTests 核对静止角色的姿态继承。若证实旧图过早释放，仅修复 Integration/Animation/CharacterActionPlayer 的同步交接。对照 0、50、100、200 ms，记录角色姿态、拳峰、足部、Marker 与图释放，证据归入 Docs/Testing。私有模型隔离，保留 SO、运行时公开接口、输入逻辑和 GUID，按提交逆序回退。
+
+[41～45 实测](../Testing/ActionPunchBlend/README.md) 修复静止角色完成回调中过早释放动画图。完整刺拳交接无需额外混合，裁剪实验以 100 ms 为候选。下一批 ACD-MOVE-46～50 建议依次验证混合中暂停恢复、取消退场、第三动作提前接管、旧标记隔离与动画图回收、Starter 连续中断对照。未更改默认时长。

@@ -1,0 +1,40 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+Before exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Focus exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=484
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PrepareTrim exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+CaptureTrim exit 0
+Starter real PlayMode capture frames=484
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 102 ms - Tests.dll (net8.0)
+3265b218339fba3ed5a090bf7419f9dd1374bcd1994a9cc7b598eb17b18571dc  Before.log
+df6ab7e731916ab08930e00e09520af6cfc2a530a269a22aaba8cebba7ac57d2  Capture.log
+89d5d2f87fbcb029f4645e2684b09524e3ddfff309a1c565c72e19b878746cb4  CaptureTrim.log
+62fa995ebbc8c349fea0cf2222b7e09ad3c606cbd7c715a4b98495cdf7dc07c2  Dotnet.log
+c8adeb915e3a77609b3712e4a2ab54bb14b5ddb782c831742ac0fc8d94055f77  EditMode.log
+b70025b71c392434eb83c91de1527e82be8c6f5b3dda45d0fa8b9cb3183bdac9  Focus.log
+e3d4e6e96e168a94d0ceb3244b9d61d2a34457c4fecf612e46c78af6d4365ac7  PlayMode.log
+b738ae04de2a1a7df704cd30704201bcc306ad4aa1196db0251e0ee84ec4b1d9  Prepare.log
+e14f26a9192c8edb25193ed4480f54e6a3163ecee3037f031040bbacf59defa6  PrepareTrim.log
+b8b24d1bba513c8b173dab7201361c5bec0bc29cfd9aff3dcfa1bc7bef194aac  Restore.log
+affbf18df2048f867573e11d6b4696086f4087c3b4c3e246660e138da229f20f  Starter-Jab-Cross-Pose-Blend.mp4
