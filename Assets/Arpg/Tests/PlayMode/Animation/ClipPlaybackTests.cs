@@ -223,6 +223,51 @@ namespace Arpg.Tests.Animation
 
         [TestCase(false)]
         [TestCase(true)]
+        public void SharedClip_CancellingOneActorDoesNotStopTheOther(bool shareDefinition)
+        {
+            _playback.Dispose();
+            var other = new GameObject("Second actor", typeof(Animator));
+            var otherBone = new GameObject("Marker").transform;
+            otherBone.SetParent(other.transform, false);
+            var primary = CreateDefinition(_first, 1);
+            var secondary = shareDefinition ? primary : CreateDefinition(_first, 2);
+            try
+            {
+                var a = _target.AddComponent<CharacterActionPlayer>();
+                var b = other.AddComponent<CharacterActionPlayer>();
+                Assert.AreSame(primary.Clip, secondary.Clip);
+                long first = a.StartAction(primary);
+                long second = b.StartAction(secondary);
+                Assert.IsTrue(a.Advance(first, .25));
+                Assert.IsTrue(b.Advance(second, .25));
+                AssertPoseY(.5f);
+                Assert.That(otherBone.localPosition.y, Is.EqualTo(.5f / secondary.Duration).Within(.001f));
+
+                Assert.IsTrue(a.Cancel(first));
+                Assert.IsFalse(a.Advance(first, .5));
+                long replay = a.StartAction(primary);
+                AssertPoseY(0);
+                Assert.IsTrue(b.Advance(second, .5));
+                Assert.That(otherBone.localPosition.y, Is.EqualTo(1.5f / secondary.Duration).Within(.001f));
+                AssertPoseY(0);
+
+                Object.DestroyImmediate(other);
+                Assert.IsTrue(a.Advance(replay, .75));
+                AssertPoseY(1.5f);
+                Assert.IsTrue(a.Cancel(replay));
+            }
+            finally
+            {
+                if (other)
+                    Object.DestroyImmediate(other);
+                if (!shareDefinition)
+                    Object.DestroyImmediate(secondary);
+                Object.DestroyImmediate(primary);
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
         public void DefinitionEdit_DuringSourceHold_OnlyAffectsNextPlay(bool cancel)
         {
             _playback.Dispose();
