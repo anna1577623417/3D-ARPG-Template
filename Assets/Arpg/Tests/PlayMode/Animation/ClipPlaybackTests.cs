@@ -221,6 +221,57 @@ namespace Arpg.Tests.Animation
         public IEnumerator CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement() =>
             CheckResolvedMovement(true);
 
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(4)]
+        public void PoseCadence_ReturnSeeksLivePoseWithoutStoppingAction(int stride)
+        {
+            var cadence = new PoseCadence(stride, 0, 2);
+            var clock = new ActionClock();
+            long id = clock.Start(1).Id;
+            _playback.Play(_first);
+            int samples = 0;
+            for (int tick = 0; tick < 60; tick++)
+            {
+                Assert.IsTrue(clock.TryAdvance(id, 1d / 60, out var state));
+                bool visible = tick < 10 || tick >= 37;
+                bool sample = cadence.ShouldSample(tick, visible);
+                if (tick >= 12 && tick < 37) Assert.IsFalse(sample);
+                if (tick == 37) Assert.IsTrue(sample);
+                if (!sample) continue;
+                samples++;
+                _playback.Seek((float)state.Progress);
+                AssertPoseY(2f * (tick + 1) / 60);
+            }
+            Assert.AreEqual(ActionClock.State.Completed, clock.Current.Status);
+            Assert.AreEqual(12 / stride + 1 + 60 / stride - (37 / stride + 1), samples);
+        }
+
+        [Test]
+        public void PoseCadence_SpreadsSteadyLoadAndRejectsStaleTicks()
+        {
+            var actors = new PoseCadence[32];
+            for (int i = 0; i < actors.Length; i++)
+            {
+                actors[i] = new PoseCadence(4, i % 4, 2);
+                Assert.IsFalse(actors[i].ShouldSample(0, false));
+                Assert.IsTrue(actors[i].ShouldSample(1, true));
+            }
+            for (int tick = 2; tick <= 121; tick++)
+            {
+                int count = 0;
+                foreach (var actor in actors)
+                    if (actor.ShouldSample(tick, true)) count++;
+                Assert.AreEqual(8, count);
+            }
+            Assert.Throws<InvalidOperationException>(() => actors[0].ShouldSample(121, false));
+            Assert.Throws<InvalidOperationException>(() => actors[0].ShouldSample(120, false));
+            Assert.IsFalse(actors[0].ShouldSample(122, true));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new PoseCadence(2, 2, 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new PoseCadence(0, 0, 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new PoseCadence(1, 0, -1));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void CharacterReuse_ReleasesOutputAndRejectsEveryPreviousLease(bool disableObject)
