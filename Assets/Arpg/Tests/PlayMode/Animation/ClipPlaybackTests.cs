@@ -223,6 +223,89 @@ namespace Arpg.Tests.Animation
 
         [TestCase(false)]
         [TestCase(true)]
+        public void CharacterReuse_ReleasesOutputAndRejectsEveryPreviousLease(bool disableObject)
+        {
+            _playback.Dispose();
+            var player = _target.AddComponent<CharacterActionPlayer>();
+            var action = CreateDefinition(_first, 1);
+            var cancelled = new List<long>();
+            player.Finished += snapshot =>
+            {
+                Assert.AreEqual(ActionClock.State.Cancelled, snapshot.Status);
+                cancelled.Add(snapshot.Id);
+            };
+            try
+            {
+                for (int i = 0; i < 16; i++)
+                {
+                    Assert.IsFalse(_animator.hasBoundPlayables);
+                    long id = player.StartAction(action);
+                    Assert.IsTrue(_animator.hasBoundPlayables);
+                    AssertPoseY(0);
+                    foreach (long stale in cancelled)
+                    {
+                        Assert.IsFalse(player.Advance(stale, .25));
+                        Assert.IsFalse(player.Cancel(stale));
+                    }
+                    Assert.IsTrue(player.Advance(id, .5));
+                    AssertPoseY(1);
+                    if (disableObject)
+                        _target.SetActive(false);
+                    else
+                        player.enabled = false;
+                    Assert.IsFalse(_animator.hasBoundPlayables);
+                    Assert.AreEqual(i + 1, cancelled.Count);
+                    Assert.AreEqual(id, cancelled[i]);
+                    Assert.IsFalse(player.Advance(id, .1));
+                    if (disableObject)
+                        _target.SetActive(true);
+                    else
+                        player.enabled = true;
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(action);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator DestroyDuringAction_CancelsOnceAndLeavesPeerAdvancing()
+        {
+            _playback.Dispose();
+            var actor = new GameObject("Retiring actor", typeof(Animator));
+            new GameObject("Marker").transform.SetParent(actor.transform, false);
+            var action = CreateDefinition(_first, 1);
+            try
+            {
+                var retiring = actor.AddComponent<CharacterActionPlayer>();
+                var survivor = _target.AddComponent<CharacterActionPlayer>();
+                var ended = new List<ActionClock.Snapshot>();
+                retiring.Finished += ended.Add;
+                long old = retiring.StartAction(action);
+                long live = survivor.StartAction(action);
+                Assert.IsTrue(retiring.Advance(old, .25));
+                Object.Destroy(actor);
+                yield return null;
+                Assert.IsTrue(actor == null);
+                Assert.AreEqual(1, ended.Count);
+                Assert.AreEqual(old, ended[0].Id);
+                Assert.AreEqual(ActionClock.State.Cancelled, ended[0].Status);
+                Assert.IsTrue(survivor.Advance(live, .75));
+                AssertPoseY(1.5f);
+                Assert.IsTrue(survivor.Cancel(live));
+                Assert.IsFalse(_animator.hasBoundPlayables);
+            }
+            finally
+            {
+                if (actor)
+                    Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(action);
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
         public void SharedClip_CancellingOneActorDoesNotStopTheOther(bool shareDefinition)
         {
             _playback.Dispose();
