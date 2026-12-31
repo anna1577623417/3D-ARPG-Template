@@ -1,0 +1,189 @@
+﻿part,source,uid,firstUTC,questionHeaders,title,ordering,review
+1,S197decf5e07d,S197decf5e07d,,0,1 Action Definition · 动作定义系统独立研究.md,part only,indexed
+1,S2df84d64c819,S2df84d64c819,,0,10 AD-01.5 · Action 与 CFG、Enemy Brain：决策系统与行为执行系统.md,part only,indexed
+1,S0978a24d4965,S0978a24d4965,,0,11 AD-01.6 · 统一术语、数据所有权与系统边界决议.md,part only,indexed
+1,Sc0ccce8d554c,Sc0ccce8d554c,,0,2 AD-00.1 · ARPG 动作系统的本质与业界架构研究.md,part only,indexed
+1,S6045c71c8b8b,S6045c71c8b8b,,0,3 AD-00.2 · Action 动作单位的粒度与边界.md,part only,indexed
+1,S85424aac1e48,S85424aac1e48,,0,4 AD-00.3 · Action 动作分类体系与正交化设计.md,part only,indexed
+1,Sddb8fc7acf65,Sddb8fc7acf65,,0,5 AD-00.4 · ADS 整体架构、依赖关系与系统落位.md,part only,indexed
+1,Sb02c5f2353cf,Sb02c5f2353cf,,0,6 AD-01.1 · Action 与 State：行为执行与状态表达.md,part only,indexed
+1,Sbdf60eab4038,Sbdf60eab4038,,0,7 AD-01.2 Action 与 Animation：游戏行为与动画执行契约.md,part only,indexed
+1,S52408fb1460c,S52408fb1460c,,0,8 AD-01.3 · Action 与 Skill、Ability：技能能力与具体行为的执行契约.md,part only,indexed
+1,Sa5dd417bc4b3,Sa5dd417bc4b3,,0,9 AD-01.4 · Action 与 Phase、Window、Marker、Task、Effect.md,part only,indexed
+1,S94e8c9a03c45,S94e8c9a03c45,,0,AD-00_AD-02.2_Volume-I_Research-Archive.md,part only,indexed
+1,Sf236e2476d5d,Sf236e2476d5d,,0,AD-02.0 · ActionDefinition 资产结构总体设计.md,part only,indexed
+1,Sefdf289dee4d,Sefdf289dee4d,,0,AD-02.1 · 动作身份、稳定 ID、Tags 与正交分类设计.md,part only,indexed
+1,Sc3869104441d,Sc3869104441d,,0,AD-02.2 · Duration、Phase、Action NT 与复杂时间结构设计.md,part only,indexed
+1,S13fd8f5279e7,S13fd8f5279e7,,0,【专题】AD-02.S01 · Combat Context 与 Action Context 的本质区别.md,part only,indexed
+1,S6988caa429fd,S6988caa429fd,,0,【专题】AD-02.S02 · AD、Attack Volume 与 CFG Skill Flow 的三级编排架构.md,part only,indexed
+1,S35f0116b3094,S35f0116b3094,,0,【专题】AD-02.S03 · Attack Volume Evolution 高级攻击体积演化编辑器.md,part only,indexed
+1,Sf8c59c547113,Sf8c59c547113,,0,【专题】AD-02.S04 · Attack Volume Evolution Studio：编辑器 UX、命中策略与飞行道具系统.md,part only,indexed
+1,Sc0ec1748ddfa,Sc0ec1748ddfa,,0,【专题】AD-02.S05 · 通用攻击体积创作模型与十六种攻击编辑流程.md,part only,indexed
+1,S607b855f54ea,S607b855f54ea,,0,【专题】AD-02.S06 · Clip 循环编排、蓄力机制与动态效果累积.md,part only,indexed
+2,Scb69fa4c39ed,Scb69fa4c39ed,,0,0.AD-02_Static-Data_Research-Archive.md,part only,indexed
+2,S53e71a8a975a,S53e71a8a975a,,0,1.3D-ARPG-TEMPLATE · ACTION DEFINITION SYSTEM · PART II.md,part only,indexed
+2,S3a1c3ded2331,S3a1c3ded2331,,0,2.AD-02.4 · 修订研究：曲线平滑与 MP 核心职责收敛.md,part only,indexed
+2,S2153301622e6,S2153301622e6,,0,3.AD-02.4 · 补充：三轴曲线的自由变换与创作.md,part only,indexed
+2,S1f2954bec545,S1f2954bec545,,0,AD-02.10 · Serialization、Validation 与 Bake.md,part only,indexed
+2,S7b1e52f7a8e0,S7b1e52f7a8e0,,0,AD-02.11 · ActionDefinition 最终 Schema 与施工蓝图.md,part only,indexed
+2,S1bf84b7729af,S1bf84b7729af,,0,AD-02.5 · Activation Conditions 动作启动条件.md,part only,indexed
+2,S3c5265937cfc,S3c5265937cfc,,0,AD-02.6 Cancel Interrupt Exit.md,part only,indexed
+2,S5163767e99f5,S5163767e99f5,,0,AD-02.7 · Timeline 数据结构.md,part only,indexed
+2,S5638de87e497,S5638de87e497,,0,AD-02.7 · Timeline 数据结构（续篇）.md,part only,indexed
+2,S7a1f4e91271a,S7a1f4e91271a,,0,AD-02.7 · 补充研究：AD Cancel 与 CFG Transition 的职责边界.md,part only,indexed
+2,S1a37d2fc92d7,S1a37d2fc92d7,,0,AD-02.7 补充研究 Clip片段复制 重复与组合编辑.md,part only,indexed
+2,S33731c2fc0ee,S33731c2fc0ee,,0,AD-02.7-S03 · Stretch 与 AnimSpeedCurve 的统一时间映射.md,part only,indexed
+2,S7fbcfb99232e,S7fbcfb99232e,,0,AD-02.8 · 专项模块与扩展机制.md,part only,indexed
+2,Sb17aa38b06f0,Sb17aa38b06f0,,0,AD-02.8-S01 · Reaction、霸体与外部打断机制.md,part only,indexed
+2,Sd3c232308a03,Sd3c232308a03,,0,AD-02.8-S01 · 第二次修订：打断、控制、Reaction 与 GameTag.md,part only,indexed
+2,S477a82e1f33a,S477a82e1f33a,,0,AD-02.9 · Preset、Shared 与 VariantAction Autho.md,part only,indexed
+2,S6963c83933a3,S6963c83933a3,,0,AD-02.S07 · 跳跃机制专项精讲.md,part only,indexed
+2,Saf5cb489ed29,Saf5cb489ed29,,0,ADS 后续研究 · AD-03 与 AD-04 导论.md,part only,indexed
+2,S542e3e808948,S542e3e808948,,0,CONTROL-01 · 控制状态与行为限制系统.md,part only,indexed
+2,S0223b665c179,S0223b665c179,,0,KCC-00 · Kinematic Character Controller 系统导论.md,part only,indexed
+2,Sc44b024b0b59,Sc44b024b0b59,,0,MOTION-EXT-01 · 外部运动与运动控制权.md,part only,indexed
+2,S79c02d009d2d,S79c02d009d2d,,0,REACTION-02 · 受击、硬直、击退、击飞、浮空、倒地与起身系统.md,part only,indexed
+3,S4d560ba178cd,S4d560ba178cd,,0,1.ADS 后续研究 · AD-03 与 AD-04 导论.md,part only,indexed
+3,S8489feab81a6,S8489feab81a6,,0,AD-03.1 · ActionInstance 数据结构精讲.md,part only,indexed
+3,S4c3fd7b2a012,S4c3fd7b2a012,,0,AD-03.2 · ExecutionId 与 Generation Handle 精讲.md,part only,indexed
+3,S5aabd829eb1e,S5aabd829eb1e,,0,AD-03.3 · ActionRequest 与 ActivationContext 精讲.md,part only,indexed
+3,S60105950b851,S60105950b851,,0,AD-03.4 · ActionContext 精讲.md,part only,indexed
+3,Sb2a6a19a8314,Sb2a6a19a8314,,0,AD-03.5 · Snapshot 与 Dynamic Fact 精讲.md,part only,indexed
+3,S41c00df89e66,S41c00df89e66,,0,未命名.md,part only,empty file
+4,S0e905311c665,S0e905311c665,,0,R19-AD-Studio-UIUX-NodeView-Research.md,part only,indexed
+4,S3f62354777dd,S3f62354777dd,,0,README.md,part only,indexed
+4,S879a9e67a9c0,S879a9e67a9c0,2026-12-21T15:56:20.006937Z,1,R01-AD-04.2-04.5-角色能力-装备-动作解析.md,timestamp,indexed
+4,Scbe0a66a5413,Scbe0a66a5413,2026-12-21T16:24:45.416683Z,1,R02-AD-04.6-04.10-动画绑定-资源-Loadout.md,timestamp,indexed
+4,S2ff4e707b4a0,S2ff4e707b4a0,2026-12-21T16:44:06.030475Z,1,R03-AD-04.11-资源架构收敛.md,timestamp,indexed
+4,Sc9a56c92b7df,Sc9a56c92b7df,2026-12-22T04:39:10.814491Z,1,R04-AD-05.1-ActionClock-时间数学.md,timestamp,indexed
+4,S5672a3124912,S5672a3124912,2026-12-22T07:48:19.732843Z,1,R05-AD-05.2-边界求解-分段推进.md,timestamp,indexed
+4,Se5a0826436b1,Se5a0826436b1,2026-12-22T08:08:05.568189Z,1,R06-AD-05.2-B-Window-Marker-循环.md,timestamp,indexed
+4,S7a4a790baea3,S7a4a790baea3,2026-12-22T09:57:44.577904Z,2,R07-AD-05.3-时间控制-时间领域.md,timestamp,indexed
+4,Sfbde198c8bf3,Sfbde198c8bf3,2026-12-22T10:50:17.459124Z,1,R08-ActionInstance-生命周期.md,timestamp,indexed
+4,S57ae0a489cf3,S57ae0a489cf3,2026-12-22T11:05:02.970497Z,1,R09-ActionContext-执行作用域.md,timestamp,indexed
+4,S504ddf8f76a4,S504ddf8f76a4,2026-12-22T11:22:28.458391Z,1,R10-Runtime-Scheduler-因果调度.md,timestamp,indexed
+4,Se416cbef507c,Se416cbef507c,2026-12-22T11:54:00.645276Z,1,R11-ADTL-Runtime-数据模型.md,timestamp,indexed
+4,S5f4ca1ee22ba,S5f4ca1ee22ba,2026-12-22T12:39:30.693478Z,1,R12-轨道求值-领域执行.md,timestamp,indexed
+4,S214485fa8a24,S214485fa8a24,2026-12-23T13:19:06.790796Z,1,R13-AD-KV-MP-KCC-同步.md,timestamp,indexed
+4,S58b81353fe44,S58b81353fe44,2026-12-25T12:39:49.370560Z,1,R14-并行执行-多通道-确定性.md,timestamp,indexed
+4,S4de39ba4201c,S4de39ba4201c,2026-12-26T02:12:22.978847Z,1,R15-Runtime-Blueprint-收敛.md,timestamp,indexed
+4,S8cd4e99de19a,S8cd4e99de19a,2026-12-26T03:05:57.533666Z,1,R16-Activation-Tags-Cancel-Protection.md,timestamp,indexed
+4,S4511c7438684,S4511c7438684,2026-12-27T20:02:00.786692Z,1,R17-InputBuffer-Combo-SkillSession.md,timestamp,indexed
+4,S299f36de9076,S299f36de9076,2026-12-28T14:11:11.075830Z,1,R18-Control-特殊交互-收敛.md,timestamp,indexed
+4,S0c50624b6d98,S0c50624b6d98,2026-12-28T15:39:49.509921Z,1,R19-ADTL-Studio-总体设计.md,timestamp,indexed
+4,Sbad161c9face,Sbad161c9face,2026-12-28T15:57:58.653123Z,2,R19-S1-UIUX-NodeView-概念设计.md,timestamp,indexed
+4,S3c5155479b10,S3c5155479b10,2026-12-28T16:20:13.922636Z,1,R19-S2-后22轮分卷研究导论.md,timestamp,indexed
+5,S44f019ac3f1b,S44f019ac3f1b,,0,R19-AD-Studio-UIUX-NodeView-Research.md,part only,indexed
+5,Sdeb8d309b8ba,Sdeb8d309b8ba,,0,R20-AD-15.2-Workspace-Document-System.md,part only,indexed
+5,S702c380f4d39,S702c380f4d39,,0,README.md,part only,indexed
+5,Scdc197ed7b1e,Scdc197ed7b1e,2026-12-28T16:12:05.532351Z,1,01-R19-S-AD-Studio-UIUX-NodeView专项设计.md,timestamp,indexed
+5,S504ee68b2b93,S504ee68b2b93,2026-12-28T16:35:20.503871Z,1,02-R20-AD-15.2-Workspace-Document-System.md,timestamp,indexed
+5,S88ac2e824bed,S88ac2e824bed,2026-12-28T16:50:17.144033Z,1,03-R21-AD-15.3-Selection-Command-Authoring-Transactions.md,timestamp,indexed
+5,S2fec0cf6f56a,S2fec0cf6f56a,2026-12-29T17:14:31.973763Z,1,04-R21-S-后续研究路线总导论.md,timestamp,indexed
+5,S12b25abb2dac,S12b25abb2dac,2026-12-29T17:43:31.852835Z,1,05-NV-NodeView专项研究扩展导论.md,timestamp,indexed
+6,S9cf64e139cfe,S9cf64e139cfe,,0,ADS-R25-AD-16.4-Research.md,part only,indexed
+6,S45dc59dcee39,S45dc59dcee39,,0,ADS-R25-AD-16.4-Research.md,part only,indexed
+6,Sdd25ea554562,Sdd25ea554562,,0,ADS-R26-AD-16.5-Research.md,part only,indexed
+6,S107da712d3e5,S107da712d3e5,,0,ADS-R26-AD-16.5-Research.md,part only,indexed
+6,S20114a0be434,S20114a0be434,,0,Blueprint.md,part only,indexed
+6,S6d5233b06371,S6d5233b06371,,0,Blueprint.md,part only,indexed
+6,S6dd1b7672cd2,S6dd1b7672cd2,,0,Evidence.md,part only,indexed
+6,S2340fc3555cb,S2340fc3555cb,,0,Evidence.md,part only,indexed
+6,Sc9b2d541bea6,Sc9b2d541bea6,,0,MasterPrompt.md,part only,indexed
+6,S67d9fea969cb,S67d9fea969cb,,0,MasterPrompt.md,part only,indexed
+6,S0efcd9233d9d,S0efcd9233d9d,,0,OpenIssues.md,part only,indexed
+6,S14898db61bc7,S14898db61bc7,,0,OpenIssues.md,part only,indexed
+6,Sc0ea0efd755c,Sc0ea0efd755c,,0,README(3).md,part only,indexed
+6,S6330ede55941,S6330ede55941,,0,README.md,part only,indexed
+6,Sc1150fee2c86,Sc1150fee2c86,,0,README.md,part only,indexed
+6,S7cfbe4e68a76,S7cfbe4e68a76,,0,README.md,part only,indexed
+6,S94e0108b47a0,S94e0108b47a0,,0,README.md,part only,indexed
+6,S2d6f56b38509,S2d6f56b38509,,0,README.md,part only,indexed
+6,S9f73070fad4b,S9f73070fad4b,,0,Research.md,part only,indexed
+6,Sa5cef50b855e,Sa5cef50b855e,,0,Research.md,part only,indexed
+6,S7eebafd6a0e6,S7eebafd6a0e6,,0,Research.md,part only,indexed
+6,S552b2f10deb1,S552b2f10deb1,,0,Research.md,part only,indexed
+6,S7939b58b2988,S7939b58b2988,,0,Research.md,part only,indexed
+6,S6971c88d9884,S6971c88d9884,,0,Research.md,part only,indexed
+6,Se128f3f7e474,Se128f3f7e474,,0,Research.md,part only,indexed
+6,S7f1c77a8f14a,S7f1c77a8f14a,,0,Research.md,part only,indexed
+6,S1c1bd7298c01,S1c1bd7298c01,,0,Research.md,part only,indexed
+6,S424848031c38,S424848031c38,,0,Research.md,part only,indexed
+6,Sf9b72e137c30,Sf9b72e137c30,,0,Research.md,part only,indexed
+6,Sa50fae99d1da,Sa50fae99d1da,,0,Research.md,part only,indexed
+6,Sb147de071627,Sb147de071627,,0,Research.md,part only,indexed
+6,Sde382027f94d,Sde382027f94d,,0,Research.md,part only,indexed
+6,S188fd032dee1,S188fd032dee1,,0,Research.md,part only,indexed
+6,S36d0371823c3,S36d0371823c3,,0,Research.md,part only,indexed
+6,S93ba0258159e,S93ba0258159e,,0,T00.md,part only,indexed
+6,S3cee348d72ea,S3cee348d72ea,,0,T01.md,part only,indexed
+6,Sc0fee3455b49,Sc0fee3455b49,,0,T02.md,part only,indexed
+6,S1a50c9a62697,S1a50c9a62697,,0,T03.md,part only,indexed
+6,S3cb7757a7dcf,S3cb7757a7dcf,,0,T04.md,part only,indexed
+6,Sf08508b04eb9,Sf08508b04eb9,,0,T05.md,part only,indexed
+6,S0824495e5058,S0824495e5058,,0,T06.md,part only,indexed
+6,S5d48ea607d0e,S5d48ea607d0e,,0,T07.md,part only,indexed
+6,S997293c7451d,S997293c7451d,,0,T08.md,part only,indexed
+6,S4b5cfa501b84,S4b5cfa501b84,,0,T09.md,part only,indexed
+6,Sa7d90eef7817,Sa7d90eef7817,,0,T10.md,part only,indexed
+6,S847de1d1554d,S847de1d1554d,,0,T11.md,part only,indexed
+6,Se0720e81bd46,Se0720e81bd46,,0,T12.md,part only,indexed
+6,S4364e7f1414e,S4364e7f1414e,,0,T13.md,part only,indexed
+6,S4344ce7799d7,S4344ce7799d7,,0,T14.md,part only,indexed
+6,Sabf09c769fe7,Sabf09c769fe7,,0,T15.md,part only,indexed
+6,S78288aebc406,S78288aebc406,,0,T16.md,part only,indexed
+6,S0b23c8b12dc9,S0b23c8b12dc9,,0,T17.md,part only,indexed
+6,Sf40dc2b123d1,Sf40dc2b123d1,,0,T18.md,part only,indexed
+6,S9bae0a745a24,S9bae0a745a24,,0,T19.md,part only,indexed
+6,S0c1e74c40734,S0c1e74c40734,,0,T20.md,part only,indexed
+6,S7b6e0ffbe3bd,S7b6e0ffbe3bd,,0,T21.md,part only,indexed
+6,S2d867a52529a,S2d867a52529a,,0,T22.md,part only,indexed
+6,S1226cd201654,S1226cd201654,,0,TaskDAG.md,part only,indexed
+6,S091df181f4f6,S091df181f4f6,,0,TaskDAG.md,part only,indexed
+6,Q001,Scadcc9b3c052,2026-12-29T17:20:30.208543Z,1,"001-R21-AD-15.3 Selection, Command &amp; Authoring Transactions.md",timestamp,indexed
+6,Q002,S02ec8469c8b2,2026-12-29T19:43:36.645947Z,1,002-R22-AD-16.1 Timeline Core &amp; Time Navigation.md,timestamp,indexed
+6,Q003,S6ed609b5bd65,2026-12-29T20:00:06.580804Z,1,003-R23-AD-16.2 Modular Tracks &amp; Timeline UX.md,timestamp,indexed
+6,Q004,Sfa7a0821a854,2026-12-29T20:07:49.725754Z,1,004-AD-16.2-S01-ADS V3.1 · AD-16.2-S01.md,timestamp,indexed
+6,Q005,Sfa3e4841927a,2026-12-29T20:46:44.330997Z,1,005-R24-AD-16.3 Non-destructive Clip Editing.md,timestamp,indexed
+6,Q006,S2fce0c280985,2026-12-29T23:05:05.115455Z,1,006-R25-AD-16.4 Semantic Timeline Authoring.md,timestamp,indexed
+6,Q007,Sed57b99c9489,2026-12-29T23:20:09.994829Z,1,007-R26-R26 · AD-16.5 的源码基线.md,timestamp,indexed
+6,Q008,S383b841e8556,2026-12-29T23:23:18.143519Z,1,008-R26-加权贝塞尔最容易算错的一步.md,timestamp,indexed
+6,Q009,S9eb4343ebd09,2026-12-29T23:27:21.877938Z,1,009-R26-AD-16.5 · Curve Editor &amp; Integral Time Mapping.md,timestamp,indexed
+6,Q010,Sc4b3e6067875,2026-12-29T23:49:39.632886Z,1,010-R27-可见回答为空.md,timestamp,check empty answer
+6,Q011,S577a38161e96,2026-12-30T00:02:18.596181Z,1,011-R27-AD-17.1 Professional NodeView.md,timestamp,indexed
+6,Q012,S633435f3a51a,2026-12-30T00:07:22.074312Z,1,012-R27-一、修正打断、取消与派生的关系.md,timestamp,indexed
+6,Q013,S51350c00993f,2026-12-30T00:10:35.098499Z,1,013-R28-AD-17.2 Professional Animation Authoring.md,timestamp,indexed
+6,Q014,S4d8eb4ea596d,2026-12-30T00:24:14.821032Z,1,014-R28-一、当前曲线能力盘点.md,timestamp,indexed
+6,Q015,S719c791aa076,2026-12-30T00:25:27.608177Z,1,015-AD-16.5-S01-ADS V3.1 · AD-16.5-S01.md,timestamp,indexed
+6,Q016,S66c193d0f4c5,2026-12-30T00:44:23.432045Z,1,016-R29-AD-17.3 Professional Motion Authoring.md,timestamp,indexed
+6,Q017,Saef8c12d3f40,2026-12-30T01:48:51.782666Z,1,017-R30-AD-17.4 Attack Volume &amp; Combat Authoring.md,timestamp,indexed
+6,Q018,S94c0a96a8a49,2026-12-30T05:18:52.974657Z,2,018-R30-ADS V3.1 · R30-REV-41.md,timestamp,indexed
+6,Q019,S2707cb4d5911,2026-12-30T05:38:32.124798Z,1,019-R30-ADS V3.1 · R30-REV.1 架构边界修正.md,timestamp,indexed
+6,Q020,Se4269637e396,2026-12-30T05:53:05.785187Z,1,020-R31-可见回答为空.md,timestamp,check empty answer
+6,Q021,S8c78febcd9d6,2026-12-30T05:57:59.136077Z,1,021-R31-AD-18.1 Preview Infrastructure.md,timestamp,indexed
+6,Q022,S05c54850fc6d,2026-12-30T06:20:14.797218Z,1,022-R31-一、自动武器装配的能力分级.md,timestamp,indexed
+6,Q023,S0717217f713b,2026-12-30T06:38:04.125681Z,1,023-R32-AD-18.2 Playback &amp; Synchronization.md,timestamp,indexed
+6,Q024,Sfb78d2ac5eca,2026-12-30T06:43:31.387618Z,1,024-R32-一、预览视口应具备的操作.md,timestamp,indexed
+6,Q025,S8ce59fbf9230,2026-12-30T06:44:16.812852Z,1,025-R33-AD-18.3 Combat Interaction Preview.md,timestamp,indexed
+6,Q026,S205270b82d01,2026-12-30T09:58:17.992234Z,1,026-R34-AD-18.4 Multi-Actor &amp; Paired Authoring.md,timestamp,indexed
+6,Q027,Sca87f356f76d,2026-12-30T10:02:01.592818Z,1,027-R34-4-. 处决技能的多角度、多距离进入机制.md,timestamp,indexed
+6,Q028,S61a8a06a6588,2026-12-30T10:16:42.594726Z,1,028-R34-AD-18.4-S01 · 处决动画自动配对与战斗交互专项.md,timestamp,indexed
+6,Q029,Sd7f86dfbf910,2026-12-30T11:45:44.305020Z,1,029-R34-PAE · Paired Animation &amp; Execution.md,timestamp,indexed
+6,Q030,Sb4e4cb3d2605,2026-12-30T11:47:29.423639Z,1,030-R34-ADS V3.1 · 主线恢复.md,timestamp,indexed
+6,Q031,Sa20e034d9ad3,2026-12-30T11:50:29.566663Z,1,031-R35-AD-18.5 Runtime Trace &amp; Debug.md,timestamp,indexed
+6,Q032,Sceb09ac595ff,2026-12-30T11:58:26.742094Z,1,032-R36-Batch Authoring &amp; Asset Production.md,timestamp,indexed
+6,Q033,S48d0560810e8,2026-12-30T17:42:11.126336Z,3,033-R36-AD-36-S01 · ACD 装配与轻量动作预览.md,timestamp,indexed
+6,Q034,S38d9c48d96c9,2026-12-30T17:45:13.179877Z,1,034-R36-ACD 与 ADS 参数权威复核.md,timestamp,indexed
+6,Q035,S67f0c3ce3aae,2026-12-30T17:48:09.832119Z,1,035-R36-ACD-ADS · 动画资源与动作定义集成专项.md,timestamp,indexed
+6,Q036,Sd6360f7b16b0,2026-12-30T18:23:28.741621Z,1,036-ACI01-ACI-01-06 · Schema &amp; Parameter Ownership.md,timestamp,indexed
+6,Q037,S0a9815c753f5,2026-12-30T18:30:49.843833Z,1,037-ACI02-ACI-02-06 · Animation Binding &amp; Time Compilation.md,timestamp,indexed
+6,Q038,S375a3a736223,2026-12-30T18:55:34.787853Z,1,038-ACI03-ACI-03-06 · Semantic Binding &amp; Cross-track Synchronization.md,timestamp,indexed
+6,Q039,S31eb617b8f5a,2026-12-30T19:04:51.645318Z,1,"039-ACI04-ACI-04-06 · Asset Production, Dependency &amp; Migration.md",timestamp,indexed
+6,Q040,S076851303f1e,2026-12-30T20:04:29.580646Z,1,040-R36-ACI-04-S01 · Duration Fit &amp; Timeline Scaling.md,timestamp,indexed
+6,Q041,S0146b5f3151f,2026-12-30T20:07:02.201281Z,1,"041-ACI05-ACI-05-06 · Inspector, Preview &amp; Authoring Integration.md",timestamp,indexed
+6,Q042,S641a0a603b22,2026-12-30T20:13:55.780553Z,1,042-ACI06-ACI-06-06 · Joint Integration Lab &amp; Final Engineering Bluepri.md,timestamp,indexed
+6,Q043,S4707d16a2875,2026-12-30T20:24:04.915094Z,1,043-R37-Engineering Governance · 工程治理、资源依赖与质量门禁.md,timestamp,indexed
+6,Q044,Sa8b0826ffe9e,2026-12-30T21:34:10.351475Z,1,044-R38-Authoring Blueprint · 编辑器产品蓝图与制作流程最终收敛.md,timestamp,indexed
+6,Q045,S8752ccacd7db,2026-12-30T21:41:26.818338Z,1,045-R39-Joint Integration Lab · 动作系统联合实验与跨模块运行合同验证.md,timestamp,indexed
+6,Q046,S5900aa595c00,2026-12-30T21:53:13.314698Z,1,046-R40-Compiler &amp; Verification · 动作编译器、统一验证与工程质量门禁.md,timestamp,indexed
+6,Q047,S7ec8c7fea606,2026-12-30T21:59:17.591234Z,1,047-R41-Final Engineering Blueprint.md,timestamp,indexed

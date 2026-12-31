@@ -1,0 +1,23 @@
+﻿id,source,line,text,status
+AC41-01,Q047,804,普通攻击 | 请求到结束完整闭环,NOT RUN
+AC41-02,Q047,805,快慢刀 | 动画与攻击窗口正确同步,NOT RUN
+AC41-03,Q047,806,Duration 修改 | Fit 与轨道时间正确,NOT RUN
+AC41-04,Q047,807,长位移 | Motion 与 KCC 无重复驱动,NOT RUN
+AC41-05,Q047,808,墙体阻挡 | 实际位移服从碰撞结果,NOT RUN
+AC41-06,Q047,809,动作替换 | 新动作失败时保留旧动作,NOT RUN
+AC41-07,Q047,810,外部打断 | Lease、AV 与表现正确清理,NOT RUN
+AC41-08,Q047,811,Hit Stop | 时间域按配置暂停,NOT RUN
+AC41-09,Q047,812,CFG 连招 | 晚窗权威不重复,NOT RUN
+AC41-10,Q047,813,循环动作 | Occurrence 不重复交付,NOT RUN
+AC41-11,Q047,814,蓄力引导 | 进入、持续、退出正确,NOT RUN
+AC41-12,Q047,815,共享 ACD | 多个 AD 互不污染,NOT RUN
+AC41-13,Q047,816,资源修改 | 缓存失效及旧实例隔离,NOT RUN
+AC41-14,Q047,817,旧资源迁移 | GUID、时间、Marker 行为等价,NOT RUN
+AC41-15,Q047,818,Quick Preview | 无 Gameplay 副作用,NOT RUN
+AC41-16,Q047,819,多窗口 | Preview 资源独立且可释放,NOT RUN
+AC41-17,Q047,820,Undo/Redo | 编辑与编译结果一致,NOT RUN
+AC41-18,Q047,821,批量生成 | 幂等、冲突、恢复,NOT RUN
+AC41-19,Q047,822,配对动作 | 双角色同步与空间合同,NOT RUN
+AC41-20,Q047,823,敌人战斗 | EAI 请求、反应与派生,NOT RUN
+AC41-21,Q047,824,规模化 | 100/300/1000真实素材,NOT RUN
+AC41-22,Q047,825,CI | 可重复、可定位、可追踪,NOT RUN

@@ -1,0 +1,51 @@
+{
+  "main": "7fe2936261d2579fd385d0b2602628ab102c31c2",
+  "zip": "2671586296e77d6d3785a0a5d5a7dfa29408ac700859ca3c39f00c6dc1b39cdf",
+  "filesByDepth": {
+    "0": 495,
+    "1": 243,
+    "2": 143
+  },
+  "zipByDepth": {
+    "1": 31,
+    "2": 25,
+    "0": 1
+  },
+  "totalFiles": 881,
+  "uniqueBytesByHash": 475,
+  "outerMD": 188,
+  "outerChars": 3924818,
+  "mdAll": 266,
+  "questionHeaders": 78,
+  "dated": 78,
+  "parts": {
+    "1": 21,
+    "2": 23,
+    "3": 7,
+    "4": 23,
+    "5": 8,
+    "6": 106
+  },
+  "ledger": {
+    "Proposed": 244,
+    "Dependency": 122,
+    "Open": 97
+  },
+  "accept": 22,
+  "dagEdges": 31,
+  "assemblies": [
+    "Arpg.Presentation.Animation",
+    "Arpg.Gameplay.Action",
+    "Arpg.Core",
+    "Arpg.Editor.Animation",
+    "Arpg.Integration.ActionAnimation",
+    "Arpg.EditMode.Tests.Action",
+    "Arpg.Sandbox",
+    "Arpg.EditMode.Tests",
+    "Arpg.EditMode.Tests.Animation",
+    "Arpg.Sandbox.Animation",
+    "Arpg.PlayMode.Tests",
+    "Arpg.PlayMode.Tests.Animation"
+  ],
+  "asmref": []
+}

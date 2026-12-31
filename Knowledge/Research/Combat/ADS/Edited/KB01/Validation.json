@@ -1,0 +1,17 @@
+{
+  "archiveCRC": "PASS",
+  "nestedNamesAndPaths": "PASS",
+  "tasksJsonVsMarkdownAndDAG": "PASS",
+  "staticAssemblyDAG": "PASS",
+  "requirementsReferences": "PASS",
+  "requirements": {
+    "明确": 16,
+    "询问": 1,
+    "研究范围": 14,
+    "冲突": 1
+  },
+  "openIdContinuity": "PASS",
+  "Unity": "NOT RUN",
+  "historicalLabs": "NOT RUN",
+  "manualApproval": "PENDING"
+}

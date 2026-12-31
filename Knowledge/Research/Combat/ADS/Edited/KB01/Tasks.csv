@@ -1,0 +1,24 @@
+﻿task,uid,title,depends,scope,accept,status,phase
+T00,S93ba0258159e,# T00 · 基线审计,前置：无,范围：只读核实 HEAD、历史台账、asmdef、版本、旧消费者；输出缺口与审批清单,验收：审计报告可追溯，不改源码,Proposed,P0
+T01,S3cee348d72ea,# T01 · Unity 2022.3 基线,前置：T00,范围：经批准在隔离分支迁移版本与包，保留 meta，建立回归,验收：真实 Editor 打开、编译、旧测试报告,Proposed,P0
+T02,Sc0fee3455b49,# T02 · ACD 与旧资产适配,前置：T01,范围：建立批准的 ACD Schema 与旧资源读取适配；保留身份,验收：旧素材采样、GUID 与引用对照,Proposed,P0
+T03,S1a50c9a62697,# T03 · 时间编译器,前置：T02,范围：复用积分映射，逆映射、平台、非法输入、Fit,验收：纯 C# 数学测试及旧映射对照,Proposed,P0
+T04,S3cb7757a7dcf,# T04 · AD 与 ADTL Schema,前置：T02,范围：定义稳定元素 ID、时间表达式、轨道及来源,验收：序列化往返、Undo、无直接 Clip,Proposed,P0
+T05,Sf08508b04eb9,# T05 · ActionCompiler,"前置：T03, T04",范围：解析、验证、边界表、不可变计划、诊断,验收：非法计划不发布、事件排序与版本隔离,Proposed,P0
+T06,S0824495e5058,# T06 · Scheduler 与生命周期,前置：T05,范围：Request、Context、Instance、Clock、替换与取消,验收：旧动作保留、重入、暂停、释放,Proposed,P0
+T07,S5d48ea607d0e,# T07 · KV 接线,前置：T06,范围：外部时间采样、复用现有 Graph、过渡,验收：真实 PlayMode 采样与旧回归,Proposed,P0
+T08,S997293c7451d,# T08 · Motion/KCC 接线,前置：T06,范围：累计位移差、权限及实际反馈,验收：阻挡场景无重复位移,Proposed,P0
+T09,S4b5cfa501b84,# T09 · AV/Defense/CFI 接线,"前置：T07, T08",范围：有效区间、查询、结果及反应请求,验收：普通攻击命中一次、取消无残留,Proposed,P0
+T10,Sa7d90eef7817,# T10 · 基础编辑与预览,"前置：T05, T07",范围：Inspector、基础 ADTL、隔离预览,验收：无 gameplay 副作用、可编辑并回放,Proposed,P0
+T11,S847de1d1554d,# T11 · 普通攻击闭环门禁,"前置：T09, T10",范围：真实素材、快慢刀、长位移、Trace,验收：E3 联合验收，失败不进入 P1,Proposed,P0
+T12,Se0720e81bd46,# T12 · CFG 与反应集成,前置：T11,范围：晚窗只读、连招、外部打断、Lease,验收：连招与受击回归，CFG 保持权威,Proposed,P1
+T13,S4364e7f1414e,# T13 · 循环与多段,前置：T11,范围：有限段模板、循环 occurrence、退出,验收：循环、蓄力、引导与取消测试,Proposed,P1
+T14,S4344ce7799d7,# T14 · 公共 Preview Toolkit,前置：T11,范围：共享 Session/World/Viewport、Quick Preview,验收：多窗口隔离、资源释放,Proposed,P1
+T15,Sabf09c769fe7,# T15 · AD Studio/ADTL,前置：T14,范围：多文档、轨道标签、Undo、诊断导航,验收：真实策划制作流程,Proposed,P1
+T16,S78288aebc406,# T16 · NodeView 适配,"前置：T12, T14",范围：公共 UI Toolkit 图、条件边、缩略图,验收：CFG/EAI 独立工作台导航,Proposed,P1
+T17,S0b23c8b12dc9,# T17 · Production/Governance,前置：T15,范围：模板、身份、三方合并、依赖失效、事务,验收：幂等、冲突、恢复、真实资源审计,Proposed,P1
+T18,Sf40dc2b123d1,# T18 · 生产质量门禁,"前置：T13, T16, T17",范围：CI、100/300/1000真实素材、迁移及性能,验收：G0-G4 报告，目标硬件实测,Proposed,P1
+T19,S9bae0a745a24,# T19 · AWF/PAE 集成,前置：T18,范围：适配与配对请求、联合屏障,验收：真实多角色配准及第三方干扰,Proposed,P2
+T20,S0c1e74c40734,# T20 · EAI 高级战斗,前置：T18,范围：距离博弈、动作需求、反应派生,验收：真实敌人战斗场景,Proposed,P2
+T21,S7b6e0ffbe3bd,# T21 · 高级时间域与 Trace,前置：T18,范围：局部时间、隔离模拟、Bug Package,验收：时间域回归与资源释放,Proposed,P2
+T22,S2d867a52529a,# T22 · 最终联合验收,"前置：T19, T20, T21",范围：JL-01—24 原始合同逐项复核,验收：E3/E4 证据及开放风险签核,Proposed,P2

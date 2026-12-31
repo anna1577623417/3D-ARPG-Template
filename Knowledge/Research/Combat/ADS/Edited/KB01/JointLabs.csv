@@ -1,0 +1,25 @@
+﻿id,source,line,test,historical,current
+JL-01,Q045,1298,普通攻击完整生命周期,E1，简化,NOT RUN
+JL-02,Q045,1299,快慢刀与 Fit,E1,NOT RUN
+JL-03,Q045,1300,Marker 逆映射,E1，严格单调,NOT RUN
+JL-04,Q045,1301,零速率平台逆映射,E0，本轮未重测,NOT RUN
+JL-05,Q045,1302,Motion 累计差分,E1,NOT RUN
+JL-06,Q045,1303,KCC 障碍及实际反馈,E1，一维模型,NOT RUN
+JL-07,Q045,1304,CFG 输入缓冲及晚窗,E0，交互示意,NOT RUN
+JL-08,Q045,1305,动作替换及旧身份拒绝,E1,NOT RUN
+JL-09,Q045,1306,资源预留与原子提交,E0,NOT RUN
+JL-10,Q045,1307,弹反与双方反应,E0,NOT RUN
+JL-11,Q045,1308,Lease 所有权,E1，简化,NOT RUN
+JL-12,Q045,1309,循环与多段 Occurrence,E0,NOT RUN
+JL-13,Q045,1310,Hit Stop,E1，零缩放,NOT RUN
+JL-14,Q045,1311,多时间域动态积分,E0,NOT RUN
+JL-15,Q045,1312,AWF 与 Gameplay Pose,E0,NOT RUN
+JL-16,Q045,1313,AV 连续空间扫掠,E0,NOT RUN
+JL-17,Q045,1314,PAE 多角色同步,E0,NOT RUN
+JL-18,Q045,1315,配对动作第三方攻击,E0,NOT RUN
+JL-19,Q045,1316,EAI 战斗策略,E0,NOT RUN
+JL-20,Q045,1317,Preview 纯采样隔离,E1,NOT RUN
+JL-21,Q045,1318,Runtime Trace 与 Replay,E0,NOT RUN
+JL-22,Q045,1319,AnimationPlan 版本隔离,E1,NOT RUN
+JL-23,Q045,1320,AD Studio 联合制作,E0,NOT RUN
+JL-24,Q045,1321,100/300/1000素材真实验收,E0,NOT RUN

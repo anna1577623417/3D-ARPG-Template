@@ -1,0 +1,464 @@
+﻿id,source,line,text,status
+R35-P01,Q031,1223,Trace 作为公共工程基础设施,Proposed
+R35-P02,Q031,1224,领域 Provider 保留业务语义权威,Proposed
+R35-P03,Q031,1225,Trace Session 与 World 身份分离,Proposed
+R35-P04,Q031,1226,Actor Identity 包含生命周期 Generation,Proposed
+R35-P05,Q031,1227,资源身份与动作实例身份分离,Proposed
+R35-P06,Q031,1228,多时间域显式记录,Proposed
+R35-P07,Q031,1229,Tick 与记录顺序共同定位,Proposed
+R35-P08,Q031,1230,支持多原因关联,Proposed
+R35-P09,Q031,1231,缺失记录不得推测为真实事实,Proposed
+R35-P10,Q031,1232,Animation State 与 Pose Trace 分离,Proposed
+R35-P11,Q031,1233,Gameplay Pose 与 Render Pose 分离,Proposed
+R35-P12,Q031,1234,烘焙动画作为派生诊断资源,Proposed
+R35-P13,Q031,1235,运动意图与实际运动分别记录,Proposed
+R35-P14,Q031,1236,Contact 与 Combat Outcome 分离,Proposed
+R35-P15,Q031,1237,失败条件与未检查条件分离,Proposed
+R35-P16,Q031,1238,Lease 生命周期可追踪,Proposed
+R35-P17,Q031,1239,分块、版本化的 Trace 文件,Proposed
+R35-P18,Q031,1240,记录资源版本及内容身份,Proposed
+R35-P19,Q031,1241,有界缓冲及显式数据丢失,Proposed
+R35-P20,Q031,1242,分角色、分领域记录等级,Proposed
+R35-P21,Q031,1243,Recorded Replay 不产生战斗副作用,Proposed
+R35-P22,Q031,1244,回放、重新模拟及状态恢复分离,Proposed
+R35-P23,Q031,1245,Runtime Monitor 只读及跨工作台导航,Proposed
+R35-P24,Q031,1246,支持结构化 Bug 调查包,Proposed
+R35-X01,Q031,1254,ADS | Occurrence、Phase、生命周期记录,Dependency
+R35-X02,Q031,1255,KV / ACD | 动画输入、姿态记录及离线烘焙,Dependency
+R35-X03,Q031,1256,Motion | 运动意图、控制来源,Dependency
+R35-X04,Q031,1257,KCC | 实际运动及碰撞诊断,Dependency
+R35-X05,Q031,1258,Attack Volume | 空间快照、检测记录,Dependency
+R35-X06,Q031,1259,Combat / Control | 结算、保护、Lease,Dependency
+R35-X07,Q031,1260,CFG | 派生条件与失败原因,Dependency
+R35-X08,Q031,1261,EAI | 感知、决策及策略切换,Dependency
+R35-X09,Q031,1262,PAE / AWF | 联合演出、接触及装配记录,Dependency
+R35-X10,Q031,1263,NodeView | 公共因果图及调试展示,Dependency
+R35-X11,Q031,1264,R31—R34 | 预览、模拟及 Trace 模式衔接,Dependency
+R35-X12,Q031,1265,R37—R41 | 文件治理、性能、联合验收,Dependency
+R35-F01,Q031,1400,恢复完整历史主编号及原定路线,Open
+R35-F02,Q031,1401,最新仓库及全部领域 Trace 接入源码审查,Open
+R35-F03,Q031,1402,Unity 2022.3 API 与程序集验证,Open
+R35-F04,Q031,1403,正式身份、时钟及并发顺序合同,Open
+R35-F05,Q031,1404,无 GC 缓冲、并发写入及丢失策略,Open
+R35-F06,Q031,1405,二进制文件、校验及版本迁移,Open
+R35-F07,Q031,1406,KV 最终姿态记录与动画烘焙,Open
+R35-F08,Q031,1407,跨领域真实因果链及回放集成,Open
+R35-F09,Q031,1408,UI Toolkit 与 HTML 浏览器验收,Open
+R35-F10,Q031,1409,C\# 编译与 Unity 集成测试,Open
+R35-F11,Q031,1410,完整 Markdown 正文归档,Open
+R35-F12,Q031,1411,CPU、GC、内存、写盘及资源泄漏测量,Open
+R36-P01,Q032,1414,ADS 建立统一资产生产流水线,Proposed
+R36-P02,Q032,1415,领域 Provider 保留分析与配置权威,Proposed
+R36-P03,Q032,1416,建立 Animation Asset Browser,Proposed
+R36-P04,Q032,1417,源身份采用 GUID、LocalFileID 及辅助信息,Proposed
+R36-P05,Q032,1418,Production Key 独立于内容版本,Proposed
+R36-P06,Q032,1419,内容指纹用于增量变化检测,Proposed
+R36-P07,Q032,1420,自动分类结果允许人工审核,Proposed
+R36-P08,Q032,1421,Production Recipe 属于编辑器生产领域,Proposed
+R36-P09,Q032,1422,独立资产与内嵌数据按生命周期区分,Proposed
+R36-P10,Q032,1423,支持 Reference、Override、Fork,Proposed
+R36-P11,Q032,1424,Production Manifest 保存生产历史,Proposed
+R36-P12,Q032,1425,使用三方合并保护人工修改,Proposed
+R36-P13,Q032,1426,复杂元素合并使用稳定 ElementId,Proposed
+R36-P14,Q032,1427,更新优先保留已有资产身份,Proposed
+R36-P15,Q032,1428,孤立资产不得自动删除,Proposed
+R36-P16,Q032,1429,生产前置依赖使用 DAG,Proposed
+R36-P17,Q032,1430,Dry Run 与实际写入分离,Proposed
+R36-P18,Q032,1431,执行前检查资源 Revision,Proposed
+R36-P19,Q032,1432,跨文件生产建立 Recovery Journal,Proposed
+R36-P20,Q032,1433,明确 Unity Undo 的适用边界,Proposed
+R36-P21,Q032,1434,批量导入使用明确生命周期,Proposed
+R36-P22,Q032,1435,生成结果由各领域验证器检查,Proposed
+R36-P23,Q032,1436,继承 IV-D 预览与调试验收体系,Proposed
+R36-P24,Q032,1437,幂等生成作为基础工程验收条件,Proposed
+R36-X01,Q032,1447,KV / ACD | 动画扫描、自动 ACD、资源验证,Dependency
+R36-X02,Q032,1448,Motion | 自动提取与曲线分析 Provider,Dependency
+R36-X03,Q032,1449,Attack Volume | 模板引用与分析候选,Dependency
+R36-X04,Q032,1450,AWF | 自动武器装配生产接入,Dependency
+R36-X05,Q032,1451,PAE | 配对资源批量生产接入,Dependency
+R36-X06,Q032,1452,CFG / EAI | 资源导航与独立装配,Dependency
+R36-X07,Q032,1453,R21 | 批量事务、Undo、Revision,Dependency
+R36-X08,Q032,1454,R25 / R26 | 时间锚点与曲线生成稳定性,Dependency
+R36-X09,Q032,1455,R31—R35 | 预览队列、验证、Trace,Dependency
+R36-X10,Q032,1456,R37 | 资源治理、版本、迁移与性能,Dependency
+R36-F01,Q032,1581,恢复原定路线及完整历史主编号,Open
+R36-F02,Q032,1582,最新 HEAD 与现有生产工具源码审查,Open
+R36-F03,Q032,1583,Unity 2022.3 AssetDatabase API 实测,Open
+R36-F04,Q032,1584,FBX 子资产身份及重导入稳定性,Open
+R36-F05,Q032,1585,复杂对象、数组、删除及顺序三方合并,Open
+R36-F06,Q032,1586,真实文件事务、Undo、崩溃恢复,Open
+R36-F07,Q032,1587,Motion、AV、AWF、PAE Provider 集成,Open
+R36-F08,Q032,1588,HTML 浏览器及 UI Toolkit 验收,Open
+R36-F09,Q032,1589,C\# 编译与 Unity 集成,Open
+R36-F10,Q032,1590,大规模资产生产真实性能,Open
+R36-F11,Q032,1591,完整 Markdown 正文归档,Open
+ACI04-S01-P01,Q040,272,AnimSpeed Fit 默认开启,Proposed
+ACI04-S01-P02,Q040,273,使用锁图标表达自动时长适配,Proposed
+ACI04-S01-P03,Q040,274,Duration 修改时有效速率整体按比例变化,Proposed
+ACI04-S01-P04,Q040,275,保留原始相对速率曲线形状,Proposed
+ACI04-S01-P05,Q040,276,FitScale 在编译阶段计算,Proposed
+ACI04-S01-P06,Q040,277,ADTL 默认采用归一化时间,Proposed
+ACI04-S01-P07,Q040,278,支持绝对时间与语义锚定例外,Proposed
+ACI04-S01-P08,Q040,279,触发时间与对象生命周期分离,Proposed
+ACI04-S01-P09,Q040,280,Motion 默认保持幅值及归一化曲线,Proposed
+ACI04-S01-P10,Q040,281,解锁后允许独立动画播放速率,Proposed
+ACI04-S01-P11,Q040,282,预览显示相对曲线与有效速率,Proposed
+ACI04-S01-P12,Q040,283,批量动作变体复用 Duration Fit,Proposed
+R37-P01,Q043,1378,公共工程治理基础设施,Proposed
+R37-P02,Q043,1379,治理不获得领域业务权威,Proposed
+R37-P03,Q043,1380,GUID 与 Local File ID 组合定位,Proposed
+R37-P04,Q043,1381,路径不作为永久身份,Proposed
+R37-P05,Q043,1382,Production Key 与内容指纹分离,Proposed
+R37-P06,Q043,1383,Schema、Revision、Compiler、Rule 版本分离,Proposed
+R37-P07,Q043,1384,确定性内容指纹,Proposed
+R37-P08,Q043,1385,类型化依赖边,Proposed
+R37-P09,Q043,1386,正向与反向依赖索引,Proposed
+R37-P10,Q043,1387,按图类型定义循环合法性,Proposed
+R37-P11,Q043,1388,保守增量失效,Proposed
+R37-P12,Q043,1389,后续支持细粒度领域指纹,Proposed
+R37-P13,Q043,1395,Validation Stamp,Proposed
+R37-P14,Q043,1396,Unknown、Stale、Failed 独立状态,Proposed
+R37-P15,Q043,1397,AnimationPlan 不可变合同,Proposed
+R37-P16,Q043,1398,PlaybackInstance 状态隔离,Proposed
+R37-P17,Q043,1399,底层素材重新导入单独验收,Proposed
+R37-P18,Q043,1400,Reference、Override、Fork 显式区分,Proposed
+R37-P19,Q043,1401,共享资源修改影响审核,Proposed
+R37-P20,Q043,1402,三方合并保护人工配置,Proposed
+R37-P21,Q043,1403,成功提交后更新生成基线,Proposed
+R37-P22,Q043,1404,迁移版本前置条件,Proposed
+R37-P23,Q043,1405,迁移日志与补偿恢复,Proposed
+R37-P24,Q043,1406,孤立资源不自动删除,Proposed
+R37-P25,Q043,1407,重复资源不自动合并,Proposed
+R37-P26,Q043,1408,Git 合并后执行语义验证,Proposed
+R37-P27,Q043,1414,预览会话与缓存预算,Proposed
+R37-P28,Q043,1415,资源释放幂等性,Proposed
+R37-P29,Q043,1416,Trace 文件保留及清理策略,Proposed
+R37-P30,Q043,1417,验证器默认只读,Proposed
+R37-P31,Q043,1418,Severity 与 Gate Policy 分离,Proposed
+R37-P32,Q043,1419,100/300/1000素材规模验收,Proposed
+R37-X01,Q043,1427,Foundation | 身份、指纹、公共索引,Dependency
+R37-X02,Q043,1428,ACD | 素材依赖及重新导入,Dependency
+R37-X03,Q043,1429,KV | AnimationPlan 缓存,Dependency
+R37-X04,Q043,1430,ADS | AD 版本及验证,Dependency
+R37-X05,Q043,1431,ADTL | 轨道语义迁移,Dependency
+R37-X06,Q043,1432,Motion/KCC | 配置依赖及实际反馈区分,Dependency
+R37-X07,Q043,1433,Attack Volume | 窗口及几何验证,Dependency
+R37-X08,Q043,1434,CFG | 派生关系与合法循环,Dependency
+R37-X09,Q043,1435,EAI | 策略引用及资源验证,Dependency
+R37-X10,Q043,1436,AWF | 武器适配依赖,Dependency
+R37-X11,Q043,1437,PAE | 配对资源一致性,Dependency
+R37-X12,Q043,1438,Preview Toolkit | 会话调度与资源释放,Dependency
+R37-X13,Q043,1439,NodeView | 依赖图可视化,Dependency
+R37-X14,Q043,1440,Runtime Trace | 文件生命周期,Dependency
+R37-X15,Q043,1441,Production | Manifest 与迁移事务,Dependency
+R37-X16,Q043,1442,R38—41 | 最终施工及质量门禁,Dependency
+R37-F01,Q043,1558,原始41轮路线及完整历史决议恢复,Open
+R37-F02,Q043,1559,完整源码、消费者及程序集审计,Open
+R37-F03,Q043,1560,Unity 2022.3 API 实际兼容验证,Open
+R37-F04,Q043,1561,GUID、Local File ID 重新导入实验,Open
+R37-F05,Q043,1562,确定性序列化及完整指纹规范,Open
+R37-F06,Q043,1563,类型化依赖索引增量维护,Open
+R37-F07,Q043,1564,真实资产迁移及失败恢复,Open
+R37-F08,Q043,1565,数组、删除、重排三方合并,Open
+R37-F09,Q043,1566,AnimationPlan 底层素材版本隔离,Open
+R37-F10,Q043,1567,Preview 原生资源生命周期,Open
+R37-F11,Q043,1568,Runtime Trace 文件治理,Open
+R37-F12,Q043,1569,真实 CI 及构建门禁,Open
+R37-F13,Q043,1570,100/300/1000素材 Profiler 实验,Open
+R37-F14,Q043,1571,C\# 编译及 HTML 浏览器验证,Open
+R37-F15,Q043,1572,完整研究原文独立归档,Open
+R38-P01,Q044,1020,建立多工作台产品蓝图,Proposed
+R38-P02,Q044,1021,AD Studio 不获得其他领域权威,Proposed
+R38-P03,Q044,1022,公共工作台导航服务,Proposed
+R38-P04,Q044,1023,统一公共 Design Tokens,Proposed
+R38-P05,Q044,1024,颜色不是唯一语义载体,Proposed
+R38-P06,Q044,1025,公共 Editor 组件库,Proposed
+R38-P07,Q044,1026,桌面及紧凑布局适配,Proposed
+R38-P08,Q044,1027,布局状态与正式数据分离,Proposed
+R38-P09,Q044,1028,Resource、Draft、View、Preview 分层,Proposed
+R38-P10,Q044,1029,DocumentRegistry 统一文档入口,Proposed
+R38-P11,Q044,1030,稳定 SelectionKey,Proposed
+R38-P12,Q044,1031,CommandDispatcher 统一编辑命令,Proposed
+R38-P13,Q044,1032,拖动使用临时 Draft,Proposed
+R38-P14,Q044,1033,单次操作形成明确事务,Proposed
+R38-P15,Q044,1034,过期 Revision 拒绝覆盖,Proposed
+R38-P16,Q044,1035,ADTL 标签优先布局,Proposed
+R38-P17,Q044,1036,保留13个历史模块,Proposed
+R38-P18,Q044,1037,Overview 只读聚合,Proposed
+R38-P19,Q044,1038,Action Time 为主时间轴,Proposed
+R38-P20,Q044,1039,Source Time 为映射投影,Proposed
+R38-P21,Q044,1040,默认 AnimSpeed Fit,Proposed
+R38-P22,Q044,1041,默认归一化轨道,Proposed
+R38-P23,Q044,1042,独立时间域及语义锚定例外,Proposed
+R38-P24,Q044,1043,ACD Inspector 素材级预览,Proposed
+R38-P25,Q044,1044,AD Inspector 动作级 Quick Preview,Proposed
+R38-P26,Q044,1045,Preview 与 Runtime 共用编译合同,Proposed
+R38-P27,Q044,1046,三维工具模式独立,Proposed
+R38-P28,Q044,1047,Motion 设计与实际反馈分离,Proposed
+R38-P29,Q044,1048,Attack Volume 保持领域权威,Proposed
+R38-P30,Q044,1049,CFG/EAI 独立工作台,Proposed
+R38-P31,Q044,1050,NodeView 公共表现层,Proposed
+R38-P32,Q044,1051,节点内嵌预览及条件可读性,Proposed
+R38-P33,Q044,1052,CFG 晚窗只读投影,Proposed
+R38-P34,Q044,1053,Production/Governance 复用公共服务,Proposed
+R38-P35,Q044,1054,Trace、Preview、Simulation 分离,Proposed
+R38-P36,Q044,1055,快捷键上下文隔离,Proposed
+R38-P37,Q044,1056,P0 最小动作制作闭环,Proposed
+R38-P38,Q044,1057,P1/P2 分阶段扩展,Proposed
+R38-P39,Q044,1058,施工 DAG 与程序集图分离,Proposed
+R38-P40,Q044,1059,Volume V 不再无边界扩张功能,Proposed
+R38-X01,Q044,1069,Foundation | 公共组件及编辑基础,Dependency
+R38-X02,Q044,1070,ADS | Document、Transaction,Dependency
+R38-X03,Q044,1071,ACD | 素材 Inspector,Dependency
+R38-X04,Q044,1072,KV | AnimationPlan 与预览,Dependency
+R38-X05,Q044,1073,ADTL | 13模块与时间表达式,Dependency
+R38-X06,Q044,1074,Motion/KCC | 联合轨迹预览,Dependency
+R38-X07,Q044,1075,Attack Volume | 空间工具与轨道,Dependency
+R38-X08,Q044,1076,AWF | 武器适配入口,Dependency
+R38-X09,Q044,1077,PAE | 配对编辑入口,Dependency
+R38-X10,Q044,1078,CFG | 连招图与晚窗权威,Dependency
+R38-X11,Q044,1079,EAI | 战斗策略工作台,Dependency
+R38-X12,Q044,1080,NodeView | 公共节点图表现,Dependency
+R38-X13,Q044,1081,Preview Toolkit | 统一预览会话,Dependency
+R38-X14,Q044,1082,Production | 批量内容生产,Dependency
+R38-X15,Q044,1083,Governance | 验证、迁移及引用,Dependency
+R38-X16,Q044,1084,Runtime Trace | 监视及诊断,Dependency
+R38-X17,Q044,1085,UI Toolkit | 公共组件实现,Dependency
+R38-X18,Q044,1086,R39—41 | 联合实验及施工收敛,Dependency
+R38-F01,Q044,1200,原始41轮标题及完整历史台账,Open
+R38-F02,Q044,1201,R28—30 原始章节恢复,Open
+R38-F03,Q044,1202,Volume IV 分卷计数冲突核实,Open
+R38-F04,Q044,1203,最新完整源码与程序集审计,Open
+R38-F05,Q044,1204,公共 UI Toolkit 组件真实施工,Open
+R38-F06,Q044,1205,多分辨率及 DPI 实际布局,Open
+R38-F07,Q044,1206,真实 Unity Undo 与跨文档事务,Open
+R38-F08,Q044,1207,Preview 与 Runtime 一致性,Open
+R38-F09,Q044,1208,非线性时间映射及语义锚点集成,Open
+R38-F10,Q044,1209,CFG/EAI/NodeView 联合导航,Open
+R38-F11,Q044,1210,Motion/AV/AWF/PAE 联合编辑,Open
+R38-F12,Q044,1211,真实生产、迁移及验证流程,Open
+R38-F13,Q044,1212,Trace 与 Replay 集成,Open
+R38-F14,Q044,1213,C\# 编译及 HTML 浏览器测试,Open
+R38-F15,Q044,1214,完整 Markdown 原文归档,Open
+R38-F16,Q044,1215,真实 Unity 性能及资源生命周期,Open
+R39-P01,Q045,1357,保留现有 ActionClock 基础能力,Proposed
+R39-P02,Q045,1358,Actor Generation 与动作序号联合身份,Proposed
+R39-P03,Q045,1359,Definition、Plan、Instance 分离,Proposed
+R39-P04,Q045,1360,Request 与 Context 分离,Proposed
+R39-P05,Q045,1361,明确动作仲裁入口,Proposed
+R39-P06,Q045,1362,显式联合 Tick 阶段,Proposed
+R39-P07,Q045,1363,不依赖偶然 MonoBehaviour 执行顺序,Proposed
+R39-P08,Q045,1364,支持局部子步进与阶段屏障,Proposed
+R39-P09,Q045,1365,点事件跨越区间合同,Proposed
+R39-P10,Q045,1366,动作零时刻显式交付,Proposed
+R39-P11,Q045,1367,末端事件先于终止清理,Proposed
+R39-P12,Q045,1368,区间重叠与空间扫掠分离,Proposed
+R39-P13,Q045,1369,默认 AnimSpeed Fit,Proposed
+R39-P14,Q045,1370,保留独立时间表达式,Proposed
+R39-P15,Q045,1371,Marker 逆映射显式多解策略,Proposed
+R39-P16,Q045,1372,Motion 累计差分,Proposed
+R39-P17,Q045,1373,KCC 实际位移权威,Proposed
+R39-P18,Q045,1374,残差补偿不得绕过 KCC,Proposed
+R39-P19,Q045,1375,CFG 保持连段晚窗权威,Proposed
+R39-P20,Q045,1376,输入、派生及替换分别验证,Proposed
+R39-P21,Q045,1377,新动作准备与提交分离,Proposed
+R39-P22,Q045,1378,资源预留与实际消耗分离,Proposed
+R39-P23,Q045,1379,Combat Receipt 驱动后续反应,Proposed
+R39-P24,Q045,1380,防御事实与动作结果正交,Proposed
+R39-P25,Q045,1381,Lease 按所有者释放,Proposed
+R39-P26,Q045,1382,已提交战斗结果不隐式回滚,Proposed
+R39-P27,Q045,1383,独立 CombatObject 生命周期,Proposed
+R39-P28,Q045,1384,多段动作有限时钟组合,Proposed
+R39-P29,Q045,1385,Loop 与 Segment Occurrence,Proposed
+R39-P30,Q045,1386,多时间域不重复缩放,Proposed
+R39-P31,Q045,1387,Gameplay Pose 来源明确,Proposed
+R39-P32,Q045,1388,AWF 与 AV 空间合同分离,Proposed
+R39-P33,Q045,1389,PAE 多角色准备屏障,Proposed
+R39-P34,Q045,1390,配对主结算与附带攻击分离,Proposed
+R39-P35,Q045,1391,EAI 通过 ActionRequest 协作,Proposed
+R39-P36,Q045,1392,Preview 与 Runtime 复用编译合同,Proposed
+R39-P37,Q045,1393,Replay 不提交正式副作用,Proposed
+R39-P38,Q045,1394,AnimationPlan 不可变版本隔离,Proposed
+R39-P39,Q045,1395,联合验收采用证据等级,Proposed
+R39-P40,Q045,1396,R40 收敛编译与验证，不无边界扩展功能,Proposed
+R39-X01,Q045,1404,ADS Runtime | Scheduler、Instance,Dependency
+R39-X02,Q045,1405,ActionClock | 末端交付、身份、分段,Dependency
+R39-X03,Q045,1406,ACD | 资源与版本,Dependency
+R39-X04,Q045,1407,KV | 采样、混合、姿态,Dependency
+R39-X05,Q045,1408,ADTL | 时间表达式与区间,Dependency
+R39-X06,Q045,1409,Motion | 累计差分、Authority,Dependency
+R39-X07,Q045,1410,KCC | 实际运动回执,Dependency
+R39-X08,Q045,1411,Attack Volume | 空间扫掠、Occurrence,Dependency
+R39-X09,Q045,1412,Defense | 防御交互,Dependency
+R39-X10,Q045,1413,Combat Resolution | 批次提交,Dependency
+R39-X11,Q045,1414,Reaction | 反应请求,Dependency
+R39-X12,Q045,1415,Control | Lease 所有权,Dependency
+R39-X13,Q045,1416,CFG | 晚窗与派生,Dependency
+R39-X14,Q045,1417,EAI | 决策与反馈,Dependency
+R39-X15,Q045,1418,AWF | 武器适配,Dependency
+R39-X16,Q045,1419,PAE | 联合屏障,Dependency
+R39-X17,Q045,1420,Time System | 时间缩放,Dependency
+R39-X18,Q045,1421,Preview Toolkit | 编译与隔离,Dependency
+R39-X19,Q045,1422,NodeView / Studio | 联合制作,Dependency
+R39-X20,Q045,1423,Governance | 版本与缓存,Dependency
+R39-X21,Q045,1424,Runtime Trace | 事实与因果,Dependency
+R39-X22,Q045,1425,R40 Compiler | 编译及验证输入,Dependency
+R39-F01,Q045,1538,原始41轮完整标题及决议台账,Open
+R39-F02,Q045,1539,完整 AnimationProfile、Binding、MotionBinding 审计,Open
+R39-F03,Q045,1540,ActionKineVanceBinding 与 CharacterActionPlayer 完整源码审计,Open
+R39-F04,Q045,1541,现有 ActionClock 与新版 Scheduler 差分,Open
+R39-F05,Q045,1542,真实 C\# 编译,Open
+R39-F06,Q045,1543,Unity 2022.3 版本迁移,Open
+R39-F07,Q045,1544,非线性积分及平台逆映射联合验证,Open
+R39-F08,Q045,1545,真实 KCC 与 AV 空间扫掠,Open
+R39-F09,Q045,1546,CFG 输入缓冲及资源事务,Open
+R39-F10,Q045,1547,Combat 批次及双方反应仲裁,Open
+R39-F11,Q045,1548,完整多来源 Lease,Open
+R39-F12,Q045,1549,循环及多时间域运行时,Open
+R39-F13,Q045,1550,AWF、PAE、EAI 真实集成,Open
+R39-F14,Q045,1551,编辑器联合操作验收,Open
+R39-F15,Q045,1552,Preview、Trace、Replay 一致性,Open
+R39-F16,Q045,1553,100/300/1000素材真实性能,Open
+R39-F17,Q045,1554,HTML 浏览器及跨模型差分,Open
+R39-F18,Q045,1555,完整 Markdown 原文归档,Open
+R40-P01,Q046,1537,ADS 建立统一领域数据编译器,Proposed
+R40-P02,Q046,1538,Authoring、Resolved、Compiled、Instance 四层分离,Proposed
+R40-P03,Q046,1539,Resolved Schema 保留来源,Proposed
+R40-P04,Q046,1540,编译器使用稳定输入快照,Proposed
+R40-P05,Q046,1541,ActionCompiler 只负责协调,Proposed
+R40-P06,Q046,1542,领域编译器保持领域权威,Proposed
+R40-P07,Q046,1543,KV 提供 AnimationPlanCompiler,Proposed
+R40-P08,Q046,1544,编译计划深度不可变,Proposed
+R40-P09,Q046,1545,运行实例独立持有可变状态,Proposed
+R40-P10,Q046,1546,编译事件模板与实际 Occurrence 分离,Proposed
+R40-P11,Q046,1547,优先复用旧积分映射算法,Proposed
+R40-P12,Q046,1548,默认 AnimSpeed Fit,Proposed
+R40-P13,Q046,1549,相对速率与实际倍率分离,Proposed
+R40-P14,Q046,1550,验证实际曲线非负性,Proposed
+R40-P15,Q046,1551,LUT 必须具有误差预算,Proposed
+R40-P16,Q046,1552,逆映射支持平台区间,Proposed
+R40-P17,Q046,1553,多解选择策略显式化,Proposed
+R40-P18,Q046,1554,ADTL 默认归一化时间,Proposed
+R40-P19,Q046,1555,独立时间表达式保留,Proposed
+R40-P20,Q046,1556,Marker Offset 明确时间域,Proposed
+R40-P21,Q046,1557,越界时间不得静默截断,Proposed
+R40-P22,Q046,1558,编译器生成稳定边界表,Proposed
+R40-P23,Q046,1559,排序遵守联合 Tick 合同,Proposed
+R40-P24,Q046,1560,循环使用事件模板,Proposed
+R40-P25,Q046,1561,CFG 保持连段晚窗权威,Proposed
+R40-P26,Q046,1562,静态编译与动态资格验证分离,Proposed
+R40-P27,Q046,1563,资源引用与编译依赖分离,Proposed
+R40-P28,Q046,1564,仅对真实编译依赖检测循环,Proposed
+R40-P29,Q046,1565,反向依赖增量失效,Proposed
+R40-P30,Q046,1566,StableId、Revision、Fingerprint 分离,Proposed
+R40-P31,Q046,1567,缓存键仅包含有效编译输入,Proposed
+R40-P32,Q046,1568,旧实例保留旧计划,Proposed
+R40-P33,Q046,1569,编译失败不得发布部分正式计划,Proposed
+R40-P34,Q046,1570,稳定 DiagnosticCode,Proposed
+R40-P35,Q046,1571,诊断支持跨工作台定位,Proposed
+R40-P36,Q046,1572,Editor、Build、Runtime 三阶段分离,Proposed
+R40-P37,Q046,1573,旧 Cue 按实际时间语义迁移,Proposed
+R40-P38,Q046,1574,迁移必须进行行为等价验证,Proposed
+R40-P39,Q046,1575,G0—G4 分级质量门禁,Proposed
+R40-P40,Q046,1576,R41 收敛施工合同与未完成证据,Proposed
+R40-X01,Q046,1584,ADS Runtime | 消费编译计划,Dependency
+R40-X02,Q046,1585,ACD | 素材语义及版本,Dependency
+R40-X03,Q046,1586,KV | AnimationPlanCompiler,Dependency
+R40-X04,Q046,1587,KV-R2 | 过渡与姿态策略,Dependency
+R40-X05,Q046,1588,LMX | GaitSample 迁移,Dependency
+R40-X06,Q046,1589,ADTL | 时间表达式编译,Dependency
+R40-X07,Q046,1590,Motion | 曲线与 Authority 验证,Dependency
+R40-X08,Q046,1591,KCC | 保留实际运动权威,Dependency
+R40-X09,Q046,1592,Attack Volume | 区间与锚点编译,Dependency
+R40-X10,Q046,1593,Defense | 防御配置验证,Dependency
+R40-X11,Q046,1594,Control | Lease 请求模板,Dependency
+R40-X12,Q046,1595,CFI | 反应及战斗结果边界,Dependency
+R40-X13,Q046,1596,CFG | 派生与晚窗只读验证,Dependency
+R40-X14,Q046,1597,EAI | 动作能力描述,Dependency
+R40-X15,Q046,1598,AWF | 武器锚点依赖,Dependency
+R40-X16,Q046,1599,PAE | 多角色计划链接,Dependency
+R40-X17,Q046,1600,VFX/SFX/Camera | 表现请求编译,Dependency
+R40-X18,Q046,1601,Preview Toolkit | 共享编译合同,Dependency
+R40-X19,Q046,1602,NodeView | 诊断投影及导航,Dependency
+R40-X20,Q046,1603,Production | 生成资产验证,Dependency
+R40-X21,Q046,1604,Governance | 版本、缓存及 CI,Dependency
+R40-X22,Q046,1605,Runtime Trace | 编译版本及事件来源,Dependency
+R40-X23,Q046,1606,Migration | 旧资产行为等价,Dependency
+R40-X24,Q046,1607,R41 | 最终施工蓝图,Dependency
+R40-F01,Q046,1712,原始41轮完整路线及历史台账恢复,Open
+R40-F02,Q046,1713,AnimationProfile、AnimationBinding、MotionBinding 完整审计,Open
+R40-F03,Q046,1714,目标 Unity 2022.3 精确版本确定,Open
+R40-F04,Q046,1715,真实 C\# 编译与自动化测试,Open
+R40-F05,Q046,1716,Unity AnimationCurve 插值与积分验证,Open
+R40-F06,Q046,1717,LUT 自适应采样及误差预算实测,Open
+R40-F07,Q046,1718,平台逆映射浮点鲁棒性,Open
+R40-F08,Q046,1719,完整时间表达式及 Offset 编译,Open
+R40-F09,Q046,1720,区间、分段、循环编译器,Open
+R40-F10,Q046,1721,各领域编译器真实接线,Open
+R40-F11,Q046,1722,编译事务及失败恢复,Open
+R40-F12,Q046,1723,真实缓存及资源生命周期,Open
+R40-F13,Q046,1724,旧资产迁移与 GUID 验证,Open
+R40-F14,Q046,1725,Unity 序列化及程序集 DAG,Open
+R40-F15,Q046,1726,编辑器诊断导航与 Undo,Open
+R40-F16,Q046,1727,100/300/1000真实素材性能,Open
+R40-F17,Q046,1728,HTML 浏览器及跨模型验证,Open
+R40-F18,Q046,1729,完整 Markdown 原文及历史决议归档,Open
+R41-P01,Q047,904,ADS 41轮研究席位结束，不自动批准历史决议,Proposed
+R41-P02,Q047,905,原始历史台账不得被生成摘要覆盖,Proposed
+R41-P03,Q047,906,用户明确要求作为施工约束,Proposed
+R41-P04,Q047,907,先恢复真实源码与程序集依赖,Proposed
+R41-P05,Q047,908,Unity 2022.3 基线迁移优先,Proposed
+R41-P06,Q047,909,复用仓库已有目录治理规范,Proposed
+R41-P07,Q047,910,四层 Schema 作为候选总体模型,Proposed
+R41-P08,Q047,911,ACD 属于 KV,Proposed
+R41-P09,Q047,912,AD 通过 AnimationBinding 装配 ACD,Proposed
+R41-P10,Q047,913,Duration 与 AnimSpeed Curve 归 ADS,Proposed
+R41-P11,Q047,914,默认 AnimSpeed Fit,Proposed
+R41-P12,Q047,915,ADTL 默认归一化位置,Proposed
+R41-P13,Q047,916,保留独立时间域及语义锚定,Proposed
+R41-P14,Q047,917,ADS 单一逻辑动作时间权威,Proposed
+R41-P15,Q047,918,编译计划与运行实例分离,Proposed
+R41-P16,Q047,919,动作替换使用准备与提交边界,Proposed
+R41-P17,Q047,920,Occurrence 区分静态与动态身份,Proposed
+R41-P18,Q047,921,各领域保持独立权威,Proposed
+R41-P19,Q047,922,CFG 连段晚窗权威不转移,Proposed
+R41-P20,Q047,923,原始、计划、实际运动分离,Proposed
+R41-P21,Q047,924,KV 播放基础设施复用,Proposed
+R41-P22,Q047,925,公共 Preview Toolkit 复用,Proposed
+R41-P23,Q047,926,AD Inspector 支持 Quick Preview,Proposed
+R41-P24,Q047,927,NodeView 保持公共工具定位,Proposed
+R41-P25,Q047,928,旧源码优先适配与渐进替换,Proposed
+R41-P26,Q047,929,P0 普通攻击闭环优先,Proposed
+R41-P27,Q047,930,P1 生产工具及规模化验收,Proposed
+R41-P28,Q047,931,P2 高级能力独立施工,Proposed
+R41-P29,Q047,932,任务 DAG 与质量门禁约束施工,Proposed
+R41-P30,Q047,933,架构变更及资源迁移需要审批,Proposed
+R41-P31,Q047,934,证据等级与工程进度独立统计,Proposed
+R41-P32,Q047,935,历史开放事项不得因研究结束而关闭,Proposed
+R41-X01,Q047,960,ACD | T02,Dependency
+R41-X02,Q047,961,KV | T03、T07,Dependency
+R41-X03,Q047,962,KV-R2 | T07、T21,Dependency
+R41-X04,Q047,963,LMX | T02、T07,Dependency
+R41-X05,Q047,964,MotionProfile | T08,Dependency
+R41-X06,Q047,965,KCC | T08,Dependency
+R41-X07,Q047,966,Attack Volume | T09,Dependency
+R41-X08,Q047,967,Defense | T09,Dependency
+R41-X09,Q047,968,CFI | T09、T12,Dependency
+R41-X10,Q047,969,Control | T06、T12,Dependency
+R41-X11,Q047,970,CFG | T12、T16,Dependency
+R41-X12,Q047,971,EAI | T16、T20,Dependency
+R41-X13,Q047,972,AWF | T19,Dependency
+R41-X14,Q047,973,PAE | T19,Dependency
+R41-X15,Q047,974,Preview Toolkit | T10、T14,Dependency
+R41-X16,Q047,975,ADTL / AD Studio | T04、T15,Dependency
+R41-X17,Q047,976,NodeView | T16,Dependency
+R41-X18,Q047,977,Production | T17,Dependency
+R41-X19,Q047,978,Governance / CI | T17、T18,Dependency
+R41-X20,Q047,979,Trace / Diagnostics | T05、T21、T22,Dependency
+R41-F01,Q047,1265,原始41轮完整标题、历史决议及修订关系恢复,Open
+R41-F02,Q047,1266,真实 asmdef/asmref 依赖 DAG,Open
+R41-F03,Q047,1267,AnimationProfile、AnimationBinding、MotionBinding 完整源码审计,Open
+R41-F04,Q047,1268,Unity 2022.3 实际迁移及工程基线,Open
+R41-F05,Q047,1269,候选决议正式审批及冲突逐项消解,Open
+R41-F06,Q047,1270,真实 C\#、Unity、联合集成及性能证据,Open
+R41-F07,Q047,1271,完整历史 Markdown 原文归档,Open

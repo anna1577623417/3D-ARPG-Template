@@ -1,0 +1,13 @@
+﻿name,path,local,externalOrUnknown,platforms
+Arpg.Editor.Animation,Assets/Arpg/Code/Editor/Animation/Arpg.Editor.Animation.asmdef,Arpg.Presentation.Animation,,Editor
+Arpg.Gameplay.Action,Assets/Arpg/Code/Runtime/Gameplay/Action/Arpg.Gameplay.Action.asmdef,,,
+Arpg.Integration.ActionAnimation,Assets/Arpg/Code/Runtime/Integration/Animation/Arpg.Integration.ActionAnimation.asmdef,Arpg.Gameplay.Action Arpg.Presentation.Animation,,
+Arpg.Presentation.Animation,Assets/Arpg/Code/Runtime/Presentation/Animation/KV/Arpg.Presentation.Animation.asmdef,,,
+Arpg.Core,Assets/Arpg/Core/Arpg.Core.asmdef,,,
+Arpg.Sandbox.Animation,Assets/Arpg/Sandbox/AnimationLab/Arpg.Sandbox.Animation.asmdef,Arpg.Presentation.Animation Arpg.Gameplay.Action Arpg.Integration.ActionAnimation,,
+Arpg.Sandbox,Assets/Arpg/Sandbox/Arpg.Sandbox.asmdef,Arpg.Core,,
+Arpg.EditMode.Tests.Action,Assets/Arpg/Tests/EditMode/Action/Arpg.EditMode.Tests.Action.asmdef,Arpg.Gameplay.Action,,Editor
+Arpg.EditMode.Tests.Animation,Assets/Arpg/Tests/EditMode/Animation/Arpg.EditMode.Tests.Animation.asmdef,Arpg.Presentation.Animation Arpg.Editor.Animation,,Editor
+Arpg.EditMode.Tests,Assets/Arpg/Tests/EditMode/Arpg.EditMode.Tests.asmdef,Arpg.Core,,Editor
+Arpg.PlayMode.Tests.Animation,Assets/Arpg/Tests/PlayMode/Animation/Arpg.PlayMode.Tests.Animation.asmdef,Arpg.Presentation.Animation Arpg.Sandbox.Animation Arpg.Gameplay.Action Arpg.Integration.ActionAnimation,,
+Arpg.PlayMode.Tests,Assets/Arpg/Tests/PlayMode/Arpg.PlayMode.Tests.asmdef,Arpg.Sandbox,,
