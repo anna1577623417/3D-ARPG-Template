@@ -38,6 +38,7 @@ namespace Arpg.Integration.ActionAnimation
         private bool _resumeMovement;
         private long _activeId;
         private bool _deliveringCompletion;
+        private long _publishingId;
 
         public float ActionLayerWeight => _playback?.LayerWeight ?? 0;
         public event Action<long, string> Marker;
@@ -169,7 +170,7 @@ namespace Arpg.Integration.ActionAnimation
 
         public bool Advance(long id, double seconds)
         {
-            if (id == 0 || id != _activeId || !_binding.TryAdvance(id, seconds, out var result))
+            if (id == 0 || id != _activeId || id == _publishingId || !_binding.TryAdvance(id, seconds, out var result))
                 return false;
             if (result.Snapshot.Status != ActionClock.State.Completed)
             {
@@ -187,9 +188,15 @@ namespace Arpg.Integration.ActionAnimation
             return true;
         }
 
+        // Both completion and cancellation may synchronously start a blended successor.
+        // Keep the graph only for the duration of Finished unless the next owner claims it.
+        private bool CanBlendSuccessor => _enterSeconds > 0 && Finished != null &&
+            isActiveAndEnabled && _binding && _binding.isActiveAndEnabled;
+
         public bool Cancel(long id)
         {
-            if (id == 0 || id != _activeId || !_binding.TryCancel(id, out var snapshot, _resumeMovement))
+            if (id == 0 || id != _activeId ||
+                !_binding.TryCancel(id, out var snapshot, _resumeMovement || CanBlendSuccessor))
                 return false;
             Finish(snapshot);
             return true;
@@ -197,11 +204,25 @@ namespace Arpg.Integration.ActionAnimation
 
         private void PublishMarkers(ActionKineVanceBinding.Update result)
         {
-            foreach (var marker in result.Markers)
+            if (result.Markers.IsEmpty)
+                return;
+
+            // The cursor already consumed this batch. A nested tick would overtake its pending cues.
+            // Cancellation may still start a different action and publish that action's start cues.
+            long previous = _publishingId;
+            _publishingId = result.Snapshot.Id;
+            try
             {
-                if (_activeId != result.Snapshot.Id)
-                    break;
-                Marker?.Invoke(result.Snapshot.Id, marker.Id);
+                foreach (var marker in result.Markers)
+                {
+                    if (_activeId != result.Snapshot.Id)
+                        break;
+                    Marker?.Invoke(result.Snapshot.Id, marker.Id);
+                }
+            }
+            finally
+            {
+                _publishingId = previous;
             }
         }
 
@@ -210,12 +231,15 @@ namespace Arpg.Integration.ActionAnimation
             bool masked = _masked;
             _masked = false;
             _activeId = 0;
+            bool retainPose = !_resumeMovement && CanBlendSuccessor;
             if (_binding)
-                _binding.ReleaseTerminal(snapshot.Id, _resumeMovement ? _playback : null);
+                _binding.ReleaseTerminal(snapshot.Id, _resumeMovement || retainPose ? _playback : null);
             try { Finished?.Invoke(snapshot); }
             finally
             {
                 // A subscriber can start another clip or destroy the actor during delivery.
+                if (retainPose && _activeId == 0 && !_resumeMovement)
+                    _playback?.Stop();
                 if (this && isActiveAndEnabled && _binding && _binding.isActiveAndEnabled &&
                     _activeId == 0 && _resumeMovement)
                 {

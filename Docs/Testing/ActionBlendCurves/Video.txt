@@ -1,0 +1,9 @@
+Verified 273 meshes, same poses before hook, 200 ms hold and convergence after blend.
+Vertices 29936
+codec_name=h264
+width=768
+height=1392
+r_frame_rate=60/1
+duration=6.000000
+nb_frames=360
+ffmpeg full decode exit 0

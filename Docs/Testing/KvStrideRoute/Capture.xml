@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 15:45:43Z" end-time="2026-12-30 15:46:08Z" duration="24.9634449">
+  <test-suite type="TestSuite" id="1208" name="Project" fullname="Project" runstate="Runnable" testcasecount="164" result="Passed" start-time="2026-12-30 15:45:43Z" end-time="2026-12-30 15:46:08Z" duration="24.963445" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1411" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/kvstride.iE7iO49Z/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="163" result="Passed" start-time="2026-12-30 15:45:43Z" end-time="2026-12-30 15:46:08Z" duration="24.949003" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="69222" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1214" name="StrideCapture" fullname="StrideCapture" classname="StrideCapture" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 15:45:43Z" end-time="2026-12-30 15:46:08Z" duration="24.945695" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1215" name="Replay" fullname="StrideCapture.Replay" methodname="Replay" classname="StrideCapture" runstate="Runnable" seed="676214977" result="Passed" start-time="2026-12-30 15:45:43Z" end-time="2026-12-30 15:46:08Z" duration="24.926504" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: /workspace/locomotion-evidence/KvStride/Capture.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

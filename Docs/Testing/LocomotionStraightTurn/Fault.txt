@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/locomotion-evidence/StraightTurnPhase/analyze.py", line 43, in <module>
+    assert abs(x[key] - y[key]) < .0001, (name, x['step'], key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Turn_L_180_Lfoot', 20.0, 'rootX')
+Injected 10 cm A/B root mismatch. Analyzer exit 1.

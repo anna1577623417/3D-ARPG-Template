@@ -1,0 +1,13 @@
+hz,mode,openTick,closeTick,pressTick,accepted,pendingAfterClose,consumed,secondStartTick,finalState,maxRightWristZ
+30,A,22,26,20,0,0,0,,Hold,0.11502
+30,B,20,26,20,1,1,1,30,Cross,0.4475
+30,NoInput,20,26,,0,0,0,,Hold,0.11502
+30,Later,22,26,24,1,1,1,30,Cross,0.4475
+60,A,44,52,40,0,0,0,,Hold,0.11502
+60,B,39,52,40,1,1,1,60,Cross,0.4475
+60,NoInput,39,52,,0,0,0,,Hold,0.11502
+60,Later,44,52,48,1,1,1,60,Cross,0.4475
+120,A,87,104,80,0,0,0,,Hold,0.11502
+120,B,77,104,80,1,1,1,120,Cross,0.4475
+120,NoInput,77,104,,0,0,0,,Hold,0.11502
+120,Later,87,104,96,1,1,1,120,Cross,0.4475

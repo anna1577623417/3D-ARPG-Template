@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 18:31:27Z" end-time="2026-12-29 18:31:34Z" duration="7.3496762">
+  <test-suite type="TestSuite" id="1090" name="Project" fullname="Project" runstate="Runnable" testcasecount="69" result="Passed" start-time="2026-12-29 18:31:27Z" end-time="2026-12-29 18:31:34Z" duration="7.349676" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1175" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-precision.wARoq1rb/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="68" result="Passed" start-time="2026-12-29 18:31:27Z" end-time="2026-12-29 18:31:34Z" duration="7.294134" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9744" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1096" name="CapturePunches" fullname="CapturePunches" classname="CapturePunches" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 18:31:27Z" end-time="2026-12-29 18:31:34Z" duration="7.291437" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1097" name="RecordStarterPunches" fullname="CapturePunches.RecordStarterPunches" methodname="RecordStarterPunches" classname="CapturePunches" runstate="Runnable" seed="1210706572" result="Passed" start-time="2026-12-29 18:31:27Z" end-time="2026-12-29 18:31:34Z" duration="7.276537" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Starter real PlayMode capture frames=242
+Saving results to: /workspace/locomotion-evidence/AcdPrecision/Capture.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,1 @@
+54 trials, 81810 bone records, 216 markers, 162 terminal events. Holds removed, trajectories match. Endpoint poses converge to the cut reference.

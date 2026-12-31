@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Failed(Child)" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.1680416">
+  <test-suite type="TestSuite" id="1136" name="Project" fullname="Project" runstate="Runnable" testcasecount="106" result="Failed" site="Child" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.168042" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1267" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-stamp.YLoWDiRp/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="105" result="Failed" site="Child" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.157732" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25781" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1268" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="105" result="Failed" site="Child" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.156707" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1269" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="105" result="Failed" site="Child" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.155447" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1270" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="105" result="Failed" site="Child" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.154626" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1142" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="82" result="Failed" site="Child" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.152895" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1189" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.143505" total="7" passed="3" failed="4" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1182" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.5d,False,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.5d,False,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1168752839" result="Failed" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.046312" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime (System.Double end, System.Double press, System.Boolean polled, System.Boolean expected) [0x000b5] in /dev/shm/acd-stamp.YLoWDiRp/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1806
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1183" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.5d,0.125d,True,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.5d,0.125d,True,False)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1777516103" result="Failed" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.002328" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: False
+  But was:  True
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime (System.Double end, System.Double press, System.Boolean polled, System.Boolean expected) [0x000b5] in /dev/shm/acd-stamp.YLoWDiRp/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1806
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1184" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.25d,False,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.25d,False,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="419254471" result="Failed" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.002123" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime (System.Double end, System.Double press, System.Boolean polled, System.Boolean expected) [0x000b5] in /dev/shm/acd-stamp.YLoWDiRp/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1806
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1185" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.749d,False,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.749d,False,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2106816528" result="Failed" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.001910" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime (System.Double end, System.Double press, System.Boolean polled, System.Boolean expected) [0x000b5] in /dev/shm/acd-stamp.YLoWDiRp/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1806
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1186" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.75d,False,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.75d,False,False)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="78991314" result="Passed" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.005485" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1187" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.25d,0.25d,True,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.25d,0.25d,True,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1018740058" result="Passed" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.001603" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1188" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.875d,False,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.875d,False,False)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1746271701" result="Passed" start-time="2026-12-29 23:50:41Z" end-time="2026-12-29 23:50:41Z" duration="0.001712" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdTimestamp/Fault.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

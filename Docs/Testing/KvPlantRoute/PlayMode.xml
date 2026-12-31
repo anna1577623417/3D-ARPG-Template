@@ -1,0 +1,1252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="170" result="Passed" total="170" passed="170" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 20:44:29Z" end-time="2026-12-30 20:44:37Z" duration="8.3821917">
+  <test-suite type="TestSuite" id="1213" name="Project" fullname="Project" runstate="Runnable" testcasecount="170" result="Passed" start-time="2026-12-30 20:44:29Z" end-time="2026-12-30 20:44:37Z" duration="8.382192" total="170" passed="170" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1216" name="Arpg.PlayMode.Tests.dll" fullname="/dev/shm/kvplant94/test/Library/ScriptAssemblies/Arpg.PlayMode.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 20:44:29Z" end-time="2026-12-30 20:44:30Z" duration="1.297833" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="89176" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1217" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 20:44:29Z" end-time="2026-12-30 20:44:30Z" duration="1.296386" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1218" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 20:44:29Z" end-time="2026-12-30 20:44:30Z" duration="1.295693" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1214" name="SandboxTests" fullname="Arpg.Tests.SandboxTests" classname="Arpg.Tests.SandboxTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-30 20:44:29Z" end-time="2026-12-30 20:44:30Z" duration="1.293518" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1215" name="LoadsRegisteredSceneAndRunsHealthExperiment" fullname="Arpg.Tests.SandboxTests.LoadsRegisteredSceneAndRunsHealthExperiment" methodname="LoadsRegisteredSceneAndRunsHealthExperiment" classname="Arpg.Tests.SandboxTests" runstate="Runnable" seed="1237316011" result="Passed" start-time="2026-12-30 20:44:29Z" end-time="2026-12-30 20:44:30Z" duration="1.199924" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Category" value="Regression" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1421" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/kvplant94/test/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="169" result="Passed" start-time="2026-12-30 20:44:30Z" end-time="2026-12-30 20:44:37Z" duration="7.014771" total="169" passed="169" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="89176" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1422" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="169" result="Passed" start-time="2026-12-30 20:44:30Z" end-time="2026-12-30 20:44:37Z" duration="6.965945" total="169" passed="169" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1423" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="169" result="Passed" start-time="2026-12-30 20:44:30Z" end-time="2026-12-30 20:44:37Z" duration="6.965182" total="169" passed="169" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1424" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="169" result="Passed" start-time="2026-12-30 20:44:30Z" end-time="2026-12-30 20:44:37Z" duration="6.964663" total="169" passed="169" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1219" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="126" result="Passed" start-time="2026-12-30 20:44:30Z" end-time="2026-12-30 20:44:36Z" duration="5.710184" total="126" passed="126" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1232" name="ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder" methodname="ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1451832943" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.400694" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1263" name="ActionProgress_WhenWarped_SamplesActualPoseAndOnlyAdvanceConsumesMarkers" fullname="Arpg.Tests.Animation.ClipPlaybackTests.ActionProgress_WhenWarped_SamplesActualPoseAndOnlyAdvanceConsumesMarkers" methodname="ActionProgress_WhenWarped_SamplesActualPoseAndOnlyAdvanceConsumesMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="83372097" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.009241" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1225" name="Advance_WhenClipIsBound_SamplesAndHoldsEndPose" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Advance_WhenClipIsBound_SamplesAndHoldsEndPose" methodname="Advance_WhenClipIsBound_SamplesAndHoldsEndPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1265908894" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.010854" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1242" name="Advance_WhenMarkerListenerThrows_ReleasesReentryGuard" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Advance_WhenMarkerListenerThrows_ReleasesReentryGuard" methodname="Advance_WhenMarkerListenerThrows_ReleasesReentryGuard" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="587846486" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.048550" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1241" name="Advance_WhenMarkerReentersSameAction_PreservesPendingCuesAndClock" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Advance_WhenMarkerReentersSameAction_PreservesPendingCuesAndClock" methodname="Advance_WhenMarkerReentersSameAction_PreservesPendingCuesAndClock" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="906360275" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.007818" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1223" name="BlendCurveRebasesFromVisiblePoseWithoutExtendingOlderSource" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveRebasesFromVisiblePoseWithoutExtendingOlderSource" methodname="BlendCurveRebasesFromVisiblePoseWithoutExtendingOlderSource" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2136909633" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.010943" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1222" name="BlendCurveTracksFrozenSourcesWithoutAdvancingClip" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.011655" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1220" name="BlendCurveTracksFrozenSourcesWithoutAdvancingClip(False,1.0f,3.0f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip(False,1.0f,3.0f)" methodname="BlendCurveTracksFrozenSourcesWithoutAdvancingClip" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1175120732" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.007616" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1221" name="BlendCurveTracksFrozenSourcesWithoutAdvancingClip(True,0.625f,3.375f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendCurveTracksFrozenSourcesWithoutAdvancingClip(True,0.625f,3.375f)" methodname="BlendCurveTracksFrozenSourcesWithoutAdvancingClip" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="437374003" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.002782" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1289" name="BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch" methodname="BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="508711400" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.028267" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1288" name="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.005918" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1286" name="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(False)" methodname="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1692444127" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.003128" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1287" name="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(True)" methodname="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1618293753" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.001802" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1281" name="BlendInterrupt_WhenPaused_FreezesWeightsClockAndMarkers" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenPaused_FreezesWeightsClockAndMarkers" methodname="BlendInterrupt_WhenPaused_FreezesWeightsClockAndMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="407573071" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.043133" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1290" name="BlendInterrupt_WhenRepeated_RetiresGraphsAfterFrameEnd" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenRepeated_RetiresGraphsAfterFrameEnd" methodname="BlendInterrupt_WhenRepeated_RetiresGraphsAfterFrameEnd" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="673841925" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.242125" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1285" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.075542" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1282" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(False,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(False,False)" methodname="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="69041937" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.015741" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1283" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,False)" methodname="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="624391969" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.002967" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1284" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,True)" methodname="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1038388784" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.006308" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1348" name="BufferedInput_WhenEarlierListenerStartsReplacement_DoesNotStealOwnership" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenEarlierListenerStartsReplacement_DoesNotStealOwnership" methodname="BufferedInput_WhenEarlierListenerStartsReplacement_DoesNotStealOwnership" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="492007907" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.010830" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1346" name="BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.012116" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1344" name="BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress(False)" methodname="BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1367513910" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.004763" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1345" name="BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress(True)" methodname="BufferedInput_WhenInterrupted_DropsPendingAndRejectsStalePress" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2078191638" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.006554" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1347" name="BufferedInput_WhenPaused_RejectsNewPressButRetainsAcceptedOne" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenPaused_RejectsNewPressButRetainsAcceptedOne" methodname="BufferedInput_WhenPaused_RejectsNewPressButRetainsAcceptedOne" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="171194897" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.002800" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1343" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.069065" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1337" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.125d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.125d,False)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1846042195" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.009715" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1338" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.25d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.25d,True)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1827267497" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.042739" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1339" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.5d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.5d,True)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="831171940" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.002488" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1340" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.749d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.749d,True)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1217292126" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.004828" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1341" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.75d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.75d,False)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1686042122" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.003644" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1342" name="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.875d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow(0.875d,False)" methodname="BufferedInput_WhenSampledAfterTick_UsesHalfOpenWindow" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1845065970" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:31Z" duration="0.004008" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1311" name="BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:32Z" duration="0.014025" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1309" name="BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement(&quot;input+&quot;,0)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement(&quot;input+&quot;,0)" methodname="BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="262813925" result="Passed" start-time="2026-12-30 20:44:31Z" end-time="2026-12-30 20:44:32Z" duration="0.011468" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1310" name="BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement(&quot;input-&quot;,1)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement(&quot;input-&quot;,1)" methodname="BurstInput_WhenCancelledOnMarker_StopsBeforeReplacement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1218311910" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.001912" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1312" name="BurstInput_WhenCompletedMidBatch_DoesNotForwardEventsOrAdvanceNewOwner" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenCompletedMidBatch_DoesNotForwardEventsOrAdvanceNewOwner" methodname="BurstInput_WhenCompletedMidBatch_DoesNotForwardEventsOrAdvanceNewOwner" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="777462710" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.006613" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1308" name="BurstInput_WhenMarkerMutatesCallerArray_UsesValidatedSnapshot" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMarkerMutatesCallerArray_UsesValidatedSnapshot" methodname="BurstInput_WhenMarkerMutatesCallerArray_UsesValidatedSnapshot" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1227515236" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.003830" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1297" name="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.091283" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1291" name="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.125d,0.5d,0.625d,2)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.125d,0.5d,0.625d,2)" methodname="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="222095670" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.063472" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1292" name="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.25d,0.5d,0.749d,1)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.25d,0.5d,0.749d,1)" methodname="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1191927950" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.005788" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1293" name="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.125d,0.24d,0.25d,3)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.125d,0.24d,0.25d,3)" methodname="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1129565657" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.006661" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1294" name="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.125d,0.75d,0.875d,0)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.125d,0.75d,0.875d,0)" methodname="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1063909359" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.004180" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1295" name="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.25d,0.25d,0.25d,1)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.25d,0.25d,0.25d,1)" methodname="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="302881455" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.007441" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1296" name="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.75d,0.75d,0.75d,0)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce(0.75d,0.75d,0.75d,0)" methodname="BurstInput_WhenMultiplePressesArrive_AdmitsFirstValidOnce" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1675367172" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.001896" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1313" name="BurstInput_WhenPaused_DoesNotReplayIgnoredEventsOnResume" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenPaused_DoesNotReplayIgnoredEventsOnResume" methodname="BurstInput_WhenPaused_DoesNotReplayIgnoredEventsOnResume" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1350762" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.006090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1300" name="BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.060312" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1298" name="BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder(False)" methodname="BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="127797338" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.050452" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1299" name="BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder(True)" methodname="BurstInput_WhenRejectedEventRepeats_UsesOriginalTimeAndStableOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1051463190" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.006385" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1307" name="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.051678" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1301" name="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.125d,2)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.125d,2)" methodname="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1517944866" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.010183" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1302" name="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.625d,0)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.625d,0)" methodname="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1001876850" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.003762" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1303" name="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.625d,-1)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.625d,-1)" methodname="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="217602434" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.004203" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1304" name="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.875d,2)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(0.875d,2)" methodname="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1406805976" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.003558" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1305" name="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(double.NaN,2)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(double.NaN,2)" methodname="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="503701085" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.003861" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1306" name="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(double.PositiveInfinity,2)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers(double.PositiveInfinity,2)" methodname="BurstInput_WhenTailIsInvalid_RejectsWholeBatchBeforeMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1907176584" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:32Z" duration="0.024471" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1248" name="CharacterPreview_BlendsGaitChainAndCancellation" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_BlendsGaitChainAndCancellation" methodname="CharacterPreview_BlendsGaitChainAndCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1721417380" result="Passed" start-time="2026-12-30 20:44:32Z" end-time="2026-12-30 20:44:33Z" duration="0.776632" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1247" name="CharacterPreview_StepsThroughGaitChainAndCancellation" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_StepsThroughGaitChainAndCancellation" methodname="CharacterPreview_StepsThroughGaitChainAndCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1595634490" result="Passed" start-time="2026-12-30 20:44:33Z" end-time="2026-12-30 20:44:33Z" duration="0.181226" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1249" name="CharacterPreview_UpperBodyLeavesGaitUnchanged" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_UpperBodyLeavesGaitUnchanged" methodname="CharacterPreview_UpperBodyLeavesGaitUnchanged" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2121302108" result="Passed" start-time="2026-12-30 20:44:33Z" end-time="2026-12-30 20:44:33Z" duration="0.490617" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1230" name="CharacterPreview_WhenActionCompletes_UsesLatestResolvedMovement" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_WhenActionCompletes_UsesLatestResolvedMovement" methodname="CharacterPreview_WhenActionCompletes_UsesLatestResolvedMovement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1854238316" result="Passed" start-time="2026-12-30 20:44:33Z" end-time="2026-12-30 20:44:33Z" duration="0.057045" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1231" name="CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement" methodname="CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1334400463" result="Passed" start-time="2026-12-30 20:44:33Z" end-time="2026-12-30 20:44:33Z" duration="0.168552" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1245" name="CharacterPreview_WhenBlockedDuringAction_ResumesFromCollisionResult" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_WhenBlockedDuringAction_ResumesFromCollisionResult" methodname="CharacterPreview_WhenBlockedDuringAction_ResumesFromCollisionResult" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="718574378" result="Passed" start-time="2026-12-30 20:44:33Z" end-time="2026-12-30 20:44:34Z" duration="0.387714" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1244" name="CharacterRoute_WhenDefinitionChanges_ReopensAtNewTempoAndRestoresGait" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CharacterRoute_WhenDefinitionChanges_ReopensAtNewTempoAndRestoresGait" methodname="CharacterRoute_WhenDefinitionChanges_ReopensAtNewTempoAndRestoresGait" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1060809784" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.309269" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1253" name="CrossFade_WhenInterrupted_PreservesWeightsAndSampledPose" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CrossFade_WhenInterrupted_PreservesWeightsAndSampledPose" methodname="CrossFade_WhenInterrupted_PreservesWeightsAndSampledPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="582268646" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.024440" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1262" name="CrossFade_WhenLeavingVelocityBlend_KeepsOutgoingInputCyclic" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CrossFade_WhenLeavingVelocityBlend_KeepsOutgoingInputCyclic" methodname="CrossFade_WhenLeavingVelocityBlend_KeepsOutgoingInputCyclic" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1878262148" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.043227" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1254" name="CrossFade_WhenRapidlyRetargeted_ReleasesUnusedNodes" fullname="Arpg.Tests.Animation.ClipPlaybackTests.CrossFade_WhenRapidlyRetargeted_ReleasesUnusedNodes" methodname="CrossFade_WhenRapidlyRetargeted_ReleasesUnusedNodes" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="477506237" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.010090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1259" name="DirectionalBlend_WhenVelocityTurnsAndReverses_SamplesCardinalPoses" fullname="Arpg.Tests.Animation.ClipPlaybackTests.DirectionalBlend_WhenVelocityTurnsAndReverses_SamplesCardinalPoses" methodname="DirectionalBlend_WhenVelocityTurnsAndReverses_SamplesCardinalPoses" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1330495601" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.011861" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1240" name="DurationScalingPreservesPoseAndRelativeMarkerOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.DurationScalingPreservesPoseAndRelativeMarkerOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.013059" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1238" name="DurationScalingPreservesPoseAndRelativeMarkerOrder(0.466666666666667d)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.DurationScalingPreservesPoseAndRelativeMarkerOrder(0.466666666666667d)" methodname="DurationScalingPreservesPoseAndRelativeMarkerOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="341818525" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.007935" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1239" name="DurationScalingPreservesPoseAndRelativeMarkerOrder(0.6d)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.DurationScalingPreservesPoseAndRelativeMarkerOrder(0.6d)" methodname="DurationScalingPreservesPoseAndRelativeMarkerOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="217774818" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.004210" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1250" name="Lab_WhenOpened_UsesRealGraphAndUnbindsOnDisable" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Lab_WhenOpened_UsesRealGraphAndUnbindsOnDisable" methodname="Lab_WhenOpened_UsesRealGraphAndUnbindsOnDisable" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="719976420" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:34Z" duration="0.206635" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1251" name="LabRuntimeBinding_KeepsRegularGraphAndExercisesActionLifecycle" fullname="Arpg.Tests.Animation.ClipPlaybackTests.LabRuntimeBinding_KeepsRegularGraphAndExercisesActionLifecycle" methodname="LabRuntimeBinding_KeepsRegularGraphAndExercisesActionLifecycle" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="763675931" result="Passed" start-time="2026-12-30 20:44:34Z" end-time="2026-12-30 20:44:35Z" duration="0.382645" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1252" name="LabRuntimeBinding_WhenAnimatorChangesOwner_RecoversLocomotionPhase" fullname="Arpg.Tests.Animation.ClipPlaybackTests.LabRuntimeBinding_WhenAnimatorChangesOwner_RecoversLocomotionPhase" methodname="LabRuntimeBinding_WhenAnimatorChangesOwner_RecoversLocomotionPhase" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1828959747" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.197773" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1224" name="MarkedPlayback_WhenSpeedChanges_ScalesPoseAndMarkerTimeTogether" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MarkedPlayback_WhenSpeedChanges_ScalesPoseAndMarkerTimeTogether" methodname="MarkedPlayback_WhenSpeedChanges_ScalesPoseAndMarkerTimeTogether" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="398320054" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.015288" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1237" name="MarkerBoundary_SeparatesDurationFromMarkerPrecision" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MarkerBoundary_SeparatesDurationFromMarkerPrecision" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.067591" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1233" name="MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.6d,0.6d,18)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.6d,0.6d,18)" methodname="MarkerBoundary_SeparatesDurationFromMarkerPrecision" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1042207722" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.011661" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1234" name="MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.600000023841858d,0.6d,19)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.600000023841858d,0.6d,19)" methodname="MarkerBoundary_SeparatesDurationFromMarkerPrecision" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1325014925" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.002789" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1235" name="MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.6d,0.600000023841858d,19)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.6d,0.600000023841858d,19)" methodname="MarkerBoundary_SeparatesDurationFromMarkerPrecision" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1448286941" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.038641" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1236" name="MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.600000023841858d,0.600000023841858d,19)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MarkerBoundary_SeparatesDurationFromMarkerPrecision(0.600000023841858d,0.600000023841858d,19)" methodname="MarkerBoundary_SeparatesDurationFromMarkerPrecision" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2036915715" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.010993" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1255" name="MultiSampleBlend_CrossesUnevenThresholdsWithoutRestartingSilentClips" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MultiSampleBlend_CrossesUnevenThresholdsWithoutRestartingSilentClips" methodname="MultiSampleBlend_CrossesUnevenThresholdsWithoutRestartingSilentClips" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="860428695" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.007100" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1256" name="MultiSampleBlend_InvalidFinalSamplePreservesPlayingGraph" fullname="Arpg.Tests.Animation.ClipPlaybackTests.MultiSampleBlend_InvalidFinalSamplePreservesPlayingGraph" methodname="MultiSampleBlend_InvalidFinalSamplePreservesPlayingGraph" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1527339091" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.008600" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1227" name="Play_WhenRejected_PreservesActiveClip" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Play_WhenRejected_PreservesActiveClip" methodname="Play_WhenRejected_PreservesActiveClip" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="369783614" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.005980" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1226" name="Play_WhenReplacedOrRestarted_SamplesNewClipFromZero" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Play_WhenReplacedOrRestarted_SamplesNewClipFromZero" methodname="Play_WhenReplacedOrRestarted_SamplesNewClipFromZero" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="687225653" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.004389" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1229" name="PlayFromCurrentPose_WhenEnabled_RetainsSourceThenReachesSameTargetAsCut" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PlayFromCurrentPose_WhenEnabled_RetainsSourceThenReachesSameTargetAsCut" methodname="PlayFromCurrentPose_WhenEnabled_RetainsSourceThenReachesSameTargetAsCut" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1856389857" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.008628" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1246" name="PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs" methodname="PoseFade_RepeatedOwnershipCyclesReleaseAllGraphs" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2086105506" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.262210" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Graph count at Stop: 100
+Graph count before: 0, after one frame: 0
+]]></output>
+              </test-case>
+              <test-case id="1280" name="PunchHandoff_WhenCancelled_DoesNotRetainStationaryPose" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenCancelled_DoesNotRetainStationaryPose" methodname="PunchHandoff_WhenCancelled_DoesNotRetainStationaryPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="949554045" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.009686" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1279" name="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.027008" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1277" name="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(False)" methodname="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="422605541" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.005507" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1278" name="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(True)" methodname="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1398236266" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.015945" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1276" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.071176" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1272" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.0f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.0f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1286431320" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.047092" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1273" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.05f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.05f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="488292372" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.002297" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1274" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.1f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.1f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="167427764" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.001842" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1275" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.2f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.2f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2062970193" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:35Z" duration="0.018838" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1267" name="RealAction_WhenPausedAndCompleted_PublishesFinalMarkerBeforeCompletion" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RealAction_WhenPausedAndCompleted_PublishesFinalMarkerBeforeCompletion" methodname="RealAction_WhenPausedAndCompleted_PublishesFinalMarkerBeforeCompletion" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1298276143" result="Passed" start-time="2026-12-30 20:44:35Z" end-time="2026-12-30 20:44:36Z" duration="0.009010" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1268" name="RealAction_WhenReplaced_RejectsOldSnapshotsBeforeTouchingTheGraph" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RealAction_WhenReplaced_RejectsOldSnapshotsBeforeTouchingTheGraph" methodname="RealAction_WhenReplaced_RejectsOldSnapshotsBeforeTouchingTheGraph" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1313375097" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.007244" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1269" name="RuntimeBinding_WhenAnimatorHasLocomotionGraph_RejectsStartWithoutChangingPoseOrActionId" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenAnimatorHasLocomotionGraph_RejectsStartWithoutChangingPoseOrActionId" methodname="RuntimeBinding_WhenAnimatorHasLocomotionGraph_RejectsStartWithoutChangingPoseOrActionId" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1165437532" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.008709" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1271" name="RuntimeBinding_WhenCompletedAndRecreated_HoldsPoseUntilReleaseAndScopesIdToNewBinding" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenCompletedAndRecreated_HoldsPoseUntilReleaseAndScopesIdToNewBinding" methodname="RuntimeBinding_WhenCompletedAndRecreated_HoldsPoseUntilReleaseAndScopesIdToNewBinding" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2036390063" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.009790" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1365" name="RuntimeBinding_WhenDisabled_ReleasesGraphAndRejectsPriorIdAfterEnable" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenDisabled_ReleasesGraphAndRejectsPriorIdAfterEnable" methodname="RuntimeBinding_WhenDisabled_ReleasesGraphAndRejectsPriorIdAfterEnable" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1278923805" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.009591" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1270" name="RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator" methodname="RuntimeBinding_WhenLocomotionYieldsAndResumes_RestoresSavedPhaseOnSameAnimator" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="565175133" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.042530" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1362" name="RuntimeBinding_WhenPausedOnHeldPose_SeparatesClockPauseFromZeroRate" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenPausedOnHeldPose_SeparatesClockPauseFromZeroRate" methodname="RuntimeBinding_WhenPausedOnHeldPose_SeparatesClockPauseFromZeroRate" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="688441233" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.011425" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1363" name="RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose" methodname="RuntimeBinding_WhenPreparationFails_PreservesActiveActionAndPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2027430924" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.010724" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1364" name="RuntimeBinding_WhenReplacedAndCompleted_ReturnsScopedReceipts" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenReplacedAndCompleted_ReturnsScopedReceipts" methodname="RuntimeBinding_WhenReplacedAndCompleted_ReturnsScopedReceipts" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2007735925" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.011097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1366" name="RuntimeBinding_WhenTwoActorsShareAnActionId_UpdatesOnlyTheTargetBinding" fullname="Arpg.Tests.Animation.ClipPlaybackTests.RuntimeBinding_WhenTwoActorsShareAnActionId_UpdatesOnlyTheTargetBinding" methodname="RuntimeBinding_WhenTwoActorsShareAnActionId_UpdatesOnlyTheTargetBinding" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1351142737" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.005919" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1261" name="SampleSpeedBlendPhase_WhenDurationsDiffer_SamplesTheSameFootStrike" fullname="Arpg.Tests.Animation.ClipPlaybackTests.SampleSpeedBlendPhase_WhenDurationsDiffer_SamplesTheSameFootStrike" methodname="SampleSpeedBlendPhase_WhenDurationsDiffer_SamplesTheSameFootStrike" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="275606683" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.010348" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1265" name="ScriptedAction_WhenPausedAndResumed_KeepsPoseAndMarkerOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.ScriptedAction_WhenPausedAndResumed_KeepsPoseAndMarkerOrder" methodname="ScriptedAction_WhenPausedAndResumed_KeepsPoseAndMarkerOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="299362667" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.047896" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1266" name="ScriptedAction_WhenReplaced_RejectsLateOldUpdatesBeforeSampling" fullname="Arpg.Tests.Animation.ClipPlaybackTests.ScriptedAction_WhenReplaced_RejectsLateOldUpdatesBeforeSampling" methodname="ScriptedAction_WhenReplaced_RejectsLateOldUpdatesBeforeSampling" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="806899933" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.002883" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1264" name="Seek_WhenVelocityInputsAreActive_PreservesTheirSampling" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Seek_WhenVelocityInputsAreActive_PreservesTheirSampling" methodname="Seek_WhenVelocityInputsAreActive_PreservesTheirSampling" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1209992975" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.006296" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1258" name="SpeedBlend_WhenAxisReverses_ClampsAndCanExitToPlayback" fullname="Arpg.Tests.Animation.ClipPlaybackTests.SpeedBlend_WhenAxisReverses_ClampsAndCanExitToPlayback" methodname="SpeedBlend_WhenAxisReverses_ClampsAndCanExitToPlayback" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2102061541" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.003837" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1257" name="SpeedBlend_WhenSpeedChanges_ReweightsWithoutRestartingClips" fullname="Arpg.Tests.Animation.ClipPlaybackTests.SpeedBlend_WhenSpeedChanges_ReweightsWithoutRestartingClips" methodname="SpeedBlend_WhenSpeedChanges_ReweightsWithoutRestartingClips" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1146897771" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.008203" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1243" name="StartAction_WhenReplayedFromCancelAndChainedOnFinish_IsolatesEachRun" fullname="Arpg.Tests.Animation.ClipPlaybackTests.StartAction_WhenReplayedFromCancelAndChainedOnFinish_IsolatesEachRun" methodname="StartAction_WhenReplayedFromCancelAndChainedOnFinish_IsolatesEachRun" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="826961617" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.020494" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1228" name="Stop_WhenActive_UnbindsAndAllowsImmediateReplay" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Stop_WhenActive_UnbindsAndAllowsImmediateReplay" methodname="Stop_WhenActive_UnbindsAndAllowsImmediateReplay" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1659589464" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.011429" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1260" name="ThreeCycles_DifferentContactsAndLengths_SampleEachLogicalStrike" fullname="Arpg.Tests.Animation.ClipPlaybackTests.ThreeCycles_DifferentContactsAndLengths_SampleEachLogicalStrike" methodname="ThreeCycles_DifferentContactsAndLengths_SampleEachLogicalStrike" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1250667435" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.047092" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1332" name="TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.017055" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1330" name="TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement(0.25d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement(0.25d,False)" methodname="TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1992267315" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.007436" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1331" name="TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement(0.75d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement(0.75d,True)" methodname="TimestampedInput_WhenCancelledDuringSplit_DoesNotAdvanceReplacement" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1068914040" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.008782" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1336" name="TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.023286" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1333" name="TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner(0.5d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner(0.5d,True)" methodname="TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1296117386" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.010206" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1334" name="TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner(1,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner(1,False)" methodname="TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1518877291" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.004684" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1335" name="TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner(1.125d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner(1.125d,False)" methodname="TimestampedInput_WhenFrameCrossesCompletion_StopsAtOriginalOwner" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1533211586" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.007498" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1328" name="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.075500" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1322" name="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(-0.01d,0)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(-0.01d,0)" methodname="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1594775935" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.010789" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1323" name="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(double.PositiveInfinity,0.1d)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(double.PositiveInfinity,0.1d)" methodname="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="902608314" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.001708" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1324" name="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(double.NaN,0.1d)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(double.NaN,0.1d)" methodname="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="145722702" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.040091" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1325" name="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(0.8d,-0.1d)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(0.8d,-0.1d)" methodname="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1715986361" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.010249" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1326" name="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(0.8d,0.81d)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(0.8d,0.81d)" methodname="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="208985319" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.005916" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1327" name="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(0.8d,double.NaN)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance(0.8d,double.NaN)" methodname="TimestampedInput_WhenInvalid_DoesNotPartiallyAdvance" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="865698502" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.005118" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1321" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.087754" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1314" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.5d,False,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.5d,False,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="483280758" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.013562" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1315" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.5d,0.125d,True,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.5d,0.125d,True,False)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="355025191" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.009822" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1316" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.25d,False,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.25d,False,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="647722978" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.007147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1317" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.749d,False,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.749d,False,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1858281475" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.004371" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1318" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.75d,False,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.75d,False,False)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="499071826" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.001959" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1319" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.25d,0.25d,True,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.25d,0.25d,True,True)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1120078156" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.041301" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1320" name="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.875d,False,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime(0.875d,0.875d,False,False)" methodname="TimestampedInput_WhenOneFrameSpansMarkers_MatchesEventTime" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="147619228" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.008022" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1329" name="TimestampedInput_WhenPaused_IgnoresPressAndPreservesClock" fullname="Arpg.Tests.Animation.ClipPlaybackTests.TimestampedInput_WhenPaused_IgnoresPressAndPreservesClock" methodname="TimestampedInput_WhenPaused_IgnoresPressAndPreservesClock" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="706830604" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.011121" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1361" name="Window_WhenInterruptedInside_CleansUpAndIsolatesReplay" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Window_WhenInterruptedInside_CleansUpAndIsolatesReplay" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.022732" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1359" name="Window_WhenInterruptedInside_CleansUpAndIsolatesReplay(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Window_WhenInterruptedInside_CleansUpAndIsolatesReplay(False)" methodname="Window_WhenInterruptedInside_CleansUpAndIsolatesReplay" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="53224361" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.011692" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1360" name="Window_WhenInterruptedInside_CleansUpAndIsolatesReplay(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Window_WhenInterruptedInside_CleansUpAndIsolatesReplay(True)" methodname="Window_WhenInterruptedInside_CleansUpAndIsolatesReplay" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1183871095" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.007277" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1358" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.057380" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1356" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(True)" methodname="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1548212164" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.014885" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1357" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(False)" methodname="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1270413738" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.041324" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1351" name="Windows_WhenSecondStarts_TrackChannelsIndependently" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenSecondStarts_TrackChannelsIndependently" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.014284" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1349" name="Windows_WhenSecondStarts_TrackChannelsIndependently(0.5d,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenSecondStarts_TrackChannelsIndependently(0.5d,False)" methodname="Windows_WhenSecondStarts_TrackChannelsIndependently" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1676686769" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.009179" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1350" name="Windows_WhenSecondStarts_TrackChannelsIndependently(0.375d,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenSecondStarts_TrackChannelsIndependently(0.375d,True)" methodname="Windows_WhenSecondStarts_TrackChannelsIndependently" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1061921095" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.001805" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1355" name="Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.041438" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1352" name="Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(1)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(1)" methodname="Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1471359754" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.014165" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1353" name="Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(7)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(7)" methodname="Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="453304002" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.002220" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1354" name="Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(120)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(120)" methodname="Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1109072073" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.017776" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1367" name="LocomotionFeedbackTests" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:37Z" duration="0.601034" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1371" name="ClearanceLimitsPresentationOnly" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.ClearanceLimitsPresentationOnly" methodname="ClearanceLimitsPresentationOnly" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="306432442" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.000529" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1393" name="Locomotion_WhenBlockedAndReversed_UsesActualDisplacement" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Locomotion_WhenBlockedAndReversed_UsesActualDisplacement" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:37Z" duration="0.431824" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1390" name="Locomotion_WhenReversedAfterFirstBlockedTick_ResumesFromActualSpeed" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Locomotion_WhenReversedAfterFirstBlockedTick_ResumesFromActualSpeed" methodname="Locomotion_WhenBlockedAndReversed_UsesActualDisplacement" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="468999761" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.056113" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[LOCOMOTION_TICK,1,1,Idle,0.000,0.00000,0.00000,0.000,0.25000,Below
+LOCOMOTION_TICK,1,2,Start,4.000,0.13333,0.13333,4.000,0.29167,Below
+LOCOMOTION_TICK,1,3,Approach,4.000,0.13333,0.13333,4.000,0.33333,Below
+LOCOMOTION_TICK,1,4,Approach,4.000,0.13333,0.13333,4.000,0.37500,Below
+LOCOMOTION_TICK,1,5,Approach,4.000,0.13333,0.13335,4.000,0.41667,Below
+LOCOMOTION_TICK,1,6,Approach,4.000,0.13333,0.13333,4.000,0.45833,Below
+LOCOMOTION_TICK,1,7,Approach,4.000,0.13333,0.13333,4.000,0.50000,Below
+LOCOMOTION_TICK,1,8,Approach,4.000,0.13333,0.13333,4.000,0.54167,Below
+LOCOMOTION_TICK,1,9,Approach,4.000,0.13333,0.13333,4.000,0.58333,Below
+LOCOMOTION_TICK,1,10,Approach,4.000,0.13333,0.08334,2.500,0.60938,5
+LOCOMOTION_TICK,1,11,Approach,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,1,12,Reverse,-4.000,-0.13333,-0.13335,4.000,0.65105,Below
+]]></output>
+                </test-case>
+                <test-case id="1391" name="Locomotion_WhenReversedAfterFiveBlockedTicks_ResumesFromActualSpeed" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Locomotion_WhenReversedAfterFiveBlockedTicks_ResumesFromActualSpeed" methodname="Locomotion_WhenBlockedAndReversed_UsesActualDisplacement" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="609149998" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:36Z" duration="0.239181" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[LOCOMOTION_TICK,5,1,Idle,0.000,0.00000,0.00000,0.000,0.25000,Below
+LOCOMOTION_TICK,5,2,Start,4.000,0.13333,0.13333,4.000,0.29167,Below
+LOCOMOTION_TICK,5,3,Approach,4.000,0.13333,0.13333,4.000,0.33333,Below
+LOCOMOTION_TICK,5,4,Approach,4.000,0.13333,0.13333,4.000,0.37500,Below
+LOCOMOTION_TICK,5,5,Approach,4.000,0.13333,0.13335,4.000,0.41667,Below
+LOCOMOTION_TICK,5,6,Approach,4.000,0.13333,0.13333,4.000,0.45833,Below
+LOCOMOTION_TICK,5,7,Approach,4.000,0.13333,0.13333,4.000,0.50000,Below
+LOCOMOTION_TICK,5,8,Approach,4.000,0.13333,0.13333,4.000,0.54167,Below
+LOCOMOTION_TICK,5,9,Approach,4.000,0.13333,0.13333,4.000,0.58333,Below
+LOCOMOTION_TICK,5,10,Approach,4.000,0.13333,0.08334,2.500,0.60938,5
+LOCOMOTION_TICK,5,11,Approach,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,5,12,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,5,13,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,5,14,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,5,15,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,5,16,Reverse,-4.000,-0.13333,-0.13335,4.000,0.65105,Below
+]]></output>
+                </test-case>
+                <test-case id="1392" name="Locomotion_WhenReversedAfterFifteenBlockedTicks_ResumesFromActualSpeed" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Locomotion_WhenReversedAfterFifteenBlockedTicks_ResumesFromActualSpeed" methodname="Locomotion_WhenBlockedAndReversed_UsesActualDisplacement" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="921146861" result="Passed" start-time="2026-12-30 20:44:36Z" end-time="2026-12-30 20:44:37Z" duration="0.134878" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[LOCOMOTION_TICK,15,1,Idle,0.000,0.00000,0.00000,0.000,0.25000,Below
+LOCOMOTION_TICK,15,2,Start,4.000,0.13333,0.13333,4.000,0.29167,Below
+LOCOMOTION_TICK,15,3,Approach,4.000,0.13333,0.13333,4.000,0.33333,Below
+LOCOMOTION_TICK,15,4,Approach,4.000,0.13333,0.13333,4.000,0.37500,Below
+LOCOMOTION_TICK,15,5,Approach,4.000,0.13333,0.13335,4.000,0.41667,Below
+LOCOMOTION_TICK,15,6,Approach,4.000,0.13333,0.13333,4.000,0.45833,Below
+LOCOMOTION_TICK,15,7,Approach,4.000,0.13333,0.13333,4.000,0.50000,Below
+LOCOMOTION_TICK,15,8,Approach,4.000,0.13333,0.13333,4.000,0.54167,Below
+LOCOMOTION_TICK,15,9,Approach,4.000,0.13333,0.13333,4.000,0.58333,Below
+LOCOMOTION_TICK,15,10,Approach,4.000,0.13333,0.08334,2.500,0.60938,5
+LOCOMOTION_TICK,15,11,Approach,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,12,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,13,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,14,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,15,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,16,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,17,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,18,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,19,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,20,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,21,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,22,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,23,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,24,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,25,Blocked,4.000,0.13333,0.00000,0.000,0.60938,5
+LOCOMOTION_TICK,15,26,Reverse,-4.000,-0.13333,-0.13335,4.000,0.65105,Below
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-case id="1373" name="MatchEntry_PrefersSameSwingDirectionAndChecksBothFeet" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.MatchEntry_PrefersSameSwingDirectionAndChecksBothFeet" methodname="MatchEntry_PrefersSameSwingDirectionAndChecksBothFeet" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1771813998" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.013313" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1374" name="MatchEntry_ReanchorsOnlyOnceAndAddsTheNextResolvedStep" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.MatchEntry_ReanchorsOnlyOnceAndAddsTheNextResolvedStep" methodname="MatchEntry_ReanchorsOnlyOnceAndAddsTheNextResolvedStep" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1669402624" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.011771" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1389" name="Route_BlendsBothSidesAcrossWrapAndRejectsRepeatedReceipts" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_BlendsBothSidesAcrossWrapAndRejectsRepeatedReceipts" methodname="Route_BlendsBothSidesAcrossWrapAndRejectsRepeatedReceipts" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1234261053" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.046633" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1388" name="Route_MissingVariantsAndShortPressDoNotTrapTheActor" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_MissingVariantsAndShortPressDoNotTrapTheActor" methodname="Route_MissingVariantsAndShortPressDoNotTrapTheActor" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="401729900" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000794" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1383" name="Route_SeparatesStandingAndMovingTurns" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.030841" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1375" name="Route_SeparatesStandingAndMovingTurns(90,True)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(90,True)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="304705088" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.001488" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1376" name="Route_SeparatesStandingAndMovingTurns(-90,False)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(-90,False)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="208211030" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000398" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1377" name="Route_SeparatesStandingAndMovingTurns(180,True)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(180,True)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1478866547" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000265" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1378" name="Route_SeparatesStandingAndMovingTurns(-180,False)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(-180,False)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1434629446" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000206" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1379" name="Route_SeparatesStandingAndMovingTurns(90,False)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(90,False)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="984517186" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000209" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1380" name="Route_SeparatesStandingAndMovingTurns(-90,True)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(-90,True)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="326680046" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000341" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1381" name="Route_SeparatesStandingAndMovingTurns(180,False)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(180,False)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1207106310" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000203" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1382" name="Route_SeparatesStandingAndMovingTurns(-180,True)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_SeparatesStandingAndMovingTurns(-180,True)" methodname="Route_SeparatesStandingAndMovingTurns" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="846250711" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000258" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1387" name="Route_StopCanBeInterruptedBeforeTheLastFrame" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_StopCanBeInterruptedBeforeTheLastFrame" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.016333" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1384" name="Route_StopCanBeInterruptedBeforeTheLastFrame(1)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_StopCanBeInterruptedBeforeTheLastFrame(1)" methodname="Route_StopCanBeInterruptedBeforeTheLastFrame" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1954197552" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.001661" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1385" name="Route_StopCanBeInterruptedBeforeTheLastFrame(5)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_StopCanBeInterruptedBeforeTheLastFrame(5)" methodname="Route_StopCanBeInterruptedBeforeTheLastFrame" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="458949066" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.000256" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1386" name="Route_StopCanBeInterruptedBeforeTheLastFrame(9)" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.Route_StopCanBeInterruptedBeforeTheLastFrame(9)" methodname="Route_StopCanBeInterruptedBeforeTheLastFrame" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="653467429" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.009870" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1372" name="RunCurve_ClosesPoseAndTangentWithoutChangingSourceOrInterior" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.RunCurve_ClosesPoseAndTangentWithoutChangingSourceOrInterior" methodname="RunCurve_ClosesPoseAndTangentWithoutChangingSourceOrInterior" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1702558581" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.001900" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1370" name="StopEntryLimitsDistanceWithoutJumpingToRest" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.StopEntryLimitsDistanceWithoutJumpingToRest" methodname="StopEntryLimitsDistanceWithoutJumpingToRest" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1697425504" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.034590" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1369" name="StrideUsesProjectedDistanceOnBothDiagonals" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.StrideUsesProjectedDistanceOnBothDiagonals" methodname="StrideUsesProjectedDistanceOnBothDiagonals" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="1934277987" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.001007" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1368" name="SupportCentersAlignAcrossWrap" fullname="Arpg.Tests.Animation.LocomotionFeedbackTests.SupportCentersAlignAcrossWrap" methodname="SupportCentersAlignAcrossWrap" classname="Arpg.Tests.Animation.LocomotionFeedbackTests" runstate="Runnable" seed="970992587" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.001700" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1394" name="RobotExpressiveTests" fullname="Arpg.Tests.Animation.RobotExpressiveTests" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.392402" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1406" name="AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction" fullname="Arpg.Tests.Animation.RobotExpressiveTests.AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.030888" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1404" name="AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(False)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(False)" methodname="AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1355058243" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.017753" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1405" name="AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(True)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction(True)" methodname="AuthoredActions_WhenChained_RestoreLocomotionAfterLastAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1065544278" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.009717" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1403" name="CharacterFades_ReenterDuringRecoveryAndRejectStaleTicks" fullname="Arpg.Tests.Animation.RobotExpressiveTests.CharacterFades_ReenterDuringRecoveryAndRejectStaleTicks" methodname="CharacterFades_ReenterDuringRecoveryAndRejectStaleTicks" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="930300646" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.064025" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1400" name="CharacterPlayer_DisableReenableAndDestroyPreserveMarkerOrder" fullname="Arpg.Tests.Animation.RobotExpressiveTests.CharacterPlayer_DisableReenableAndDestroyPreserveMarkerOrder" methodname="CharacterPlayer_DisableReenableAndDestroyPreserveMarkerOrder" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="120370946" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.031535" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1395" name="CharacterPlayer_WhenCompletionStartsNextPunch_DisableAndDestroyPublishOnce" fullname="Arpg.Tests.Animation.RobotExpressiveTests.CharacterPlayer_WhenCompletionStartsNextPunch_DisableAndDestroyPublishOnce" methodname="CharacterPlayer_WhenCompletionStartsNextPunch_DisableAndDestroyPublishOnce" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1517191234" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.009882" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1414" name="ImportedRig_WhenLocomotionYieldsToPunch_SamplesBonesAndCompletesOnce" fullname="Arpg.Tests.Animation.RobotExpressiveTests.ImportedRig_WhenLocomotionYieldsToPunch_SamplesBonesAndCompletesOnce" methodname="ImportedRig_WhenLocomotionYieldsToPunch_SamplesBonesAndCompletesOnce" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="673011033" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.051507" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1413" name="InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose" fullname="Arpg.Tests.Animation.RobotExpressiveTests.InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.023574" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1411" name="InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose(False)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose(False)" methodname="InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1026921498" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.008176" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1412" name="InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose(True)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose(True)" methodname="InterruptedPunch_WhenRestarted_RejectsOldCommandsWithoutChangingNewPose" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1829191096" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.006443" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1410" name="MarkedClips_WhenLoopingSeekingAndInterrupted_OnlyCurrentTargetEmits" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MarkedClips_WhenLoopingSeekingAndInterrupted_OnlyCurrentTargetEmits" methodname="MarkedClips_WhenLoopingSeekingAndInterrupted_OnlyCurrentTargetEmits" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1395300873" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.007567" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1401" name="MaskedAction_ChangingSpeedMatchesIndependentRunnerAndKeepsSingleCue" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MaskedAction_ChangingSpeedMatchesIndependentRunnerAndKeepsSingleCue" methodname="MaskedAction_ChangingSpeedMatchesIndependentRunnerAndKeepsSingleCue" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1588995594" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.057845" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1399" name="MaskedCompletion_RestartAtPhaseRetainsNextAction" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MaskedCompletion_RestartAtPhaseRetainsNextAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.033360" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1396" name="MaskedCompletion_RestartAtPhaseRetainsNextAction(0.0d)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MaskedCompletion_RestartAtPhaseRetainsNextAction(0.0d)" methodname="MaskedCompletion_RestartAtPhaseRetainsNextAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1405224047" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.017282" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1397" name="MaskedCompletion_RestartAtPhaseRetainsNextAction(0.5d)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MaskedCompletion_RestartAtPhaseRetainsNextAction(0.5d)" methodname="MaskedCompletion_RestartAtPhaseRetainsNextAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="172844538" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.004082" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1398" name="MaskedCompletion_RestartAtPhaseRetainsNextAction(0.25d)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MaskedCompletion_RestartAtPhaseRetainsNextAction(0.25d)" methodname="MaskedCompletion_RestartAtPhaseRetainsNextAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="810020643" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.008147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1402" name="MaskedPunch_InterpolatesShoulderAndPreservesBaseWhenInterrupted" fullname="Arpg.Tests.Animation.RobotExpressiveTests.MaskedPunch_InterpolatesShoulderAndPreservesBaseWhenInterrupted" methodname="MaskedPunch_InterpolatesShoulderAndPreservesBaseWhenInterrupted" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1755694045" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.019342" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1409" name="SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction" fullname="Arpg.Tests.Animation.RobotExpressiveTests.SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.051455" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1407" name="SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction(False,1.0f)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction(False,1.0f)" methodname="SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="495699275" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.040771" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1408" name="SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction(True,3.0f)" fullname="Arpg.Tests.Animation.RobotExpressiveTests.SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction(True,3.0f)" methodname="SpeedSamples_WhenChained_RestoreLocomotionAfterLastAction" classname="Arpg.Tests.Animation.RobotExpressiveTests" runstate="Runnable" seed="1818316922" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.007985" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1415" name="SuperheroRigTests" fullname="Arpg.Tests.Animation.SuperheroRigTests" classname="Arpg.Tests.Animation.SuperheroRigTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.206376" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1420" name="VariantSharesHumanoidAndSkin" fullname="Arpg.Tests.Animation.SuperheroRigTests.VariantSharesHumanoidAndSkin" classname="Arpg.Tests.Animation.SuperheroRigTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.203991" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1416" name="VariantSharesHumanoidAndSkin(&quot;Player&quot;)" fullname="Arpg.Tests.Animation.SuperheroRigTests.VariantSharesHumanoidAndSkin(&quot;Player&quot;)" methodname="VariantSharesHumanoidAndSkin" classname="Arpg.Tests.Animation.SuperheroRigTests" runstate="Runnable" seed="601367778" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.103802" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Skin audit Eyebrows vertices=646 maxWeightError=0
+Skin audit Eyes vertices=556 maxWeightError=0
+Skin audit SuperHero_Male vertices=7275 maxWeightError=1.229346E-07
+]]></output>
+                </test-case>
+                <test-case id="1417" name="VariantSharesHumanoidAndSkin(&quot;Ally&quot;)" fullname="Arpg.Tests.Animation.SuperheroRigTests.VariantSharesHumanoidAndSkin(&quot;Ally&quot;)" methodname="VariantSharesHumanoidAndSkin" classname="Arpg.Tests.Animation.SuperheroRigTests" runstate="Runnable" seed="311252817" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.036333" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Skin audit Eyebrows vertices=646 maxWeightError=0
+Skin audit Eyes vertices=556 maxWeightError=0
+Skin audit SuperHero_Male vertices=7275 maxWeightError=1.229346E-07
+]]></output>
+                </test-case>
+                <test-case id="1418" name="VariantSharesHumanoidAndSkin(&quot;Enemy&quot;)" fullname="Arpg.Tests.Animation.SuperheroRigTests.VariantSharesHumanoidAndSkin(&quot;Enemy&quot;)" methodname="VariantSharesHumanoidAndSkin" classname="Arpg.Tests.Animation.SuperheroRigTests" runstate="Runnable" seed="1906457281" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.048836" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Skin audit Eyebrows vertices=646 maxWeightError=0
+Skin audit Eyes vertices=556 maxWeightError=0
+Skin audit SuperHero_Male vertices=7275 maxWeightError=1.229346E-07
+]]></output>
+                </test-case>
+                <test-case id="1419" name="VariantSharesHumanoidAndSkin(&quot;White&quot;)" fullname="Arpg.Tests.Animation.SuperheroRigTests.VariantSharesHumanoidAndSkin(&quot;White&quot;)" methodname="VariantSharesHumanoidAndSkin" classname="Arpg.Tests.Animation.SuperheroRigTests" runstate="Runnable" seed="1296600953" result="Passed" start-time="2026-12-30 20:44:37Z" end-time="2026-12-30 20:44:37Z" duration="0.008959" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Skin audit Eyebrows vertices=646 maxWeightError=0
+Skin audit Eyes vertices=556 maxWeightError=0
+Skin audit SuperHero_Male vertices=7275 maxWeightError=1.229346E-07
+Saving results to: /workspace/locomotion-evidence/KvPlant/PlayMode.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

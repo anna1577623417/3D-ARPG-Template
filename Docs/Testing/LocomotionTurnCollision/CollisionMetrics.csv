@@ -1,0 +1,5 @@
+variant,openTurnEntryMps,openTurnExitForwardMps,wallHitFrame,requestedMpsAtHit,resolvedMpsAtHit,timedRunOutFrames,gatedRunOutFrames,gatedHeldFrames,gatedFirstFreshForwardMps
+Turn_L_180_Lfoot,5.149,5.149,34,5.149,0.0,24,0,114,5.149
+Turn_L_180_Rfoot,5.149,5.149,34,5.149,0.0,24,0,118,5.149
+Turn_R_180_Lfoot,5.149,5.149,34,5.149,0.0,24,0,118,5.149
+Turn_R_180_Rfoot,5.149,5.149,34,5.149,0.0,24,0,113,5.149

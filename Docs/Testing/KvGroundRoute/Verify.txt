@@ -1,0 +1,11 @@
+PASS 510 Fade samples reproduced
+skin/root min-max/sole min/relative min cm 8.0 8.0 8.0 5.64 -2.36
+skin/root min-max/sole min/relative min cm 2.0 2.0 2.0 -0.36 -2.36
+skin/root min-max/sole min/relative min cm 0.5 0.5 0.5 -1.86 -2.36
+59 69 L moving patch / initial fixed IDs cm 68.75 68.83 initial IDs 172 remain near throughout 38
+201 204 L moving patch / initial fixed IDs cm 0.49 0.45 initial IDs 128 remain near throughout 80
+211 214 R moving patch / initial fixed IDs cm 2.41 2.45 initial IDs 93 remain near throughout 48
+286 290 L moving patch / initial fixed IDs cm 5.75 5.52 initial IDs 160 remain near throughout 36
+347 349 R moving patch / initial fixed IDs cm 33.18 33.06 initial IDs 50 remain near throughout 35
+422 424 L moving patch / initial fixed IDs cm 2.56 2.53 initial IDs 64 remain near throughout 56
+PASS geometry checks, no ground contact assumed

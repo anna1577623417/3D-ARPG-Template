@@ -8,6 +8,70 @@ namespace Arpg.Tests.Animation
 {
     public class ActionTimeTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        [TestCase(1)]
+        public void AdjacentWindows_WhenBoundariesCoincide_RespectAuthoredExitThenEnter(int hz)
+        {
+            var cursor = new ActionMarkerCursor(new[]
+            {
+                (0d, "attack+"), (.5, "attack-"), (.5, "input+"), (1d, "input-")
+            });
+            long session = cursor.Restart();
+            var delivered = new List<string>();
+            for (int i = 0; i <= hz; i++)
+            {
+                double t = i / (double)hz;
+                foreach (var cue in cursor.Advance(session, t))
+                    delivered.Add(cue.Id);
+                Assert.That(delivered.Count, Is.EqualTo(t < .5 ? 1 : t < 1 ? 3 : 4));
+                Assert.That(cursor.Advance(session, t).Length, Is.Zero);
+            }
+            CollectionAssert.AreEqual(new[] { "attack+", "attack-", "input+", "input-" }, delivered);
+        }
+
+        [TestCase(0d, 1d)]
+        [TestCase(.25, .5)]
+        [TestCase(.375, .125)]
+        public void Window_WhenTickSpansBothEdges_EmitsEnterThenExitOnce(double before, double delta)
+        {
+            var cursor = new ActionMarkerCursor(new[] { (.375, "enter"), (.5, "exit") });
+            long id = cursor.Restart();
+            var events = new List<string>();
+            foreach (double t in new[] { before, before, before + delta, before + delta, 1 })
+            {
+                foreach (var cue in cursor.Advance(id, t))
+                    events.Add(cue.Id);
+                Assert.That(events.Count, Is.EqualTo(t < .375 ? 0 : t < .5 ? 1 : 2));
+            }
+            CollectionAssert.AreEqual(new[] { "enter", "exit" }, events);
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void Advance_WhenTicksStallAndRepeat_DeliversEveryCrossedCueOnce(int hz)
+        {
+            var cursor = new ActionMarkerCursor(new[]
+            {
+                (0d, "start"), (.25, "left"), (.25, "right"), (.500000001, "afterHalf"),
+                (.6, "windup"), (.75, "release"), (1d, "end")
+            });
+            long id = cursor.Restart();
+            var delivered = new List<string>();
+            // Half a second in one tick, the same sample twice, then an irregular catch-up.
+            foreach (int tick in new[] { 0, 1, hz / 2, hz / 2, hz / 2 + 1, hz - 1, hz, hz })
+            {
+                foreach (var cue in cursor.Advance(id, (double)tick / hz))
+                    delivered.Add(cue.Id);
+                if (tick == hz / 2)
+                    CollectionAssert.AreEqual(new[] { "start", "left", "right" }, delivered);
+            }
+            CollectionAssert.AreEqual(new[] { "start", "left", "right", "afterHalf", "windup", "release", "end" },
+                delivered);
+        }
+
         [Test]
         public void SampleSeconds_IntegratesResearchCurveAndFitsClipRange()
         {

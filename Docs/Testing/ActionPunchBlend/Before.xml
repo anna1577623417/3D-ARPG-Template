@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Failed(Child)" total="7" passed="4" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.5563345">
+  <test-suite type="TestSuite" id="1168" name="Project" fullname="Project" runstate="Runnable" testcasecount="132" result="Failed" site="Child" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.556335" total="7" passed="4" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1331" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-blend.EDPH68ga/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.523471" total="7" passed="4" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="32944" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1332" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.519016" total="7" passed="4" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1333" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.415711" total="7" passed="4" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1334" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="131" result="Failed" site="Child" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.413734" total="7" passed="4" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1174" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="108" result="Failed" site="Child" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.411553" total="7" passed="4" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1222" name="PunchHandoff_WhenCancelled_DoesNotRetainStationaryPose" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenCancelled_DoesNotRetainStationaryPose" methodname="PunchHandoff_WhenCancelled_DoesNotRetainStationaryPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1261729196" result="Passed" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:06Z" duration="0.196795" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1221" name="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:06Z" duration="0.031078" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1219" name="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(False)" methodname="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="875081336" result="Passed" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:06Z" duration="0.009297" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1220" name="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows(True)" methodname="PunchHandoff_WhenNoSuccessor_ReleasesGraphEvenIfListenerThrows" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1596469364" result="Passed" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:06Z" duration="0.012457" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1218" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.096751" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1214" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.0f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.0f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="2095979777" result="Passed" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:06Z" duration="0.062776" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1215" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.05f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.05f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1282447409" result="Failed" start-time="2026-12-30 04:01:06Z" end-time="2026-12-30 04:01:07Z" duration="0.019747" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 2.0f +/- 0.00100000005f
+  But was:  4.0f
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-blend.EDPH68ga/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2515
+at Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues (System.Single fade) [0x00144] in /dev/shm/acd-blend.EDPH68ga/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1800
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1216" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.1f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.1f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1272725845" result="Failed" start-time="2026-12-30 04:01:07Z" end-time="2026-12-30 04:01:07Z" duration="0.002885" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 2.0f +/- 0.00100000005f
+  But was:  4.0f
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-blend.EDPH68ga/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2515
+at Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues (System.Single fade) [0x00144] in /dev/shm/acd-blend.EDPH68ga/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1800
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1217" name="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.2f)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues(0.2f)" methodname="PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="120101885" result="Failed" start-time="2026-12-30 04:01:07Z" end-time="2026-12-30 04:01:07Z" duration="0.009689" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 2.0f +/- 0.00100000005f
+  But was:  4.0f
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-blend.EDPH68ga/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2515
+at Arpg.Tests.Animation.ClipPlaybackTests.PunchHandoff_WhenStationary_BlendsFromTerminalPoseWithoutDelayingCues (System.Single fade) [0x00144] in /dev/shm/acd-blend.EDPH68ga/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1800
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdBlend/Before.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

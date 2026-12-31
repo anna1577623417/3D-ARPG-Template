@@ -1,0 +1,35 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+Baseline exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Focus exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Fault exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=242
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 254 ms - Tests.dll (net8.0)
+12d66421ed8eac46d7ad78b1b6b77922f725d96bba621ad3b8618e127c250f76  Baseline.log
+143d1453da09a981793d12253b672a39f051ad9ea736c96dccb9469d5efe85c5  Capture.log
+bd1465fbf1299a980ce8019a0ba4751001ed90ca5ae81d4d3aa33968c27855b1  Dotnet.log
+1bae1e1511fbc3e49e8911bae5b1f581c5c841cbd8cc3296e7c853d0910b0b61  EditMode.log
+92e5e20b0b3af94a5338e91e1ec8269e8916263d946a2fc5ff47813bd6097477  Fault.log
+fdb32215d92f9dd0b93342ba6738732560b27f8956e2e3f308e6d26448c8d5bd  Focus.log
+8b17686af0243ee002033fff540b90a6ac2926a4dc28c72c66697daea2dd63ab  PlayMode.log
+6151b806a369f9fa0a2969133e7dd706359a04cb5d3ede474e741dc034de80af  Prepare.log
+c7df112c90f7c8dc6e80450e17625b38703a3c5a04b356ea1823ba8e01d5aac4  Restore.log
+272810c142cb0ce9a4ee114ef45c1add0135a895478c7ede24c30e029ffde50e  Starter-Jab-Long-Frame-Input.mp4

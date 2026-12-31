@@ -1,0 +1,2 @@
+Window [0.6384983,0.8646796)
+18 trials, 2538 display samples verified, including held frames

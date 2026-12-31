@@ -1,0 +1,1 @@
+Initial Unity Editor exit 198. Official CLI login succeeded with a temporary unlocked keyring. Unity Personal assigned.

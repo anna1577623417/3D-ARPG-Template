@@ -33,6 +33,10 @@ namespace Arpg.Presentation.Animation
         private AnimationMixerPlayable _handoff;
         private readonly List<(float Weight, double Lifetime)> _sources = new List<(float, double)>();
         private double _handoffElapsed;
+#if UNITY_EDITOR
+        // Per-instance research switch. Player builds and normal previews stay linear.
+        internal bool SmoothPoseFadeExperiment { get; set; }
+#endif
 
         public ClipPlayback(Animator animator)
         {
@@ -245,7 +249,12 @@ namespace Arpg.Presentation.Animation
             for (int i = 0; i < _sources.Count; i++)
             {
                 var source = _sources[i];
-                float weight = source.Weight * (float)Math.Max(0, 1 - _handoffElapsed / source.Lifetime);
+                double fraction = Math.Max(0, 1 - _handoffElapsed / source.Lifetime);
+#if UNITY_EDITOR
+                if (SmoothPoseFadeExperiment)
+                    fraction = fraction * fraction * (3 - 2 * fraction);
+#endif
+                float weight = source.Weight * (float)fraction;
                 _handoff.SetInputWeight(i, weight);
                 remaining += weight;
             }

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Failed(Child)" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.8919077">
+  <test-suite type="TestSuite" id="1178" name="Project" fullname="Project" runstate="Runnable" testcasecount="140" result="Failed" site="Child" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.891908" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1351" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-interrupt.YxB9p7fK/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="139" result="Failed" site="Child" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.877822" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="38209" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1352" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="139" result="Failed" site="Child" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.876855" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1353" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="139" result="Failed" site="Child" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.876244" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1354" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="139" result="Failed" site="Child" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.875579" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1184" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="116" result="Failed" site="Child" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.873863" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1241" name="BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch" methodname="BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="479857674" result="Failed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.215358" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 3.21875f +/- 0.00100000005f
+  But was:  0.0f
+]]></message>
+                  <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-interrupt.YxB9p7fK/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2666
+at Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenMarkerCancels_DropsRemainderOfOldBatch () [0x00084] in /dev/shm/acd-interrupt.YxB9p7fK/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1957
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1240" name="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.197328" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1238" name="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(False)" methodname="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="451972613" result="Passed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.099622" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1239" name="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation(True)" methodname="BlendInterrupt_WhenNoSuccessor_ReleasesOnCancellation" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="28312707" result="Passed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.074534" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1233" name="BlendInterrupt_WhenPaused_FreezesWeightsClockAndMarkers" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenPaused_FreezesWeightsClockAndMarkers" methodname="BlendInterrupt_WhenPaused_FreezesWeightsClockAndMarkers" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="135793425" result="Passed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.060186" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1242" name="BlendInterrupt_WhenRepeated_RetiresGraphsAfterFrameEnd" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenRepeated_RetiresGraphsAfterFrameEnd" methodname="BlendInterrupt_WhenRepeated_RetiresGraphsAfterFrameEnd" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="253329282" result="Passed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.246370" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1237" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.070435" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1234" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(False,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(False,False)" methodname="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="539926880" result="Passed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.046543" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1235" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,False)" methodname="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1035513519" result="Failed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.013785" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 2.46875f +/- 0.00100000005f
+  But was:  0.0f
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-interrupt.YxB9p7fK/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2666
+at Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose (System.Boolean blend, System.Boolean paused) [0x000e2] in /dev/shm/acd-interrupt.YxB9p7fK/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1907
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1236" name="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose(True,True)" methodname="BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="264014397" result="Failed" start-time="2026-12-30 05:21:47Z" end-time="2026-12-30 05:21:47Z" duration="0.008511" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 2.46875f +/- 0.00100000005f
+  But was:  0.0f
+]]></message>
+                    <stack-trace><![CDATA[at Arpg.Tests.Animation.ClipPlaybackTests.AssertPoseY (System.Single expected) [0x00000] in /dev/shm/acd-interrupt.YxB9p7fK/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:2666
+at Arpg.Tests.Animation.ClipPlaybackTests.BlendInterrupt_WhenThirdActionStarts_InheritsOnlyOptedInPose (System.Boolean blend, System.Boolean paused) [0x000e2] in /dev/shm/acd-interrupt.YxB9p7fK/Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1907
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[Saving results to: /workspace/locomotion-evidence/AcdInterrupt/Before.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,12 @@
+PASS 1 11 windows
+near band cm 1.0 median net cm L/R 0.49 1.94
+near band cm 1.5 median net cm L/R 0.49 2.41
+near band cm 2.0 median net cm L/R 0.49 2.41
+PASS 1.25 11 windows
+near band cm 1.0 median net cm L/R 13.1 10.33
+near band cm 1.5 median net cm L/R 13.1 14.79
+near band cm 2.0 median net cm L/R 13.1 14.79
+PASS 0.75 11 windows
+near band cm 1.0 median net cm L/R 12.66 6.93
+near band cm 1.5 median net cm L/R 12.66 11.15
+near band cm 2.0 median net cm L/R 12.66 11.15

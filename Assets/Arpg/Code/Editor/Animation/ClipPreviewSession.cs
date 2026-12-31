@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 
 namespace Arpg.Editor.Animation
 {
-    /// <summary>Owns the synthetic Marker rig, renderer and sampler used by the preview window.</summary>
+    /// <summary>Owns the isolated rig, renderer and sampler used by the preview window.</summary>
     public sealed class ClipPreviewSession : IDisposable
     {
         private const string RigAssetGuid = "eebe492e5ce3f873b9c26512630590fd";
@@ -21,6 +21,9 @@ namespace Arpg.Editor.Animation
         {
             if (!clip)
                 throw new ArgumentNullException(nameof(clip));
+
+            if (clip.humanMotion && !model)
+                throw new ArgumentException("Select a preview model with a valid Humanoid Avatar.", nameof(model));
 
             var prefab = model ? model : AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(RigAssetGuid));
             if (!prefab)
@@ -40,6 +43,10 @@ namespace Arpg.Editor.Animation
                 _marker = model ? _rig.transform : _rig.transform.Find("Marker");
 
                 var animator = _rig.GetComponent<Animator>();
+                if (!animator)
+                    throw new ArgumentException("The preview model needs a root Animator.", nameof(model));
+                if (clip.humanMotion && (!animator.avatar || !animator.avatar.isValid || !animator.avatar.isHuman))
+                    throw new ArgumentException("Select a preview model with a valid Humanoid Avatar.", nameof(model));
                 animator.applyRootMotion = false;
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 animator.fireEvents = false;

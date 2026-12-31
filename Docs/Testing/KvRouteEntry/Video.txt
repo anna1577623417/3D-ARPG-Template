@@ -1,0 +1,11 @@
+ticks,events,final simulated Z 176 [('88', 'begin'), ('100', 'mid'), ('112', 'end+finish')] 18.424284
+ticks,events,final simulated Z 176 [('88', 'begin'), ('106', 'mid'), ('124', 'end+finish')] 16.4933453
+max vertex delta before punch (m) 0.0 during punch (m) 0.57733536
+[STREAM]
+codec_name=h264
+width=768
+height=1184
+r_frame_rate=32/1
+duration=16.500000
+nb_frames=528
+[/STREAM]

@@ -1,0 +1,39 @@
+Unity 6000.7.0b11 -batchmode -nographics -projectPath <export> -runTests -testPlatform <mode> -testResults <name>.xml -logFile <name>.log
+Baseline exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Focus exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Fault exit 2
+Test run completed. Exiting with code 2 (Failed). One or more tests failed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PrepareInitial exit 1
+CapturePunches.cs(150,14): error CS1513: } expected
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Prepare exit 0
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+Capture exit 0
+Starter real PlayMode capture frames=242
+Test run completed. Exiting with code 0 (Ok). Run completed.
+Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+dotnet test Dotnet/Tests -c Release --no-restore exit 0
+Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 133 ms - Tests.dll (net8.0)
+4aaf679102b954539184f49ba5cfe4becd614d220d563c6d5c5755badbc21efe  Baseline.log
+da418a1dacd443c162a7c281c77f15bd5770c5c7de8dcd066a4fd24cdb132c20  Capture.log
+f5bc5f33659a9a536da0dabb10d166c6841224ee28f6b4b1282d2566e6a09950  Dotnet.log
+2869e05518d74c2bca0b424d7af823ca0623a5b95e2cfda3017ddc6c29446420  EditMode.log
+7b827250e71cb35b9515b542684d86dbcf2a52835d8a29b4aa831957e2a0e449  Fault.log
+5cd86a152036d964debe1e258ed929a8b897ade2cbcf44f5ed74d928426e31cb  Focus.log
+8060d51f2d7c870e2e404db748ef0b153909ddd5328af0e7154fddb7bbe42469  PlayMode.log
+392df5e4c0c1385af3962e319fd2045672d587513d2c0a274f495143c58397bb  Prepare.log
+7dc713dd26dab1798b7f06d149e03b0a698c59dd9d9e7a3a0adebeb78b692eca  PrepareInitial.log
+d35c21b7efdd608ff85d5319960342a35ee91c8dbed38cc69c6fcadfc9376848  Restore.log
+4c5345c11bad4759adaa81ea643e049c50a682e9a2da56bb559f03c08fdc31a5  Starter-Jab-Three-Presses-One-Cross.mp4

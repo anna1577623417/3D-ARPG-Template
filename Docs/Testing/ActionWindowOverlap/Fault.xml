@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.1355165">
+  <test-suite type="TestSuite" id="1103" name="Project" fullname="Project" runstate="Runnable" testcasecount="78" result="Failed" site="Child" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.135517" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1201" name="Arpg.PlayMode.Tests.Animation.dll" fullname="/dev/shm/acd-overlap.8olpxcq3/Library/ScriptAssemblies/Arpg.PlayMode.Tests.Animation.dll" runstate="Runnable" testcasecount="77" result="Failed" site="Child" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.121818" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17776" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1202" name="Arpg" fullname="Arpg" runstate="Runnable" testcasecount="76" result="Failed" site="Child" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.120652" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1203" name="Tests" fullname="Arpg.Tests" runstate="Runnable" testcasecount="76" result="Failed" site="Child" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.119836" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1204" name="Animation" fullname="Arpg.Tests.Animation" runstate="Runnable" testcasecount="76" result="Failed" site="Child" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.118970" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1111" name="ClipPlaybackTests" fullname="Arpg.Tests.Animation.ClipPlaybackTests" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="53" result="Failed" site="Child" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.112904" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1160" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.104879" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1158" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(True)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(True)" methodname="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="76809258" result="Passed" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.069632" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1159" name="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(False)" fullname="Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder(False)" methodname="Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder" classname="Arpg.Tests.Animation.ClipPlaybackTests" runstate="Runnable" seed="1461426375" result="Failed" start-time="2026-12-29 19:06:59Z" end-time="2026-12-29 19:06:59Z" duration="0.019047" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: (True, False)
+  But was:  (False, True)
+
+TearDown : Unhandled log message: '[Exception] InvalidOperationException: The binding must be active.'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                    <stack-trace><![CDATA[Arpg.Integration.ActionAnimation.ActionKineVanceBinding.StartOrReplace (UnityEngine.AnimationClip clip, System.Double duration, System.Double clipStart, System.Double clipEnd, System.Collections.Generic.IReadOnlyList`1[T] rate, System.Collections.Generic.IReadOnlyList`1[T] markers, Arpg.Presentation.Animation.ClipPlayback movement, System.Single fade, UnityEngine.AvatarMask mask, System.Single weight) (at Assets/Arpg/Code/Runtime/Integration/Animation/ActionKineVanceBinding.cs:101)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.StartClip (UnityEngine.AnimationClip clip, System.Double duration, System.Double from, System.Double to, System.Collections.Generic.IReadOnlyList`1[T] rate, System.Collections.Generic.IReadOnlyList`1[T] markers, UnityEngine.AvatarMask mask, System.Single weight) (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:163)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.StartClip (UnityEngine.AnimationClip clip, System.Double duration, System.Double from, System.Double to, System.Collections.Generic.IReadOnlyList`1[T] rate, System.Collections.Generic.IReadOnlyList`1[T] markers) (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:154)
+Arpg.Tests.Animation.ClipPlaybackTests+<>c__DisplayClass58_0.<Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder>b__1 (Arpg.Gameplay.Action.ActionClock+Snapshot s) (at Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1851)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.Finish (Arpg.Gameplay.Action.ActionClock+Snapshot snapshot) (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:230)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.HandleShutdown () (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:258)
+Arpg.Integration.ActionAnimation.ActionKineVanceBinding.OnDisable () (at Assets/Arpg/Code/Runtime/Integration/Animation/ActionKineVanceBinding.cs:159)
+UnityEngine.Object:Destroy(Object)
+Arpg.Tests.Animation.<TearDown>d__10:MoveNext() (at Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:52)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr) (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[InvalidOperationException: The binding must be active.
+Arpg.Integration.ActionAnimation.ActionKineVanceBinding.StartOrReplace (UnityEngine.AnimationClip clip, System.Double duration, System.Double clipStart, System.Double clipEnd, System.Collections.Generic.IReadOnlyList`1[T] rate, System.Collections.Generic.IReadOnlyList`1[T] markers, Arpg.Presentation.Animation.ClipPlayback movement, System.Single fade, UnityEngine.AvatarMask mask, System.Single weight) (at Assets/Arpg/Code/Runtime/Integration/Animation/ActionKineVanceBinding.cs:101)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.StartClip (UnityEngine.AnimationClip clip, System.Double duration, System.Double from, System.Double to, System.Collections.Generic.IReadOnlyList`1[T] rate, System.Collections.Generic.IReadOnlyList`1[T] markers, UnityEngine.AvatarMask mask, System.Single weight) (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:163)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.StartClip (UnityEngine.AnimationClip clip, System.Double duration, System.Double from, System.Double to, System.Collections.Generic.IReadOnlyList`1[T] rate, System.Collections.Generic.IReadOnlyList`1[T] markers) (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:154)
+Arpg.Tests.Animation.ClipPlaybackTests+<>c__DisplayClass58_0.<Windows_WhenCancelledFromMarker_KeepNewRunDespiteSubscriberOrder>b__1 (Arpg.Gameplay.Action.ActionClock+Snapshot s) (at Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:1851)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.Finish (Arpg.Gameplay.Action.ActionClock+Snapshot snapshot) (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:230)
+Arpg.Integration.ActionAnimation.CharacterActionPlayer.HandleShutdown () (at Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs:258)
+Arpg.Integration.ActionAnimation.ActionKineVanceBinding.OnDisable () (at Assets/Arpg/Code/Runtime/Integration/Animation/ActionKineVanceBinding.cs:159)
+UnityEngine.Object:Destroy(Object)
+Arpg.Tests.Animation.<TearDown>d__10:MoveNext() (at Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs:52)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr) (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+Saving results to: /workspace/locomotion-evidence/AcdOverlap/Fault.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

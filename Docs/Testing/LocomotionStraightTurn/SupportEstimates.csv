@@ -1,0 +1,9 @@
+variant,foot,toeBaselineY,ankleBaselineY,stableLowFramesInTurn,atHandoff,fixedWindowToeDriftCm,matchedWindowToeDriftCm
+Turn_L_180_Lfoot,left,0.03,0.1254,4,Unknown,,
+Turn_L_180_Lfoot,right,0.0375,0.1291,7,Unknown,,
+Turn_L_180_Rfoot,left,0.03,0.1258,7,Unknown,,
+Turn_L_180_Rfoot,right,0.0378,0.1297,12,Unknown,,
+Turn_R_180_Lfoot,left,0.0354,0.1279,5,Unknown,,
+Turn_R_180_Lfoot,right,0.0313,0.1289,10,Unknown,,
+Turn_R_180_Rfoot,left,0.0326,0.1235,8,Unknown,,
+Turn_R_180_Rfoot,right,0.0334,0.1294,8,Unknown,,

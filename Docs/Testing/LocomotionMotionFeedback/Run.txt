@@ -1,0 +1,15 @@
+Unity 6000.7.0b11 (9a8d8be46479)
+Source commit bb7809584791a8c943c546b447c884e348c28a3d
+PlayMode exit 0
+EditMode exit 0
+.NET exit 0
+Layout exit 0
+EditMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-feedback.RdLlbUUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode.log:*** Tundra build success (0.54 seconds), 1 items updated, 291 evaluated
+EditMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+PlayMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-feedback.RdLlbUUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode.log:*** Tundra build success (4.56 seconds), 5 items updated, 291 evaluated
+PlayMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+Fault injection exit 2
+Starter footage commit 32bb019b20a31bf7ac40b62e7a757df5fd0dbfde, 153 frames, 30 fps
+Restored PlayMode filter exit 0

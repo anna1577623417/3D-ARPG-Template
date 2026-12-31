@@ -1,0 +1,13 @@
+Unity 6000.7.0b11 (9a8d8be46479)
+Source commit 61ac78df1b7a7fc450004b4c0230fadbce787372
+PlayMode exit 0
+EditMode exit 0
+Dotnet exit 0
+PlayMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-straight.oGZkKUUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode.log:Unable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+PlayMode.log:*** Tundra build success (11.67 seconds), 288 items updated, 291 evaluated
+PlayMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+EditMode.log:Unity Data Store artifact dir = Library/DataStore, working dir = /dev/shm/loc-straight.oGZkKUUnable to parse file ProjectSettings/TagManager.asset: [Parser Failure at line 41: Expect ':' between key and value within mapping]
+EditMode.log:*** Tundra build success (0.19 seconds), 1 items updated, 291 evaluated
+EditMode.log:Test run completed. Exiting with code 0 (Ok). Run completed.
+STRAIGHT TURN PASS frames=1198 cases=4 modes=2
