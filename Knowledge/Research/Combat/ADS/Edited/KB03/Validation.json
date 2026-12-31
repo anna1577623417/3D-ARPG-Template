@@ -1,0 +1,33 @@
+{
+  "base": "fab78eefe651f50836d2fe92dcfc94a6f154b896",
+  "source": "Knowledge/Research/Combat/ADS/Raw/ADS.zip",
+  "sha256": "2671586296e77d6d3785a0a5d5a7dfa29408ac700859ca3c39f00c6dc1b39cdf",
+  "moves": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "referencedMarkdown": 29,
+  "sourceRanges": 52,
+  "indexedMembers": 148,
+  "candidateRows": 304,
+  "acceptanceCases": 23,
+  "sourceHashesVsKB01": "PASS",
+  "memberLocations": "PASS",
+  "decisionIds": "PASS",
+  "acceptanceReferences": "PASS",
+  "links": "PASS",
+  "arithmetic": "PASS: rational checks of fps, viewport, preview wrap, nonlinear trim, stretch anchors and weighted integral example",
+  "Unity": "NOT RUN",
+  "editorAcceptance": "NOT RUN",
+  "exhaustiveCoverage": null,
+  "next": "KB31",
+  "limits": "Selected textual evidence only. Structural validation does not establish correctness of all historical proposals."
+}

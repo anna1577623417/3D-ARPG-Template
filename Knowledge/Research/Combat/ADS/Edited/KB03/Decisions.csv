@@ -1,0 +1,305 @@
+﻿id,uid,line,historicalProposal,status
+AD-R1859,Sdeb8d309b8ba,318,"2022.3 target, 6.7 repository/ADR conflict formally audited; no silent project migration",Proposed
+AD-R1860,Sdeb8d309b8ba,319,NodeView public UI Toolkit native custom implementation; no GraphProcessor nor Experimental.GraphView production dependency,Proposed
+AD-R1861,Sdeb8d309b8ba,320,"GraphProcessor legacy read-only migration audit, preserve old graphs until explicit migration approval",Proposed
+AD-R1862,Sdeb8d309b8ba,321,"EditorWindow shell with independent WorkspaceHost, ResourceBrowser, InspectorHost",Proposed
+AD-R1863,Sdeb8d309b8ba,322,exactly five workspaces; module tabs only inside Timeline,Proposed
+AD-R1864,Sdeb8d309b8ba,323,immutable resource identity key Project + GUID + long LocalFileId + domain ID/type; revision separate,Proposed
+AD-R1865,Sdeb8d309b8ba,324,"deduplicated document registry, one shared authoring draft per stable identity within editor process",Proposed
+AD-R1866,Sdeb8d309b8ba,325,per-view state key Doc + ViewId + Workspace + Module,Proposed
+AD-R1867,Sdeb8d309b8ba,326,stable typed selection token no array/index fallback,Proposed
+AD-R1868,Sdeb8d309b8ba,327,Explicit opens distinct from passive Project Follow,Proposed
+AD-R1869,Sdeb8d309b8ba,328,Lock blocks passive follow; Pin retains tab independent,Proposed
+AD-R1870,Sdeb8d309b8ba,329,"history deep links, branch truncation, invalid link reported",Proposed
+AD-R1871,Sdeb8d309b8ba,330,document tab dirty/conflict/missing status separate from compiled/published,Proposed
+AD-R1872,Sdeb8d309b8ba,331,source snapshot/draft/view/preview separated,Proposed
+AD-R1873,Sdeb8d309b8ba,332,"semantic dirty by canonical authoring fields, not layout or cursor",Proposed
+AD-R1874,Sdeb8d309b8ba,333,optimistic revision/revision recheck and single authorized writer,Proposed
+AD-R1875,Sdeb8d309b8ba,334,stale dirty conflict preserves B/D/A; no silent overwrite,Proposed
+AD-R1876,Sdeb8d309b8ba,335,clean external update reload; dirty conflict and explicit resolution,Proposed
+AD-R1877,Sdeb8d309b8ba,336,rename/move by stable identity; missing path must not auto-rebind,Proposed
+AD-R1878,Sdeb8d309b8ba,337,asset import/deletion events coalesced and resolve affected IDs,Proposed
+AD-R1879,Sdeb8d309b8ba,338,"close Save/Discard/Cancel, save refusal keeps draft/document open",Proposed
+AD-R1880,Sdeb8d309b8ba,339,Save source != Compile != Publish != Runtime; no lifecycle auto-publish,Proposed
+AD-R1881,Sdeb8d309b8ba,340,"view State, SessionState, durable draft journal separated with project/schema provenance",Proposed
+AD-R1882,Sdeb8d309b8ba,341,"journal restore validated before replace, conflict check and quarantine malformed payload",Proposed
+AD-R1883,Sdeb8d309b8ba,342,"preview desired context persisted; handles disposable, stamp invalidation; no runtime side effects",Proposed
+AD-R1884,Sdeb8d309b8ba,343,"Resource Catalog snapshot, virtualized list, search generation stamp",Proposed
+AD-R1885,Sdeb8d309b8ba,344,"Used By reverse index stable references, saved/draft layers, no name fallback",Proposed
+AD-R1886,Sdeb8d309b8ba,345,"dark bluegrey tokens v1, keyboard focus, compact/normal/large density",Proposed
+AD-R1887,Sdeb8d309b8ba,346,"panel minima, drawer/overflow/maximize, per-workspace preset/independent scroll",Proposed
+AD-R1888,Sdeb8d309b8ba,347,"UI Toolkit primary, scoped IMGUI bridge only with safe adapter",Proposed
+AD-R1889,Sdeb8d309b8ba,348,no Runtime references to editor/model host; formal Editor asmdef mapping after audit,Proposed
+AD-R1890,Sdeb8d309b8ba,349,"R20 lab E1 only; target Unity spike/E2 and production migration separate gate, Runtime not blocked by Studio",Proposed
+AD-R1891,Scadcc9b3c052,2578,文档级 Selection 作为跨视图选择权威,Proposed
+AD-R1892,Scadcc9b3c052,2579,SelectionKey 使用资源身份、元素类型和稳定 ID,Proposed
+AD-R1893,Scadcc9b3c052,2580,禁止使用数组索引及属性路径作为永久元素身份,Proposed
+AD-R1894,Scadcc9b3c052,2581,独立表达 Items、Primary 和 RangeAnchor,Proposed
+AD-R1895,Scadcc9b3c052,2582,文档选择与视图局部选择分离,Proposed
+AD-R1896,Scadcc9b3c052,2583,Selection 更新进行真实变化比较，避免循环通知,Proposed
+AD-R1897,Scadcc9b3c052,2584,普通选择操作不进入资产 Undo 历史,Proposed
+AD-R1898,Scadcc9b3c052,2585,InspectorHost 使用轻量类型化 InspectorRegistry,Proposed
+AD-R1899,Scadcc9b3c052,2586,结构变化后重新解析 SerializedProperty 路径,Proposed
+AD-R1900,Scadcc9b3c052,2587,Mixed Values 与普通空值具有不同语义,Proposed
+AD-R1901,Scadcc9b3c052,2588,多选绝对修改与相对修改采用独立命令语义,Proposed
+AD-R1902,Scadcc9b3c052,2594,Command 描述领域编辑意图而非原始 UI 事件,Proposed
+AD-R1903,Scadcc9b3c052,2595,命令准备阶段不得修改正式作者资产,Proposed
+AD-R1904,Scadcc9b3c052,2596,CommandPlan 显式声明 ReadSet 与 WriteSet,Proposed
+AD-R1905,Scadcc9b3c052,2597,持久化 Unity 资产使用原生 Undo 作为历史权威,Proposed
+AD-R1906,Scadcc9b3c052,2598,草稿历史与持久化资产历史明确隔离,Proposed
+AD-R1907,Scadcc9b3c052,2599,一次完整拖动对应一次作者事务,Proposed
+AD-R1908,Scadcc9b3c052,2600,连续拖动使用初始快照计算而非增量累积,Proposed
+AD-R1909,Scadcc9b3c052,2601,多选移动使用集合级统一边界约束,Proposed
+AD-R1910,Scadcc9b3c052,2602,无变化事务不生成历史记录,Proposed
+AD-R1911,Scadcc9b3c052,2603,Cancel 丢弃草稿，不提交正式资产,Proposed
+AD-R1912,Scadcc9b3c052,2604,Undo/Redo 后 Revision 继续单调增长,Proposed
+AD-R1913,Scadcc9b3c052,2605,过期事务默认拒绝，不静默覆盖,Proposed
+AD-R1914,Scadcc9b3c052,2611,Clipboard 使用带 Schema 版本的作者数据,Proposed
+AD-R1915,Scadcc9b3c052,2612,粘贴采用两阶段稳定 ID 重映射,Proposed
+AD-R1916,Scadcc9b3c052,2613,内部引用与外部引用采用不同复制策略,Proposed
+AD-R1917,Scadcc9b3c052,2614,Duplicate 默认不深复制全部共享资源,Proposed
+AD-R1918,Scadcc9b3c052,2615,Delete 支持 Reject、Detach、Cascade 语义,Proposed
+AD-R1919,Scadcc9b3c052,2616,多资源提交前验证完整依赖及写入权限,Proposed
+AD-R1920,Scadcc9b3c052,2617,Unity Undo Group 不等同于磁盘级原子事务,Proposed
+AD-R1921,Scadcc9b3c052,2623,活动拖动工具拥有明确 Pointer Capture,Proposed
+AD-R1922,Scadcc9b3c052,2624,失去捕获及视图卸载必须处理活动事务,Proposed
+AD-R1923,Scadcc9b3c052,2625,快捷键按焦点、工具、视图、文档、工作台路由,Proposed
+AD-R1924,Scadcc9b3c052,2626,ChangeSet 描述受影响资源、元素及变更类别,Proposed
+AD-R1925,Scadcc9b3c052,2627,Preview 使用版本戳拒绝过期异步结果,Proposed
+AD-R1926,Scadcc9b3c052,2628,Draft Preview 与 Committed Preview 明确区分,Proposed
+AD-R1927,S02ec8469c8b2,1678,作者数据、视口、导航与交互状态分离,Proposed
+AD-R1928,S02ec8469c8b2,1679,Action Time 与 Source Time 独立,Proposed
+AD-R1929,S02ec8469c8b2,1680,Placement Time 作为片段局部时间,Proposed
+AD-R1930,S02ec8469c8b2,1681,Normalized Time 必须明确所属区间,Proposed
+AD-R1931,S02ec8469c8b2,1682,Authoring Tick 与 Runtime Tick 不默认等同,Proposed
+AD-R1932,S02ec8469c8b2,1683,作者精确时间候选采用 long Tick,Proposed
+AD-R1933,S02ec8469c8b2,1684,240000 Tick/s 作为实验候选分辨率,Proposed
+AD-R1934,S02ec8469c8b2,1685,帧率支持有理数表达,Proposed
+AD-R1935,S02ec8469c8b2,1686,帧位置从绝对帧编号计算,Proposed
+AD-R1936,S02ec8469c8b2,1687,显示精度不改变数据精度,Proposed
+AD-R1937,S02ec8469c8b2,1693,TimelineViewport 采用 Origin 与 PixelsPerSecond,Proposed
+AD-R1938,S02ec8469c8b2,1694,时间坐标计算采用 double,Proposed
+AD-R1939,S02ec8469c8b2,1695,Panel 坐标先转换至 Viewport Local,Proposed
+AD-R1940,S02ec8469c8b2,1696,鼠标中心缩放保持锚定时间,Proposed
+AD-R1941,S02ec8469c8b2,1697,缩放采用相对倍率,Proposed
+AD-R1942,S02ec8469c8b2,1698,Zoom 限制先于锚定 Origin 计算,Proposed
+AD-R1943,S02ec8469c8b2,1699,Pan 使用局部像素差转换,Proposed
+AD-R1944,S02ec8469c8b2,1700,Auto Fit 支持左右边距,Proposed
+AD-R1945,S02ec8469c8b2,1701,点状范围 Fit 使用最小观察时长,Proposed
+AD-R1946,S02ec8469c8b2,1702,视口范围与动作合法范围独立,Proposed
+AD-R1947,S02ec8469c8b2,1708,秒刻度采用动态 Nice Number 算法,Proposed
+AD-R1948,S02ec8469c8b2,1709,帧刻度从整数帧编号生成,Proposed
+AD-R1949,S02ec8469c8b2,1710,仅生成可见刻度,Proposed
+AD-R1950,S02ec8469c8b2,1711,Playhead 不属于持久化动作数据,Proposed
+AD-R1951,S02ec8469c8b2,1712,时间导航不进入资产 Undo,Proposed
+AD-R1952,S02ec8469c8b2,1713,Seek 与运行时事件执行分离,Proposed
+AD-R1953,S02ec8469c8b2,1714,Preview Loop 与 Action Loop 分离,Proposed
+AD-R1954,S02ec8469c8b2,1715,循环时间映射保留越界量,Proposed
+AD-R1955,S02ec8469c8b2,1716,像素吸附容差转换为时间容差,Proposed
+AD-R1956,S02ec8469c8b2,1722,区间裁剪采用半开区间交集,Proposed
+AD-R1957,S02ec8469c8b2,1723,先计算相对时间再转换渲染坐标,Proposed
+AD-R1958,S02ec8469c8b2,1724,Playhead 独立绘制层并通过 PreviewSeekRequest 请求采样,Proposed
+AD-R1959,S6ed609b5bd65,1746,ADTL 采用模块横向标签优先,Proposed
+AD-R1960,S6ed609b5bd65,1747,Document、Module、Group、Track、Element 分级组织,Proposed
+AD-R1961,S6ed609b5bd65,1748,Track Group 为可选组织层,Proposed
+AD-R1962,S6ed609b5bd65,1749,Module Registry 注册领域 Provider,Proposed
+AD-R1963,S6ed609b5bd65,1750,Track Registry 管理文档级投影身份,Proposed
+AD-R1964,S6ed609b5bd65,1751,Timeline Projection 不拥有领域数据权威,Proposed
+AD-R1965,S6ed609b5bd65,1752,Overview 是聚合投影而非领域模块,Proposed
+AD-R1966,S6ed609b5bd65,1753,同一模块允许多个轨道,Proposed
+AD-R1967,S6ed609b5bd65,1754,同一轨道允许多个时间元素,Proposed
+AD-R1968,S6ed609b5bd65,1755,领域重叠规则独立于视觉布局,Proposed
+AD-R1969,S6ed609b5bd65,1761,TrackId 不依赖显示顺序,Proposed
+AD-R1970,S6ed609b5bd65,1762,ElementId 不依赖 LaneIndex,Proposed
+AD-R1971,S6ed609b5bd65,1763,跨轨道移动尽可能保留元素身份,Proposed
+AD-R1972,S6ed609b5bd65,1764,非空区间采用半开区间布局语义,Proposed
+AD-R1973,S6ed609b5bd65,1765,最小堆实现最优区间分行,Proposed
+AD-R1974,S6ed609b5bd65,1766,Marker 使用独立视觉布局,Proposed
+AD-R1975,S6ed609b5bd65,1767,最小视觉宽度不修改正式时长,Proposed
+AD-R1976,S6ed609b5bd65,1768,拖动期间允许稳定的临时 Lane 布局,Proposed
+AD-R1977,S6ed609b5bd65,1769,动态轨道高度由布局模型统一计算,Proposed
+AD-R1978,S6ed609b5bd65,1770,采用前缀和及二分查找进行垂直定位,Proposed
+AD-R1979,S6ed609b5bd65,1776,垂直与横向可见性查询分离,Proposed
+AD-R1980,S6ed609b5bd65,1777,优先评估按非重叠 Lane 建立横向索引,Proposed
+AD-R1981,S6ed609b5bd65,1778,Hit Test 返回结构化命中结果,Proposed
+AD-R1982,S6ed609b5bd65,1779,命中优先级服从当前交互工具,Proposed
+AD-R1983,S6ed609b5bd65,1780,框选基于初始选择快照,Proposed
+AD-R1984,S6ed609b5bd65,1781,框选查询不依赖当前挂载视觉对象,Proposed
+AD-R1985,S6ed609b5bd65,1782,View Order 与 Domain Order 分离,Proposed
+AD-R1986,S6ed609b5bd65,1783,高度变化后通过稳定 TrackId 恢复滚动锚点,Proposed
+AD-R1987,S6ed609b5bd65,1784,Pinned Reference 默认只读且不复制领域数据,Proposed
+AD-R1988,S6ed609b5bd65,1785,全模块共享 Action Time 横向投影及布局对齐合同,Proposed
+AD-R1989,Sfa3e4841927a,1893,建立非破坏性 Source-backed Clip 编辑模型,Proposed
+AD-R1990,Sfa3e4841927a,1894,原始 AnimationClip 不因剪辑操作被修改,Proposed
+AD-R1991,Sfa3e4841927a,1895,区分 Source Range 与 Placement Range,Proposed
+AD-R1992,Sfa3e4841927a,1896,独立定义 Clip Local Time,Proposed
+AD-R1993,Sfa3e4841927a,1897,播放倍率优先由独立时间范围推导,Proposed
+AD-R1994,Sfa3e4841927a,1898,本轮限定正向线性时间映射,Proposed
+AD-R1995,Sfa3e4841927a,1899,区间归属与终点姿态采样分离,Proposed
+AD-R1996,Sfa3e4841927a,1900,Move 保持素材范围及持续时间,Proposed
+AD-R1997,Sfa3e4841927a,1901,Trim 保持剩余区间的时间映射,Proposed
+AD-R1998,Sfa3e4841927a,1902,Slip 保持 Placement Range,Proposed
+AD-R1999,Sfa3e4841927a,1903,Stretch 保持 Source Range,Proposed
+AD-R2000,Sfa3e4841927a,1904,Slide 作为三剪辑组合命令,Proposed
+AD-R2001,Sfa3e4841927a,1905,Slide 首版限定明确相邻顺序剪辑,Proposed
+AD-R2002,Sfa3e4841927a,1906,Split 使用统一源素材分割边界,Proposed
+AD-R2003,Sfa3e4841927a,1907,Split 默认左侧保留原 ElementId,Proposed
+AD-R2004,Sfa3e4841927a,1908,Duplicate 生成独立 ElementId,Proposed
+AD-R2005,Sfa3e4841927a,1909,Timeline Duplicate 与 Asset Duplicate 分离,Proposed
+AD-R2006,Sfa3e4841927a,1910,Ripple 必须具有明确传播范围,Proposed
+AD-R2007,Sfa3e4841927a,1911,Ripple 默认不跨模块传播,Proposed
+AD-R2008,Sfa3e4841927a,1912,未声明策略的跨界 Ripple 元素默认拒绝,Proposed
+AD-R2009,Sfa3e4841927a,1913,Multi Move 使用统一偏移,Proposed
+AD-R2010,Sfa3e4841927a,1914,多元素约束使用可行集合交集,Proposed
+AD-R2011,Sfa3e4841927a,1915,区分素材、放置、显示及语义最小长度,Proposed
+AD-R2012,Sfa3e4841927a,1916,播放倍率范围由领域提供,Proposed
+AD-R2013,Sfa3e4841927a,1917,重叠合法性与区间布局分离,Proposed
+AD-R2014,Sfa3e4841927a,1918,轨道提供 Overlap Policy,Proposed
+AD-R2015,Sfa3e4841927a,1919,拖动期间使用稳定基础 Lane,Proposed
+AD-R2016,Sfa3e4841927a,1920,Draft Overlay 不直接修改正式资产,Proposed
+AD-R2017,Sfa3e4841927a,1921,所有拖动从 Initial Snapshot 计算,Proposed
+AD-R2018,Sfa3e4841927a,1922,Auto Scroll 使用实际时间坐标计算偏移,Proposed
+AD-R2019,Sfa3e4841927a,1923,Snap Provider 作为独立扩展接口,Proposed
+AD-R2020,Sfa3e4841927a,1924,Snap 候选必须经过约束验证,Proposed
+AD-R2021,Sfa3e4841927a,1925,吸附提示反映最终实际结果,Proposed
+AD-R2022,Sfa3e4841927a,1926,Split 共享边界统一量化,Proposed
+AD-R2023,Sfa3e4841927a,1927,量化误差与姿态连续性分开验收,Proposed
+AD-R2024,Sfa3e4841927a,1928,领域通过 Edit Capability 声明能力,Proposed
+AD-R2025,Sfa3e4841927a,1929,Attack Volume 不强制具有 Source Range,Proposed
+AD-R2026,Sfa3e4841927a,1930,Timeline Edit Kernel 优先无持久化副作用,Proposed
+AD-R2027,Sfa3e4841927a,1931,编辑提交继承 Unity 原生 Undo 权威,Proposed
+AD-R2028,Sfa3e4841927a,1932,PreviewStamp 区分 Draft 与 Committed Revision,Proposed
+AD-R2029,S2fce0c280985,1369,时间编辑、语义绑定、Snap 三者分离,Proposed
+AD-R2030,S2fce0c280985,1370,持久化表达式为权威，解析值为派生数据,Proposed
+AD-R2031,S2fce0c280985,1371,Absolute Time 不自动跟随,Proposed
+AD-R2032,S2fce0c280985,1372,动作归一化时间明确依赖 Action Duration,Proposed
+AD-R2033,S2fce0c280985,1373,Clip Local 与 Clip Normalized 分离,Proposed
+AD-R2034,S2fce0c280985,1374,Source Anchor 同时绑定 Placement 与素材身份,Proposed
+AD-R2035,S2fce0c280985,1375,Source-time Anchor 通过合法映射逆解,Proposed
+AD-R2036,S2fce0c280985,1376,Boundary Anchor 明确端点角色,Proposed
+AD-R2037,S2fce0c280985,1377,Relative Offset 明确单位与时间坐标域,Proposed
+AD-R2038,S2fce0c280985,1378,Semantic Marker 具有稳定 ID 与语义标签,Proposed
+AD-R2039,S2fce0c280985,1379,Marker 不默认成为 Gameplay Event,Proposed
+AD-R2040,S2fce0c280985,1380,作者 Phase 与运行时阶段分离,Proposed
+AD-R2041,S2fce0c280985,1381,Window 双端点独立解析后联合验证,Proposed
+AD-R2042,S2fce0c280985,1382,点事件与非空半开区间分离,Proposed
+AD-R2043,S2fce0c280985,1383,AnchorKey 独立于名称、索引及显示位置,Proposed
+AD-R2044,S2fce0c280985,1389,时间依赖使用有向图表达,Proposed
+AD-R2045,S2fce0c280985,1390,使用拓扑顺序解析及检测循环,Proposed
+AD-R2046,S2fce0c280985,1391,区分循环成员与被阻断下游,Proposed
+AD-R2047,S2fce0c280985,1392,反向索引用于变更影响查询,Proposed
+AD-R2048,S2fce0c280985,1393,未解析锚点不默认为零或旧时间,Proposed
+AD-R2049,S2fce0c280985,1394,Split 明确接缝归属及端点 Affinity,Proposed
+AD-R2050,S2fce0c280985,1395,Clip Local Split 需要重基准,Proposed
+AD-R2051,S2fce0c280985,1396,Clip Normalized Split 明确选择保留语义,Proposed
+AD-R2052,S2fce0c280985,1397,Trim 裁去源锚点时报告失效,Proposed
+AD-R2053,S2fce0c280985,1398,Replace 素材身份变化要求重新验证与绑定,Proposed
+AD-R2054,S2fce0c280985,1399,Duplicate 仅重映射授权复制范围内的引用,Proposed
+AD-R2055,S2fce0c280985,1400,重复素材采样区分 Placement 和 Occurrence,Proposed
+AD-R2056,S2fce0c280985,1406,禁止默认全模块 Ripple,Proposed
+AD-R2057,S2fce0c280985,1407,领域 Adapter 负责语义验证及变更权限,Proposed
+AD-R2058,S2fce0c280985,1408,绑定元素的拖动默认修改表达参数,Proposed
+AD-R2059,S2fce0c280985,1409,Semantic Snap 不自动建立 Follow,Proposed
+AD-R2060,S2fce0c280985,1410,Propagation Preview 显示影响范围与诊断,Proposed
+AD-R2061,S2fce0c280985,1411,同一作者事务检查依赖版本并提交合法变更,Proposed
+AD-R2062,S2fce0c280985,1412,时间量化策略明确且避免重复舍入,Proposed
+AD-R2063,S2fce0c280985,1413,固定动作编译解析值，动态阶段保留运行时合同,Proposed
+AD-R2064,S2fce0c280985,1414,作者依赖图与 ADS Runtime 执行权威分离,Proposed
+AD-R2065,Sc60dfcc28767,286,曲线语义分类 | RateWeight / Progress / Position / Value 明确，避免重复积分,Proposed
+AD-R2066,Sc60dfcc28767,287,独立 Curve/KeyId | Selection/Undo/引用稳定,Proposed
+AD-R2067,Sc60dfcc28767,288,规范归一化 clip-local 横轴 | Stretch 数学不修改 keys,Proposed
+AD-R2068,Sc60dfcc28767,289,源秒、动作秒、倍率和权重的量纲检查 | Preview/Compiler,Proposed
+AD-R2069,Sc60dfcc28767,290,线性率积分路径兼容基准 | 现有 ActionClipTimeMap,Proposed
+AD-R2070,Sc60dfcc28767,291,Hermite 段斜率按归一化 u | 物理秒转换明确,Proposed
+AD-R2071,Sc60dfcc28767,292,Weighted Tangent canonical Bézier | α/β 水平控制长度,Proposed
+AD-R2072,Sc60dfcc28767,293,严格有序 X 控制点的初版限制 | 单值及可逆性,Proposed
+AD-R2073,Sc60dfcc28767,294,非负 Y 控制多边形 | 充分条件；不隐式裁负,Proposed
+AD-R2074,Sc60dfcc28767,295,C0/C1/C2 独立验证 | Clip seam、运动及普通曲线,Proposed
+AD-R2075,Sc60dfcc28767,296,Auto tangent 保形策略候选 | 限制 overshoot，Unity round-trip待验,Proposed
+AD-R2076,Sc60dfcc28767,297,必须积分 YX' | 加权横轴变元替换,Proposed
+AD-R2077,Sc60dfcc28767,298,三点 Gauss–Legendre | 加权三次面积；非其他任意函数,Proposed
+AD-R2078,Sc60dfcc28767,299,按峰值缩放权重 | 正比例等价与数值稳定,Proposed
+AD-R2079,Sc60dfcc28767,300,前缀面积 / 总面积 | 不可变编译数据，重复采样共享,Proposed
+AD-R2080,Sc60dfcc28767,301,有限正面积及可分辨性检查 | 数值坍塌拒绝,Proposed
+AD-R2081,Sc60dfcc28767,302,正向 X 逆解及段内面积 | 给 u 求 s,Proposed
+AD-R2082,Sc60dfcc28767,303,源逆解走前缀与 J | 给 s 求 u，保留 bracket,Proposed
+AD-R2083,Sc60dfcc28767,304,完整播放端点及平均倍率 L/D | 归一化不变量,Proposed
+AD-R2084,Sc60dfcc28767,305,Stretch 只改正 D | 保持 F，v 反比变化,Proposed
+AD-R2085,Sc60dfcc28767,306,Profile Crop 与 Clip Trim 区分 | 源区间和时长更新的语义,Proposed
+AD-R2086,Sc60dfcc28767,307,de Casteljau 精确裁剪 / 插键 | 保持二维段形状,Proposed
+AD-R2087,Sc60dfcc28767,308,裁剪源界由旧 F 计算 | 修订线性 R24 剪辑合同,Proposed
+AD-R2088,Sc60dfcc28767,309,Trim 保留姿态与速度 | 空源宽度时拒绝普通 clip,Proposed
+AD-R2089,Sc60dfcc28767,310,稳定 Source Anchor 引用源秒与 placement | 不持久化派生 q,Proposed
+AD-R2090,Sc60dfcc28767,311,逆映射返回闭区间 | 区分平台及唯一零速点,Proposed
+AD-R2091,Sc60dfcc28767,312,First/Last/Review 显式策略 | 禁止隐式平台选点,Proposed
+AD-R2092,Sc60dfcc28767,313,近平台数值不确定状态 | 不用宽容差合并解,Proposed
+AD-R2093,Sc60dfcc28767,314,clip-local tick 与取整残差 | 正式 tick 基线待验,Proposed
+AD-R2094,Sc60dfcc28767,315,平台离散原像 | 无 tick 则诊断；不暗选邻值,Proposed
+AD-R2095,Sc60dfcc28767,316,曲线约简需面积、速度、锚点、身份校验 | 不能只看关键帧误差,Proposed
+AD-R2096,Sc60dfcc28767,317,多曲线按单位和 domain 分组 | 只读派生线，联动需显式,Proposed
+AD-R2097,Sc60dfcc28767,318,曲线事务/传播/PreviewStamp | 一次原生 Undo，版本化重算,Proposed
+AD-R2098,Sc60dfcc28767,319,KV 源时间单次变换与保持 ADS 事件权威 | 与 TCS/Motion/KCC 解耦,Proposed
+AD-R2099,S577a38161e96,603,ADS 复用独立 NodeView Framework,Proposed
+AD-R2100,S577a38161e96,604,不建立第二套公共图框架,Proposed
+AD-R2101,S577a38161e96,605,ADS 通过独立 Bridge 接入,Proposed
+AD-R2102,S577a38161e96,606,图形投影不拥有业务数据,Proposed
+AD-R2103,S577a38161e96,607,只读图允许独立工作,Proposed
+AD-R2104,S577a38161e96,608,编辑能力由宿主声明,Proposed
+AD-R2105,S577a38161e96,609,布局与运行逻辑隔离,Proposed
+AD-R2106,S577a38161e96,610,图类型使用不同节点模板,Proposed
+AD-R2107,S577a38161e96,611,来源身份与显示出现身份分离,Proposed
+AD-R2108,S577a38161e96,612,同端点多转换拥有独立身份,Proposed
+AD-R2109,S577a38161e96,613,节点位置不决定执行顺序,Proposed
+AD-R2110,S577a38161e96,614,节点内嵌预览插槽,Proposed
+AD-R2111,S577a38161e96,615,静态封面优先,Proposed
+AD-R2112,S577a38161e96,616,动态预览由共享调度服务管理,Proposed
+AD-R2113,S577a38161e96,617,预览内容键与绑定票据分离,Proposed
+AD-R2114,S577a38161e96,618,离屏节点释放动态预览资格,Proposed
+AD-R2115,S577a38161e96,619,预览失败允许降级,Proposed
+AD-R2116,S577a38161e96,620,节点语义与运行状态分别表达,Proposed
+AD-R2117,S577a38161e96,621,连接线支持语义线型,Proposed
+AD-R2118,S577a38161e96,622,条件常显以节点派生行为主要载体,Proposed
+AD-R2119,S577a38161e96,623,条件摘要禁止无提示丢失语义,Proposed
+AD-R2120,S577a38161e96,624,图与时间轴通过稳定身份联动,Proposed
+AD-R2121,S577a38161e96,625,动作导航不进入业务 Undo,Proposed
+AD-R2122,S577a38161e96,626,跨工作区编辑使用统一事务,Proposed
+AD-R2123,S577a38161e96,627,来源版本与布局版本分离,Proposed
+AD-R2124,S577a38161e96,628,监视器只消费外部运行记录,Proposed
+AD-R2125,S577a38161e96,629,运行记录按实体和会话隔离,Proposed
+AD-R2126,S577a38161e96,630,版本不匹配禁止直接叠加,Proposed
+AD-R2127,S577a38161e96,631,历史回看不等于运行时回滚,Proposed
+AD-R2128,S577a38161e96,632,公共工具验收与领域集成验收分离,Proposed
+AD27-REV-01,S633435f3a51a,245,R27 从公共 NodeView 研究收敛为 ADS 接入研究,Proposed
+AD27-REV-02,S633435f3a51a,246,ADS 不定义 CFG 派生、取消及外部打断的业务规则,Proposed
+AD27-REV-03,S633435f3a51a,247,标签驱动仍为通用动作规则的基础方向,Proposed
+AD27-REV-04,S633435f3a51a,248,显式动作关系作为精细配置候选，移交 CFG,Proposed
+AD27-REV-05,S633435f3a51a,249,Action Explorer 以资源引用和依赖探索为主要用途,Proposed
+AD27-REV-06,S633435f3a51a,250,公共图形算法、UI 组件及交互实验移交 NodeView,Proposed
+AD27-REV-07,S633435f3a51a,251,ADS 仅研究节点预览的数据供应和接入合同,Proposed
+AD27-REV-08,S633435f3a51a,252,ADS 负责自身运行记录，不重复建设通用图形监视器,Proposed
+AD27-REV-09,S633435f3a51a,253,R27 不再要求重新实现完整独立节点编辑器,Proposed
+AD27-REV-10,S633435f3a51a,254,节点图接入联合验收纳入后续 ADS 集成实验,Proposed
+PCS-R001,S719c791aa076,796,Segment-first 公共函数模型,Proposed
+PCS-R002,S719c791aa076,797,Segment 稳定身份,Proposed
+PCS-R003,S719c791aa076,798,默认半开区间边界,Proposed
+PCS-R004,S719c791aa076,799,支持左右极限查询,Proposed
+PCS-R005,S719c791aa076,800,独立端点函数值,Proposed
+PCS-R006,S719c791aa076,801,独立切线连接约束,Proposed
+PCS-R007,S719c791aa076,802,显式未定义区间,Proposed
+PCS-R008,S719c791aa076,803,禁止隐式填充 Gap,Proposed
+PCS-R009,S719c791aa076,804,按函数类型保存参数,Proposed
+PCS-R010,S719c791aa076,805,安全解析函数 AST,Proposed
+PCS-R011,S719c791aa076,806,派生分析视图默认只读,Proposed
+PCS-R012,S719c791aa076,807,领域约束独立于数学内核,Proposed
+PCS-R013,S719c791aa076,808,动画速率非负约束,Proposed
+PCS-R014,S719c791aa076,809,完整播放要求正有限积分,Proposed
+PCS-R015,S719c791aa076,810,零速平台返回区间逆解,Proposed
+PCS-R016,S719c791aa076,811,通用逆映射返回解集合,Proposed
+PCS-R017,S719c791aa076,812,Split 保持原函数,Proposed
+PCS-R018,S719c791aa076,813,Trim 采用函数限制,Proposed
+PCS-R019,S719c791aa076,814,Stretch 由领域指定不变量,Proposed
+PCS-R020,S719c791aa076,815,位移跳变不自动授权瞬移,Proposed
+PCS-R021,S719c791aa076,816,Unity 转换必须报告损失,Proposed
+PCS-R022,S719c791aa076,817,继承 R21 作者事务与 Undo,Proposed
+PCS-R023,S719c791aa076,818,UI 与实验共享数学模型,Proposed
+PCS-R024,S719c791aa076,819,保留 R26 旧曲线兼容路径,Proposed
