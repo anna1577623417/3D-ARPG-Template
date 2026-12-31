@@ -1,0 +1,77 @@
+﻿id,uid,line,originalSummary,review
+CMIR-315,S51350c00993f,887,ACD | 字段所有权与允许覆盖范围,Proposed
+CMIR-316,S51350c00993f,888,KV | 姿态采样与动画层合同,Proposed
+CMIR-317,S51350c00993f,889,AnimationProfile | 资产职责及复用边界,Proposed
+CMIR-318,S51350c00993f,890,LMX | 独立消费动画资产的合同,Proposed
+CMIR-319,S51350c00993f,891,ADTL | Placement、时间映射、锚点,Proposed
+CMIR-320,S51350c00993f,892,Motion | 根运动提取及运动权限,Proposed
+CMIR-321,S51350c00993f,893,KCC | 实际运动轨迹的观察接口,Proposed
+CMIR-322,S51350c00993f,894,Attack Volume | 显式 Source Anchor 接入,Proposed
+CMIR-323,S51350c00993f,895,R21 | 作者事务、Undo、ChangeSet,Proposed
+CMIR-324,S51350c00993f,896,R31 | 预览会话与资源租约,Proposed
+CMIR-325,S51350c00993f,897,R32 | 采样时钟与求值同步,Proposed
+CMIR-326,S51350c00993f,898,R36 | 批量动画资产生产,Proposed
+CMIR-327,S66c193d0f4c5,911,Motion Profile | 三轴曲线、Peak 及幅值合同,Proposed
+CMIR-328,S66c193d0f4c5,912,Motion Authority | 跳变与运动控制权,Proposed
+CMIR-329,S66c193d0f4c5,913,KCC | 请求与实际运动反馈,Proposed
+CMIR-330,S66c193d0f4c5,914,KV / ACD | Root Motion 提取与时间映射,Proposed
+CMIR-331,S66c193d0f4c5,915,PCS | 分段函数、样条拟合及约简,Proposed
+CMIR-332,S66c193d0f4c5,916,ADTL | Motion 时间绑定与锚点,Proposed
+CMIR-333,S66c193d0f4c5,917,Attack Volume | 运动轨迹与判定预览对齐,Proposed
+CMIR-334,S66c193d0f4c5,918,R21 | 空间手柄及曲线编辑事务,Proposed
+CMIR-335,S66c193d0f4c5,919,R31 / R32 | 预览空间、时钟与求值顺序,Proposed
+CMIR-336,S66c193d0f4c5,920,R36 | Motion Profile 批量提取生产,Proposed
+CMIR-337,Saef8c12d3f40,838,AV Definition | 资产复用及 Placement,HistoricalReview
+CMIR-338,Saef8c12d3f40,839,AV Geometry | 专用手柄及 Pivot,HistoricalReview
+CMIR-339,Saef8c12d3f40,840,Anchor Resolver | 绑定、捕获、失败诊断,HistoricalReview
+CMIR-340,Saef8c12d3f40,841,KV | Gameplay Pose 采样,HistoricalReview
+CMIR-341,Saef8c12d3f40,842,ACD | Source-time Anchor,HistoricalReview
+CMIR-342,Saef8c12d3f40,843,Motion Profile | Desired 空间轨迹,HistoricalReview
+CMIR-343,Saef8c12d3f40,844,KCC | Achieved Root,HistoricalReview
+CMIR-344,Saef8c12d3f40,845,Motion Authority | 空间不连续边界,HistoricalReview
+CMIR-345,Saef8c12d3f40,846,Combat Object | 独立生命周期及 Generation,HistoricalReview
+CMIR-346,Saef8c12d3f40,847,Defense / Protection / Control | 领域作者适配,HistoricalReview
+CMIR-347,Saef8c12d3f40,848,R21 / ADTL | 作者事务及区间,HistoricalReview
+CMIR-348,Saef8c12d3f40,849,R31 / R32 | 联合预览求值,HistoricalReview
+CMIR-349,Saef8c12d3f40,850,R35 | 战斗诊断及 Trace,HistoricalReview
+CMIR-350,Saef8c12d3f40,851,R36 | AV 资产批量生产,HistoricalReview
+R31-X01,S8c78febcd9d6,1342,KV / ACD | 动画采样与 Graph 生命周期,Proposed
+R31-X02,S8c78febcd9d6,1343,Motion / KCC | 名义运动与实际根节点反馈,Proposed
+R31-X03,S8c78febcd9d6,1344,Attack Volume | 空间求值与可视化接入,Proposed
+R31-X04,S8c78febcd9d6,1345,VFX / SFX | 实例生命周期与副作用控制,Proposed
+R31-X05,S8c78febcd9d6,1346,Camera | 动作镜头 Provider,Proposed
+R31-X06,S8c78febcd9d6,1347,R21 | Handles 与作者事务,Proposed
+R31-X07,S8c78febcd9d6,1348,R25 / R26 / PCS | 时间映射及不连续曲线,Proposed
+R31-X08,S8c78febcd9d6,1349,NodeView | 缩略图与预览设施复用,Proposed
+R31-X09,S8c78febcd9d6,1350,R30 | 角色、武器及领域资源装配,Proposed
+R31-X10,S8c78febcd9d6,1351,R32 | 统一采样调度与播放时钟,Proposed
+R31-X11,S8c78febcd9d6,1352,R33 / R34 | 隔离战斗及多角色模拟,Proposed
+R31-X12,S8c78febcd9d6,1353,R35 | Runtime Trace 接入,Proposed
+R31-X13,S8c78febcd9d6,1354,R37 | 资源预算与性能验收,Proposed
+R32-X01,S0717217f713b,1402,KV | 动画核心复用与控制层分离,Proposed
+R32-X02,S0717217f713b,1403,ACD | 源时间映射唯一权威,Proposed
+R32-X03,S0717217f713b,1404,ADTL | 播放控制与统一时间轴,Proposed
+R32-X04,S0717217f713b,1405,PCS | 不连续边界求值,Proposed
+R32-X05,S0717217f713b,1406,Motion / KCC | 名义与实际位移同步,Proposed
+R32-X06,S0717217f713b,1407,Equipment / AWF | 角色武器装配及 Socket,Proposed
+R32-X07,S0717217f713b,1408,Attack Volume | 统一空间快照接入,Proposed
+R32-X08,S0717217f713b,1409,VFX / SFX | 历史重建与副作用控制,Proposed
+R32-X09,S0717217f713b,1410,Camera | 镜头状态重建,Proposed
+R32-X10,S0717217f713b,1411,R31 | 会话、场景及资源生命周期,Proposed
+R32-X11,S0717217f713b,1412,R33 | 战斗隔离模拟,Proposed
+R32-X12,S0717217f713b,1413,R34 | 多角色时间同步,Proposed
+R32-X13,S0717217f713b,1414,R35 | Runtime Trace 回放,Proposed
+R32-X14,S0717217f713b,1415,R37 | 调度性能与缓存预算,Proposed
+R33-X01,S8ce59fbf9230,1259,KV | 独立动画会话及模拟姿态,Proposed
+R33-X02,S8ce59fbf9230,1260,ACD | 动画源时间,Proposed
+R33-X03,S8ce59fbf9230,1261,Motion | 期望运动及残差,Proposed
+R33-X04,S8ce59fbf9230,1262,KCC | 独立物理查询世界,Proposed
+R33-X05,S8ce59fbf9230,1263,Attack Volume | 检测 Provider,Proposed
+R33-X06,S8ce59fbf9230,1264,Defense / Reaction | 防御及反应接入,Proposed
+R33-X07,S8ce59fbf9230,1265,Combat Resolution | 隔离结算与状态,Proposed
+R33-X08,S8ce59fbf9230,1266,CFG / EAI | 独立工作台与情景引用,Proposed
+R33-X09,S8ce59fbf9230,1267,Equipment / AWF | 武器装配,Proposed
+R33-X10,S8ce59fbf9230,1268,R31 / R32 | 生命周期与调度,Proposed
+R33-X11,S8ce59fbf9230,1269,R34 | 多角色联合演出,Proposed
+R33-X12,S8ce59fbf9230,1270,R35 | Runtime Trace,Proposed
+R33-X13,S8ce59fbf9230,1271,R37 | 性能及工程治理,Proposed

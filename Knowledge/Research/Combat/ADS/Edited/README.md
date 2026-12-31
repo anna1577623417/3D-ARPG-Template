@@ -28,3 +28,9 @@ status: Draft
 [本批入口与原件回读方法](KB03/README.md) · [字段位置](KB03/Fields.csv) · [证据定位](KB03/Evidence.csv) · [增量 ZIP](ADS-KB21-30.zip) · [含第一批补编的 01～30 文字合订包](ADS-KB01-30-Text.zip)
 
 Codex 与 Claude Code 在确定 ADS 需求、字段、技术方案或优化前，先沿索引打开 [原始归档](../Raw/ADS.zip) 中对应的原问、字段原型、数学推导和后续修订。记录路径与行号，区分明确要求、研究候选、未决项及当前实现。实际工程规范和已批准的 ADR 仍然有效。后续从 KB31 接续。
+
+## ADS 31～40 · 从动画装配到战斗裁决
+
+[本批阅读入口](KB04/README.md) · [原文行号](KB04/Evidence.csv) · [字段原型](KB04/Fields.csv) · [交接与待确认事项](KB04/Handoff.csv) · [增量 ZIP](ADS-KB31-40.zip) · [含意图补编的 01～40 文字合订 ZIP](ADS-KB01-40-Text.zip)
+
+接手时先读原问和后续修订。特别核对 ACD 与动作时长、AV 专题归属、CFG 晚窗以及四种预览能证明的事实。R30 旧稿需对照 AD30-REV-01～20。代码仅作静态对照，30 个验收场景尚未执行。后续从 KB41 接续。

@@ -1,0 +1,199 @@
+﻿id,uid,line,originalSummary,review
+AD-R2129,S51350c00993f,852,复用已有动画领域资产,Proposed
+AD-R2130,S51350c00993f,853,Source、Definition、Placement 身份分离,Proposed
+AD-R2131,S51350c00993f,854,GUID 与 LocalFileID 组合身份及重新导入校验,Proposed
+AD-R2132,S51350c00993f,855,Animation Browser 使用读取投影,Proposed
+AD-R2133,S51350c00993f,856,默认采用非破坏性编辑,Proposed
+AD-R2134,S51350c00993f,857,动画烘焙作为显式操作,Proposed
+AD-R2135,S51350c00993f,858,优先复用已有配置,Proposed
+AD-R2136,S51350c00993f,859,共享配置修改提供影响预览,Proposed
+AD-R2137,S51350c00993f,860,仅允许显式授权字段覆盖,Proposed
+AD-R2138,S51350c00993f,861,Inspector 显示字段来源,Proposed
+AD-R2139,S51350c00993f,862,每个装配实例只有一个有效时间映射,Proposed
+AD-R2140,S51350c00993f,863,复用 R26 积分映射合同,Proposed
+AD-R2141,S51350c00993f,864,权重、累计完成度、实际倍率分离,Proposed
+AD-R2142,S51350c00993f,865,Stretch 保留归一化曲线形状,Proposed
+AD-R2143,S51350c00993f,866,Trim 继承 R26 曲线限制机制,Proposed
+AD-R2144,S51350c00993f,867,Source Anchor 绑定必须显式,Proposed
+AD-R2145,S51350c00993f,868,零速平台默认 Review,Proposed
+AD-R2146,S51350c00993f,869,源姿态与求值姿态分离,Proposed
+AD-R2147,S51350c00993f,870,Seek 默认只用于观察,Proposed
+AD-R2148,S51350c00993f,871,动画层语义由领域拥有,Proposed
+AD-R2149,S51350c00993f,872,Blend 参数与算法由 KV 拥有,Proposed
+AD-R2150,S51350c00993f,873,根运动检查不直接应用角色运动,Proposed
+AD-R2151,S51350c00993f,874,请求运动与实际运动分别显示,Proposed
+AD-R2152,S51350c00993f,875,预览使用版本与请求票据,Proposed
+AD-R2153,S51350c00993f,876,拒绝过期预览结果,Proposed
+AD-R2154,S51350c00993f,877,编辑器不拥有运行时执行权威,Proposed
+AD-R2155,S51350c00993f,878,提交前执行领域校验,Proposed
+AD-R2156,S51350c00993f,879,批量动画资产生产归入 R36,Proposed
+AD-R2157,S66c193d0f4c5,886,ADS 复用已有 Motion Profile 领域资产,Proposed
+AD-R2158,S66c193d0f4c5,887,XZY 三轴拥有独立曲线拓扑,Proposed
+AD-R2159,S66c193d0f4c5,888,共享动作时间与播放头,Proposed
+AD-R2160,S66c193d0f4c5,889,幅值、实际峰值与最终位移分离,Proposed
+AD-R2161,S66c193d0f4c5,890,累计位移、速度、加速度分别观察,Proposed
+AD-R2162,S66c193d0f4c5,891,累计位移使用差分数学合同,Proposed
+AD-R2163,S66c193d0f4c5,892,支持 PCS 分段函数表达,Proposed
+AD-R2164,S66c193d0f4c5,893,位移跳变须经过领域授权,Proposed
+AD-R2165,S66c193d0f4c5,894,明确运动参考空间,Proposed
+AD-R2166,S66c193d0f4c5,895,动态朝向累计位置与增量语义分离,Proposed
+AD-R2167,S66c193d0f4c5,896,动画源时间绑定必须显式,Proposed
+AD-R2168,S66c193d0f4c5,897,禁止重复应用时间映射,Proposed
+AD-R2169,S66c193d0f4c5,898,保留原始根运动提取数据,Proposed
+AD-R2170,S66c193d0f4c5,899,提供多种样条拟合策略,Proposed
+AD-R2171,S66c193d0f4c5,900,关键帧约简使用误差预算,Proposed
+AD-R2172,S66c193d0f4c5,901,保护峰值、平台、跳变与锚点,Proposed
+AD-R2173,S66c193d0f4c5,902,空间手柄明确编辑目标,Proposed
+AD-R2174,S66c193d0f4c5,903,Source、Mapped、Desired、Achieved 分离,Proposed
+AD-R2175,S66c193d0f4c5,904,Motion Authority 提供作者诊断投影,Proposed
+AD-R2176,S66c193d0f4c5,905,运动编辑继承 R21 事务及 Undo,Proposed
+AD-R2177,Saef8c12d3f40,803,ADS 复用 AV 领域资产与求值接口,HistoricalReview
+AD-R2178,Saef8c12d3f40,804,Track 不拥有攻击执行语义,HistoricalReview
+AD-R2179,Saef8c12d3f40,805,支持多轨道、多 Placement、多区间,HistoricalReview
+AD-R2180,Saef8c12d3f40,806,Definition 与 Placement 分离,HistoricalReview
+AD-R2181,Saef8c12d3f40,807,共享资产编辑与局部覆盖明确区分,HistoricalReview
+AD-R2182,Saef8c12d3f40,808,Geometry、Placement、Motion、Lifecycle 分层编辑,HistoricalReview
+AD-R2183,Saef8c12d3f40,809,几何类型专用编辑器 Provider,HistoricalReview
+AD-R2184,Saef8c12d3f40,810,Anchor、Pivot、Center 独立表达,HistoricalReview
+AD-R2185,Saef8c12d3f40,811,Pivot 支持保持几何位置的补偿编辑,HistoricalReview
+AD-R2186,Saef8c12d3f40,812,默认世界轴对齐平移手柄,HistoricalReview
+AD-R2187,Saef8c12d3f40,813,世界编辑结果逆变换回领域空间,HistoricalReview
+AD-R2188,Saef8c12d3f40,814,Anchor Reference 与 Snapshot 分离,HistoricalReview
+AD-R2189,Saef8c12d3f40,815,保留 Root-relative Static,HistoricalReview
+AD-R2190,Saef8c12d3f40,816,Follow 与 Capture 独立创作,HistoricalReview
+AD-R2191,Saef8c12d3f40,817,Anchor 失败禁止隐式 Root 回退,HistoricalReview
+AD-R2192,Saef8c12d3f40,818,Gameplay Pose 与 Render Pose 分离,HistoricalReview
+AD-R2193,Saef8c12d3f40,819,Desired 与 Achieved 空间预览分离,HistoricalReview
+AD-R2194,Saef8c12d3f40,820,Geometry、Desired、Simulation 预览等级,HistoricalReview
+AD-R2195,Saef8c12d3f40,821,Ghost Samples 不等于精确 Sweep,HistoricalReview
+AD-R2196,Saef8c12d3f40,822,采样误差可视化与诊断,HistoricalReview
+AD-R2197,Saef8c12d3f40,823,不连续空间边界不得默认连接 Sweep,HistoricalReview
+AD-R2198,Saef8c12d3f40,824,SimulationStamp、Revision、Epoch 独立检查,HistoricalReview
+AD-R2199,Saef8c12d3f40,825,复用 R25、R26 时间锚点解析,HistoricalReview
+AD-R2200,Saef8c12d3f40,826,Active Window 继承半开区间合同,HistoricalReview
+AD-R2201,Saef8c12d3f40,827,轨道重叠不自动定义命中共享,HistoricalReview
+AD-R2202,Saef8c12d3f40,828,独立 Combat Object 生命周期观察,HistoricalReview
+AD-R2203,Saef8c12d3f40,829,Generation 安全的预览绑定,HistoricalReview
+AD-R2204,Saef8c12d3f40,830,Combat / Control 模块通过领域适配器接入,HistoricalReview
+AD-R2205,Saef8c12d3f40,831,空间编辑复用 R21 事务,HistoricalReview
+AD-R2206,Saef8c12d3f40,832,Authoring、Evaluation、Runtime Trace 诊断分离,HistoricalReview
+AD30-REV-01,S94c0a96a8a49,513,R30 更名为 Combat &amp; Control Authoring Integration,Proposed
+AD30-REV-02,S94c0a96a8a49,514,Attack Volume 几何、空间与生命周期专项研究移交独立专题,Proposed
+AD30-REV-03,S94c0a96a8a49,515,ADS 保留 Attack Volume 配置装配、时间编排和作者集成能力,Proposed
+AD30-REV-04,S94c0a96a8a49,516,AD Studio 采用公共作者基础设施与领域专项编辑器组合机制,Proposed
+AD30-REV-05,S94c0a96a8a49,517,Action Assembly 成为 R30 的核心研究内容,Proposed
+AD30-REV-06,S94c0a96a8a49,518,领域适配器声明其支持的作者操作,Proposed
+AD30-REV-07,S94c0a96a8a49,519,Timeline 与 Inspector 不重复建立领域数据权威,Proposed
+AD30-REV-08,S94c0a96a8a49,520,跨模块修改严格遵循显式时间绑定及传播策略,Proposed
+AD30-REV-09,S94c0a96a8a49,521,战斗配置诊断遵循领域验证规则,Proposed
+AD30-REV-10,S94c0a96a8a49,522,Combat Configuration Inspector 仅展示作者配置事实,Proposed
+AD30-REV-11,S94c0a96a8a49,523,战斗模拟与运行时事实分别保留在 R33、R35,Proposed
+AD30-REV-12,S94c0a96a8a49,524,已登记的历史候选决议保留，后续审查其归属与适用范围,Proposed
+AD30-REV-13,S2707cb4d5911,185,NodeView Framework 定位为公共编辑器开发工具包,Proposed
+AD30-REV-14,S2707cb4d5911,186,NodeView 不拥有任何领域业务语义,Proposed
+AD30-REV-15,S2707cb4d5911,187,建议移除 AD Studio 的 NodeView 一级工作区,Proposed
+AD30-REV-16,S2707cb4d5911,188,CFG、EAI 可以通过导航入口打开具体 AD 的工作台,Proposed
+AD30-REV-17,S2707cb4d5911,189,跨工作台导航支持来源状态保存与返回,Proposed
+AD30-REV-18,S2707cb4d5911,190,CFG 拥有连段晚窗口的数据及编辑权威,Proposed
+AD30-REV-19,S2707cb4d5911,191,同一 AD 可被不同 CFG 上下文配置不同派生窗口,Proposed
+AD30-REV-20,S2707cb4d5911,192,AD Studio 可只读展示来源 CFG 的晚窗参考信息,Proposed
+R31-P01,S8c78febcd9d6,1299,区分四种 Preview 语义,Proposed
+R31-P02,S8c78febcd9d6,1300,建立公共 Preview World 抽象,Proposed
+R31-P03,S8c78febcd9d6,1301,PreviewRenderUtility 作为首选渲染后端,Proposed
+R31-P04,S8c78febcd9d6,1302,建立 Preview-safe Rig Policy,Proposed
+R31-P05,S8c78febcd9d6,1303,禁止全局可变 Preview Context,Proposed
+R31-P06,S8c78febcd9d6,1304,角色席位与角色资源身份分离,Proposed
+R31-P07,S8c78febcd9d6,1305,建立统一 Socket Resolver 接口,Proposed
+R31-P08,S8c78febcd9d6,1306,空间变换遵循完整矩阵合同,Proposed
+R31-P09,S8c78febcd9d6,1307,缺失 Socket 不静默回退到原点,Proposed
+R31-P10,S8c78febcd9d6,1308,编辑观察相机与动作镜头分离,Proposed
+R31-P11,S8c78febcd9d6,1309,自动取景采用显式触发,Proposed
+R31-P12,S8c78febcd9d6,1310,Gizmos 默认只读,Proposed
+R31-P13,S8c78febcd9d6,1311,Handles 通过作者事务修改配置,Proposed
+R31-P14,S8c78febcd9d6,1312,建立 Preview Provider Registry,Proposed
+R31-P15,S8c78febcd9d6,1313,Provider 声明自身能力,Proposed
+R31-P16,S8c78febcd9d6,1314,验证 Provider 依赖关系,Proposed
+R31-P17,S8c78febcd9d6,1315,领域系统保留内部求值权威,Proposed
+R31-P18,S8c78febcd9d6,1316,Unity 对象访问遵循主线程约束,Proposed
+R31-P19,S8c78febcd9d6,1317,建立完整 Preview Stamp,Proposed
+R31-P20,S8c78febcd9d6,1318,当前可见结果采用最新请求优先,Proposed
+R31-P21,S8c78febcd9d6,1319,求值结果通过暂存与验证后发布,Proposed
+R31-P22,S8c78febcd9d6,1320,支持两阶段 Context 重建,Proposed
+R31-P23,S8c78febcd9d6,1321,预算允许时，失败重建保留旧 Context,Proposed
+R31-P24,S8c78febcd9d6,1322,每项资源具有唯一最终释放者,Proposed
+R31-P25,S8c78febcd9d6,1323,资源逆序释放且支持异常聚合,Proposed
+R31-P26,S8c78febcd9d6,1324,Session 关闭具有幂等性,Proposed
+R31-P27,S8c78febcd9d6,1325,显式处理 Reload 与 Play Mode 生命周期,Proposed
+R31-P28,S8c78febcd9d6,1326,不可变资源允许共享,Proposed
+R31-P29,S8c78febcd9d6,1327,可变 Rig 与 Graph 默认独占,Proposed
+R31-P30,S8c78febcd9d6,1328,RenderTexture 按描述符租借,Proposed
+R31-P31,S8c78febcd9d6,1329,ChangeSet 驱动分级失效,Proposed
+R31-P32,S8c78febcd9d6,1330,默认按需渲染与资源预算控制,Proposed
+R32-P01,S0717217f713b,1365,复用 KV 动画核心,Proposed
+R32-P02,S0717217f713b,1366,Runtime 与 Preview 控制层分离,Proposed
+R32-P03,S0717217f713b,1367,可变动画状态独立,Proposed
+R32-P04,S0717217f713b,1368,安全隔离场景装配,Proposed
+R32-P05,S0717217f713b,1369,建立 Preview Actor Library,Proposed
+R32-P06,S0717217f713b,1370,角色席位身份稳定,Proposed
+R32-P07,S0717217f713b,1371,建立 Environment Profile,Proposed
+R32-P08,S0717217f713b,1372,环境道具不默认属于 AD,Proposed
+R32-P09,S0717217f713b,1373,统一 Preview Clock,Proposed
+R32-P10,S0717217f713b,1374,区分求值请求意图,Proposed
+R32-P11,S0717217f713b,1375,动画时间映射仅应用一次,Proposed
+R32-P12,S0717217f713b,1376,显式语义时间绑定,Proposed
+R32-P13,S0717217f713b,1377,有理数绝对帧定位,Proposed
+R32-P14,S0717217f713b,1378,循环保留剩余时间,Proposed
+R32-P15,S0717217f713b,1379,墙钟与模拟 Tick 分离,Proposed
+R32-P16,S0717217f713b,1380,Provider 声明状态重建能力,Proposed
+R32-P17,S0717217f713b,1381,不夸大 PlayableGraph Seek 能力,Proposed
+R32-P18,S0717217f713b,1382,检查点具有完整情景身份,Proposed
+R32-P19,S0717217f713b,1383,检查点受重建预算控制,Proposed
+R32-P20,S0717217f713b,1384,建立统一空间快照,Proposed
+R32-P21,S0717217f713b,1385,Provider 分阶段求值,Proposed
+R32-P22,S0717217f713b,1386,PCS 边界语义继承,Proposed
+R32-P23,S0717217f713b,1387,过期结果禁止发布,Proposed
+R32-P24,S0717217f713b,1388,Seek 默认抑制运行时副作用,Proposed
+R32-P25,S0717217f713b,1389,受控预览事件消费,Proposed
+R32-P26,S0717217f713b,1390,VFX 历史由领域 Provider 重建,Proposed
+R32-P27,S0717217f713b,1391,Camera 历史状态独立重建,Proposed
+R32-P28,S0717217f713b,1392,动态 Phase 使用 Preview Scenario,Proposed
+R32-P29,S0717217f713b,1393,反向观察不等于撤销模拟,Proposed
+R32-P30,S0717217f713b,1394,明确标记预览真实性等级,Proposed
+R32-S01-P01,Sfb78d2ac5eca,326,支持 Orbit、Pan、Zoom、Dolly,Proposed
+R32-S01-P02,Sfb78d2ac5eca,327,支持透视与正交投影,Proposed
+R32-S01-P03,Sfb78d2ac5eca,328,观察相机与角色变换分离,Proposed
+R32-S01-P04,Sfb78d2ac5eca,329,支持自动聚焦及持续跟随,Proposed
+R32-S01-P05,Sfb78d2ac5eca,330,支持方向轴与标准视图,Proposed
+R32-S01-P06,Sfb78d2ac5eca,331,观察操作不进入资产 Undo,Proposed
+R32-S01-P07,Sfb78d2ac5eca,332,空间手柄通过作者事务提交,Proposed
+R32-S01-P08,Sfb78d2ac5eca,333,支持自由观察与动作镜头切换,Proposed
+R32-S01-P09,Sfb78d2ac5eca,334,公共 Preview Viewport Toolkit,Proposed
+R32-S01-P10,Sfb78d2ac5eca,335,各领域独立注册 Overlay 与 Focus Target,Proposed
+R32-S01-P11,Sfb78d2ac5eca,336,每个预览窗口独立保存观察状态,Proposed
+R32-S01-P12,Sfb78d2ac5eca,337,支持视口快捷键与输入优先级管理,Proposed
+R33-P01,S8ce59fbf9230,1226,四种预览模式明确区分,Proposed
+R33-P02,S8ce59fbf9230,1227,场景、物理、服务三层隔离,Proposed
+R33-P03,S8ce59fbf9230,1228,表现与模拟双后端,Proposed
+R33-P04,S8ce59fbf9230,1229,优先验证 Edit Mode 模拟可行性,Proposed
+R33-P05,S8ce59fbf9230,1230,注入物理查询世界,Proposed
+R33-P06,S8ce59fbf9230,1231,复用正式领域算法,Proposed
+R33-P07,S8ce59fbf9230,1232,可变状态按会话独立,Proposed
+R33-P08,S8ce59fbf9230,1233,使用安全预览 Prefab,Proposed
+R33-P09,S8ce59fbf9230,1234,环境包含碰撞资源配置,Proposed
+R33-P10,S8ce59fbf9230,1235,目标假人能力组合,Proposed
+R33-P11,S8ce59fbf9230,1236,测试情景具有独立身份,Proposed
+R33-P12,S8ce59fbf9230,1237,固定 Tick 模拟,Proposed
+R33-P13,S8ce59fbf9230,1238,不静默丢弃模拟 Tick,Proposed
+R33-P14,S8ce59fbf9230,1239,显式领域求值阶段,Proposed
+R33-P15,S8ce59fbf9230,1240,明确 Transform 与物理同步,Proposed
+R33-P16,S8ce59fbf9230,1241,期望、实际运动及残差对照,Proposed
+R33-P17,S8ce59fbf9230,1242,Contact 与 Hit 分离,Proposed
+R33-P18,S8ce59fbf9230,1243,战斗结算由领域系统负责,Proposed
+R33-P19,S8ce59fbf9230,1244,隔离服务及副作用,Proposed
+R33-P20,S8ce59fbf9230,1245,默认 Reset + Replay,Proposed
+R33-P21,S8ce59fbf9230,1246,检查点必须验证等价性,Proposed
+R33-P22,S8ce59fbf9230,1247,Generation 失效机制,Proposed
+R33-P23,S8ce59fbf9230,1248,Preview Stamp 发布验证,Proposed
+R33-P24,S8ce59fbf9230,1249,观察相机独立,Proposed
+R33-P25,S8ce59fbf9230,1250,模拟过程可记录及诊断,Proposed
+R33-P26,S8ce59fbf9230,1251,区分各级实验验收证据,Proposed
