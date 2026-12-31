@@ -12,6 +12,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 using Object = UnityEngine.Object;
 
 namespace Arpg.Tests.Animation
@@ -220,6 +222,49 @@ namespace Arpg.Tests.Animation
         [UnityTest]
         public IEnumerator CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement() =>
             CheckResolvedMovement(true);
+
+        // Engine capability probe only. ClipPlayback still exposes a single masked overlay.
+        [TestCase(0f)]
+        [TestCase(.5f)]
+        [TestCase(1f)]
+        public void ThreeLayerProbe_AddsDeltaAboveOverrideAndReleasesOutput(float weight)
+        {
+            _playback.Dispose();
+            var graph = PlayableGraph.Create("Three layer probe");
+            try
+            {
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                var mixer = AnimationLayerMixerPlayable.Create(graph, 3);
+                for (int i = 0; i < 3; i++)
+                {
+                    var input = AnimationClipPlayable.Create(graph, i == 1 ? _second : _first);
+                    input.SetSpeed(0);
+                    input.SetTime(.5);
+                    graph.Connect(input, 0, mixer, i);
+                }
+                mixer.SetLayerAdditive(2, true);
+                mixer.SetInputWeight(0, 1);
+                mixer.SetInputWeight(1, 1);
+                mixer.SetInputWeight(2, weight);
+                var output = AnimationPlayableOutput.Create(graph, "Pose", _animator);
+                output.SetSourcePlayable(mixer);
+                graph.Play();
+                graph.Evaluate(0);
+                AssertPoseY(3 + weight);
+                mixer.SetInputWeight(2, 0);
+                graph.Evaluate(0);
+                AssertPoseY(3);
+                mixer.SetInputWeight(1, 0);
+                graph.Evaluate(0);
+                AssertPoseY(1);
+                output.SetTarget(null);
+            }
+            finally
+            {
+                graph.Destroy();
+            }
+            Assert.IsFalse(_animator.hasBoundPlayables);
+        }
 
         [TestCase(1)]
         [TestCase(2)]
