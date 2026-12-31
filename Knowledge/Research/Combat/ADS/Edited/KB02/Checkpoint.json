@@ -1,0 +1,43 @@
+{
+  "scope": "ADS textual research only",
+  "inputRef": "22f571262a06900090d7589f6880efa595432cda",
+  "archiveSHA256": "2671586296e77d6d3785a0a5d5a7dfa29408ac700859ca3c39f00c6dc1b39cdf",
+  "movesRecorded": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "priorOpen": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "missingNumberedRows": [
+    [
+      402,
+      431
+    ],
+    [
+      1011,
+      1470
+    ]
+  ],
+  "fullyReadFraction": null,
+  "approvedForImplementation": false,
+  "next": "KB-21",
+  "nextModelRecommendation": "Primary coding model / High",
+  "resume": "README.md",
+  "nextSource": "Part 5 R19-S to Part 6 R27 incl. Q012",
+  "excluded": "HTML, Python and other experiments"
+}

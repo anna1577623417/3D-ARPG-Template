@@ -1,0 +1,32 @@
+{
+  "sourceHashesVsKB01": "PASS",
+  "sources": 74,
+  "characters": 2615812,
+  "empty": 1,
+  "entriesByRole": {
+    "章节候选": 1410,
+    "回引": 3,
+    "汇编对照": 347,
+    "修订提示": 2
+  },
+  "entrySourceLines": "PASS",
+  "uniqueADNumbers": 1368,
+  "variantsMatchedToThreeSources": 42,
+  "differentWording": 41,
+  "cmirSourceLines": 206,
+  "requirementsByKind": {
+    "明确": 8,
+    "研究范围": 13,
+    "提议": 1,
+    "优先级": 1,
+    "询问": 2,
+    "待定": 1,
+    "案例": 1
+  },
+  "sourceRangesAndIdsAndTasks": "PASS",
+  "acceptanceReferences": 14,
+  "internalDocumentLinks": "PASS",
+  "Unity": "NOT RUN",
+  "acceptanceExecution": "NOT RUN",
+  "limits": "Structural checks only. Selection and semantics require review. No estimate of completeness."
+}

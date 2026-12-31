@@ -1,0 +1,207 @@
+﻿id,uid,line,historicalText
+CMIR-001,S7a4a790baea3,1853,ADS ActionClock | 重大修订 | 布尔暂停演进为来源化时间控制 | R1552
+CMIR-002,S7a4a790baea3,1854,ActionInstance | 重大修订 | Active 执行可以暂停而不终止 | R1569
+CMIR-003,S7a4a790baea3,1855,ActionContext | 契约修订 | 恢复前重新验证实时事实 | R1571
+CMIR-004,S7a4a790baea3,1856,KV | 接口修订 | 外部时钟、动画采样及 Fade Delta 分离 | R1557
+CMIR-005,S7a4a790baea3,1857,ACD | 兼容复审 | 时间映射不重复应用时间倍率 | R1557
+CMIR-006,S7a4a790baea3,1858,MP | 语义迁移 | Hitstop 响应曲线职责及强度计算 | R1556
+CMIR-007,S7a4a790baea3,1859,KCC | 重大协作 | 自主运动冻结与空间约束分离 | R1568
+CMIR-008,S7a4a790baea3,1860,Projectile | 重大修订 | 独立运动时间、生命周期及空间边界 | R1562—1565
+CMIR-009,S7a4a790baea3,1861,Combat | 重大协作 | 冻结攻击实例、被动碰撞资格与命中触发 | R1554、R1568—1570
+CMIR-010,S7a4a790baea3,1862,Status / Buff | 契约修订 | Freeze、Stun、Slow、Haste 的独立语义 | R1550、R1569
+CMIR-011,S7a4a790baea3,1863,CFG | 契约修订 | Suspend 不等于状态机退出或动作转换 | R1569
+CMIR-012,S7a4a790baea3,1864,LMX | 待复审 | 实体运动时间与输入意图采集分离 | R1557
+CMIR-013,S7a4a790baea3,1865,ADTL | 重大修订 | 时间控制轨、活动窗口与执行权限分离 | R1561、R1570
+CMIR-014,S7a4a790baea3,1866,Scheduler | 替代假设 | 统一根预算、不同基础时间域及跨模块边界 | R1558、R1566
+CMIR-015,S7a4a790baea3,1867,Physics | 独立研究 | 局部时间与共享物理世界约束 | R1572
+CMIR-016,S7a4a790baea3,1868,Core | 基础设施新增 | 独立 TCS 及 TemporalSubject 身份 | R1551、R1560
+CMIR-017,S7a4a790baea3,1869,AI | 待复审 | 冻结感知、决策与动作推进策略 | R1557
+CMIR-018,S7a4a790baea3,1870,Input / Cooldown | 契约复审 | 冻结期间各自计时域 | R1557
+CMIR-019,Sfbde198c8bf3,2118,ADS / ActionClock | 重大修订 | 时钟终点不再单独决定完整业务终止
+CMIR-020,Sfbde198c8bf3,2119,CFG / StateMachine | 重大修订 | State Exit 不等于 Complete；Suspend 不等于退出状态
+CMIR-021,Sfbde198c8bf3,2120,KV | 接口修订 | Gameplay 执行结束与视觉淡出会话分离
+CMIR-022,Sfbde198c8bf3,2121,Control | 重大协作 | 暂停期间必要控制权保留、撤销及恢复
+CMIR-023,Sfbde198c8bf3,2122,Skill / Stats | 契约修订 | 区分准备失败、取消、打断、自然完成及费用政策
+CMIR-024,Sfbde198c8bf3,2123,Combat | 重大协作 | 终止先撤销攻击权威；冻结保留合法攻击实例
+CMIR-025,Sfbde198c8bf3,2124,Resource / Core | 基础设施修订 | 精确资源所有权、转移、清理失败及复用保护
+CMIR-026,Sfbde198c8bf3,2125,Event System | 重大修订 | 命令、事实、通知及回调重入分离
+CMIR-027,Sfbde198c8bf3,2126,TCS / Status | 契约细化 | Action 结束只撤销自身拥有的时间贡献
+CMIR-028,Sfbde198c8bf3,2127,Player / Enemy | 迁移复审 | 统一执行生命周期与租约消费规则
+CMIR-029,Sfbde198c8bf3,2128,Scheduler | 重大协作 | 原子可见替换、内部因果边界及延迟命令
+CMIR-030,S57ae0a489cf3,2505,ADS / Core | 重大修订 | 拆解旧式综合 IActionContext，数据与能力访问分离
+CMIR-031,S57ae0a489cf3,2506,Combat / Stats | 契约修订 | 明确攻击属性、目标属性及保护状态的采样时机
+CMIR-032,S57ae0a489cf3,2507,Entity / Core | 基础契约 | EntityHandle 绑定注册表与生命周期代次
+CMIR-033,S57ae0a489cf3,2508,LMX / MP / KV | 重大协作 | 输入、选招、运动及视觉朝向的权威分离
+CMIR-034,S57ae0a489cf3,2509,Targeting / Combat | 契约修订 | 目标绑定、丢失、追踪与重新锁定规则
+CMIR-035,S57ae0a489cf3,2510,Equipment / Binding | 修订 Volume I | 区分授权撤销、真实来源丢失及资源转移
+CMIR-036,S57ae0a489cf3,2511,Skill / CFG / Cooldown | 重大修订 | 分离授权状态、技能会话、动作及冷却生命周期
+CMIR-037,S57ae0a489cf3,2512,Projectile / Field / Status | 重大修订 | 所有权、归属来源与存续依赖分离
+CMIR-038,S57ae0a489cf3,2513,Resource / Core | 重大修订 | 所有权代次及 ABA 防护
+CMIR-039,S57ae0a489cf3,2514,Binding / Resource | 重大协作 | 异步操作、回调及 Lease 的独立身份
+CMIR-040,S57ae0a489cf3,2515,Scheduler / Combat | 重大协作 | Tick 与 Slice 的事实采样、刷新及有效期
+CMIR-041,S57ae0a489cf3,2516,MP / KV / TCS | 替代权威 | ADS 模式下停止独立逻辑冻结及循环写入
+CMIR-042,S57ae0a489cf3,2517,Core / Performance | 实现复审 | 对象池回收约束、订阅清理及真实分配测量
+CMIR-043,S504ddf8f76a4,2122,Core / Scheduler | 重大新增 | 根时间预算、公共 World Slice 与执行阶段
+CMIR-044,S504ddf8f76a4,2123,Player / Enemy / CFG | 重大修订 | 实体状态机从独立整帧推进迁移至正式因果调度
+CMIR-045,S504ddf8f76a4,2124,R05 / R07 | 替代假设 | 已知边界与不可预知碰撞边界分别处理
+CMIR-046,S504ddf8f76a4,2125,ADTL / Combat | 契约修订 | 区间攻击与端点开启、关闭事项正确归属
+CMIR-047,S504ddf8f76a4,2126,KV / MP / KCC | 重大协作 | 时间、根姿态、骨骼及 Socket 求值一致
+CMIR-048,S504ddf8f76a4,2127,Physics | 重大协作 | 共享物理世界的求解权限及空间同步屏障
+CMIR-049,S504ddf8f76a4,2128,Projectile | 重大修订 | 命中结果排序、查询饱和、时间场边界与伤害提交
+CMIR-050,S504ddf8f76a4,2129,Combat / Status / Control | 重大修订 | 同时间批次仲裁、正式伤害与反应提交
+CMIR-051,S504ddf8f76a4,2130,Event System | 重大修订 | 普通通知不再承担隐式业务事务顺序
+CMIR-052,S504ddf8f76a4,2131,ADS / TCS | 契约修订 | 边界命令、冻结恢复及旧执行剩余时间合法性
+CMIR-053,S504ddf8f76a4,2132,Input | 契约修订 | 输入边沿身份、捕获时间及消费时序
+CMIR-054,S504ddf8f76a4,2133,AI / LMX | 契约复审 | 决策频率、移动意图与正式运动推进分离
+CMIR-055,S504ddf8f76a4,2134,Resource / Core | 重大协作 | 异步完成进入受控调度，验证所有权代次
+CMIR-056,S504ddf8f76a4,2135,Performance | 待实测 | 分段成本、动画采样、空间查询及追赶预算
+CMIR-057,Se416cbef507c,2423,ADS / ADTL | 重大修订 | 旧综合 ActionWindow 拆解为类型化领域内容
+CMIR-058,Se416cbef507c,2424,Combat / Control | 重大协作 | 重叠、互斥及独立贡献规则
+CMIR-059,Se416cbef507c,2425,ACD / KV | 接口修订 | 复用 TimeMap，补齐素材锚点及逆映射
+CMIR-060,Se416cbef507c,2426,MP / ADTL | 重大协作 | 曲线共享、单位、导数及编译误差
+CMIR-061,Se416cbef507c,2427,TCS / ADTL | 重大修订 | Marker 时长单位及时间贡献自阻断验证
+CMIR-062,Se416cbef507c,2428,CFG / Phase | 契约修订 | 阶段语义不直接替代取消授权
+CMIR-063,Se416cbef507c,2429,ActionClock / Scheduler | 数值复审 | 编译边界身份、量化及运行时抵达
+CMIR-064,Se416cbef507c,2430,Combat / Projectile / Field | 领域协作 | Contact Window 与独立 Spawn Marker 分离
+CMIR-065,Se416cbef507c,2431,Catalog / Binding | 契约细化 | 编译索引固定版本及作者身份映射
+CMIR-066,Se416cbef507c,2432,Scheduler / ADTL | 重大协作 | 必要因果边界、采样需求及提交状态
+CMIR-067,Se416cbef507c,2433,ADTL Editor | 工具契约 | 稳定 ID、锚点依赖、Source Map、迁移诊断
+CMIR-068,Se416cbef507c,2434,Performance | 待实测 | 编译数组、活动集合、随机区间索引及 GC
+CMIR-069,S5f4ca1ee22ba,2479,ADTL Runtime | 重大修订 | Discovery 与 Settlement 分离，替代单一 Fired 状态
+CMIR-070,S5f4ca1ee22ba,2480,Scheduler | 重大协作 | PendingBoundary、部分结算及有限恢复
+CMIR-071,S5f4ca1ee22ba,2481,Core / Combat | 基础契约 | OccurrenceKey、OperationKey 与 HitIdentity 分离
+CMIR-072,S5f4ca1ee22ba,2482,Combat / Stats / Resource | 重大协作 | 领域提交回执及幂等结果确认
+CMIR-073,S5f4ca1ee22ba,2483,ADS Lifecycle | 重大修订 | Cancel 已提交前缀与未知结果处理
+CMIR-074,S5f4ca1ee22ba,2484,Combat Contact | 重大修订 | Window Activity、Attack Activation、Eligibility 分离
+CMIR-075,S5f4ca1ee22ba,2485,Protection / Status | 重大修订 | 替代单实体绝对 bool 和无身份 Clear
+CMIR-076,S5f4ca1ee22ba,2486,TCS | 契约修订 | 持续时间窗口使用独立贡献令牌
+CMIR-077,S5f4ca1ee22ba,2487,Combat / TCS | 重大协作 | 冻结期间攻击资格及命中记录保留
+CMIR-078,S5f4ca1ee22ba,2488,MP / KCC / KV | 重大协作 | 冻结恢复及空间不连续的 Sweep 基准
+CMIR-079,S5f4ca1ee22ba,2489,CFG / Skill Session | 契约修订 | 循环继续资格及周期命中作用域
+CMIR-080,S5f4ca1ee22ba,2490,MP / KCC | 重大修订 | 移除 ADTL 直接 Transform 位移权威
+CMIR-081,S5f4ca1ee22ba,2491,ACD / KV | 重大修订 | 独立播放通知与 ADS Gameplay 事项权威分离
+CMIR-082,S5f4ca1ee22ba,2492,Preview World | 工具契约 | Scrub、预览模拟与正式 Gameplay 副作用隔离
+CMIR-083,S5f4ca1ee22ba,2493,Performance / Core | 待验证 | 待结算记录、幂等记录及历史缓冲区回收
+CMIR-084,S214485fa8a24,3281,ADS / MP | 基础契约 | ActionSlice 与 MotionSlice 的合法身份及时间
+CMIR-085,S214485fa8a24,3282,MP Authoring | 历史数学修订 | 修正 Catmull-Rom、Hermite、C² 与 Key Reduction 的历史判断
+CMIR-086,S214485fa8a24,3283,MP / TCS | 重大协作 | 时间倍率与三轴空间幅值分离
+CMIR-087,S214485fa8a24,3284,MP / Targeting | 重大修订 | 动态参考系积分、目标追踪和历史位移保护
+CMIR-088,S214485fa8a24,3285,KV / ACD | 重大复审 | Root Motion 提取不等于自动根运动
+CMIR-089,S214485fa8a24,3286,ACD / MP | 契约新增 | 根轨迹、素材裁剪及循环空间累计
+CMIR-090,S214485fa8a24,3287,KV / LMX / MP | 重大协作 | Pose Blend、Motion Blend 与朝向权威分离
+CMIR-091,S214485fa8a24,3288,Control / MP / KCC | 重大协作 | 按通道合成运动并统一 Root Commit
+CMIR-092,S214485fa8a24,3289,KCC / Scheduler | 重大修订 | 替换内部隐式 Time.deltaTime 的 ADS 路径
+CMIR-093,S214485fa8a24,3290,KCC / ADS | 重大协作 | MotorResult、Actual Delta 与阻挡处理
+CMIR-094,S214485fa8a24,3291,TCS / KCC / Control | 重大协作 | 冻结期间重力、外部运动及平台时间消费
+CMIR-095,S214485fa8a24,3292,KV / ADS | 重大修订 | Advance 与 Sample 分离，防止重复时间消费
+CMIR-096,S214485fa8a24,3293,KV / Combat | 重大协作 | Gameplay Pose 与 Render Pose 的正式语义
+CMIR-097,S214485fa8a24,3294,Equipment / Combat | 契约细化 | Socket 空间变换、绑定版本及 Scale
+CMIR-098,S214485fa8a24,3295,Combat / Physics / Projectile | 重大协作 | 相对轨迹、采样误差与检测时间
+CMIR-099,S214485fa8a24,3296,MP / KCC / KV / Combat | 重大修订 | Spatial Continuity Epoch 与 Sweep 基准
+CMIR-100,S214485fa8a24,3297,Scheduler / Performance | 待实测 | 分段、RootPath、Pose Subsample 与查询成本
+CMIR-101,S58b81353fe44,2958,ADS / Scheduler | ActionClock 权威作用域细化
+CMIR-102,S58b81353fe44,2959,ADS / KV / Control | 五种 Channel、Lane、Layer、Authority 概念分离
+CMIR-103,S58b81353fe44,2960,ADS / Core | Authority Claim 与资源身份
+CMIR-104,S58b81353fe44,2961,ADS / CFG | Admission、Conflict、Preemption 分离
+CMIR-105,S58b81353fe44,2962,Control / ADS | 多权限联合准备及提交
+CMIR-106,S58b81353fe44,2963,Core / Equipment / KV | Generation Lease 与 ABA 防护
+CMIR-107,S58b81353fe44,2964,CFG / Buff / Projectile | 独立领域生命周期
+CMIR-108,S58b81353fe44,2965,TCS / Scheduler | 并行时间消费与串行预算区别
+CMIR-109,S58b81353fe44,2966,Scheduler / ADTL | 多执行硬边界与表现事件分类
+CMIR-110,S58b81353fe44,2967,Paired Session / KV / ACD | 会话时钟及素材映射
+CMIR-111,S58b81353fe44,2968,Paired Session / KCC / Control | 跨实体权限、空间对齐及联合终止
+CMIR-112,S58b81353fe44,2969,MP / LMX / KV / Combat | 多动作领域贡献合成
+CMIR-113,S58b81353fe44,2970,Core / Scheduler | 只读快照与线程局部结果
+CMIR-114,S58b81353fe44,2971,Physics / AI / Performance | 可并行任务及访问依赖
+CMIR-115,S58b81353fe44,2972,Combat / Scheduler | 同时命中与正式因果提交
+CMIR-116,S58b81353fe44,2973,GameMath / AI / Core | 随机数流及稳定归约
+CMIR-117,S58b81353fe44,2974,Scheduler / Physics / Projectile | 模拟岛潜在依赖及动态连接
+CMIR-118,S58b81353fe44,2975,KV / MP / Combat / ADS | EvaluationStamp、过期结果与未知提交
+CMIR-119,S4de39ba4201c,2300,ADS / Core | Runtime 对象及程序集职责收敛
+CMIR-120,S4de39ba4201c,2301,ADS / CFG / Equipment | 统一激活准备及提交
+CMIR-121,S4de39ba4201c,2302,Core / Control / KV | **重大：所有权 Revision 补充 Generation 防护**
+CMIR-122,S4de39ba4201c,2303,ADS / TCS / Scheduler | WorldSlice 与局部时间契约
+CMIR-123,S4de39ba4201c,2304,ADS / ADTL | 统一编译轨道及消费记录
+CMIR-124,S4de39ba4201c,2305,Combat / Projectile / CFG | **重大：未知副作用及消费结果契约**
+CMIR-125,S4de39ba4201c,2306,ACD / KV / MP / KCC | **重大：RootMotion 预采样与最终 Pose 分离**
+CMIR-126,S4de39ba4201c,2307,MP / LMX / KCC | 累计位移、参考系及阻挡反馈
+CMIR-127,S4de39ba4201c,2308,Combat / KV / Equipment | 空间连续性与命中历史分离
+CMIR-128,S4de39ba4201c,2309,Scheduler / AI / Physics | 因果边界及并行范围收敛
+CMIR-129,S4de39ba4201c,2310,全部集成模块 | 最小 Vertical Slice 联合验收
+CMIR-130,S4de39ba4201c,2311,Core / Engineering | 证据分级、历史审计与施工门槛
+CMIR-131,S8cd4e99de19a,2423,Core / Gameplay Tags | 层级 Catalog、稳定身份及编译查询
+CMIR-132,S8cd4e99de19a,2424,Buff / Equipment / ADS | **重大：多来源标签贡献与精确撤销**
+CMIR-133,S8cd4e99de19a,2425,CFG / Capability | 能力标签与技能载荷标签分离
+CMIR-134,S8cd4e99de19a,2426,CFG / ADS / Input | 类型化 Admission 结果及重新验证
+CMIR-135,S8cd4e99de19a,2427,ADS / FSM | **重大：主动取消、外部打断及状态退出分离**
+CMIR-136,S8cd4e99de19a,2428,ADTL / Migration | 旧闭区间窗口迁移至候选半开区间
+CMIR-137,S8cd4e99de19a,2429,ADS / Combat / Control | **重大：限制通用硬优先级覆盖**
+CMIR-138,S8cd4e99de19a,2430,Combat / Buff | 保护维度及机制穿透授权
+CMIR-139,S8cd4e99de19a,2431,Equipment / Buff / Protection | 可消耗保护及稳定选择
+CMIR-140,S8cd4e99de19a,2432,Stats / Reaction | Poise、Break 与 Reaction 分离
+CMIR-141,S8cd4e99de19a,2433,Control / LMX / KCC | 自主行为限制与真实运动分离
+CMIR-142,S8cd4e99de19a,2434,Combat / ADS / Reaction / MP | **重大：必要效果组合联合提交**
+CMIR-143,S8cd4e99de19a,2435,Life / ADS / Skill | 死亡终止及独立领域对象策略
+CMIR-144,S8cd4e99de19a,2436,CFG / HUD / TCS | 技能读条使用合法时间权威
+CMIR-145,S8cd4e99de19a,2437,ADS / KV / Control | 多执行局部打断
+CMIR-146,S8cd4e99de19a,2438,Scheduler / Combat / Input | **重大：同边界保护与输入仲裁**
+CMIR-147,S8cd4e99de19a,2439,ADTL / Debug | 类型化规则轨道与来源诊断
+CMIR-148,S8cd4e99de19a,2440,Engineering / Core | 标签及保护参考模型迁移为正式测试
+CMIR-149,S4511c7438684,3350,Input / Core | 输入身份、时间戳、PressCycle
+CMIR-150,S4511c7438684,3351,Input / Scheduler | 输入边沿映射至合法模拟边界
+CMIR-151,S4511c7438684,3352,Input / ADS | **重大：缓存 Reservation 与正式消费**
+CMIR-152,S4511c7438684,3353,Input / TCS | 缓存暂停、硬上限及时间域
+CMIR-153,S4511c7438684,3354,Input / CFG / Control | **重大：Release 事实不得随普通请求过期丢失**
+CMIR-154,S4511c7438684,3355,ADS / CFG | AdmissionResult 重试及失效契约
+CMIR-155,S4511c7438684,3356,CFG / Capability | 请求绑定技能来源与装配版本
+CMIR-156,S4511c7438684,3357,CFG / ADS / ADTL | Derivation 与 Cancel Rule 引用
+CMIR-157,S4511c7438684,3358,Input / CFG | **重大：ComboIndex 权威迁移至提交阶段**
+CMIR-158,S4511c7438684,3359,CFG / Scheduler | 连招图及零时间循环保护
+CMIR-159,S4511c7438684,3360,CFG / Skill / ADS | **重大：Skill Session 与 ActionInstance 生命周期分离**
+CMIR-160,S4511c7438684,3361,Combat / Projectile / CFG | 命中凭证与会话来源身份
+CMIR-161,S4511c7438684,3362,Targeting / MP / KCC | 目标绑定及追踪重新验证
+CMIR-162,S4511c7438684,3363,Capability / Buff / CFG | 短期 Opportunity 贡献与消费
+CMIR-163,S4511c7438684,3364,KV / ACD / ADS / TCS | **重大：蓄力时钟与动画保持分离**
+CMIR-164,S4511c7438684,3365,MP / KCC / Control | 蓄力期间的自主与外部运动权限
+CMIR-165,S4511c7438684,3366,Skill Task / Combat / TCS | Channel 周期效果及时间边界
+CMIR-166,S4511c7438684,3367,Stats / Skill / Cooldown | **重大：费用、冷却、阶段访问及结算身份**
+CMIR-167,S4511c7438684,3368,HUD / CFG | 阶段图标、多计时器及可用性快照
+CMIR-168,S4511c7438684,3369,Scheduler / Combat / Input | **重大：同边界输入与派生仲裁**
+CMIR-169,S299f36de9076,2695,Control / Buff | 统一效果生命周期
+CMIR-170,S299f36de9076,2696,Tags / Control | 标签来源贡献与聚合
+CMIR-171,S299f36de9076,2697,ADS / CFG | 激活限制与动作打断分离
+CMIR-172,S299f36de9076,2698,Combat / Protection | **重大：保护维度正交**
+CMIR-173,S299f36de9076,2699,Stats / GameMath | 韧性与持续时间计算
+CMIR-174,S299f36de9076,2700,ADS / TCS | **重大：冻结保留 ExecutionId**
+CMIR-175,S299f36de9076,2701,TCS / Buff | 控制到期时钟及自锁防护
+CMIR-176,S299f36de9076,2702,Input / CFG | 控制期间输入与 Release 事实
+CMIR-177,S299f36de9076,2703,Skill Session / Control | 技能会话继续、暂停与终止
+CMIR-178,S299f36de9076,2704,Reaction / ADS | 受击动作复用统一 Runtime
+CMIR-179,S299f36de9076,2705,Combat / Stats | 削韧、破韧及反应分离
+CMIR-180,S299f36de9076,2706,MP / KCC | 外部冲量及真实运动反馈
+CMIR-181,S299f36de9076,2707,AirCycle / Juggle | 空中周期身份与追击预算
+CMIR-182,S299f36de9076,2708,AI / Input / CFG | **重大：Forced Intent 统一仲裁**
+CMIR-183,S299f36de9076,2709,Capability / KV / KCC | 变形贡献与合法恢复
+CMIR-184,S299f36de9076,2710,ADS / Scheduler | **重大：Paired Session 联合准备**
+CMIR-185,S299f36de9076,2711,MP / KCC / Combat | 双人空间对齐及轨迹断点
+CMIR-186,S299f36de9076,2712,ACD / KV / TCS | 双人共享时间及独立动画映射
+CMIR-187,S299f36de9076,2713,Combat / Clash | 轻量交互与耦合会话分离
+CMIR-188,S299f36de9076,2714,Scheduler / Control / ADS | **重大：同边界仲裁及故障隔离**
+CMIR-189,S0c50624b6d98,2326,**新增扩展** | ADTL、ADS | Workspace 投影权威作者数据，UI 不执行 Gameplay
+CMIR-190,S0c50624b6d98,2327,**新增扩展** | ACD、ADTL | 源动画及语义锚点保留 ACD 权威
+CMIR-191,S0c50624b6d98,2328,**新增扩展** | ADS、KV、ACD | 统一解析 Time Mapping，不新增动画时钟
+CMIR-192,S0c50624b6d98,2329,**新增扩展** | MP、ADTL | 三轴曲线通过领域作者操作编辑
+CMIR-193,S0c50624b6d98,2330,**新增扩展** | MP、KCC、ADTL | Intended Motion 与 Actual Motion 分层
+CMIR-194,S0c50624b6d98,2331,**新增扩展** | AV、Combat | 攻击体积编辑和预览不得产生真实伤害
+CMIR-195,S0c50624b6d98,2332,**修订候选** | ADS、Control、Combat | 禁止以通用窗口优先级替代类型化保护、取消和中断规则
+CMIR-196,S0c50624b6d98,2333,**新增扩展** | CFG、Skill、Input、HUD、ADS | 技能流与 AD Timeline 联动，但保留 CFG 及 HUD 数据权威
+CMIR-197,S0c50624b6d98,2334,**新增扩展** | Control、Reaction、Stats、Buff | 作者工具引用合法控制效果；不另建控制执行器
+CMIR-198,S0c50624b6d98,2335,**新增扩展** | TCS、ADS、KV | Preview Speed 不等于 Gameplay Time Effect
+CMIR-199,S0c50624b6d98,2336,**新增扩展** | Scheduler、Core、ADS | 预览模拟复用合法执行边界，不由 UI 执行轨道调度
+CMIR-200,S0c50624b6d98,2337,**新增扩展** | Paired Session、ADS、KV、MP、KCC、Combat | 双角色工作台服从联合权威及屏障契约
+CMIR-201,S0c50624b6d98,2338,**新增扩展** | Projectile、Combat、ADS | 生成 Marker 与独立投射物生命周期分别显示
+CMIR-202,S0c50624b6d98,2339,**替代假设待审** | NCE、LMX、KV、VFX、SFX、Camera | 采用领域适配器及只读投影；NCE 具体接口待恢复
+CMIR-203,S0c50624b6d98,2340,**新增扩展** | Resource Catalog、Core、Compiler | 版本化引用、过期结果拒绝及最近合法快照
+CMIR-204,S0c50624b6d98,2341,**新增扩展** | Physics、Scheduler、Trace、KCC、KV、Combat | 观察事实需要合法采样身份和版本
+CMIR-205,S0c50624b6d98,2342,**新增扩展** | AI、Input、CFG | Scenario 通过合法请求入口驱动，而不是建设第二套行为系统
+CMIR-206,S0c50624b6d98,2343,**迁移修订候选** | ADS、Editor、Core、Asset Catalog | 打开资产不得隐式迁移；稳定身份及引用修复显式提交
