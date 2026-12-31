@@ -3135,6 +3135,120 @@ namespace Arpg.Tests.Animation
             binding.StartOrReplace(clip, 1d, 0d, 1d, new[] { (0d, 1d), (1d, 1d) },
                 new[] { (0d, "begin"), (1d, "end") });
 
+        [Test]
+        public void LayerSettings_PreserveBuiltinIndicesAndEmptySlots()
+        {
+            Assert.AreEqual(0, LayerMask.NameToLayer("Default"));
+            Assert.AreEqual(4, LayerMask.NameToLayer("Water"));
+            Assert.AreEqual(5, LayerMask.NameToLayer("UI"));
+            for (int i = 6; i < 32; i++) Assert.AreEqual("", LayerMask.LayerToName(i));
+            Assert.AreEqual("Default", SortingLayer.IDToName(0));
+        }
+
+        [Test]
+        public void AdditiveEnvelope_UsesMaskedClockAndReleasesOnlyDelta()
+        {
+            var mask = new AvatarMask();
+            try
+            {
+                mask.AddTransformPath(_target.transform, true);
+                _playback.Play(_first);
+                _playback.PlayMasked(_second, mask, 1, 0, .5f);
+                _playback.PlayAdditive(_first, .5f, 1, .5f);
+                AssertPoseY(3);
+                _playback.SampleMasked(.5f, .25);
+                AssertPoseY(3.5f);
+                _playback.AdvanceLayer(.25);
+                AssertPoseY(4);
+                _playback.SampleAdditive(.25f);
+                AssertPoseY(3.5f);
+                _playback.ReleaseAdditive(.5f);
+                _playback.AdvanceLayer(.25);
+                AssertPoseY(3.25f);
+                _playback.AdvanceLayer(.25);
+                AssertPoseY(3);
+                Assert.Throws<InvalidOperationException>(() => _playback.SampleAdditive(0));
+            }
+            finally { Object.DestroyImmediate(mask); }
+        }
+
+        [Test]
+        public void AdditiveInterruption_IsPerActorAndRejectsBadReplacement()
+        {
+            var mask = new AvatarMask();
+            var actor = Object.Instantiate(_target);
+            try
+            {
+                using var other = new ClipPlayback(actor.GetComponent<Animator>());
+                mask.AddTransformPath(_target.transform, true);
+                Assert.Throws<InvalidOperationException>(() => other.PlayAdditive(_first, 0, 1, 0));
+                foreach (var player in new[] { _playback, other })
+                {
+                    player.Play(_first);
+                    player.PlayMasked(_second, mask, 1, 0, .5f);
+                    player.PlayAdditive(_first, .5f, 1, 0);
+                }
+                Assert.Throws<ArgumentOutOfRangeException>(() => _playback.PlayAdditive(_first, float.NaN, 1, 0));
+                Assert.Throws<ArgumentOutOfRangeException>(() => _playback.ReleaseAdditive(-1));
+                AssertPoseY(4);
+                _playback.PlayAdditive(_first, .5f, .5f, 0);
+                AssertPoseY(3.5f);
+                _playback.PlayMasked(_second, mask, 1, 0, .5f);
+                AssertPoseY(3);
+                Assert.AreEqual(0, _playback.AdditiveWeight);
+                other.ReleaseMasked(.5f);
+                other.AdvanceLayer(.25);
+                Assert.AreEqual(.5f, other.AdditiveWeight);
+                other.AdvanceLayer(.25);
+                Assert.AreEqual(0, other.AdditiveWeight);
+                AssertPoseY(3);
+                _playback.Stop();
+                Assert.IsFalse(_animator.hasBoundPlayables);
+            }
+            finally { Object.DestroyImmediate(mask); Object.DestroyImmediate(actor); }
+        }
+
+        [Test]
+        public void PoseCadence_ClosestVisibleViewWinsAndMeleeRaisesFrequency()
+        {
+            var a = new GameObject("Far").AddComponent<Camera>();
+            var b = new GameObject("Near").AddComponent<Camera>();
+            try
+            {
+                var views = new[] { a, b };
+                var cadence = new PoseCadence(4, 0, 0);
+                var bounds = new Bounds(Vector3.zero, Vector3.one);
+                bool Tick(int tick, bool melee = false) =>
+                    cadence.ShouldSampleViews(tick, views, bounds, 5, 15, melee);
+                a.transform.position = Vector3.back * 25;
+                b.transform.position = Vector3.forward * 2;
+                Assert.IsTrue(Tick(0));
+                Assert.IsFalse(Tick(1));
+                Assert.IsFalse(Tick(2));
+                b.transform.position = Vector3.back * 10;
+                Assert.IsTrue(Tick(3));
+                Assert.IsTrue(Tick(4));
+                Assert.IsFalse(Tick(5));
+                Assert.IsTrue(Tick(6));
+                b.transform.position = Vector3.back * 2;
+                Assert.IsTrue(Tick(7));
+                Assert.IsTrue(Tick(8));
+                Assert.IsTrue(Tick(9));
+                b.enabled = false;
+                Assert.IsTrue(Tick(10));
+                Assert.IsFalse(Tick(11));
+                Assert.IsTrue(Tick(12));
+                Assert.IsTrue(Tick(13, true));
+                Assert.IsTrue(Tick(14, true));
+                a.enabled = false;
+                Assert.IsFalse(Tick(15, true));
+                Assert.IsFalse(Tick(16, true));
+                a.enabled = true;
+                Assert.IsTrue(Tick(17));
+            }
+            finally { Object.DestroyImmediate(a.gameObject); Object.DestroyImmediate(b.gameObject); }
+        }
+
         private void AssertPoseY(float expected)
         {
             Assert.That(_marker.localPosition.y, Is.EqualTo(expected).Within(0.001f));

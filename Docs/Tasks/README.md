@@ -219,3 +219,8 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 用户授权 Codex 汇总 #98 以及后续 61～80 至 main 并打标签。以 864c4b5 为合并基线，在既有动画 PlayMode 测试验证三层和加法权重，隔离 Starter 联合演示，更新 27 章对照和版本说明。不得把测试原型标为产品能力。两轮修复上限，120 分钟。回退采用新 PR 撤销合并，不重写历史。
 
 [71～80 联调与研究书对照](../Testing/KvAnimationCheckpoint/README.md)
+
+### KV 81～90 · 加法层及多相机采样
+Codex 从 7fe2936 独立施工。修复 TagManager 空槽序列化，保持索引；在 ClipPlayback 增加遮罩动作上方的单加法输入，PoseCadence 沙盒验证多视角与近战。只改现有配置、代码、测试和任务验收文档。无资产迁移。两轮修复，120 分钟，回退本批提交。
+
+[81～90 验收](../Testing/KvAdditiveCadence/README.md) · 290 项回归通过，附加输入已接入 ClipPlayback，多视角分档仍在沙盒。

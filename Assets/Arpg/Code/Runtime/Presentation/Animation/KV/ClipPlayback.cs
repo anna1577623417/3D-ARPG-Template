@@ -72,6 +72,73 @@ namespace Arpg.Presentation.Animation
             _parent.SetInputWeight(1, weight);
         }
 
+        // One manually sampled delta clip owned by the active masked action.
+        // The caller supplies a clip authored against the intended reference pose.
+        private AnimationClipPlayable _additive;
+        private float _addStart, _addTarget, _addDuration;
+        private double _addElapsed;
+
+        public float AdditiveWeight => _additive.IsValid() ? _layers.GetInputWeight(2) : 0;
+
+        public void PlayAdditive(AnimationClip clip, float time, float weight, float fade)
+        {
+            ThrowIfDisposed();
+            ValidateClip(clip, true);
+            if (_overlay == null || _releasing)
+                throw new InvalidOperationException("An active masked action is required.");
+            if (!(weight > 0 && weight <= 1)) throw new ArgumentOutOfRangeException(nameof(weight));
+            if (!IsFinite(fade) || fade < 0) throw new ArgumentOutOfRangeException(nameof(fade));
+            CheckAdditiveTime(time, clip);
+            RemoveAdditive();
+            _layers.SetInputCount(3);
+            _additive = AnimationClipPlayable.Create(_graph, clip);
+            _additive.SetSpeed(0);
+            _additive.SetTime(time);
+            _graph.Connect(_additive, 0, _layers, 2);
+            _layers.SetLayerAdditive(2, true);
+            _layers.SetInputWeight(2, 0);
+            FadeAdditive(weight, fade);
+        }
+
+        private static void CheckAdditiveTime(float time, AnimationClip clip)
+        {
+            if (!(time >= 0 && time <= clip.length)) throw new ArgumentOutOfRangeException(nameof(time));
+        }
+
+        public void SampleAdditive(float time)
+        {
+            ThrowIfDisposed();
+            if (!_additive.IsValid()) throw new InvalidOperationException("No additive clip.");
+            CheckAdditiveTime(time, _additive.GetAnimationClip());
+            _additive.SetTime(time);
+            _graph.Evaluate(0);
+        }
+
+        // AdvanceLayer (including SampleMasked) owns elapsed time for both envelopes.
+        public void ReleaseAdditive(float seconds)
+        {
+            if (!IsFinite(seconds) || seconds < 0) throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (_additive.IsValid()) FadeAdditive(0, seconds);
+        }
+
+        private void FadeAdditive(float target, float seconds)
+        {
+            _addStart = AdditiveWeight;
+            _addTarget = target;
+            _addDuration = seconds;
+            _addElapsed = 0;
+            AdvanceLayer(0);
+        }
+
+        private void RemoveAdditive()
+        {
+            if (!_additive.IsValid()) return;
+            _layers.SetInputWeight(2, 0);
+            _graph.Disconnect(_layers, 2);
+            _graph.DestroyPlayable(_additive);
+            _additive = default;
+        }
+
         public float LayerWeight => _layers.IsValid() ? _layers.GetInputWeight(1) : 0f;
 
         public void PlayMasked(AnimationClip clip, AvatarMask mask, float weight, float fade, float startTime)
@@ -102,6 +169,7 @@ namespace Arpg.Presentation.Animation
                 _overlay = new ClipPlayback(this);
                 _output.SetSourcePlayable(_layers);
             }
+            RemoveAdditive();
             _overlay.PlayFromCurrentPose(clip, fade);
             _overlay.Seek(startTime);
             _releasing = false;
@@ -135,6 +203,7 @@ namespace Arpg.Presentation.Animation
             if (_overlay == null)
                 return;
             _releasing = true;
+            ReleaseAdditive(seconds);
             FadeLayer(0, seconds);
         }
 
@@ -144,6 +213,13 @@ namespace Arpg.Presentation.Animation
                 throw new ArgumentOutOfRangeException(nameof(delta));
             if (_overlay == null)
                 return;
+            if (_additive.IsValid())
+            {
+                _addElapsed += delta;
+                float blend = _addDuration == 0 ? 1 : Mathf.Clamp01((float)(_addElapsed / _addDuration));
+                _layers.SetInputWeight(2, Mathf.Lerp(_addStart, _addTarget, blend));
+                if (_addTarget == 0 && blend >= 1) RemoveAdditive();
+            }
             _layerElapsed += delta;
             float progress = _layerDuration == 0 ? 1 : Mathf.Clamp01((float)(_layerElapsed / _layerDuration));
             _layers.SetInputWeight(1, Mathf.Lerp(_fromWeight, _toWeight, progress));
@@ -609,6 +685,7 @@ namespace Arpg.Presentation.Animation
             _velocityBlend = false;
             _sources.Clear();
             _handoff = default;
+            _additive = default;
             _layers = default;
             _overlay = null;
             _mask = null;
