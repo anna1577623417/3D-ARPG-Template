@@ -1,0 +1,151 @@
+﻿id,uid,line,originalSummary,review
+KV-PAIR-01,Sca87f356f76d,404,多角色独立动画会话 | 复用 ClipPlayback，每角色独立 Graph,Proposed
+KV-PAIR-02,Sca87f356f76d,405,共同逻辑时间 | 外部 Paired Clock 驱动,Proposed
+KV-PAIR-03,Sca87f356f76d,406,独立源时间映射 | 复用 ACD 与 R26 Integral Time Mapping,Proposed
+KV-PAIR-04,Sca87f356f76d,407,同步标记 | 将不同动画的关键接触时刻对应起来,Proposed
+KV-PAIR-05,Sca87f356f76d,408,进入姿态过渡 | 复用 KV-R2 Pose Blend、Inertialization,Proposed
+KV-PAIR-06,Sca87f356f76d,409,根运动提取 | 读取根节点累计变换及区间增量,Proposed
+KV-PAIR-07,Sca87f356f76d,410,Motion Warping 接入 | 与 Motion Authority 联合实现,Proposed
+KV-PAIR-08,Sca87f356f76d,411,足部接触保持 | Foot Lock、IK、步幅适配,Proposed
+KV-PAIR-09,Sca87f356f76d,412,双角色接触约束 | Hand IK、Weapon Socket、身体锚点,Proposed
+KV-PAIR-10,Sca87f356f76d,413,不同体型适配 | Rig Profile、Retarget、Contact Offset,Proposed
+KV-PAIR-11,Sca87f356f76d,414,同步求值屏障 | 双方姿态完成后统一发布,Proposed
+KV-PAIR-12,Sca87f356f76d,415,联合动作退出 | 恢复 Locomotion、受击或死亡姿态,Proposed
+KV-PAIR-13,Sca87f356f76d,416,中断与姿态恢复 | 联合生命周期通知与姿态衔接,Proposed
+KV-PAIR-14,Sca87f356f76d,417,动画诊断数据 | Root、Bone、Socket、Blend、Contact Trace,Proposed
+R34-X01,Sca87f356f76d,951,KV | KV-PAIR-01—14 能力需求,Proposed
+R34-X02,Sca87f356f76d,952,ACD | 独立时间映射与同步标记,Proposed
+R34-X03,Sca87f356f76d,953,Motion Authority | 目标空间修正、Warp 请求,Proposed
+R34-X04,Sca87f356f76d,954,KCC | 路径可达性及实际对齐反馈,Proposed
+R34-X05,Sca87f356f76d,955,Combat | 处决资格与结果提交,Proposed
+R34-X06,Sca87f356f76d,956,Control | 控制权占用与释放,Proposed
+R34-X07,Sca87f356f76d,957,CFG | 演出技能发起与派生,Proposed
+R34-X08,Sca87f356f76d,958,EAI | AI 暂停、参与及恢复,Proposed
+R34-X09,Sca87f356f76d,959,AWF | 武器与接触锚点适配,Proposed
+R34-X10,Sca87f356f76d,960,Attack Volume | 联合演出期间的检测语义,Proposed
+R34-X11,Sca87f356f76d,961,R31/R32 | 多角色预览调度及 Stamp,Proposed
+R34-X12,Sca87f356f76d,962,R33 | 隔离模拟、Reset + Replay,Proposed
+R34-X13,Sca87f356f76d,963,R35 | 多角色因果记录及调试,Proposed
+R34-X14,Sca87f356f76d,964,R36/R37/R39 | 批量验收、治理及联合实验,Proposed
+R35-X01,Sa20e034d9ad3,1254,ADS | Occurrence、Phase、生命周期记录,Proposed
+R35-X02,Sa20e034d9ad3,1255,KV / ACD | 动画输入、姿态记录及离线烘焙,Proposed
+R35-X03,Sa20e034d9ad3,1256,Motion | 运动意图、控制来源,Proposed
+R35-X04,Sa20e034d9ad3,1257,KCC | 实际运动及碰撞诊断,Proposed
+R35-X05,Sa20e034d9ad3,1258,Attack Volume | 空间快照、检测记录,Proposed
+R35-X06,Sa20e034d9ad3,1259,Combat / Control | 结算、保护、Lease,Proposed
+R35-X07,Sa20e034d9ad3,1260,CFG | 派生条件与失败原因,Proposed
+R35-X08,Sa20e034d9ad3,1261,EAI | 感知、决策及策略切换,Proposed
+R35-X09,Sa20e034d9ad3,1262,PAE / AWF | 联合演出、接触及装配记录,Proposed
+R35-X10,Sa20e034d9ad3,1263,NodeView | 公共因果图及调试展示,Proposed
+R35-X11,Sa20e034d9ad3,1264,R31—R34 | 预览、模拟及 Trace 模式衔接,Proposed
+R35-X12,Sa20e034d9ad3,1265,R37—R41 | 文件治理、性能、联合验收,Proposed
+R36-X01,Sceb09ac595ff,1447,KV / ACD | 动画扫描、自动 ACD、资源验证,Proposed
+R36-X02,Sceb09ac595ff,1448,Motion | 自动提取与曲线分析 Provider,Proposed
+R36-X03,Sceb09ac595ff,1449,Attack Volume | 模板引用与分析候选,Proposed
+R36-X04,Sceb09ac595ff,1450,AWF | 自动武器装配生产接入,Proposed
+R36-X05,Sceb09ac595ff,1451,PAE | 配对资源批量生产接入,Proposed
+R36-X06,Sceb09ac595ff,1452,CFG / EAI | 资源导航与独立装配,Proposed
+R36-X07,Sceb09ac595ff,1453,R21 | 批量事务、Undo、Revision,Proposed
+R36-X08,Sceb09ac595ff,1454,R25 / R26 | 时间锚点与曲线生成稳定性,Proposed
+R36-X09,Sceb09ac595ff,1455,R31—R35 | 预览队列、验证、Trace,Proposed
+R36-X10,Sceb09ac595ff,1456,R37 | 资源治理、版本、迁移与性能,Proposed
+ACI-CMIR-01,Sd6360f7b16b0,995,ADS | AnimationBinding 字段复审,Proposed
+ACI-CMIR-02,Sd6360f7b16b0,996,KV | 策略解析与运行时实例分离,Proposed
+ACI-CMIR-03,Sd6360f7b16b0,997,KV-R2 | Blend、Sync、Inertialization 参数归属,Proposed
+ACI-CMIR-04,Sd6360f7b16b0,998,LMX | 步态、距离匹配及同步策略,Proposed
+ACI-CMIR-05,Sd6360f7b16b0,999,Motion | ACD Analysis 输入与计划运动分离,Proposed
+ACI-CMIR-06,Sd6360f7b16b0,1000,Attack Volume | 镜像变体与语义锚定,Proposed
+ACI-CMIR-07,Sd6360f7b16b0,1001,AWF | 左右手武器适配,Proposed
+ACI-CMIR-08,Sd6360f7b16b0,1002,PAE | 配对同步及接触语义,Proposed
+ACI-CMIR-09,Sd6360f7b16b0,1003,ADTL | Marker 时间域及引用,Proposed
+ACI-CMIR-10,Sd6360f7b16b0,1004,Asset Production | 共享策略与分析失效,Proposed
+ACI-CMIR-11,Sd6360f7b16b0,1005,Preview Toolkit | 预览参数隔离,Proposed
+ACI-CMIR-12,Sd6360f7b16b0,1006,R37 | 旧资产迁移及工程治理,Proposed
+ACI-CMIR-13,S0a9815c753f5,1294,ADS Runtime | 唯一 ActionClock,Proposed
+ACI-CMIR-14,S0a9815c753f5,1295,KV | 外部时间采样接口,Proposed
+ACI-CMIR-15,S0a9815c753f5,1296,KV-R2 | 独立过渡时钟,Proposed
+ACI-CMIR-16,S0a9815c753f5,1297,ACD | 素材时间与有效区间,Proposed
+ACI-CMIR-17,S0a9815c753f5,1298,ADTL | Marker 逆映射,Proposed
+ACI-CMIR-18,S0a9815c753f5,1299,Motion | 时间域绑定,Proposed
+ACI-CMIR-19,S0a9815c753f5,1300,KCC | 计划与实际位移分离,Proposed
+ACI-CMIR-20,S0a9815c753f5,1301,Attack Volume | 跨帧窗口与空间检测,Proposed
+ACI-CMIR-21,S0a9815c753f5,1302,PAE | 联合时钟及角色独立映射,Proposed
+ACI-CMIR-22,S0a9815c753f5,1303,CFG | 蓄力、引导与动作区段,Proposed
+ACI-CMIR-23,S0a9815c753f5,1304,EAI | 动作阶段与决策观察,Proposed
+ACI-CMIR-24,S0a9815c753f5,1305,Preview Toolkit | Seek、Scrub 与编译预览,Proposed
+ACI-CMIR-25,S0a9815c753f5,1306,Asset Production | 编译缓存失效,Proposed
+ACI-CMIR-26,S0a9815c753f5,1307,Runtime Trace | 时间映射版本及采样记录,Proposed
+ACI-CMIR-27,S375a3a736223,1563,ACD | 稳定素材语义身份,Proposed
+ACI-CMIR-28,S375a3a736223,1564,KV | TimeMap 逆映射,Proposed
+ACI-CMIR-29,S375a3a736223,1565,KV-R2 | 混合动画语义仲裁,Proposed
+ACI-CMIR-30,S375a3a736223,1566,ADS | 语义锚定编译,Proposed
+ACI-CMIR-31,S375a3a736223,1567,ADTL | 跟随、吸附、联动编辑,Proposed
+ACI-CMIR-32,S375a3a736223,1568,Attack Volume | 时间窗口解析,Proposed
+ACI-CMIR-33,S375a3a736223,1569,Motion | 三类运动时间域,Proposed
+ACI-CMIR-34,S375a3a736223,1570,KCC | 实际运动反馈独立,Proposed
+ACI-CMIR-35,S375a3a736223,1571,VFX/SFX | 启动与内部时钟分离,Proposed
+ACI-CMIR-36,S375a3a736223,1572,Camera | 真实命中反馈,Proposed
+ACI-CMIR-37,S375a3a736223,1573,CFG | 独立连段与取消窗口,Proposed
+ACI-CMIR-38,S375a3a736223,1574,EAI | 动作语义与策略观察,Proposed
+ACI-CMIR-39,S375a3a736223,1575,PAE | 联合语义时间锚点,Proposed
+ACI-CMIR-40,S375a3a736223,1576,AWF | 镜像与装备语义复核,Proposed
+ACI-CMIR-41,S375a3a736223,1577,Asset Production | 语义替换与迁移,Proposed
+ACI-CMIR-42,S375a3a736223,1578,NodeView | 公共依赖关系展示,Proposed
+ACI-CMIR-43,S375a3a736223,1579,Runtime Trace | 语义因果链记录,Proposed
+ACI-CMIR-44,S375a3a736223,1580,Preview Toolkit | 语义时间查询与吸附,Proposed
+ACI-CMIR-45,S31eb617b8f5a,1726,外部动画工具链 | Export Manifest,Proposed
+ACI-CMIR-46,S31eb617b8f5a,1727,Unity Import | FBX 子资产目录,Proposed
+ACI-CMIR-47,S31eb617b8f5a,1728,KV | ACD 数据来源迁移,Proposed
+ACI-CMIR-48,S31eb617b8f5a,1729,ACD | RigSignature 与分析来源,Proposed
+ACI-CMIR-49,S31eb617b8f5a,1730,Locomotion | GaitSample 拆分,Proposed
+ACI-CMIR-50,S31eb617b8f5a,1731,KV-R2 | 步态及接触分析复用,Proposed
+ACI-CMIR-51,S31eb617b8f5a,1732,Motion | 原始运动与计划运动,Proposed
+ACI-CMIR-52,S31eb617b8f5a,1733,KCC | 实际位移权威保持,Proposed
+ACI-CMIR-53,S31eb617b8f5a,1734,ADS | 旧 Duration、Rates 迁移,Proposed
+ACI-CMIR-54,S31eb617b8f5a,1735,ADTL | 旧 Cue 与 Marker 迁移,Proposed
+ACI-CMIR-55,S31eb617b8f5a,1736,Attack Volume | 动画替换空间复核,Proposed
+ACI-CMIR-56,S31eb617b8f5a,1737,AWF | 骨架及武器适配,Proposed
+ACI-CMIR-57,S31eb617b8f5a,1738,PAE | 配对素材重新分析,Proposed
+ACI-CMIR-58,S31eb617b8f5a,1739,CFG/EAI | 动作变体及引用验证,Proposed
+ACI-CMIR-59,S31eb617b8f5a,1740,R36 Production | ACD Provider,Proposed
+ACI-CMIR-60,S31eb617b8f5a,1741,R37 Governance | 资源依赖及迁移事务,Proposed
+ACI-CMIR-61,S31eb617b8f5a,1742,NodeView | 依赖与影响图,Proposed
+ACI-CMIR-62,S31eb617b8f5a,1743,Preview Toolkit | 缩略图及分析预览,Proposed
+ACI-CMIR-63,S0146b5f3151f,1392,ACD | 素材 Inspector,Proposed
+ACI-CMIR-64,S0146b5f3151f,1393,ADS | Quick Preview Monitor,Proposed
+ACI-CMIR-65,S0146b5f3151f,1394,ACI02 | AnimationPlan 统一求值,Proposed
+ACI-CMIR-66,S0146b5f3151f,1395,ACI03 | Marker 跨轨道映射,Proposed
+ACI-CMIR-67,S0146b5f3151f,1396,ACI04-S01 | Duration Fit,Proposed
+ACI-CMIR-68,S0146b5f3151f,1397,KV | 外部时间采样,Proposed
+ACI-CMIR-69,S0146b5f3151f,1398,Motion | 三类轨迹显示,Proposed
+ACI-CMIR-70,S0146b5f3151f,1399,KCC | 隔离模拟,Proposed
+ACI-CMIR-71,S0146b5f3151f,1400,Attack Volume | 几何 Adapter,Proposed
+ACI-CMIR-72,S0146b5f3151f,1401,AWF | 武器预览,Proposed
+ACI-CMIR-73,S0146b5f3151f,1402,PAE | 多角色联合帧,Proposed
+ACI-CMIR-74,S0146b5f3151f,1403,NodeView | 节点缩略图及悬停,Proposed
+ACI-CMIR-75,S0146b5f3151f,1404,CFG/EAI | 动作节点预览消费者,Proposed
+ACI-CMIR-76,S0146b5f3151f,1405,R31—35 | 公共预览与 Trace,Proposed
+ACI-CMIR-77,S0146b5f3151f,1406,R36 | Catalog 缩略图生产,Proposed
+ACI-CMIR-78,S0146b5f3151f,1407,R37 | 缓存及资源治理,Proposed
+ACI-CMIR-79,S0146b5f3151f,1408,UI Toolkit | 编辑器控件及虚拟化,Proposed
+ACI-CMIR-80,S0146b5f3151f,1409,ACI06 | 联合验收,Proposed
+ACI-CMIR-81,S641a0a603b22,1543,ACD | 最终素材 Schema,Proposed
+ACI-CMIR-82,S641a0a603b22,1544,ADS | AnimationBinding 与 Duration,Proposed
+ACI-CMIR-83,S641a0a603b22,1545,KV | 统一编译及播放,Proposed
+ACI-CMIR-84,S641a0a603b22,1546,TimeMap | 逆映射及零速率,Proposed
+ACI-CMIR-85,S641a0a603b22,1547,ADTL | 多时间锚定,Proposed
+ACI-CMIR-86,S641a0a603b22,1548,LMX | GaitSample 迁移,Proposed
+ACI-CMIR-87,S641a0a603b22,1549,Motion | 运动数据分层,Proposed
+ACI-CMIR-88,S641a0a603b22,1550,KCC | 实际位移反馈,Proposed
+ACI-CMIR-89,S641a0a603b22,1551,Attack Volume | 时间窗口及姿态,Proposed
+ACI-CMIR-90,S641a0a603b22,1552,CFG | 派生权威,Proposed
+ACI-CMIR-91,S641a0a603b22,1553,EAI | 动作请求与预览,Proposed
+ACI-CMIR-92,S641a0a603b22,1554,AWF | 武器适配,Proposed
+ACI-CMIR-93,S641a0a603b22,1555,PAE | 联合时间与空间,Proposed
+ACI-CMIR-94,S641a0a603b22,1556,Preview | Runtime 一致性,Proposed
+ACI-CMIR-95,S641a0a603b22,1557,Production | 资产生成与迁移,Proposed
+ACI-CMIR-96,S641a0a603b22,1558,NodeView | 公共预览消费者,Proposed
+ACI-CMIR-97,S641a0a603b22,1559,Testing | 联合验收,Proposed
+ACI-CMIR-98,S641a0a603b22,1560,ADS R37 | 资源治理与质量门禁,Proposed
+ACI-CMIR-99,S641a0a603b22,1561,ADS R39—41 | 最终联合实验及施工,Proposed
+ACI-CMIR-100,S641a0a603b22,1562,Codex | 施工蓝图与追溯,Proposed

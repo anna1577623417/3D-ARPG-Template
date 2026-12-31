@@ -1,0 +1,29 @@
+﻿subject,researchOwner,access,ref,line
+AnimationClip 引用,ACD,读取,47d,398
+SourceRange,ACD,使用范围可进一步裁剪,47d,399
+原始素材长度,AnimationClip,ACD 暴露,47d,400
+原始动画帧率,AnimationClip,读取,47d,401
+素材语义 Marker,ACD,引用、映射,47d,402
+原始 Root Motion,ACD Analysis,Motion 消费,47d,403
+FootContact,ACD Analysis,KV、LMX 消费,47d,404
+GaitAnalysis,ACD,LMX 消费,47d,405
+DistanceCurve,ACD Analysis,Distance Matching 消费,47d,406
+角色目标移动速度,LMX / 角色配置,KV 消费,47d,407
+Action Duration,ADS,KV 读取,47d,408
+AnimSpeed Curve,ADS,KV 编译,47d,409
+AnimSpeed Fit,ADS 使用配置,KV 执行,47d,410
+PlaybackRange Override,AnimationBinding,KV 验证,47d,411
+动态攻速,Action Runtime,影响逻辑时钟,47d,412
+动作逻辑时间,ActionClock,KV、Motion、ADTL 消费,47d,413
+动画采样时间,KV 编译计划,派生数据,47d,414
+动画混合权重,KV Runtime,监视器读取,47d,415
+MotionProfile,Motion,ADS 装配引用,47d,416
+实际角色位移,KCC,其他系统读取,47d,417
+Attack Volume 几何,AV,ADS 装配引用,47d,418
+伤害与命中结果,Combat,ADS 接收事实,47d,419
+连段晚窗及派生,CFG,ADS 执行合法请求,47d,420
+敌人招式选择,EAI,ADS 执行动作,47d,421
+武器适配,AWF,KV、AV 消费,47d,422
+配对空间与时间,PAE,ADS、KV 协同,47d,423
+编辑器预览时间,PreviewSession,不写入 Gameplay,47d,424
+缩略图,Preview Cache,可重建派生资源,47d,425

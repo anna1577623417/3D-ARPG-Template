@@ -34,3 +34,9 @@ Codex 与 Claude Code 在确定 ADS 需求、字段、技术方案或优化前�
 [本批阅读入口](KB04/README.md) · [原文行号](KB04/Evidence.csv) · [字段原型](KB04/Fields.csv) · [交接与待确认事项](KB04/Handoff.csv) · [增量 ZIP](ADS-KB31-40.zip) · [含意图补编的 01～40 文字合订 ZIP](ADS-KB01-40-Text.zip)
 
 接手时先读原问和后续修订。特别核对 ACD 与动作时长、AV 专题归属、CFG 晚窗以及四种预览能证明的事实。R30 旧稿需对照 AD30-REV-01～20。代码仅作静态对照，30 个验收场景尚未执行。后续从 KB41 接续。
+
+## ADS 41～50 · 配对、运行记录与资产生产
+
+[本批入口](KB05/README.md) · [交接表](KB05/Handoff.csv) · [ACD 历史状态](KB05/ACDHistory.csv) · [字段原型](KB05/Fields.csv) · [增量 ZIP](ADS-KB41-50.zip) · [含意图补编的 01～50 文字合订 ZIP](ADS-KB01-50-Text.zip)
+
+确定字段或算法前，先回读原问、原始 ACD 台账、ACI 分期原型及后续修订。Q039 与 Q042 的迁移分期不同，旧 Cue 需按真实消费者核对。保留历史状态，不新增架构审批。30 个新增验收场景均未执行。下一批从 KB51 回到 R37～R41。

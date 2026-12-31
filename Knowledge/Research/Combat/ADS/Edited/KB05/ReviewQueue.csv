@@ -1,0 +1,53 @@
+﻿id,uid,line,originalSummary,review
+R34-F01,Sca87f356f76d,1095,历史主编号及原始路线完整恢复,HistoricalQuestion
+R34-F02,Sca87f356f76d,1096,KV、Motion、Combat 完整源码审查,HistoricalQuestion
+R34-F03,Sca87f356f76d,1097,完整 SE(3) 三维变换实验,HistoricalQuestion
+R34-F04,Sca87f356f76d,1098,空间路径与碰撞可达性,HistoricalQuestion
+R34-F05,Sca87f356f76d,1099,动态目标及锚点更新策略,HistoricalQuestion
+R34-F06,Sca87f356f76d,1100,Root Motion Warping 专项,HistoricalQuestion
+R34-F07,Sca87f356f76d,1101,非线性时间映射与同步连续性,HistoricalQuestion
+R34-F08,Sca87f356f76d,1102,Contact IK 与体型适配,HistoricalQuestion
+R34-F09,Sca87f356f76d,1103,联合生命周期与控制权恢复,HistoricalQuestion
+R34-F10,Sca87f356f76d,1104,C\# 编译,HistoricalQuestion
+R34-F11,Sca87f356f76d,1105,Unity 2022.3 实机集成,HistoricalQuestion
+R34-F12,Sca87f356f76d,1106,HTML 真实浏览器验收,HistoricalQuestion
+R34-F13,Sca87f356f76d,1107,完整 Markdown 正文归档,HistoricalQuestion
+R34-F14,Sca87f356f76d,1108,性能与资源泄漏测量,HistoricalQuestion
+R35-F01,Sa20e034d9ad3,1400,恢复完整历史主编号及原定路线,HistoricalQuestion
+R35-F02,Sa20e034d9ad3,1401,最新仓库及全部领域 Trace 接入源码审查,HistoricalQuestion
+R35-F03,Sa20e034d9ad3,1402,Unity 2022.3 API 与程序集验证,HistoricalQuestion
+R35-F04,Sa20e034d9ad3,1403,正式身份、时钟及并发顺序合同,HistoricalQuestion
+R35-F05,Sa20e034d9ad3,1404,无 GC 缓冲、并发写入及丢失策略,HistoricalQuestion
+R35-F06,Sa20e034d9ad3,1405,二进制文件、校验及版本迁移,HistoricalQuestion
+R35-F07,Sa20e034d9ad3,1406,KV 最终姿态记录与动画烘焙,HistoricalQuestion
+R35-F08,Sa20e034d9ad3,1407,跨领域真实因果链及回放集成,HistoricalQuestion
+R35-F09,Sa20e034d9ad3,1408,UI Toolkit 与 HTML 浏览器验收,HistoricalQuestion
+R35-F10,Sa20e034d9ad3,1409,C\# 编译与 Unity 集成测试,HistoricalQuestion
+R35-F11,Sa20e034d9ad3,1410,完整 Markdown 正文归档,HistoricalQuestion
+R35-F12,Sa20e034d9ad3,1411,CPU、GC、内存、写盘及资源泄漏测量,HistoricalQuestion
+R36-F01,Sceb09ac595ff,1581,恢复原定路线及完整历史主编号,HistoricalQuestion
+R36-F02,Sceb09ac595ff,1582,最新 HEAD 与现有生产工具源码审查,HistoricalQuestion
+R36-F03,Sceb09ac595ff,1583,Unity 2022.3 AssetDatabase API 实测,HistoricalQuestion
+R36-F04,Sceb09ac595ff,1584,FBX 子资产身份及重导入稳定性,HistoricalQuestion
+R36-F05,Sceb09ac595ff,1585,复杂对象、数组、删除及顺序三方合并,HistoricalQuestion
+R36-F06,Sceb09ac595ff,1586,真实文件事务、Undo、崩溃恢复,HistoricalQuestion
+R36-F07,Sceb09ac595ff,1587,Motion、AV、AWF、PAE Provider 集成,HistoricalQuestion
+R36-F08,Sceb09ac595ff,1588,HTML 浏览器及 UI Toolkit 验收,HistoricalQuestion
+R36-F09,Sceb09ac595ff,1589,C\# 编译与 Unity 集成,HistoricalQuestion
+R36-F10,Sceb09ac595ff,1590,大规模资产生产真实性能,HistoricalQuestion
+R36-F11,Sceb09ac595ff,1591,完整 Markdown 正文归档,HistoricalQuestion
+ACI06-F01,S641a0a603b22,1678,历史决议完整原文恢复,HistoricalQuestion
+ACI06-F02,S641a0a603b22,1679,全部源码消费者及程序集审计,HistoricalQuestion
+ACI06-F03,S641a0a603b22,1680,Unity 2022.3 兼容验证,HistoricalQuestion
+ACI06-F04,S641a0a603b22,1681,最终 Schema 编译,HistoricalQuestion
+ACI06-F05,S641a0a603b22,1682,非线性及零速率 TimeMap 联合测试,HistoricalQuestion
+ACI06-F06,S641a0a603b22,1683,Marker 迁移与逆映射,HistoricalQuestion
+ACI06-F07,S641a0a603b22,1684,旧资产引用稳定性,HistoricalQuestion
+ACI06-F08,S641a0a603b22,1685,GaitSample 行为等价,HistoricalQuestion
+ACI06-F09,S641a0a603b22,1686,Runtime / Preview 姿态一致性,HistoricalQuestion
+ACI06-F10,S641a0a603b22,1687,Motion、KCC、AV 联合执行,HistoricalQuestion
+ACI06-F11,S641a0a603b22,1688,复合、循环及配对动作,HistoricalQuestion
+ACI06-F12,S641a0a603b22,1689,外部打断及资源生命周期,HistoricalQuestion
+ACI06-F13,S641a0a603b22,1690,批量生产及迁移事务,HistoricalQuestion
+ACI06-F14,S641a0a603b22,1691,真实编辑器性能,HistoricalQuestion
+ACI06-F15,S641a0a603b22,1692,独立实验、日志与完整归档,HistoricalQuestion

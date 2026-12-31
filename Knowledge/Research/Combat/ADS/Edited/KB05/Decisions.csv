@@ -1,0 +1,311 @@
+﻿id,uid,line,originalSummary,review
+R34-P01,Sca87f356f76d,916,入口区域、目标位置、修正范围独立,Proposed
+R34-P02,Sca87f356f76d,917,支持多个许可角度与距离区域,Proposed
+R34-P03,Sca87f356f76d,918,支持多入口映射同一演出变体,Proposed
+R34-P04,Sca87f356f76d,919,处决资格由 Combat 决定,Proposed
+R34-P05,Sca87f356f76d,920,建立共同 Interaction Frame,Proposed
+R34-P06,Sca87f356f76d,921,优先研究 Target Anchored,Proposed
+R34-P07,Sca87f356f76d,922,支持其他空间锚定策略,Proposed
+R34-P08,Sca87f356f76d,923,明确锚点冻结与动态更新策略,Proposed
+R34-P09,Sca87f356f76d,924,支持多种空间修正模式,Proposed
+R34-P10,Sca87f356f76d,925,建立速度、加速度及时间预算,Proposed
+R34-P11,Sca87f356f76d,926,Root Motion Warping 联合研究,Proposed
+R34-P12,Sca87f356f76d,927,KCC 保持实际运动权威,Proposed
+R34-P13,Sca87f356f76d,928,明确障碍物及对齐失败处理,Proposed
+R34-P14,Sca87f356f76d,929,建立 Alignment Barrier,Proposed
+R34-P15,Sca87f356f76d,930,每角色独立动画会话,Proposed
+R34-P16,Sca87f356f76d,931,使用共同演出逻辑时间,Proposed
+R34-P17,Sca87f356f76d,932,每角色独立源时间映射,Proposed
+R34-P18,Sca87f356f76d,933,支持跨角色同步标记,Proposed
+R34-P19,Sca87f356f76d,934,多角色一致快照发布,Proposed
+R34-P20,Sca87f356f76d,935,Root、Pose、Contact 分层修正,Proposed
+R34-P21,Sca87f356f76d,936,显式登记 KV-PAIR 能力需求,Proposed
+R34-P22,Sca87f356f76d,937,接触约束依赖与循环检查,Proposed
+R34-P23,Sca87f356f76d,938,建立联合演出生命周期,Proposed
+R34-P24,Sca87f356f76d,939,对齐提交与战斗提交分离,Proposed
+R34-P25,Sca87f356f76d,940,联合演出采用领域控制权 Lease,Proposed
+R34-P26,Sca87f356f76d,941,引用参与角色 AD，不复制权威数据,Proposed
+R34-P27,Sca87f356f76d,942,支持入口覆盖率批量测试,Proposed
+R34-P28,Sca87f356f76d,943,严格区分模型与工程验收证据,Proposed
+R34-S01-P01,S61a8a06a6588,573,配套动画原始信息优先恢复,Proposed
+R34-S01-P02,S61a8a06a6588,574,离线自动时间匹配,Proposed
+R34-S01-P03,S61a8a06a6588,575,离线自动空间配准,Proposed
+R34-S01-P04,S61a8a06a6588,576,时间空间联合优化,Proposed
+R34-S01-P05,S61a8a06a6588,577,视频辅助与人工修正,Proposed
+R34-S01-P06,S61a8a06a6588,578,自动生成配对动画配置,Proposed
+R34-S01-P07,S61a8a06a6588,579,领域独立 Capability Lease,Proposed
+R34-S01-P08,S61a8a06a6588,580,伤害、控制、打断、选取策略分离,Proposed
+R34-S01-P09,S61a8a06a6588,581,处决主要目标与 AOE 结算分离,Proposed
+R34-S01-P10,S61a8a06a6588,582,处决事件接入 EAI,Proposed
+R34-S01-P11,S61a8a06a6588,583,敌人技能取消与重新决策,Proposed
+R34-S01-P12,S61a8a06a6588,584,群体攻击席位动态调整,Proposed
+R34-S01-P13,S61a8a06a6588,585,处决期间及结束后的战术恢复,Proposed
+R34-S01-P14,S61a8a06a6588,586,PAE 独立专项研究,Proposed
+R35-P01,Sa20e034d9ad3,1223,Trace 作为公共工程基础设施,Proposed
+R35-P02,Sa20e034d9ad3,1224,领域 Provider 保留业务语义权威,Proposed
+R35-P03,Sa20e034d9ad3,1225,Trace Session 与 World 身份分离,Proposed
+R35-P04,Sa20e034d9ad3,1226,Actor Identity 包含生命周期 Generation,Proposed
+R35-P05,Sa20e034d9ad3,1227,资源身份与动作实例身份分离,Proposed
+R35-P06,Sa20e034d9ad3,1228,多时间域显式记录,Proposed
+R35-P07,Sa20e034d9ad3,1229,Tick 与记录顺序共同定位,Proposed
+R35-P08,Sa20e034d9ad3,1230,支持多原因关联,Proposed
+R35-P09,Sa20e034d9ad3,1231,缺失记录不得推测为真实事实,Proposed
+R35-P10,Sa20e034d9ad3,1232,Animation State 与 Pose Trace 分离,Proposed
+R35-P11,Sa20e034d9ad3,1233,Gameplay Pose 与 Render Pose 分离,Proposed
+R35-P12,Sa20e034d9ad3,1234,烘焙动画作为派生诊断资源,Proposed
+R35-P13,Sa20e034d9ad3,1235,运动意图与实际运动分别记录,Proposed
+R35-P14,Sa20e034d9ad3,1236,Contact 与 Combat Outcome 分离,Proposed
+R35-P15,Sa20e034d9ad3,1237,失败条件与未检查条件分离,Proposed
+R35-P16,Sa20e034d9ad3,1238,Lease 生命周期可追踪,Proposed
+R35-P17,Sa20e034d9ad3,1239,分块、版本化的 Trace 文件,Proposed
+R35-P18,Sa20e034d9ad3,1240,记录资源版本及内容身份,Proposed
+R35-P19,Sa20e034d9ad3,1241,有界缓冲及显式数据丢失,Proposed
+R35-P20,Sa20e034d9ad3,1242,分角色、分领域记录等级,Proposed
+R35-P21,Sa20e034d9ad3,1243,Recorded Replay 不产生战斗副作用,Proposed
+R35-P22,Sa20e034d9ad3,1244,回放、重新模拟及状态恢复分离,Proposed
+R35-P23,Sa20e034d9ad3,1245,Runtime Monitor 只读及跨工作台导航,Proposed
+R35-P24,Sa20e034d9ad3,1246,支持结构化 Bug 调查包,Proposed
+R36-P01,Sceb09ac595ff,1414,ADS 建立统一资产生产流水线,Proposed
+R36-P02,Sceb09ac595ff,1415,领域 Provider 保留分析与配置权威,Proposed
+R36-P03,Sceb09ac595ff,1416,建立 Animation Asset Browser,Proposed
+R36-P04,Sceb09ac595ff,1417,源身份采用 GUID、LocalFileID 及辅助信息,Proposed
+R36-P05,Sceb09ac595ff,1418,Production Key 独立于内容版本,Proposed
+R36-P06,Sceb09ac595ff,1419,内容指纹用于增量变化检测,Proposed
+R36-P07,Sceb09ac595ff,1420,自动分类结果允许人工审核,Proposed
+R36-P08,Sceb09ac595ff,1421,Production Recipe 属于编辑器生产领域,Proposed
+R36-P09,Sceb09ac595ff,1422,独立资产与内嵌数据按生命周期区分,Proposed
+R36-P10,Sceb09ac595ff,1423,支持 Reference、Override、Fork,Proposed
+R36-P11,Sceb09ac595ff,1424,Production Manifest 保存生产历史,Proposed
+R36-P12,Sceb09ac595ff,1425,使用三方合并保护人工修改,Proposed
+R36-P13,Sceb09ac595ff,1426,复杂元素合并使用稳定 ElementId,Proposed
+R36-P14,Sceb09ac595ff,1427,更新优先保留已有资产身份,Proposed
+R36-P15,Sceb09ac595ff,1428,孤立资产不得自动删除,Proposed
+R36-P16,Sceb09ac595ff,1429,生产前置依赖使用 DAG,Proposed
+R36-P17,Sceb09ac595ff,1430,Dry Run 与实际写入分离,Proposed
+R36-P18,Sceb09ac595ff,1431,执行前检查资源 Revision,Proposed
+R36-P19,Sceb09ac595ff,1432,跨文件生产建立 Recovery Journal,Proposed
+R36-P20,Sceb09ac595ff,1433,明确 Unity Undo 的适用边界,Proposed
+R36-P21,Sceb09ac595ff,1434,批量导入使用明确生命周期,Proposed
+R36-P22,Sceb09ac595ff,1435,生成结果由各领域验证器检查,Proposed
+R36-P23,Sceb09ac595ff,1436,继承 IV-D 预览与调试验收体系,Proposed
+R36-P24,Sceb09ac595ff,1437,幂等生成作为基础工程验收条件,Proposed
+ACI-R001,Sd6360f7b16b0,956,继承 ACD 历史冻结架构,Proposed
+ACI-R002,Sd6360f7b16b0,957,建立五层参数职责模型,Proposed
+ACI-R003,Sd6360f7b16b0,958,数据职责层级不强制对应类型继承层级,Proposed
+ACI-R004,Sd6360f7b16b0,959,可复用动画策略与素材定义分离,Proposed
+ACI-R005,Sd6360f7b16b0,960,素材事实与使用需求分离,Proposed
+ACI-R006,Sd6360f7b16b0,961,Mirror Capability 与 Mirror Request 分离,Proposed
+ACI-R007,Sd6360f7b16b0,962,镜像骨架映射采用 Rig Profile,Proposed
+ACI-R008,Sd6360f7b16b0,963,动画镜像不隐式修改 Gameplay 配置,Proposed
+ACI-R009,Sd6360f7b16b0,964,Additive 素材语义与 Layer 使用分离,Proposed
+ACI-R010,Sd6360f7b16b0,965,AvatarMask 与 BlendProfile 分离,Proposed
+ACI-R011,Sd6360f7b16b0,966,BlendProfile 支持共享策略资源,Proposed
+ACI-R012,Sd6360f7b16b0,967,TransitionPolicy 不固定绑定于 ACD,Proposed
+ACI-R013,Sd6360f7b16b0,968,Inertialization 状态由 KV 实例持有,Proposed
+ACI-R014,Sd6360f7b16b0,969,Dead Blend 状态由 KV 实例持有,Proposed
+ACI-R015,Sd6360f7b16b0,970,Sync Marker 与 Sync Group 分离,Proposed
+ACI-R016,Sd6360f7b16b0,971,Sync Group 不得修改 ADS 时钟权威,Proposed
+ACI-R017,Sd6360f7b16b0,972,Distance Curve 属于素材分析数据,Proposed
+ACI-R018,Sd6360f7b16b0,973,Pose Feature 与 Pose Matching 策略分离,Proposed
+ACI-R019,Sd6360f7b16b0,974,Foot Contact 与 Foot Lock 分离,Proposed
+ACI-R020,Sd6360f7b16b0,975,Contact IK 目标属于运行时领域,Proposed
+ACI-R021,Sd6360f7b16b0,976,策略支持显式继承与覆盖,Proposed
+ACI-R022,Sd6360f7b16b0,977,零值不得隐式表示继承,Proposed
+ACI-R023,Sd6360f7b16b0,978,AnimationPlan 采用不可变执行配置,Proposed
+ACI-R024,Sd6360f7b16b0,979,PlaybackInstance 独立持有运行状态,Proposed
+ACI-R025,Sd6360f7b16b0,980,素材区间约束不能被普通覆盖绕过,Proposed
+ACI-R026,Sd6360f7b16b0,981,分析数据采用输入指纹验证,Proposed
+ACI-R027,Sd6360f7b16b0,982,Asset Validation 与 Usage Validation 分离,Proposed
+ACI-R028,Sd6360f7b16b0,983,迁移保留旧资产身份与数据快照,Proposed
+ACI-R029,Sd6360f7b16b0,984,未知 Marker 时间域阻止自动迁移,Proposed
+ACI-R030,Sd6360f7b16b0,985,Inspector 预览状态不写入正式动作配置,Proposed
+ACI-R031,S0a9815c753f5,1255,Binding 与单次 PlaybackRequest 分离,Proposed
+ACI-R032,S0a9815c753f5,1256,Resolver 与 Compiler 职责分离,Proposed
+ACI-R033,S0a9815c753f5,1257,时间映射编译为不可变执行数据,Proposed
+ACI-R034,S0a9815c753f5,1258,所有归一化时间明确参考区间,Proposed
+ACI-R035,S0a9815c753f5,1259,RelativeFit 采用累计积分归一化,Proposed
+ACI-R036,S0a9815c753f5,1260,AbsoluteRate 不强制动画终点对齐,Proposed
+ACI-R037,S0a9815c753f5,1261,动作完成与动画完成分别建模,Proposed
+ACI-R038,S0a9815c753f5,1262,时间映射、时间源、边界策略正交组合,Proposed
+ACI-R039,S0a9815c753f5,1263,PhaseWarp 作为待验证扩展能力,Proposed
+ACI-R040,S0a9815c753f5,1264,分阶段位置连续性独立验收,Proposed
+ACI-R041,S0a9815c753f5,1265,速度连续性作为可配置诊断,Proposed
+ACI-R042,S0a9815c753f5,1266,时间编译器拒绝非法速率数据,Proposed
+ACI-R043,S0a9815c753f5,1267,时间映射支持局部零速率,Proposed
+ACI-R044,S0a9815c753f5,1268,逆映射返回合法时间区间,Proposed
+ACI-R045,S0a9815c753f5,1269,逆映射明确最早与最晚策略,Proposed
+ACI-R046,S0a9815c753f5,1270,积分误差与 LUT 插值误差分别验证,Proposed
+ACI-R047,S0a9815c753f5,1271,有限动作时长保持 ADS 权威,Proposed
+ACI-R048,S0a9815c753f5,1272,动态攻速只作用于合法时钟推进,Proposed
+ACI-R049,S0a9815c753f5,1273,KV 不重复应用动态攻速,Proposed
+ACI-R050,S0a9815c753f5,1274,BlendClock 与 SourceTime 分离,Proposed
+ACI-R051,S0a9815c753f5,1275,循环实例保留 LoopIteration,Proposed
+ACI-R052,S0a9815c753f5,1276,复合动作保留 SegmentOccurrence,Proposed
+ACI-R053,S0a9815c753f5,1277,Gameplay 事件使用区间跨越检测,Proposed
+ACI-R054,S0a9815c753f5,1278,Seek 与 Scrub 不补发真实 Gameplay,Proposed
+ACI-R055,S0a9815c753f5,1279,HitStop 与姿态保持分离,Proposed
+ACI-R056,S0a9815c753f5,1280,Motion 显式选择动作域或素材域,Proposed
+ACI-R057,S0a9815c753f5,1281,累计位移差值不得重复缩放,Proposed
+ACI-R058,S0a9815c753f5,1282,AnimationPlan 缓存纳入完整编译依赖,Proposed
+ACI-R059,S0a9815c753f5,1283,运行中动作默认持有计划快照,Proposed
+ACI-R060,S0a9815c753f5,1284,编辑器同时展示速率曲线与累计映射,Proposed
+ACI-R061,S375a3a736223,1499,ACD Marker 不直接获得 Gameplay 执行权,Proposed
+ACI-R062,S375a3a736223,1500,Marker Point 与 Marker Window 分别建模,Proposed
+ACI-R063,S375a3a736223,1501,Marker Window 支持直接状态查询,Proposed
+ACI-R064,S375a3a736223,1502,MarkerId 与 SemanticTag 分离,Proposed
+ACI-R065,S375a3a736223,1503,跨资产引用包含 ACD 身份,Proposed
+ACI-R066,S375a3a736223,1504,重复语义采用显式选择策略,Proposed
+ACI-R067,S375a3a736223,1505,自动分析与人工修正分别保存,Proposed
+ACI-R068,S375a3a736223,1506,镜像使用显式语义映射,Proposed
+ACI-R069,S375a3a736223,1512,ADTL 支持四类时间锚定,Proposed
+ACI-R070,S375a3a736223,1513,Manual 保持独立时间,Proposed
+ACI-R071,S375a3a736223,1514,Snap 作为一次性编辑命令,Proposed
+ACI-R072,S375a3a736223,1515,Follow 保存持续语义依赖,Proposed
+ACI-R073,S375a3a736223,1516,Offset 必须声明单位及时间域,Proposed
+ACI-R074,S375a3a736223,1517,Source Offset 在逆映射前应用,Proposed
+ACI-R075,S375a3a736223,1518,Action Offset 在逆映射后应用,Proposed
+ACI-R076,S375a3a736223,1519,零速率逆映射歧义显式处理,Proposed
+ACI-R077,S375a3a736223,1520,不可达 Marker 禁止静默回退,Proposed
+ACI-R078,S375a3a736223,1521,窗口起止锚定分别解析,Proposed
+ACI-R079,S375a3a736223,1527,Attack Volume 与语义阶段分离,Proposed
+ACI-R080,S375a3a736223,1528,AV 使用有效时间区间交集,Proposed
+ACI-R081,S375a3a736223,1529,时间交集与空间碰撞分别验收,Proposed
+ACI-R082,S375a3a736223,1530,Motion 保留三类时间绑定,Proposed
+ACI-R083,S375a3a736223,1531,表现启动时间与内部时间域分离,Proposed
+ACI-R084,S375a3a736223,1532,命中反馈依赖真实战斗结果,Proposed
+ACI-R085,S375a3a736223,1533,Gameplay 窗口不默认跟随素材,Proposed
+ACI-R086,S375a3a736223,1534,保持 CFG 连段晚窗权威,Proposed
+ACI-R087,S375a3a736223,1535,PAE 使用联合语义锚点,Proposed
+ACI-R088,S375a3a736223,1536,配对角色分别编译时间映射,Proposed
+ACI-R089,S375a3a736223,1542,语义锚定优先在运行前解析,Proposed
+ACI-R090,S375a3a736223,1543,运行时消费已解析时间,Proposed
+ACI-R091,S375a3a736223,1544,动画替换先验证必要语义,Proposed
+ACI-R092,S375a3a736223,1545,语义匹配不等于战斗等价,Proposed
+ACI-R093,S375a3a736223,1546,旧 Cue 根据真实消费者迁移,Proposed
+ACI-R094,S375a3a736223,1547,跨轨道依赖采用显式依赖图,Proposed
+ACI-R095,S375a3a736223,1548,编译阶段检测循环依赖,Proposed
+ACI-R096,S375a3a736223,1549,反向编辑采用显式命令,Proposed
+ACI-R097,S375a3a736223,1550,编辑器显示修改影响范围,Proposed
+ACI-R098,S375a3a736223,1551,Undo 恢复创作数据并重编译,Proposed
+ACI-R099,S375a3a736223,1552,Trace 保留语义来源及编译版本,Proposed
+ACI-R100,S375a3a736223,1553,循环事件保留发生实例身份,Proposed
+ACI-R101,S31eb617b8f5a,1662,复用 R36 公共资产生产基础设施,Proposed
+ACI-R102,S31eb617b8f5a,1663,导入、素材定义、动作装配分离,Proposed
+ACI-R103,S31eb617b8f5a,1664,上游转换工具提供素材来源 Manifest,Proposed
+ACI-R104,S31eb617b8f5a,1665,按实际 AnimationClip 子资产建立目录,Proposed
+ACI-R105,S31eb617b8f5a,1666,文件名分类仅产生建议,Proposed
+ACI-R106,S31eb617b8f5a,1667,骨架兼容与战斗适配分层验证,Proposed
+ACI-R107,S31eb617b8f5a,1668,分析缓存包含 RigSignature,Proposed
+ACI-R108,S31eb617b8f5a,1669,使用代表性公共动作验收集,Proposed
+ACI-R109,S31eb617b8f5a,1670,Source、ACD、Production 身份分离,Proposed
+ACI-R110,S31eb617b8f5a,1671,重导入优先保持 ACD 稳定身份,Proposed
+ACI-R111,S31eb617b8f5a,1677,子资产身份歧义进入人工审核,Proposed
+ACI-R112,S31eb617b8f5a,1678,自动分析与人工覆盖分离,Proposed
+ACI-R113,S31eb617b8f5a,1679,有效分析由基线与覆盖共同产生,Proposed
+ACI-R114,S31eb617b8f5a,1680,分析结果保存完整来源信息,Proposed
+ACI-R115,S31eb617b8f5a,1681,原始运动使用明确局部参考系,Proposed
+ACI-R116,S31eb617b8f5a,1682,保留非单调累计运动曲线,Proposed
+ACI-R117,S31eb617b8f5a,1683,净位移、峰值与轨迹长度分别统计,Proposed
+ACI-R118,S31eb617b8f5a,1684,曲线拟合具有误差及特征保护,Proposed
+ACI-R119,S31eb617b8f5a,1685,MotionProfile 生成不覆盖原始分析,Proposed
+ACI-R120,S31eb617b8f5a,1686,FootContact 检测声明参考坐标,Proposed
+ACI-R121,S31eb617b8f5a,1687,InPlace 原生速度标注估计性质,Proposed
+ACI-R122,S31eb617b8f5a,1688,自动 Marker 保留证据与审核状态,Proposed
+ACI-R123,S31eb617b8f5a,1694,AnimationProfile 按实际职责迁移,Proposed
+ACI-R124,S31eb617b8f5a,1695,旧 Cue 根据消费者及旧 TimeMap 转换,Proposed
+ACI-R125,S31eb617b8f5a,1696,未知 Cue 禁止静默迁移,Proposed
+ACI-R126,S31eb617b8f5a,1697,新旧资产支持阶段性兼容,Proposed
+ACI-R127,S31eb617b8f5a,1698,一个 ACD 支持多个 AD,Proposed
+ACI-R128,S31eb617b8f5a,1699,ProductionKey 不包含内容版本,Proposed
+ACI-R129,S31eb617b8f5a,1700,集合合并使用稳定 ElementId,Proposed
+ACI-R130,S31eb617b8f5a,1701,成功提交后才更新生成基线,Proposed
+ACI-R131,S31eb617b8f5a,1707,建立细粒度分析依赖,Proposed
+ACI-R132,S31eb617b8f5a,1708,Identity、Revision、Fingerprint 分离,Proposed
+ACI-R133,S31eb617b8f5a,1709,使用反向索引传播失效,Proposed
+ACI-R134,S31eb617b8f5a,1710,动画替换后重新验证专项数据,Proposed
+ACI-R135,S31eb617b8f5a,1711,镜像变体保留来源及语义映射,Proposed
+ACI-R136,S31eb617b8f5a,1712,共享素材修改提供影响预览,Proposed
+ACI-R137,S31eb617b8f5a,1713,支持局部覆盖、共享修改与分叉,Proposed
+ACI-R138,S31eb617b8f5a,1714,Schema、Analyzer、Compiler 版本分离,Proposed
+ACI-R139,S31eb617b8f5a,1715,批量迁移具备 Journal 与恢复入口,Proposed
+ACI-R140,S31eb617b8f5a,1716,规模验收区分合成模型与真实 Unity,Proposed
+ACI-R141,S0146b5f3151f,1328,所有编辑器复用公共 Preview Infrastructure,Proposed
+ACI-R142,S0146b5f3151f,1329,ACD 默认 Source Preview,Proposed
+ACI-R143,S0146b5f3151f,1330,AD 默认 Action Preview,Proposed
+ACI-R144,S0146b5f3151f,1331,AD Inspector 内嵌 Quick Preview Monitor,Proposed
+ACI-R145,S0146b5f3151f,1332,Quick Preview 支持独立弹出,Proposed
+ACI-R146,S0146b5f3151f,1333,继承默认 AnimSpeed Fit,Proposed
+ACI-R147,S0146b5f3151f,1334,预览读取统一 AnimationPlan,Proposed
+ACI-R148,S0146b5f3151f,1335,Action Time 与 Source Time 双时间显示,Proposed
+ACI-R149,S0146b5f3151f,1336,分析模块采用标签优先布局,Proposed
+ACI-R150,S0146b5f3151f,1337,Quick Preview 不替代完整 AD Studio,Proposed
+ACI-R151,S0146b5f3151f,1343,独立会话拥有独立可变播放状态,Proposed
+ACI-R152,S0146b5f3151f,1344,不可变计划与分析缓存允许共享,Proposed
+ACI-R153,S0146b5f3151f,1345,Preview Rig 使用安全构建策略,Proposed
+ACI-R154,S0146b5f3151f,1346,Generation Token 拒绝过期结果,Proposed
+ACI-R155,S0146b5f3151f,1347,资源释放具备幂等语义,Proposed
+ACI-R156,S0146b5f3151f,1348,区分 Direct Sample、Replay、Recorded Frame,Proposed
+ACI-R157,S0146b5f3151f,1349,区分 Source Frame 与 Action Frame,Proposed
+ACI-R158,S0146b5f3151f,1350,预览不提交真实 Gameplay 副作用,Proposed
+ACI-R159,S0146b5f3151f,1351,时间变化优先增量编译,Proposed
+ACI-R160,S0146b5f3151f,1352,模型变化与时间变化采用不同失效级别,Proposed
+ACI-R161,S0146b5f3151f,1358,原始、计划、实际运动分别展示,Proposed
+ACI-R162,S0146b5f3151f,1359,Attack Volume 由领域 Adapter 提供几何,Proposed
+ACI-R163,S0146b5f3151f,1360,区分几何预览与真实战斗模拟,Proposed
+ACI-R164,S0146b5f3151f,1361,FootContact 显示分析来源,Proposed
+ACI-R165,S0146b5f3151f,1362,脚滑指标声明运动参考系,Proposed
+ACI-R166,S0146b5f3151f,1363,PreviewRigDefinition 独立于动作资产,Proposed
+ACI-R167,S0146b5f3151f,1364,模型切换保留归一化进度,Proposed
+ACI-R168,S0146b5f3151f,1365,摄像机支持角色跟随与完整轨迹取景,Proposed
+ACI-R169,S0146b5f3151f,1366,AWF 保持武器适配权威,Proposed
+ACI-R170,S0146b5f3151f,1367,PAE 联合预览帧原子发布,Proposed
+ACI-R171,S0146b5f3151f,1373,NodeView 默认使用静态缩略图,Proposed
+ACI-R172,S0146b5f3151f,1374,悬停动态预览采用临时租约,Proposed
+ACI-R173,S0146b5f3151f,1375,缩略图支持代表帧与人工指定,Proposed
+ACI-R174,S0146b5f3151f,1376,缩略图缓存包含有效渲染依赖,Proposed
+ACI-R175,S0146b5f3151f,1377,公共 Scheduler 统一调度,Proposed
+ACI-R176,S0146b5f3151f,1378,可见性控制与列表虚拟化,Proposed
+ACI-R177,S0146b5f3151f,1379,Inspector 与 Studio 双向导航,Proposed
+ACI-R178,S0146b5f3151f,1380,默认独立游标，可选联动,Proposed
+ACI-R179,S0146b5f3151f,1381,区分资产 Undo 与预览状态,Proposed
+ACI-R180,S0146b5f3151f,1382,规模化预览使用真实 Unity 验收,Proposed
+ACI-R181,S641a0a603b22,1477,ACD 作为 KV 通用素材定义,Proposed
+ACI-R182,S641a0a603b22,1478,AD 通过 AnimationBinding 装配 ACD,Proposed
+ACI-R183,S641a0a603b22,1479,ADS 与独立 KV 入口统一编译,Proposed
+ACI-R184,S641a0a603b22,1480,Action Duration 不重复存储,Proposed
+ACI-R185,S641a0a603b22,1481,AnimSpeed Curve 保持 ADS 权威,Proposed
+ACI-R186,S641a0a603b22,1482,区分素材、使用、执行三类验证,Proposed
+ACI-R187,S641a0a603b22,1483,AnimationPlan 深层不可变,Proposed
+ACI-R188,S641a0a603b22,1484,PlaybackInstance 状态隔离,Proposed
+ACI-R189,S641a0a603b22,1485,可选分析数据不成为通用强制依赖,Proposed
+ACI-R190,S641a0a603b22,1486,保留历史资产身份及迁移兼容性,Proposed
+ACI-R191,S641a0a603b22,1492,保留现有分段积分算法基础,Proposed
+ACI-R192,S641a0a603b22,1493,默认启用 AnimSpeed Fit,Proposed
+ACI-R193,S641a0a603b22,1494,Fit 与 AbsoluteRate 明确区分,Proposed
+ACI-R194,S641a0a603b22,1495,零速率逆映射支持区间结果,Proposed
+ACI-R195,S641a0a603b22,1496,FollowMarker 明确逆映射边界策略,Proposed
+ACI-R196,S641a0a603b22,1497,ADTL 默认归一化锚定,Proposed
+ACI-R197,S641a0a603b22,1498,保留绝对时间与素材语义锚定,Proposed
+ACI-R198,S641a0a603b22,1499,动画完成不决定 Gameplay 完成,Proposed
+ACI-R199,S641a0a603b22,1500,循环与无限阶段不滥用有限时长模型,Proposed
+ACI-R200,S641a0a603b22,1501,外部打断后逻辑与表现生命周期分离,Proposed
+ACI-R201,S641a0a603b22,1507,Motion 原始、计划、实际数据分离,Proposed
+ACI-R202,S641a0a603b22,1508,KCC 保持实体运动裁决权,Proposed
+ACI-R203,S641a0a603b22,1509,Attack Volume 保持领域几何权威,Proposed
+ACI-R204,S641a0a603b22,1510,CFG 保持连段派生权威,Proposed
+ACI-R205,S641a0a603b22,1511,EAI 保持敌人决策权威,Proposed
+ACI-R206,S641a0a603b22,1512,AWF、PAE 保持独立领域边界,Proposed
+ACI-R207,S641a0a603b22,1513,GaitSample 迁移保留现有执行算法,Proposed
+ACI-R208,S641a0a603b22,1514,旧 Marker 优先保留动作时间语义,Proposed
+ACI-R209,S641a0a603b22,1515,ActionClock 优先适配而非重写,Proposed
+ACI-R210,S641a0a603b22,1516,素材替换歧义阻止自动提交,Proposed
+ACI-R211,S641a0a603b22,1522,公共 Preview Toolkit 统一复用,Proposed
+ACI-R212,S641a0a603b22,1523,Runtime 与 Preview 共用编译计划,Proposed
+ACI-R213,S641a0a603b22,1524,一致性划分时间、姿态、模拟三级,Proposed
+ACI-R214,S641a0a603b22,1525,生产资源身份与内容指纹分离,Proposed
+ACI-R215,S641a0a603b22,1526,人工修改采用三方合并保护,Proposed
+ACI-R216,S641a0a603b22,1527,P0/P1/P2 分阶段施工,Proposed
+ACI-R217,S641a0a603b22,1528,迁移必须建立行为等价测试,Proposed
+ACI-R218,S641a0a603b22,1529,规模化性能必须真实测量,Proposed
+ACI-R219,S641a0a603b22,1530,未恢复历史决议不得猜测补齐,Proposed
+ACI-R220,S641a0a603b22,1531,ACI 研究结束后回归 ADS R37,Proposed
