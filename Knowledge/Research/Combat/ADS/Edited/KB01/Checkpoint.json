@@ -1,12 +1,47 @@
 {
- "scope":"knowledge-only",
- "inputRef":"8458ab6b0e3df060507b3494cc6625d54e780d93",
- "movesRecorded":[1,2,3,4,5,6,7,8,9,10],
- "sampled":["Q047","Q046","Q045","Q044","Q043","Q032","Q031","Q040","Q033","Q019","Q012","Q024","S33731c2fc0ee","S504ee68b2b93"],
- "fullyReadFraction":null,
- "next":"KB-11",
- "nextModelRecommendation":"Primary coding model / High",
- "resume":"Audit.md",
- "unresolved":["B1","B2","B3","B4","B5","B6","B7"],
- "approvedForImplementation":false
+  "scope": "knowledge-only",
+  "inputRef": "8458ab6b0e3df060507b3494cc6625d54e780d93",
+  "movesRecorded": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "sampled": [
+    "Q047",
+    "Q046",
+    "Q045",
+    "Q044",
+    "Q043",
+    "Q032",
+    "Q031",
+    "Q040",
+    "Q033",
+    "Q019",
+    "Q012",
+    "Q024",
+    "S33731c2fc0ee",
+    "S504ee68b2b93"
+  ],
+  "fullyReadFraction": null,
+  "next": "KB-11",
+  "nextModelRecommendation": "Primary coding model / High",
+  "resume": "Audit.md",
+  "unresolved": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+  ],
+  "approvedForImplementation": false,
+  "readingScope": "Text documents and Q&A only. Exclude HTML, Python and other experimental artifacts from analysis and pending work."
 }
