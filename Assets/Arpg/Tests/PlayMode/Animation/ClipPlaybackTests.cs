@@ -247,6 +247,19 @@ namespace Arpg.Tests.Animation
             Assert.AreEqual(12 / stride + 1 + 60 / stride - (37 / stride + 1), samples);
         }
 
+        [TestCase(2)]
+        [TestCase(4)]
+        public void PoseCadence_VisibleActionChangeDoesNotWaitOrShiftSlots(int stride)
+        {
+            var cadence = new PoseCadence(stride, 0, 0);
+            Assert.IsTrue(cadence.ShouldSample(152, true));
+            Assert.IsTrue(cadence.ShouldSample(153, true, poseChanged: true));
+            Assert.AreEqual(154 % stride == 0, cadence.ShouldSample(154, true));
+            Assert.IsFalse(cadence.ShouldSample(155, false, poseChanged: true));
+            Assert.IsTrue(cadence.ShouldSample(156, true));
+            Assert.IsFalse(cadence.ShouldSample(157, true));
+        }
+
         [Test]
         public void PoseCadence_SpreadsSteadyLoadAndRejectsStaleTicks()
         {

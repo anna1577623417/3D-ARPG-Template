@@ -22,7 +22,7 @@ namespace Arpg.Sandbox.Animation
         }
 
         // On entry seek the current absolute pose once, without replaying skipped frames.
-        internal bool ShouldSample(int tick, bool visible)
+        internal bool ShouldSample(int tick, bool visible, bool poseChanged = false)
         {
             if (tick <= _lastTick) throw new InvalidOperationException("Expected a newer simulation tick.");
             _lastTick = tick;
@@ -31,7 +31,7 @@ namespace Arpg.Sandbox.Animation
 
             bool entering = _lastVisible < 0 || tick - _lastVisible > 1;
             _lastVisible = tick;
-            return entering || tick % _stride == _slot;
+            return entering || poseChanged || tick % _stride == _slot;
         }
     }
 }
