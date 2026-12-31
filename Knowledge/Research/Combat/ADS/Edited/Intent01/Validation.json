@@ -1,0 +1,21 @@
+{
+  "status": "Draft",
+  "base": "e8ac100c16bed474413518570a537eae66070fe1",
+  "archive": "Knowledge/Research/Combat/ADS/Raw/ADS.zip",
+  "archiveSHA256": "2671586296e77d6d3785a0a5d5a7dfa29408ac700859ca3c39f00c6dc1b39cdf",
+  "filesReferenced": 35,
+  "evidenceGroups": 59,
+  "distinctLinesAddressed": 1301,
+  "sourceHashVsKB01": "PASS",
+  "rangeBounds": "PASS",
+  "documentEvidenceIds": "PASS",
+  "internalLinks": "PASS",
+  "cases": 29,
+  "topics": 10,
+  "caseReferencesVsKB01": "PASS",
+  "arithmeticExamples": "PASS (rational arithmetic only, not runtime)",
+  "Unity": "NOT RUN",
+  "acceptance": "NOT RUN",
+  "coverage": null,
+  "limits": "Targeted reading. References and arithmetic checked. No completeness, semantic approval or runtime claim."
+}
