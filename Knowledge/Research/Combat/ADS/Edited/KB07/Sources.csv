@@ -1,0 +1,41 @@
+﻿n,uid,zipPath,sha256,lines,priorState,canonicalN,refs,disposition
+1,S6330ede55941,AD part 6/ADS-Part6-QA-Experiments/02_实验与图示/ACI04/ZIP内原件/ACI04-Lab/README.md,b571f1d3f62ee0e931fe12319ac624bd4e0c75d652617376bf3d9f8db22aae89,2,Review,1,61a,本次定位
+2,Sc1150fee2c86,AD part 6/ADS-Part6-QA-Experiments/02_实验与图示/R24/ZIP内原件/ADS-R24-Lab/README.md,0895c583b7d3d202b28eee3cd81ad951a4468a98c9dd9aca409a91e1af60366d,26,Review,2,66a,本次定位
+3,S7cfbe4e68a76,AD part 6/ADS-Part6-QA-Experiments/02_实验与图示/R26/ZIP内原件/ADS-R26-Lab/ADS-R26-Lab/README.md,1834838ed27646d490ccaf5746da37b041dbae019e0b0d51a6de633664417082,18,Review,3,67a,本次定位
+4,S94e0108b47a0,AD part 6/ADS-Part6-QA-Experiments/02_实验与图示/R41/ZIP内原件/ADS-R41-Handoff/README.md,01362d3b5423f835738a1ed588c109f641822543f5b8782e15e861f2d266ac9c,2,Review,4,70a,本次定位
+5,S9f73070fad4b,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/AD-16.5-S01/ZIP内原件/ADS-AD-16.5-S01-Lab/Research.md,8939354bf0a24d601696647a926ab5a17ce61ea00a0db92338c54523f38d4806,64,Review,5,67b,本次定位
+6,Sa5cef50b855e,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R23/ZIP内原件/ADS-R23-Lab/Research.md,2e9048501821735b6c1da54b0f94b383bb90951486aad1565d5cb998e3ca1e57,17,Review,6,64a,本次定位
+7,Sc0ea0efd755c,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R24/README(3).md,0895c583b7d3d202b28eee3cd81ad951a4468a98c9dd9aca409a91e1af60366d,26,Review,2,66a,同字节副本
+8,S45dc59dcee39,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R25/ZIP内原件/ADS-R25-Lab/ADS-R25-AD-16.4-Research.md,147e1e6498a42f4e16382d41dfcc82d395cd11cea533fd1b9d4cd7ba3fe42c69,198,Review,8,66b 66c,本次定位
+9,S9cf64e139cfe,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R25/ADS-R25-AD-16.4-Research.md,147e1e6498a42f4e16382d41dfcc82d395cd11cea533fd1b9d4cd7ba3fe42c69,198,Review,8,66b 66c,同字节副本
+10,Sdd25ea554562,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R26/ADS-R26-AD-16.5-Research.md,0d6524cf2ae6a16f3c9943247dd75b0f3a1128d2db49bb9cb854c044b2ef9cf4,467,Review,10,67c 67d 67e,本次定位
+11,S107da712d3e5,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R26/ZIP内原件/ADS-R26-Lab/ADS-R26-Lab/ADS-R26-AD-16.5-Research.md,0d6524cf2ae6a16f3c9943247dd75b0f3a1128d2db49bb9cb854c044b2ef9cf4,467,Review,10,67c 67d 67e,同字节副本
+12,S7eebafd6a0e6,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R28/ZIP内原件/ADS-R28-Lab/Research.md,e0a16a6d81973cc7e1362d56a805aeda402497fa176aa8eb2d025a2f9c088929,77,Review,12,69a,本次定位
+13,S552b2f10deb1,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R29/ZIP内原件/ADS-R29-Lab/r29/Research.md,7a40fc208c9cd729d873efade4ffead694094d6ac487295b8457b7804ec483ee,20,Review,13,63a,本次定位
+14,S7939b58b2988,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R30/ZIP内原件/ADS-R30-Lab/r30/Research.md,078cb2dd8b17d50741d04617848f7fe2f4e3426bf4b6370c1b7b38ef9f2c6549,2,Review,14,64b,本次定位
+15,S6971c88d9884,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R31/ZIP内原件/ADS-R31-Lab/r31/Research.md,cea9703aab0ae2e40a6442aeb774a58feb92f9bb05114731970720ce474e8bd8,99,Review,15,64c,本次定位
+16,Se128f3f7e474,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R32/ZIP内原件/ADS-R32-Lab/r32/Research.md,1c5b9d12ecba16d3384be0ca764903880b9f87d188cd114707929216f1a8b1a2,38,Review,16,65a,本次定位
+17,S7f1c77a8f14a,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R33/ZIP内原件/ADS-R33-Lab/r33/Research.md,78aabf4fd104b0a9b0cb22df02270225ecccde453770fbe58f2028dea1392503,35,Review,17,63b,本次定位
+18,S1c1bd7298c01,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R34/ZIP内原件/ADS-R34-Lab/r34/Research.md,fab960b30bf81c732e5892f8a1e552725e3f57acd37b8340ae9685a5751d5bd9,30,Review,18,63c,本次定位
+19,S424848031c38,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R35/ZIP内原件/ADS-R35-Lab/Research.md,c07b5ad1f4a15c5c68549ec29dae0a0f275a7a102a733a5f083d347cb3aa45ac,14,Review,19,65b,本次定位
+20,Sf9b72e137c30,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R36/ZIP内原件/ADS-R36-Lab/Research.md,e3dc830975c87260f5a361e9e519d57eaa05719eb34a5c096072d10441378293,22,Review,20,69b,本次定位
+21,S2d6f56b38509,AD part 6/ADS-Part6-QA-Experiments/README.md,010fe76dcbc807a3da28459c8e530b18610b28f62acc7fdf6f3bace9219b9e4c,63,Review,21,61b,本次定位
+22,S12b25abb2dac,AD part 5/ADS-Part5-QA-Experiments/01_历史问答/05-NV-NodeView专项研究扩展导论.md,55b5fe9ef62eaac2acca689a11a9d03b09b8acef52c2ebd088bf69a9f9f3c2f6,1313,Review,22,65c 65d,本次定位
+23,S44f019ac3f1b,AD part 5/ADS-Part5-QA-Experiments/03_独立技术文档/R19-S/R19-AD-Studio-UIUX-NodeView-Research.md,7315ce4d8f3cc17255b7fd82df7057d635c075ffdf6af215ef013be18a575ffa,562,Review,23,64d 65e,本次定位
+24,S702c380f4d39,AD part 5/ADS-Part5-QA-Experiments/README.md,0f99e0108793b76052ebc84bf777611e42f13bdc0b16278ceeb02930313d3dee,35,Review,24,61c,本次定位
+25,S1a37d2fc92d7,AD part 2/AD-02.7 补充研究 Clip片段复制 重复与组合编辑.md,5f4c0862d61f7811c94bd58bd128c9ef4cbd4ffe1f850c1203176c00c00f6bf0,2334,Review,25,62a 62b 62c,本次定位
+26,S0223b665c179,AD part 2/KCC-00 · Kinematic Character Controller 系统导论.md,b992be4a4314ddd4f7cb933ea3f697d3aa51aca31626f3174440f4b53e7add7b,811,Review,26,63d 63e,本次定位
+27,Saf5cb489ed29,AD part 2/ADS 后续研究 · AD-03 与 AD-04 导论.md,2152dbe14faeeb1fab76b5c9a3685e090c73cb212fc8cf1384e1c0c05460bd65,655,Review,27,68a,本次定位
+28,S3c5155479b10,AD part 4/ADS-Part4-R01-R19-QA-Experiments/01_历史问答/R19-S2-后22轮分卷研究导论.md,f605a8469d84d08505f595acb4793e4309b2795b52479af52149d2dacdfbcfbb,1221,Review,28,68b,本次定位
+29,S0e905311c665,AD part 4/ADS-Part4-R01-R19-QA-Experiments/03_独立技术文档/R19-专项深化/R19-AD-Studio-UIUX-NodeView-Research.md,7315ce4d8f3cc17255b7fd82df7057d635c075ffdf6af215ef013be18a575ffa,562,Review,23,64d 65e,同字节副本
+30,S3f62354777dd,AD part 4/ADS-Part4-R01-R19-QA-Experiments/README.md,8bf64f14f4904ba964b60f52a29907f43a1234a8899aa03021e2dc157e25d27a,41,Review,30,61d,本次定位
+31,Scdc197ed7b1e,AD part 5/ADS-Part5-QA-Experiments/01_历史问答/01-R19-S-AD-Studio-UIUX-NodeView专项设计.md,00a10831401deea10bb5cb6a44caeac764d7007606f88e922c2f81428f479b86,545,Indexed,31,64e,回查
+32,S2fce0c280985,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/006-R25-AD-16.4 Semantic Timeline Authoring.md,297a39fa34c4adb048e2d84bf3fce81bd5de50301466e6f48ddc4696a9f508f1,1797,Indexed,32,66d,回查
+33,Sed57b99c9489,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/007-R26-R26 · AD-16.5 的源码基线.md,80f06a1d14bf808193f3e110944a5171338945665d774cacd8ece048d1502a2e,24,Indexed,33,67f,回查
+34,S383b841e8556,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/008-R26-加权贝塞尔最容易算错的一步.md,3745da5c9c0b90fc2721e10b48080740cad5f21ccc9ddebfedf8a9a2e501f3ce,32,Indexed,34,67g,回查
+35,S9eb4343ebd09,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/009-R26-AD-16.5 · Curve Editor &amp; Integral Time Mapping.md,20b76068ca545881c1ef7a2ca9c4dd41b41eeb8693823b9adff41caef37fd319,891,Indexed,35,67h,回查
+36,S5900aa595c00,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/046-R40-Compiler &amp; Verification · 动作编译器、统一验证与工程质量门禁.md,665d6fefe42b23f36cec616aab6c538fca471ad0ad5a8157c107b0e4dd119445,1793,Indexed,36,68c,回查
+37,S7ec8c7fea606,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/047-R41-Final Engineering Blueprint.md,ca068456ec238d73d8a099ace14bbb7589acc46b0887d190c90920af44c151b2,1417,Indexed,37,68d,回查
+38,S93ba0258159e,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R41/ZIP内原件/ADS-R41-Handoff/Tasks/T00.md,043e05691477ba9f4ce836d036fb918b406796e2fa8f2753798d552371317b0f,8,Indexed,38,70b,回查
+39,S3cee348d72ea,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R41/ZIP内原件/ADS-R41-Handoff/Tasks/T01.md,1a8e19a0d5fd95555c50c19a927d2f897afdc3a904463453d5d495c6da713436,8,Indexed,39,70c,回查
+40,Sc0fee3455b49,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R41/ZIP内原件/ADS-R41-Handoff/Tasks/T02.md,de150f1702985e04e7854a4beada8a3b4b3054ac70e65fb9100f801ad6568b0d,8,Indexed,40,70d,回查

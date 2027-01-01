@@ -46,3 +46,9 @@ Codex 与 Claude Code 在确定 ADS 需求、字段、技术方案或优化前�
 [阅读入口](KB06/README.md) · [任务复核](KB06/TaskReview.csv) · [施工前差异](KB06/Readiness.md) · [联合实验对照](KB06/JointEvidence.csv) · [增量 ZIP](ADS-KB51-60.zip) · [含意图补编的 01～60 文字合订 ZIP](ADS-KB01-60-Text.zip)
 
 确定字段或算法前，按索引回读开发者原问、原型、推导及修订。R41 T01 的 2022.3 迁移与当前 ADR 002 冲突，维持 6000.7.0b11。本批只核对文字与源码，30 个验收场景尚未运行。后续从 KB61 复核未命中原件与合同差异。
+
+## ADS 61～70 · 需求补查与代码开工条件
+
+[本批入口](KB07/README.md) · [施工条件](KB07/Readiness.md) · [原文证据](KB07/Evidence.csv) · [设计演变](KB07/Changes.csv) · [增量 ZIP](ADS-KB61-70.zip) · [含意图补编的 01～70 文字合订 ZIP](ADS-KB01-70-Text.zip)
+
+补查 30 个路径，恢复片段复制、节点内预览、KCC 责任边界及非线性时间算例。Agent 拟定方案前先回读原问、原字段与推导。旧 SO 仅作兼容性对照。下一批可写 T00～T02 的开工蓝图，待明确版本修订、适配范围和真实回归后进入代码。本批无 Unity 执行结果。

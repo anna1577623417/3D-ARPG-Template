@@ -1,0 +1,37 @@
+﻿sourceN,line,ref,owner,type,field,status
+25,599,62c,ClipRepeatData,ClipRepeatMode,Mode,Proposed
+25,601,62c,ClipRepeatData,int,RepeatCount,Proposed
+25,603,62c,ClipRepeatData,float,RepeatDuration,Proposed
+25,605,62c,ClipRepeatData,PartialRepeatPolicy,PartialPolicy,Proposed
+8,83,66c,TimeExpression,TimeBindingKind,Kind,Proposed
+8,84,66c,TimeExpression,long,ValueTick,Proposed
+8,84,66c,TimeExpression,long,OffsetTick,Proposed
+8,85,66c,TimeExpression,long,RatioNumerator,Proposed
+8,85,66c,TimeExpression,long,RatioDenominator,Proposed
+8,86,66c,TimeExpression,SelectionKey,Target,Proposed
+8,87,66c,TimeExpression,ResourceRef,SourceResource,Proposed
+8,88,66c,TimeExpression,BoundarySide,Boundary,Proposed
+8,91,66c,SemanticMarker,string,MarkerId,Proposed
+8,92,66c,SemanticMarker,string,DisplayName,Proposed
+8,92,66c,SemanticMarker,string,SemanticTag,Proposed
+8,93,66c,SemanticMarker,TimeExpression,Time,Proposed
+8,96,66c,AnchorResolution,readonly AnchorStatus,Status,Proposed
+8,97,66c,AnchorResolution,readonly long,ResolvedTick,Proposed
+8,98,66c,AnchorResolution,readonly string,Diagnostic,Proposed
+23,324,65e,GraphDocument,StableId,GraphId,Proposed
+23,325,65e,GraphDocument,int,SchemaVersion,Proposed
+23,326,65e,GraphDocument,GraphKind,Kind,Proposed
+23,327,65e,GraphDocument,List<NodeRecord>,Nodes,Proposed
+23,328,65e,GraphDocument,List<EdgeRecord>,Edges,Proposed
+23,331,65e,NodeRecord,StableId,NodeId,Proposed
+23,332,65e,NodeRecord,string,NodeTypeId,Proposed
+23,333,65e,NodeRecord,DomainPayload,Payload,Proposed
+23,336,65e,EdgeRecord,StableId,EdgeId,Proposed
+23,337,65e,EdgeRecord,StableId,FromNode,Proposed
+23,338,65e,EdgeRecord,string,FromPortKey,Proposed
+23,339,65e,EdgeRecord,StableId,ToNode,Proposed
+23,340,65e,EdgeRecord,string,ToPortKey,Proposed
+23,341,65e,EdgeRecord,EdgeSemantics,Semantics,Proposed
+23,344,65e,GraphLayout,StableId,GraphId,Proposed
+23,345,65e,GraphLayout,List<NodeLayout>,Nodes,Proposed
+23,346,65e,GraphLayout,List<EdgeLayout>,Edges,Proposed

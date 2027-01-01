@@ -1,0 +1,46 @@
+﻿id,sourceN,line,ref,topic,originalDetails,current
+CLIP-T01,25,730,62c,复制同一个动画三次,生成三个独立 Placement，源资源不变,NOT RUN
+CLIP-T02,25,731,62c,RepeatCount = 3,正确采样三轮,NOT RUN
+CLIP-T03,25,732,62c,展开重复片段,生成独立 Clip，保持等价时间映射,NOT RUN
+CLIP-T04,25,733,62c,编辑展开后的第二段,不改变其他片段,NOT RUN
+CLIP-T05,25,734,62c,仅重复动画,不自动重复 AV,NOT RUN
+CLIP-T06,25,735,62c,重复业务 Loop Region,明确参与的模块正确循环,NOT RUN
+CLIP-T07,25,736,62c,多轨道组合复制,保持元素之间的相对时间,NOT RUN
+CLIP-T08,25,737,62c,复制含 Anchor 的组合,内部引用正确重映射,NOT RUN
+CLIP-T09,25,738,62c,MP 重复三轮,累计位移正确连续,NOT RUN
+CLIP-T10,25,739,62c,MP 循环中撞墙,不补偿此前受阻位移,NOT RUN
+CLIP-T11,25,740,62c,连续旋转 1080°,不丢失完整旋转路径,NOT RUN
+CLIP-T12,25,741,62c,旋转 AV 检测,不因首尾姿态相同而遗漏中间轨迹,NOT RUN
+CLIP-T13,25,742,62c,Clip Split,分割前后采样结果保持等价,NOT RUN
+CLIP-T14,25,743,62c,Reverse,不反向执行已经提交的战斗效果,NOT RUN
+CLIP-T15,25,744,62c,Hold Frame,不非法冻结其他时间域,NOT RUN
+CLIP-T16,25,745,62c,Repeat 参数冲突,编译器报告时间权威冲突,NOT RUN
+CLIP-T17,25,746,62c,循环接缝不连续,编辑器提供明确诊断,NOT RUN
+CLIP-T18,25,747,62c,编辑共享源资源,合法引用该源的片段正确更新,NOT RUN
+KCC-R001,26,714,63e,KCC 建立独立研究与施工主线,,Proposed
+KCC-R002,26,715,63e,暂定继续自研 KCC，使用 Unity Physics 查询能力,,Proposed
+KCC-R003,26,716,63e,区分 Gameplay Motion、Character Motor 与 KCC Solver,,Proposed
+KCC-R004,26,717,63e,KCC Solver 不依赖具体动作及角色业务状态机,,Proposed
+KCC-R005,26,718,63e,实体运动使用统一合法求解及写入链路,,Proposed
+KCC-R006,26,719,63e,角色形体与视觉模型、Hurtbox 分离,,Proposed
+KCC-R007,26,720,63e,Sweep 与初始重叠恢复分别研究,,Proposed
+KCC-R008,26,721,63e,真实碰撞、候选地面、稳定支撑与主动吸附分别表达,,Proposed
+KCC-R009,26,722,63e,不同体型实体允许拥有独立 KCC Profile,,Proposed
+KCC-R010,26,723,63e,建立独立 KCC Playground,,Proposed
+KCC-R011,26,724,63e,运动求解必须具备必要的可视化诊断,,Proposed
+KCC-R012,26,725,63e,优先正确性与稳定性，再优化性能及高级功能,,Proposed
+UX01,23,419,64d,"Five workspaces, document keyed separately",Design + HTML shell | Unity docking/window + multiple docs,NOT RUN
+UX02,23,420,64d,"module tabs, no default all module vertical expansion","HTML source | actual layout/review at 1920,2560,1280 and narrow docking",NOT RUN
+UX03,23,421,64d,"multiple tracks, ranges, stable IDs, overlap lane assignment",14 model checks incl random | actual drag + undo in Unity fixture,NOT RUN
+UX04,23,422,64d,"Overview aggregation, pinned refs, cross-module same ruler","HTML source | visual review, time-domain tests, no duplicate edits",NOT RUN
+UX05,23,423,64d,"switch module restores selection, scroll, zoom, inspector",design; partial HTML selection/tab restore | Unity multi-doc restoration incl missing ID,NOT RUN
+UX06,23,424,64d,title/spacing/density/focus/error tokens,stylesheet and design | actual screenshot + contrast + keyboard check,NOT RUN
+AV01,23,425,64d,Volumes/Library/Skeleton and right horizontal tabs,HTML source | real interactive viewport and missing socket,NOT RUN
+AV02,23,426,64d,geometry != carrier != effect != activation != settlement,design and model separation | real adapter/trace source review,NOT RUN
+AV03,23,427,64d,"independently select, edit, resize ranges",model tests; HTML source | Unity event/capture/undo tests,NOT RUN
+PV01,23,428,64d,Seek no real side effects,model read-only test | real preview lifecycle cleanup,NOT RUN
+PV02,23,429,64d,truthful nominal vs sampled/recorded,design + explicit lab labels | real KV/KCC adapters and trace comparison,NOT RUN
+NV01,23,430,64d,graph/view data independent,"model layout logic test | export/compile excludes layout, migration golden",NOT RUN
+NV02,23,431,64d,typed ports and valid edges,"model endpoint/duplicate tests | full graph-kind schema validation, cycle policy",NOT RUN
+NV03,23,432,64d,zoom/pan/minimap/search/arrange/reroute/selection,"HTML partial | actual browser and Unity interactions, full graph features",NOT RUN
+NV04,23,433,64d,atomic node/edge and layout undo,"history model | actual Undo groups/domain reload, edge operations",NOT RUN
