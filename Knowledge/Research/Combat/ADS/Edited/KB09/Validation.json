@@ -1,0 +1,44 @@
+{
+  "base": "f256e513b9d6811deddf05cf143ac13d36b7f038",
+  "main": "7fe2936261d2579fd385d0b2602628ab102c31c2",
+  "adsSHA256": "2671586296e77d6d3785a0a5d5a7dfa29408ac700859ca3c39f00c6dc1b39cdf",
+  "priorSHA256": "d5dcb51ca7f860817d5bb6fd349d4438cec3c0fac29dee55ea5bca5e40b3ae6d",
+  "moves": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+  ],
+  "newEvidence": 42,
+  "newBatchPaths": 21,
+  "priorEvidenceVerified": 327,
+  "earlyRequirementLocatorsNewDigests": 59,
+  "crossBatchEvidence": 369,
+  "distinctIndexPaths": 155,
+  "declarations": 61,
+  "staticChecks": "PASS: files, excerpts, field lines, handoff references, local links, interval arithmetic",
+  "negativeControls": [
+    "FileMismatch detected",
+    "ExcerptMismatch detected"
+  ],
+  "topicLookup": {
+    "selected": 11,
+    "firstTerm": 3,
+    "editorialTerm": 11,
+    "blind": false
+  },
+  "independentSession": "NOT RUN",
+  "unity": "NOT RUN",
+  "dotnet": "NOT RUN",
+  "historicalExperiments": "NOT RUN",
+  "acceptanceScenarios": 30,
+  "acceptance": "NOT RUN",
+  "scope": "Static references only. Overlapping records, no semantic completeness or implementation claim.",
+  "next": "KB91"
+}
