@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Isolate the tracked subject, run all ordinary suites, then add the probe to that copy only.
+set -euo pipefail
+umask 077
+[[ $# == 2 ]] || { echo 'Usage: UNITY_EDITOR=/path/to/Unity bash Scripts/run-cmvp.sh REV NEW_OUTPUT' >&2; exit 2; }
+ed=${UNITY_EDITOR:?Specify an activated Unity executable by absolute path}
+[[ $ed == /* && -x $ed ]] || { echo 'Missing editor' >&2; exit 2; }
+tools=$(cd "$(dirname "$0")" && pwd -P)
+repo=$(git rev-parse --show-toplevel)
+sha=$(git -C "$repo" rev-parse --verify --end-of-options "$1^{commit}")
+mkdir -- "$2"
+o=$(cd "$2" && pwd -P)
+m=$(mktemp -d)
+trap 'rm -rf -- "$m"' EXIT
+p=$m/project
+mkdir "$m/temp"
+export TMPDIR="$m/temp"
+mkdir "$p"
+printf '%s\n' "$sha" > "$o/subject.txt"
+git -C "$repo" archive "$sha" Assets ProjectSettings Packages Scripts Dotnet global.json .gitignore | tar xf - -C "$p"
+cd "$p"
+run(){
+    local step=$1 rc=0
+    shift
+    "$@" >"$o/$step.log" 2>&1 || rc=$?
+    printf '%s\t%s\t%s\n' "$step" "$rc" "$(date -u +%FT%TZ)" | tee -a "$o/status.tsv"
+    return "$rc"
+}
+(
+    export GIT_DIR="$(git -C "$repo" rev-parse --absolute-git-dir)" GIT_WORK_TREE="$p" GIT_INDEX_FILE="$m/index"
+    git read-tree "$sha"
+    git ls-tree -rz "$sha" -- Assets ProjectSettings Packages Scripts Dotnet global.json .gitignore |
+        python3 -c '
+import hashlib, pathlib, sys
+for row in sys.stdin.buffer.read().split(b"\0"):
+    if not row: continue
+    meta, name = row.split(b"\t", 1)
+    data = pathlib.Path(name.decode()).read_bytes()
+    digest = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+    if digest != meta.split()[-1].decode():
+        sys.exit("Archive drift: " + name.decode())
+'
+    run Layout python3 Scripts/validate-layout.py
+)
+run SDK dotnet --version
+run Version "$ed" -version
+expected=$(awk '$1=="m_EditorVersion:"{print $2}' ProjectSettings/ProjectVersion.txt)
+[[ "$expected" == 6000.7.0b11 && "$(cat "$o/Version.log")" == "$expected" ]] || { echo 'Wrong Editor version' >&2; exit 1; }
+extra=()
+if [[ -n ${CMVP_NUGET_SOURCE:-} ]]; then extra+=(--source "$CMVP_NUGET_SOURCE"); fi
+run Restore dotnet restore Dotnet/Tests --locked-mode -p:NuGetAudit=false "${extra[@]}"
+run Dotnet dotnet test Dotnet/Tests -c Release --no-restore --disable-build-servers --logger 'trx;LogFileName=Dotnet.trx' --results-directory "$o"
+unity(){
+    local name=$1
+    shift
+    run "$name" timeout -k 10s 360s "$ed" -batchmode -nographics -projectPath "$p" -logFile "$o/$name.editor.log" "$@"
+}
+suite(){
+    local name=$1 mode=$2
+    shift 2
+    unity "$name" -runTests -testPlatform "$mode" -testResults "$o/$name.xml" "$@"
+    test -s "$o/$name.xml"
+}
+unity Compile -quit
+suite EditMode EditMode
+suite PlayMode PlayMode
+contract="$tools/CmvpBaseline.json"
+route=$(python3 -c 'import json,sys; print(";".join(json.load(open(sys.argv[1]))["route"]))' "$contract")
+suite Route PlayMode -testFilter "$route"
+target=Assets/Arpg/Tests/PlayMode/Animation/CmvpScaffoldTests.cs
+test ! -e "$target"
+cp "$tools/CmvpScaffoldTests.cs" "$target"
+export CMVP_PROFILE="$o/Profile.csv" CMVP_TRACE="$o/Trace.csv"
+suite Scaffold PlayMode -testFilter Arpg.Tests.Animation.CmvpScaffoldTests
+python3 "$tools/verify_cmvp.py" "$o" --sha "$sha" --contract "$contract" --record
