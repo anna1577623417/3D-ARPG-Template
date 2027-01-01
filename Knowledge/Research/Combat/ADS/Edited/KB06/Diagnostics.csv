@@ -1,0 +1,16 @@
+﻿line,code,meaning,ref,status
+1070,ADS-TIME-001,非法 Duration,58b,Proposed
+1071,ADS-TIME-002,非法速率关键帧,58b,Proposed
+1072,ADS-TIME-003,速率积分面积为零,58b,Proposed
+1073,ADS-TIME-004,时间表达式越界,58b,Proposed
+1074,ADS-TIME-005,逆映射存在多解,58b,Proposed
+1075,ADS-MARKER-001,Marker 缺失,58b,Proposed
+1076,ADS-MARKER-002,Marker 匹配不唯一,58b,Proposed
+1077,ADS-TRACK-001,区间起止非法,58b,Proposed
+1078,ADS-TRACK-002,ElementId 重复,58b,Proposed
+1079,ADS-DEP-001,依赖资源缺失,58b,Proposed
+1080,ADS-DEP-002,编译依赖循环,58b,Proposed
+1081,ADS-RIG-001,Rig 不兼容,58b,Proposed
+1082,ADS-MOTION-001,重复运动驱动,58b,Proposed
+1083,ADS-MIG-001,旧时间域无法确定,58b,Proposed
+1084,ADS-PLAN-001,编译计划已过期,58b,Proposed

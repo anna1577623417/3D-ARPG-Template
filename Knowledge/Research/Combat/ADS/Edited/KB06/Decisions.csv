@@ -1,0 +1,185 @@
+﻿id,uid,line,originalSummary,review
+R37-P01,S4707d16a2875,1378,公共工程治理基础设施,Proposed
+R37-P02,S4707d16a2875,1379,治理不获得领域业务权威,Proposed
+R37-P03,S4707d16a2875,1380,GUID 与 Local File ID 组合定位,Proposed
+R37-P04,S4707d16a2875,1381,路径不作为永久身份,Proposed
+R37-P05,S4707d16a2875,1382,Production Key 与内容指纹分离,Proposed
+R37-P06,S4707d16a2875,1383,Schema、Revision、Compiler、Rule 版本分离,Proposed
+R37-P07,S4707d16a2875,1384,确定性内容指纹,Proposed
+R37-P08,S4707d16a2875,1385,类型化依赖边,Proposed
+R37-P09,S4707d16a2875,1386,正向与反向依赖索引,Proposed
+R37-P10,S4707d16a2875,1387,按图类型定义循环合法性,Proposed
+R37-P11,S4707d16a2875,1388,保守增量失效,Proposed
+R37-P12,S4707d16a2875,1389,后续支持细粒度领域指纹,Proposed
+R37-P13,S4707d16a2875,1395,Validation Stamp,Proposed
+R37-P14,S4707d16a2875,1396,Unknown、Stale、Failed 独立状态,Proposed
+R37-P15,S4707d16a2875,1397,AnimationPlan 不可变合同,Proposed
+R37-P16,S4707d16a2875,1398,PlaybackInstance 状态隔离,Proposed
+R37-P17,S4707d16a2875,1399,底层素材重新导入单独验收,Proposed
+R37-P18,S4707d16a2875,1400,Reference、Override、Fork 显式区分,Proposed
+R37-P19,S4707d16a2875,1401,共享资源修改影响审核,Proposed
+R37-P20,S4707d16a2875,1402,三方合并保护人工配置,Proposed
+R37-P21,S4707d16a2875,1403,成功提交后更新生成基线,Proposed
+R37-P22,S4707d16a2875,1404,迁移版本前置条件,Proposed
+R37-P23,S4707d16a2875,1405,迁移日志与补偿恢复,Proposed
+R37-P24,S4707d16a2875,1406,孤立资源不自动删除,Proposed
+R37-P25,S4707d16a2875,1407,重复资源不自动合并,Proposed
+R37-P26,S4707d16a2875,1408,Git 合并后执行语义验证,Proposed
+R37-P27,S4707d16a2875,1414,预览会话与缓存预算,Proposed
+R37-P28,S4707d16a2875,1415,资源释放幂等性,Proposed
+R37-P29,S4707d16a2875,1416,Trace 文件保留及清理策略,Proposed
+R37-P30,S4707d16a2875,1417,验证器默认只读,Proposed
+R37-P31,S4707d16a2875,1418,Severity 与 Gate Policy 分离,Proposed
+R37-P32,S4707d16a2875,1419,100/300/1000素材规模验收,Proposed
+R38-P01,Sa8b0826ffe9e,1020,建立多工作台产品蓝图,Proposed
+R38-P02,Sa8b0826ffe9e,1021,AD Studio 不获得其他领域权威,Proposed
+R38-P03,Sa8b0826ffe9e,1022,公共工作台导航服务,Proposed
+R38-P04,Sa8b0826ffe9e,1023,统一公共 Design Tokens,Proposed
+R38-P05,Sa8b0826ffe9e,1024,颜色不是唯一语义载体,Proposed
+R38-P06,Sa8b0826ffe9e,1025,公共 Editor 组件库,Proposed
+R38-P07,Sa8b0826ffe9e,1026,桌面及紧凑布局适配,Proposed
+R38-P08,Sa8b0826ffe9e,1027,布局状态与正式数据分离,Proposed
+R38-P09,Sa8b0826ffe9e,1028,Resource、Draft、View、Preview 分层,Proposed
+R38-P10,Sa8b0826ffe9e,1029,DocumentRegistry 统一文档入口,Proposed
+R38-P11,Sa8b0826ffe9e,1030,稳定 SelectionKey,Proposed
+R38-P12,Sa8b0826ffe9e,1031,CommandDispatcher 统一编辑命令,Proposed
+R38-P13,Sa8b0826ffe9e,1032,拖动使用临时 Draft,Proposed
+R38-P14,Sa8b0826ffe9e,1033,单次操作形成明确事务,Proposed
+R38-P15,Sa8b0826ffe9e,1034,过期 Revision 拒绝覆盖,Proposed
+R38-P16,Sa8b0826ffe9e,1035,ADTL 标签优先布局,Proposed
+R38-P17,Sa8b0826ffe9e,1036,保留13个历史模块,Proposed
+R38-P18,Sa8b0826ffe9e,1037,Overview 只读聚合,Proposed
+R38-P19,Sa8b0826ffe9e,1038,Action Time 为主时间轴,Proposed
+R38-P20,Sa8b0826ffe9e,1039,Source Time 为映射投影,Proposed
+R38-P21,Sa8b0826ffe9e,1040,默认 AnimSpeed Fit,Proposed
+R38-P22,Sa8b0826ffe9e,1041,默认归一化轨道,Proposed
+R38-P23,Sa8b0826ffe9e,1042,独立时间域及语义锚定例外,Proposed
+R38-P24,Sa8b0826ffe9e,1043,ACD Inspector 素材级预览,Proposed
+R38-P25,Sa8b0826ffe9e,1044,AD Inspector 动作级 Quick Preview,Proposed
+R38-P26,Sa8b0826ffe9e,1045,Preview 与 Runtime 共用编译合同,Proposed
+R38-P27,Sa8b0826ffe9e,1046,三维工具模式独立,Proposed
+R38-P28,Sa8b0826ffe9e,1047,Motion 设计与实际反馈分离,Proposed
+R38-P29,Sa8b0826ffe9e,1048,Attack Volume 保持领域权威,Proposed
+R38-P30,Sa8b0826ffe9e,1049,CFG/EAI 独立工作台,Proposed
+R38-P31,Sa8b0826ffe9e,1050,NodeView 公共表现层,Proposed
+R38-P32,Sa8b0826ffe9e,1051,节点内嵌预览及条件可读性,Proposed
+R38-P33,Sa8b0826ffe9e,1052,CFG 晚窗只读投影,Proposed
+R38-P34,Sa8b0826ffe9e,1053,Production/Governance 复用公共服务,Proposed
+R38-P35,Sa8b0826ffe9e,1054,Trace、Preview、Simulation 分离,Proposed
+R38-P36,Sa8b0826ffe9e,1055,快捷键上下文隔离,Proposed
+R38-P37,Sa8b0826ffe9e,1056,P0 最小动作制作闭环,Proposed
+R38-P38,Sa8b0826ffe9e,1057,P1/P2 分阶段扩展,Proposed
+R38-P39,Sa8b0826ffe9e,1058,施工 DAG 与程序集图分离,Proposed
+R38-P40,Sa8b0826ffe9e,1059,Volume V 不再无边界扩张功能,Proposed
+R39-P01,S8752ccacd7db,1357,保留现有 ActionClock 基础能力,Proposed
+R39-P02,S8752ccacd7db,1358,Actor Generation 与动作序号联合身份,Proposed
+R39-P03,S8752ccacd7db,1359,Definition、Plan、Instance 分离,Proposed
+R39-P04,S8752ccacd7db,1360,Request 与 Context 分离,Proposed
+R39-P05,S8752ccacd7db,1361,明确动作仲裁入口,Proposed
+R39-P06,S8752ccacd7db,1362,显式联合 Tick 阶段,Proposed
+R39-P07,S8752ccacd7db,1363,不依赖偶然 MonoBehaviour 执行顺序,Proposed
+R39-P08,S8752ccacd7db,1364,支持局部子步进与阶段屏障,Proposed
+R39-P09,S8752ccacd7db,1365,点事件跨越区间合同,Proposed
+R39-P10,S8752ccacd7db,1366,动作零时刻显式交付,Proposed
+R39-P11,S8752ccacd7db,1367,末端事件先于终止清理,Proposed
+R39-P12,S8752ccacd7db,1368,区间重叠与空间扫掠分离,Proposed
+R39-P13,S8752ccacd7db,1369,默认 AnimSpeed Fit,Proposed
+R39-P14,S8752ccacd7db,1370,保留独立时间表达式,Proposed
+R39-P15,S8752ccacd7db,1371,Marker 逆映射显式多解策略,Proposed
+R39-P16,S8752ccacd7db,1372,Motion 累计差分,Proposed
+R39-P17,S8752ccacd7db,1373,KCC 实际位移权威,Proposed
+R39-P18,S8752ccacd7db,1374,残差补偿不得绕过 KCC,Proposed
+R39-P19,S8752ccacd7db,1375,CFG 保持连段晚窗权威,Proposed
+R39-P20,S8752ccacd7db,1376,输入、派生及替换分别验证,Proposed
+R39-P21,S8752ccacd7db,1377,新动作准备与提交分离,Proposed
+R39-P22,S8752ccacd7db,1378,资源预留与实际消耗分离,Proposed
+R39-P23,S8752ccacd7db,1379,Combat Receipt 驱动后续反应,Proposed
+R39-P24,S8752ccacd7db,1380,防御事实与动作结果正交,Proposed
+R39-P25,S8752ccacd7db,1381,Lease 按所有者释放,Proposed
+R39-P26,S8752ccacd7db,1382,已提交战斗结果不隐式回滚,Proposed
+R39-P27,S8752ccacd7db,1383,独立 CombatObject 生命周期,Proposed
+R39-P28,S8752ccacd7db,1384,多段动作有限时钟组合,Proposed
+R39-P29,S8752ccacd7db,1385,Loop 与 Segment Occurrence,Proposed
+R39-P30,S8752ccacd7db,1386,多时间域不重复缩放,Proposed
+R39-P31,S8752ccacd7db,1387,Gameplay Pose 来源明确,Proposed
+R39-P32,S8752ccacd7db,1388,AWF 与 AV 空间合同分离,Proposed
+R39-P33,S8752ccacd7db,1389,PAE 多角色准备屏障,Proposed
+R39-P34,S8752ccacd7db,1390,配对主结算与附带攻击分离,Proposed
+R39-P35,S8752ccacd7db,1391,EAI 通过 ActionRequest 协作,Proposed
+R39-P36,S8752ccacd7db,1392,Preview 与 Runtime 复用编译合同,Proposed
+R39-P37,S8752ccacd7db,1393,Replay 不提交正式副作用,Proposed
+R39-P38,S8752ccacd7db,1394,AnimationPlan 不可变版本隔离,Proposed
+R39-P39,S8752ccacd7db,1395,联合验收采用证据等级,Proposed
+R39-P40,S8752ccacd7db,1396,R40 收敛编译与验证，不无边界扩展功能,Proposed
+R40-P01,S5900aa595c00,1537,ADS 建立统一领域数据编译器,Proposed
+R40-P02,S5900aa595c00,1538,Authoring、Resolved、Compiled、Instance 四层分离,Proposed
+R40-P03,S5900aa595c00,1539,Resolved Schema 保留来源,Proposed
+R40-P04,S5900aa595c00,1540,编译器使用稳定输入快照,Proposed
+R40-P05,S5900aa595c00,1541,ActionCompiler 只负责协调,Proposed
+R40-P06,S5900aa595c00,1542,领域编译器保持领域权威,Proposed
+R40-P07,S5900aa595c00,1543,KV 提供 AnimationPlanCompiler,Proposed
+R40-P08,S5900aa595c00,1544,编译计划深度不可变,Proposed
+R40-P09,S5900aa595c00,1545,运行实例独立持有可变状态,Proposed
+R40-P10,S5900aa595c00,1546,编译事件模板与实际 Occurrence 分离,Proposed
+R40-P11,S5900aa595c00,1547,优先复用旧积分映射算法,Proposed
+R40-P12,S5900aa595c00,1548,默认 AnimSpeed Fit,Proposed
+R40-P13,S5900aa595c00,1549,相对速率与实际倍率分离,Proposed
+R40-P14,S5900aa595c00,1550,验证实际曲线非负性,Proposed
+R40-P15,S5900aa595c00,1551,LUT 必须具有误差预算,Proposed
+R40-P16,S5900aa595c00,1552,逆映射支持平台区间,Proposed
+R40-P17,S5900aa595c00,1553,多解选择策略显式化,Proposed
+R40-P18,S5900aa595c00,1554,ADTL 默认归一化时间,Proposed
+R40-P19,S5900aa595c00,1555,独立时间表达式保留,Proposed
+R40-P20,S5900aa595c00,1556,Marker Offset 明确时间域,Proposed
+R40-P21,S5900aa595c00,1557,越界时间不得静默截断,Proposed
+R40-P22,S5900aa595c00,1558,编译器生成稳定边界表,Proposed
+R40-P23,S5900aa595c00,1559,排序遵守联合 Tick 合同,Proposed
+R40-P24,S5900aa595c00,1560,循环使用事件模板,Proposed
+R40-P25,S5900aa595c00,1561,CFG 保持连段晚窗权威,Proposed
+R40-P26,S5900aa595c00,1562,静态编译与动态资格验证分离,Proposed
+R40-P27,S5900aa595c00,1563,资源引用与编译依赖分离,Proposed
+R40-P28,S5900aa595c00,1564,仅对真实编译依赖检测循环,Proposed
+R40-P29,S5900aa595c00,1565,反向依赖增量失效,Proposed
+R40-P30,S5900aa595c00,1566,StableId、Revision、Fingerprint 分离,Proposed
+R40-P31,S5900aa595c00,1567,缓存键仅包含有效编译输入,Proposed
+R40-P32,S5900aa595c00,1568,旧实例保留旧计划,Proposed
+R40-P33,S5900aa595c00,1569,编译失败不得发布部分正式计划,Proposed
+R40-P34,S5900aa595c00,1570,稳定 DiagnosticCode,Proposed
+R40-P35,S5900aa595c00,1571,诊断支持跨工作台定位,Proposed
+R40-P36,S5900aa595c00,1572,Editor、Build、Runtime 三阶段分离,Proposed
+R40-P37,S5900aa595c00,1573,旧 Cue 按实际时间语义迁移,Proposed
+R40-P38,S5900aa595c00,1574,迁移必须进行行为等价验证,Proposed
+R40-P39,S5900aa595c00,1575,G0—G4 分级质量门禁,Proposed
+R40-P40,S5900aa595c00,1576,R41 收敛施工合同与未完成证据,Proposed
+R41-P01,S7ec8c7fea606,904,ADS 41轮研究席位结束，不自动批准历史决议,Proposed
+R41-P02,S7ec8c7fea606,905,原始历史台账不得被生成摘要覆盖,Proposed
+R41-P03,S7ec8c7fea606,906,用户明确要求作为施工约束,Proposed
+R41-P04,S7ec8c7fea606,907,先恢复真实源码与程序集依赖,Proposed
+R41-P05,S7ec8c7fea606,908,Unity 2022.3 基线迁移优先,Proposed
+R41-P06,S7ec8c7fea606,909,复用仓库已有目录治理规范,Proposed
+R41-P07,S7ec8c7fea606,910,四层 Schema 作为候选总体模型,Proposed
+R41-P08,S7ec8c7fea606,911,ACD 属于 KV,Proposed
+R41-P09,S7ec8c7fea606,912,AD 通过 AnimationBinding 装配 ACD,Proposed
+R41-P10,S7ec8c7fea606,913,Duration 与 AnimSpeed Curve 归 ADS,Proposed
+R41-P11,S7ec8c7fea606,914,默认 AnimSpeed Fit,Proposed
+R41-P12,S7ec8c7fea606,915,ADTL 默认归一化位置,Proposed
+R41-P13,S7ec8c7fea606,916,保留独立时间域及语义锚定,Proposed
+R41-P14,S7ec8c7fea606,917,ADS 单一逻辑动作时间权威,Proposed
+R41-P15,S7ec8c7fea606,918,编译计划与运行实例分离,Proposed
+R41-P16,S7ec8c7fea606,919,动作替换使用准备与提交边界,Proposed
+R41-P17,S7ec8c7fea606,920,Occurrence 区分静态与动态身份,Proposed
+R41-P18,S7ec8c7fea606,921,各领域保持独立权威,Proposed
+R41-P19,S7ec8c7fea606,922,CFG 连段晚窗权威不转移,Proposed
+R41-P20,S7ec8c7fea606,923,原始、计划、实际运动分离,Proposed
+R41-P21,S7ec8c7fea606,924,KV 播放基础设施复用,Proposed
+R41-P22,S7ec8c7fea606,925,公共 Preview Toolkit 复用,Proposed
+R41-P23,S7ec8c7fea606,926,AD Inspector 支持 Quick Preview,Proposed
+R41-P24,S7ec8c7fea606,927,NodeView 保持公共工具定位,Proposed
+R41-P25,S7ec8c7fea606,928,旧源码优先适配与渐进替换,Proposed
+R41-P26,S7ec8c7fea606,929,P0 普通攻击闭环优先,Proposed
+R41-P27,S7ec8c7fea606,930,P1 生产工具及规模化验收,Proposed
+R41-P28,S7ec8c7fea606,931,P2 高级能力独立施工,Proposed
+R41-P29,S7ec8c7fea606,932,任务 DAG 与质量门禁约束施工,Proposed
+R41-P30,S7ec8c7fea606,933,架构变更及资源迁移需要审批,Proposed
+R41-P31,S7ec8c7fea606,934,证据等级与工程进度独立统计,Proposed
+R41-P32,S7ec8c7fea606,935,历史开放事项不得因研究结束而关闭,Proposed

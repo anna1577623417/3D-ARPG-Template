@@ -1,0 +1,111 @@
+﻿ref,typeName,field,sourceType,line,visibility,modifier,initializer,reviewBeforeUse,status
+51b,AssetObjectKey,Guid,string,226,public,readonly,未明示,源对象含子资产定位,Proposed
+51b,AssetObjectKey,LocalFileId,long,227,public,readonly,未明示,源对象含子资产定位,Proposed
+51b,DomainResourceId,Value,string,232,public,readonly,未明示,领域身份与路径分开,Proposed
+51c,ProductionManifestEntry,ProductionKey,string,651,public,,未明示,对照R36生成基线与事务,Proposed
+51c,ProductionManifestEntry,OutputAsset,AssetObjectKey,653,public,,未明示,对照R36生成基线与事务,Proposed
+51c,ProductionManifestEntry,GeneratorVersion,string,655,public,,未明示,对照R36生成基线与事务,Proposed
+51c,ProductionManifestEntry,SourceFingerprint,string,657,public,,未明示,对照R36生成基线与事务,Proposed
+51c,ProductionManifestEntry,RecipeFingerprint,string,659,public,,未明示,对照R36生成基线与事务,Proposed
+51c,ProductionManifestEntry,GeneratedBaselineId,string,661,public,,未明示,对照R36生成基线与事务,Proposed
+51c,ProductionManifestEntry,LastSuccessfulTransactionId,string,663,public,,未明示,对照R36生成基线与事务,Proposed
+52b,ValidationStamp,ResourceFingerprint,string,485,public,readonly,未明示,规则与上下文也是输入,Proposed
+52b,ValidationStamp,DependencyFingerprint,string,487,public,readonly,未明示,规则与上下文也是输入,Proposed
+52b,ValidationStamp,RuleSetVersion,string,489,public,readonly,未明示,规则与上下文也是输入,Proposed
+52b,ValidationStamp,ContextFingerprint,string,491,public,readonly,未明示,规则与上下文也是输入,Proposed
+54a,SelectionKey,ResourceId,string,322,public,readonly,未明示,不用数组下标保存选中项,Proposed
+54a,SelectionKey,ModuleId,string,323,public,readonly,未明示,不用数组下标保存选中项,Proposed
+54a,SelectionKey,TrackId,string,324,public,readonly,未明示,不用数组下标保存选中项,Proposed
+54a,SelectionKey,ElementId,string,325,public,readonly,未明示,不用数组下标保存选中项,Proposed
+54a,SelectionKey,PropertyPath,string,326,public,readonly,未明示,不用数组下标保存选中项,Proposed
+54a,IAuthoringDocument,ResourceId,string,331,public,{ get; },未明示,接口属性，非持久化声明,Proposed
+54a,IAuthoringDocument,BaseRevision,long,333,public,{ get; },未明示,接口属性，非持久化声明,Proposed
+54a,IAuthoringDocument,IsDirty,bool,335,public,{ get; },未明示,接口属性，非持久化声明,Proposed
+54a,IAuthoringCommand,DisplayName,string,344,public,{ get; },未明示,接口属性，非持久化声明,Proposed
+55a,ActionInstanceRef,ActorId,int,311,public,readonly,未明示,身份含角色代次,Proposed
+55a,ActionInstanceRef,ActorGeneration,uint,312,public,readonly,未明示,身份含角色代次,Proposed
+55a,ActionInstanceRef,Sequence,ulong,313,public,readonly,未明示,身份含角色代次,Proposed
+55a,ActionRequest,Definition,ActionDefinitionSO,318,public,readonly,未明示,与R41的定义ID方案比较,Proposed
+55a,ActionRequest,Actor,EntityRef,319,public,readonly,未明示,与R41的定义ID方案比较,Proposed
+55a,ActionRequest,Target,EntityRef,320,public,readonly,未明示,与R41的定义ID方案比较,Proposed
+55a,ActionRequest,Cause,ActionRequestCause,321,public,readonly,未明示,与R41的定义ID方案比较,Proposed
+55c,MotionReceipt,RequestedDelta,Vector3,654,public,readonly,未明示,差额仅为解释,Proposed
+55c,MotionReceipt,AppliedDelta,Vector3,655,public,readonly,未明示,差额仅为解释,Proposed
+55c,MotionReceipt,Blocked,bool,657,public,readonly,未明示,差额仅为解释,Proposed
+55c,MotionReceipt,Grounded,bool,658,public,readonly,未明示,差额仅为解释,Proposed
+55c,MotionReceipt,Reason,MotionBlockReason,660,public,readonly,未明示,差额仅为解释,Proposed
+55c,MotionReceipt,Residual,Vector3,662,public,computed,未明示,差额仅为解释,Proposed
+56b,OccurrenceKey,Action,ActionInstanceRef,858,public,readonly,未明示,运行时发生身份,Proposed
+56b,OccurrenceKey,SegmentOccurrence,uint,859,public,readonly,未明示,运行时发生身份,Proposed
+56b,OccurrenceKey,LoopIteration,uint,860,public,readonly,未明示,运行时发生身份,Proposed
+56b,OccurrenceKey,ElementId,ulong,861,public,readonly,未明示,运行时发生身份,Proposed
+56b,OccurrenceKey,EmissionIndex,uint,862,public,readonly,未明示,运行时发生身份,Proposed
+56d,ActionRequest,Definition,ActionDefinitionId,364,public,readonly,未明示,从直接资源变为ID候选,Proposed
+56d,ActionRequest,Actor,ActorRef,365,public,readonly,未明示,从直接资源变为ID候选,Proposed
+56d,ActionRequest,Target,ActorRef,366,public,readonly,未明示,从直接资源变为ID候选,Proposed
+56d,ActionRequest,Source,ActionSourceRef,367,public,readonly,未明示,从直接资源变为ID候选,Proposed
+57b,CompiledActionPlan,DefinitionId,ActionDefinitionId,427,public,{ get; },未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,Fingerprint,ContentFingerprint,429,public,{ get; },未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,CompilerVersion,int,431,public,{ get; },未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,Lifecycle,ActionLifecycleKind,433,public,{ get; },未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,Animation,AnimationPlan,435,public,{ get; },未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,Motion,CompiledMotionPlan,437,public,{ get; },未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,Control,CompiledControlPlan,439,public,{ get; },未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,Segments,ReadOnlySpan<CompiledSegment>,441,public,computed,未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledActionPlan,_segments,CompiledSegment[],444,private,readonly,未明示,R40保留编译版本及生命周期,Proposed
+57b,CompiledEvent,ElementId,ulong,476,public,readonly,未明示,静态模板不等于发生,Proposed
+57b,CompiledEvent,ActionSeconds,double,477,public,readonly,未明示,静态模板不等于发生,Proposed
+57b,CompiledEvent,DomainId,ushort,478,public,readonly,未明示,静态模板不等于发生,Proposed
+57b,CompiledEvent,Priority,ushort,479,public,readonly,未明示,静态模板不等于发生,Proposed
+57b,CompiledEvent,PayloadIndex,int,480,public,readonly,未明示,静态模板不等于发生,Proposed
+57c,InverseTimeResult,IsReachable,bool,679,public,readonly,未明示,区分不可达和多解,Proposed
+57c,InverseTimeResult,IsUnique,bool,680,public,readonly,未明示,区分不可达和多解,Proposed
+57c,InverseTimeResult,Earliest,double,682,public,readonly,未明示,区分不可达和多解,Proposed
+57c,InverseTimeResult,Latest,double,683,public,readonly,未明示,区分不可达和多解,Proposed
+57e,InverseTimeResult,Earliest,double,728,public,readonly,未明示,未列可达性，不能推断支持缺失,Proposed
+57e,InverseTimeResult,Latest,double,730,public,readonly,未明示,未列可达性，不能推断支持缺失,Proposed
+57e,InverseTimeResult,IsUnique,bool,732,public,readonly,未明示,未列可达性，不能推断支持缺失,Proposed
+58a,ValidationIssue,RuleId,string,1000,public,,未明示,定位规则与字段,Proposed
+58a,ValidationIssue,ResourceId,DomainResourceId,1002,public,,未明示,定位规则与字段,Proposed
+58a,ValidationIssue,Severity,ValidationSeverity,1004,public,,未明示,定位规则与字段,Proposed
+58a,ValidationIssue,FieldPath,string,1006,public,,未明示,定位规则与字段,Proposed
+58a,ValidationIssue,Message,string,1008,public,,未明示,定位规则与字段,Proposed
+58a,ValidationIssue,SuggestedFix,string,1010,public,,未明示,定位规则与字段,Proposed
+58b,CompileDiagnostic,Code,DiagnosticCode,1041,public,readonly,未明示,定位轨道及元素,Proposed
+58b,CompileDiagnostic,Severity,DiagnosticSeverity,1042,public,readonly,未明示,定位轨道及元素,Proposed
+58b,CompileDiagnostic,Asset,AssetIdentity,1044,public,readonly,未明示,定位轨道及元素,Proposed
+58b,CompileDiagnostic,TrackId,ulong,1045,public,readonly,未明示,定位轨道及元素,Proposed
+58b,CompileDiagnostic,ElementId,ulong,1046,public,readonly,未明示,定位轨道及元素,Proposed
+58b,CompileDiagnostic,Message,string,1048,public,readonly,未明示,定位轨道及元素,Proposed
+58b,CompileDiagnostic,SuggestedFix,string,1049,public,readonly,未明示,定位轨道及元素,Proposed
+59b,ActionDefinitionSO,_stableId,string,256,private,,未明示,动作级配置,Proposed
+59b,ActionDefinitionSO,_schemaVersion,int,257,private,,未明示,动作级配置,Proposed
+59b,ActionDefinitionSO,_duration,float,259,private,,未明示,动作级配置,Proposed
+59b,ActionDefinitionSO,_lifecycle,ActionLifecycleData,260,private,,未明示,动作级配置,Proposed
+59b,ActionDefinitionSO,_animation,AnimationBinding,262,private,,未明示,动作级配置,Proposed
+59b,ActionDefinitionSO,_motion,MotionBinding,263,private,,未明示,动作级配置,Proposed
+59b,ActionDefinitionSO,_timeline,ActionTimelineData,265,private,,未明示,动作级配置,Proposed
+59b,ActionDefinitionSO,_control,ActionControlData,266,private,,未明示,动作级配置,Proposed
+59b,AnimationClipDefinitionSO,_stableId,string,280,private,,未明示,素材级配置,Proposed
+59b,AnimationClipDefinitionSO,_schemaVersion,int,281,private,,未明示,素材级配置,Proposed
+59b,AnimationClipDefinitionSO,_clip,AnimationClip,283,private,,未明示,素材级配置,Proposed
+59b,AnimationClipDefinitionSO,_sourceRange,AnimationSegment,284,private,,未明示,素材级配置,Proposed
+59b,AnimationClipDefinitionSO,_rig,RigCompatibilityData,286,private,,未明示,素材级配置,Proposed
+59b,AnimationClipDefinitionSO,_semantics,AnimationSemanticData,287,private,,未明示,素材级配置,Proposed
+59b,AnimationClipDefinitionSO,_markerTracks,AnimationMarkerTrack[],288,private,,未明示,素材级配置,Proposed
+59b,AnimationClipDefinitionSO,_analysis,AnimationAnalysisData,290,private,,未明示,素材级配置,Proposed
+59b,AnimationBinding,Source,AnimationClipDefinitionSO,304,public,,未明示,使用级配置,Proposed
+59b,AnimationBinding,Range,SegmentOverride,306,public,,未明示,使用级配置,Proposed
+59b,AnimationBinding,Timing,AnimationTimingPolicy,308,public,,未明示,使用级配置,Proposed
+59b,AnimationBinding,AnimSpeedCurve,AnimationRateCurve,309,public,,未明示,使用级配置,Proposed
+59b,AnimationBinding,Layer,AnimationLayerBinding,311,public,,未明示,使用级配置,Proposed
+59b,AnimationBinding,Transition,TransitionBinding,312,public,,未明示,使用级配置,Proposed
+59b,AnimationBinding,Completion,AnimationCompletionPolicy,314,public,,未明示,使用级配置,Proposed
+59b,AnimationBinding,Mirror,AnimationMirrorBinding,315,public,,未明示,使用级配置,Proposed
+59b,CompiledActionPlan,DefinitionId,ActionDefinitionId,326,public,{ get; },未明示,R41节略示例，回查R40,Proposed
+59b,CompiledActionPlan,Fingerprint,ContentFingerprint,327,public,{ get; },未明示,R41节略示例，回查R40,Proposed
+59b,CompiledActionPlan,Animation,AnimationPlan,329,public,{ get; },未明示,R41节略示例，回查R40,Proposed
+59b,CompiledActionPlan,Motion,CompiledMotionPlan,330,public,{ get; },未明示,R41节略示例，回查R40,Proposed
+59b,CompiledActionPlan,Control,CompiledControlPlan,331,public,{ get; },未明示,R41节略示例，回查R40,Proposed
+59b,CompiledActionPlan,Segments,ReadOnlySpan<CompiledSegment>,333,public,computed,未明示,R41节略示例，回查R40,Proposed
+59b,CompiledActionPlan,_segments,CompiledSegment[],336,private,readonly,未明示,R41节略示例，回查R40,Proposed

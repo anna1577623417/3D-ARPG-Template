@@ -40,3 +40,9 @@ Codex 与 Claude Code 在确定 ADS 需求、字段、技术方案或优化前�
 [本批入口](KB05/README.md) · [交接表](KB05/Handoff.csv) · [ACD 历史状态](KB05/ACDHistory.csv) · [字段原型](KB05/Fields.csv) · [增量 ZIP](ADS-KB41-50.zip) · [含意图补编的 01～50 文字合订 ZIP](ADS-KB01-50-Text.zip)
 
 确定字段或算法前，先回读原问、原始 ACD 台账、ACI 分期原型及后续修订。Q039 与 Q042 的迁移分期不同，旧 Cue 需按真实消费者核对。保留历史状态，不新增架构审批。30 个新增验收场景均未执行。下一批从 KB51 回到 R37～R41。
+
+## ADS 51～60 · 普通攻击闭环与施工前复核
+
+[阅读入口](KB06/README.md) · [任务复核](KB06/TaskReview.csv) · [施工前差异](KB06/Readiness.md) · [联合实验对照](KB06/JointEvidence.csv) · [增量 ZIP](ADS-KB51-60.zip) · [含意图补编的 01～60 文字合订 ZIP](ADS-KB01-60-Text.zip)
+
+确定字段或算法前，按索引回读开发者原问、原型、推导及修订。R41 T01 的 2022.3 迁移与当前 ADR 002 冲突，维持 6000.7.0b11。本批只核对文字与源码，30 个验收场景尚未运行。后续从 KB61 复核未命中原件与合同差异。

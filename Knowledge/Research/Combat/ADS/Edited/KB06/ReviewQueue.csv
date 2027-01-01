@@ -1,0 +1,75 @@
+﻿id,uid,line,originalSummary,review
+R37-F01,S4707d16a2875,1558,原始41轮路线及完整历史决议恢复,HistoricalQuestion
+R37-F02,S4707d16a2875,1559,完整源码、消费者及程序集审计,HistoricalQuestion
+R37-F03,S4707d16a2875,1560,Unity 2022.3 API 实际兼容验证,HistoricalQuestion
+R37-F04,S4707d16a2875,1561,GUID、Local File ID 重新导入实验,HistoricalQuestion
+R37-F05,S4707d16a2875,1562,确定性序列化及完整指纹规范,HistoricalQuestion
+R37-F06,S4707d16a2875,1563,类型化依赖索引增量维护,HistoricalQuestion
+R37-F07,S4707d16a2875,1564,真实资产迁移及失败恢复,HistoricalQuestion
+R37-F08,S4707d16a2875,1565,数组、删除、重排三方合并,HistoricalQuestion
+R37-F09,S4707d16a2875,1566,AnimationPlan 底层素材版本隔离,HistoricalQuestion
+R37-F10,S4707d16a2875,1567,Preview 原生资源生命周期,HistoricalQuestion
+R37-F11,S4707d16a2875,1568,Runtime Trace 文件治理,HistoricalQuestion
+R37-F12,S4707d16a2875,1569,真实 CI 及构建门禁,HistoricalQuestion
+R37-F13,S4707d16a2875,1570,100/300/1000素材 Profiler 实验,HistoricalQuestion
+R37-F14,S4707d16a2875,1571,C\# 编译及 HTML 浏览器验证,HistoricalQuestion
+R37-F15,S4707d16a2875,1572,完整研究原文独立归档,HistoricalQuestion
+R38-F01,Sa8b0826ffe9e,1200,原始41轮标题及完整历史台账,HistoricalQuestion
+R38-F02,Sa8b0826ffe9e,1201,R28—30 原始章节恢复,HistoricalQuestion
+R38-F03,Sa8b0826ffe9e,1202,Volume IV 分卷计数冲突核实,HistoricalQuestion
+R38-F04,Sa8b0826ffe9e,1203,最新完整源码与程序集审计,HistoricalQuestion
+R38-F05,Sa8b0826ffe9e,1204,公共 UI Toolkit 组件真实施工,HistoricalQuestion
+R38-F06,Sa8b0826ffe9e,1205,多分辨率及 DPI 实际布局,HistoricalQuestion
+R38-F07,Sa8b0826ffe9e,1206,真实 Unity Undo 与跨文档事务,HistoricalQuestion
+R38-F08,Sa8b0826ffe9e,1207,Preview 与 Runtime 一致性,HistoricalQuestion
+R38-F09,Sa8b0826ffe9e,1208,非线性时间映射及语义锚点集成,HistoricalQuestion
+R38-F10,Sa8b0826ffe9e,1209,CFG/EAI/NodeView 联合导航,HistoricalQuestion
+R38-F11,Sa8b0826ffe9e,1210,Motion/AV/AWF/PAE 联合编辑,HistoricalQuestion
+R38-F12,Sa8b0826ffe9e,1211,真实生产、迁移及验证流程,HistoricalQuestion
+R38-F13,Sa8b0826ffe9e,1212,Trace 与 Replay 集成,HistoricalQuestion
+R38-F14,Sa8b0826ffe9e,1213,C\# 编译及 HTML 浏览器测试,HistoricalQuestion
+R38-F15,Sa8b0826ffe9e,1214,完整 Markdown 原文归档,HistoricalQuestion
+R38-F16,Sa8b0826ffe9e,1215,真实 Unity 性能及资源生命周期,HistoricalQuestion
+R39-F01,S8752ccacd7db,1538,原始41轮完整标题及决议台账,HistoricalQuestion
+R39-F02,S8752ccacd7db,1539,完整 AnimationProfile、Binding、MotionBinding 审计,HistoricalQuestion
+R39-F03,S8752ccacd7db,1540,ActionKineVanceBinding 与 CharacterActionPlayer 完整源码审计,HistoricalQuestion
+R39-F04,S8752ccacd7db,1541,现有 ActionClock 与新版 Scheduler 差分,HistoricalQuestion
+R39-F05,S8752ccacd7db,1542,真实 C\# 编译,HistoricalQuestion
+R39-F06,S8752ccacd7db,1543,Unity 2022.3 版本迁移,HistoricalQuestion
+R39-F07,S8752ccacd7db,1544,非线性积分及平台逆映射联合验证,HistoricalQuestion
+R39-F08,S8752ccacd7db,1545,真实 KCC 与 AV 空间扫掠,HistoricalQuestion
+R39-F09,S8752ccacd7db,1546,CFG 输入缓冲及资源事务,HistoricalQuestion
+R39-F10,S8752ccacd7db,1547,Combat 批次及双方反应仲裁,HistoricalQuestion
+R39-F11,S8752ccacd7db,1548,完整多来源 Lease,HistoricalQuestion
+R39-F12,S8752ccacd7db,1549,循环及多时间域运行时,HistoricalQuestion
+R39-F13,S8752ccacd7db,1550,AWF、PAE、EAI 真实集成,HistoricalQuestion
+R39-F14,S8752ccacd7db,1551,编辑器联合操作验收,HistoricalQuestion
+R39-F15,S8752ccacd7db,1552,Preview、Trace、Replay 一致性,HistoricalQuestion
+R39-F16,S8752ccacd7db,1553,100/300/1000素材真实性能,HistoricalQuestion
+R39-F17,S8752ccacd7db,1554,HTML 浏览器及跨模型差分,HistoricalQuestion
+R39-F18,S8752ccacd7db,1555,完整 Markdown 原文归档,HistoricalQuestion
+R40-F01,S5900aa595c00,1712,原始41轮完整路线及历史台账恢复,HistoricalQuestion
+R40-F02,S5900aa595c00,1713,AnimationProfile、AnimationBinding、MotionBinding 完整审计,HistoricalQuestion
+R40-F03,S5900aa595c00,1714,目标 Unity 2022.3 精确版本确定,HistoricalQuestion
+R40-F04,S5900aa595c00,1715,真实 C\# 编译与自动化测试,HistoricalQuestion
+R40-F05,S5900aa595c00,1716,Unity AnimationCurve 插值与积分验证,HistoricalQuestion
+R40-F06,S5900aa595c00,1717,LUT 自适应采样及误差预算实测,HistoricalQuestion
+R40-F07,S5900aa595c00,1718,平台逆映射浮点鲁棒性,HistoricalQuestion
+R40-F08,S5900aa595c00,1719,完整时间表达式及 Offset 编译,HistoricalQuestion
+R40-F09,S5900aa595c00,1720,区间、分段、循环编译器,HistoricalQuestion
+R40-F10,S5900aa595c00,1721,各领域编译器真实接线,HistoricalQuestion
+R40-F11,S5900aa595c00,1722,编译事务及失败恢复,HistoricalQuestion
+R40-F12,S5900aa595c00,1723,真实缓存及资源生命周期,HistoricalQuestion
+R40-F13,S5900aa595c00,1724,旧资产迁移与 GUID 验证,HistoricalQuestion
+R40-F14,S5900aa595c00,1725,Unity 序列化及程序集 DAG,HistoricalQuestion
+R40-F15,S5900aa595c00,1726,编辑器诊断导航与 Undo,HistoricalQuestion
+R40-F16,S5900aa595c00,1727,100/300/1000真实素材性能,HistoricalQuestion
+R40-F17,S5900aa595c00,1728,HTML 浏览器及跨模型验证,HistoricalQuestion
+R40-F18,S5900aa595c00,1729,完整 Markdown 原文及历史决议归档,HistoricalQuestion
+R41-F01,S7ec8c7fea606,1265,原始41轮完整标题、历史决议及修订关系恢复,HistoricalQuestion
+R41-F02,S7ec8c7fea606,1266,真实 asmdef/asmref 依赖 DAG,HistoricalQuestion
+R41-F03,S7ec8c7fea606,1267,AnimationProfile、AnimationBinding、MotionBinding 完整源码审计,HistoricalQuestion
+R41-F04,S7ec8c7fea606,1268,Unity 2022.3 实际迁移及工程基线,HistoricalQuestion
+R41-F05,S7ec8c7fea606,1269,候选决议正式审批及冲突逐项消解,HistoricalQuestion
+R41-F06,S7ec8c7fea606,1270,真实 C\#、Unity、联合集成及性能证据,HistoricalQuestion
+R41-F07,S7ec8c7fea606,1271,完整历史 Markdown 原文归档,HistoricalQuestion

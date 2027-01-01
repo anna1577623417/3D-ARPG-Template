@@ -1,0 +1,101 @@
+﻿id,uid,line,originalSummary,review
+R37-X01,S4707d16a2875,1427,Foundation | 身份、指纹、公共索引,Dependency
+R37-X02,S4707d16a2875,1428,ACD | 素材依赖及重新导入,Dependency
+R37-X03,S4707d16a2875,1429,KV | AnimationPlan 缓存,Dependency
+R37-X04,S4707d16a2875,1430,ADS | AD 版本及验证,Dependency
+R37-X05,S4707d16a2875,1431,ADTL | 轨道语义迁移,Dependency
+R37-X06,S4707d16a2875,1432,Motion/KCC | 配置依赖及实际反馈区分,Dependency
+R37-X07,S4707d16a2875,1433,Attack Volume | 窗口及几何验证,Dependency
+R37-X08,S4707d16a2875,1434,CFG | 派生关系与合法循环,Dependency
+R37-X09,S4707d16a2875,1435,EAI | 策略引用及资源验证,Dependency
+R37-X10,S4707d16a2875,1436,AWF | 武器适配依赖,Dependency
+R37-X11,S4707d16a2875,1437,PAE | 配对资源一致性,Dependency
+R37-X12,S4707d16a2875,1438,Preview Toolkit | 会话调度与资源释放,Dependency
+R37-X13,S4707d16a2875,1439,NodeView | 依赖图可视化,Dependency
+R37-X14,S4707d16a2875,1440,Runtime Trace | 文件生命周期,Dependency
+R37-X15,S4707d16a2875,1441,Production | Manifest 与迁移事务,Dependency
+R37-X16,S4707d16a2875,1442,R38—41 | 最终施工及质量门禁,Dependency
+R38-X01,Sa8b0826ffe9e,1069,Foundation | 公共组件及编辑基础,Dependency
+R38-X02,Sa8b0826ffe9e,1070,ADS | Document、Transaction,Dependency
+R38-X03,Sa8b0826ffe9e,1071,ACD | 素材 Inspector,Dependency
+R38-X04,Sa8b0826ffe9e,1072,KV | AnimationPlan 与预览,Dependency
+R38-X05,Sa8b0826ffe9e,1073,ADTL | 13模块与时间表达式,Dependency
+R38-X06,Sa8b0826ffe9e,1074,Motion/KCC | 联合轨迹预览,Dependency
+R38-X07,Sa8b0826ffe9e,1075,Attack Volume | 空间工具与轨道,Dependency
+R38-X08,Sa8b0826ffe9e,1076,AWF | 武器适配入口,Dependency
+R38-X09,Sa8b0826ffe9e,1077,PAE | 配对编辑入口,Dependency
+R38-X10,Sa8b0826ffe9e,1078,CFG | 连招图与晚窗权威,Dependency
+R38-X11,Sa8b0826ffe9e,1079,EAI | 战斗策略工作台,Dependency
+R38-X12,Sa8b0826ffe9e,1080,NodeView | 公共节点图表现,Dependency
+R38-X13,Sa8b0826ffe9e,1081,Preview Toolkit | 统一预览会话,Dependency
+R38-X14,Sa8b0826ffe9e,1082,Production | 批量内容生产,Dependency
+R38-X15,Sa8b0826ffe9e,1083,Governance | 验证、迁移及引用,Dependency
+R38-X16,Sa8b0826ffe9e,1084,Runtime Trace | 监视及诊断,Dependency
+R38-X17,Sa8b0826ffe9e,1085,UI Toolkit | 公共组件实现,Dependency
+R38-X18,Sa8b0826ffe9e,1086,R39—41 | 联合实验及施工收敛,Dependency
+R39-X01,S8752ccacd7db,1404,ADS Runtime | Scheduler、Instance,Dependency
+R39-X02,S8752ccacd7db,1405,ActionClock | 末端交付、身份、分段,Dependency
+R39-X03,S8752ccacd7db,1406,ACD | 资源与版本,Dependency
+R39-X04,S8752ccacd7db,1407,KV | 采样、混合、姿态,Dependency
+R39-X05,S8752ccacd7db,1408,ADTL | 时间表达式与区间,Dependency
+R39-X06,S8752ccacd7db,1409,Motion | 累计差分、Authority,Dependency
+R39-X07,S8752ccacd7db,1410,KCC | 实际运动回执,Dependency
+R39-X08,S8752ccacd7db,1411,Attack Volume | 空间扫掠、Occurrence,Dependency
+R39-X09,S8752ccacd7db,1412,Defense | 防御交互,Dependency
+R39-X10,S8752ccacd7db,1413,Combat Resolution | 批次提交,Dependency
+R39-X11,S8752ccacd7db,1414,Reaction | 反应请求,Dependency
+R39-X12,S8752ccacd7db,1415,Control | Lease 所有权,Dependency
+R39-X13,S8752ccacd7db,1416,CFG | 晚窗与派生,Dependency
+R39-X14,S8752ccacd7db,1417,EAI | 决策与反馈,Dependency
+R39-X15,S8752ccacd7db,1418,AWF | 武器适配,Dependency
+R39-X16,S8752ccacd7db,1419,PAE | 联合屏障,Dependency
+R39-X17,S8752ccacd7db,1420,Time System | 时间缩放,Dependency
+R39-X18,S8752ccacd7db,1421,Preview Toolkit | 编译与隔离,Dependency
+R39-X19,S8752ccacd7db,1422,NodeView / Studio | 联合制作,Dependency
+R39-X20,S8752ccacd7db,1423,Governance | 版本与缓存,Dependency
+R39-X21,S8752ccacd7db,1424,Runtime Trace | 事实与因果,Dependency
+R39-X22,S8752ccacd7db,1425,R40 Compiler | 编译及验证输入,Dependency
+R40-X01,S5900aa595c00,1584,ADS Runtime | 消费编译计划,Dependency
+R40-X02,S5900aa595c00,1585,ACD | 素材语义及版本,Dependency
+R40-X03,S5900aa595c00,1586,KV | AnimationPlanCompiler,Dependency
+R40-X04,S5900aa595c00,1587,KV-R2 | 过渡与姿态策略,Dependency
+R40-X05,S5900aa595c00,1588,LMX | GaitSample 迁移,Dependency
+R40-X06,S5900aa595c00,1589,ADTL | 时间表达式编译,Dependency
+R40-X07,S5900aa595c00,1590,Motion | 曲线与 Authority 验证,Dependency
+R40-X08,S5900aa595c00,1591,KCC | 保留实际运动权威,Dependency
+R40-X09,S5900aa595c00,1592,Attack Volume | 区间与锚点编译,Dependency
+R40-X10,S5900aa595c00,1593,Defense | 防御配置验证,Dependency
+R40-X11,S5900aa595c00,1594,Control | Lease 请求模板,Dependency
+R40-X12,S5900aa595c00,1595,CFI | 反应及战斗结果边界,Dependency
+R40-X13,S5900aa595c00,1596,CFG | 派生与晚窗只读验证,Dependency
+R40-X14,S5900aa595c00,1597,EAI | 动作能力描述,Dependency
+R40-X15,S5900aa595c00,1598,AWF | 武器锚点依赖,Dependency
+R40-X16,S5900aa595c00,1599,PAE | 多角色计划链接,Dependency
+R40-X17,S5900aa595c00,1600,VFX/SFX/Camera | 表现请求编译,Dependency
+R40-X18,S5900aa595c00,1601,Preview Toolkit | 共享编译合同,Dependency
+R40-X19,S5900aa595c00,1602,NodeView | 诊断投影及导航,Dependency
+R40-X20,S5900aa595c00,1603,Production | 生成资产验证,Dependency
+R40-X21,S5900aa595c00,1604,Governance | 版本、缓存及 CI,Dependency
+R40-X22,S5900aa595c00,1605,Runtime Trace | 编译版本及事件来源,Dependency
+R40-X23,S5900aa595c00,1606,Migration | 旧资产行为等价,Dependency
+R40-X24,S5900aa595c00,1607,R41 | 最终施工蓝图,Dependency
+R41-X01,S7ec8c7fea606,960,ACD | T02,Dependency
+R41-X02,S7ec8c7fea606,961,KV | T03、T07,Dependency
+R41-X03,S7ec8c7fea606,962,KV-R2 | T07、T21,Dependency
+R41-X04,S7ec8c7fea606,963,LMX | T02、T07,Dependency
+R41-X05,S7ec8c7fea606,964,MotionProfile | T08,Dependency
+R41-X06,S7ec8c7fea606,965,KCC | T08,Dependency
+R41-X07,S7ec8c7fea606,966,Attack Volume | T09,Dependency
+R41-X08,S7ec8c7fea606,967,Defense | T09,Dependency
+R41-X09,S7ec8c7fea606,968,CFI | T09、T12,Dependency
+R41-X10,S7ec8c7fea606,969,Control | T06、T12,Dependency
+R41-X11,S7ec8c7fea606,970,CFG | T12、T16,Dependency
+R41-X12,S7ec8c7fea606,971,EAI | T16、T20,Dependency
+R41-X13,S7ec8c7fea606,972,AWF | T19,Dependency
+R41-X14,S7ec8c7fea606,973,PAE | T19,Dependency
+R41-X15,S7ec8c7fea606,974,Preview Toolkit | T10、T14,Dependency
+R41-X16,S7ec8c7fea606,975,ADTL / AD Studio | T04、T15,Dependency
+R41-X17,S7ec8c7fea606,976,NodeView | T16,Dependency
+R41-X18,S7ec8c7fea606,977,Production | T17,Dependency
+R41-X19,S7ec8c7fea606,978,Governance / CI | T17、T18,Dependency
+R41-X20,S7ec8c7fea606,979,Trace / Diagnostics | T05、T21、T22,Dependency
