@@ -1,0 +1,57 @@
+﻿sourceKey,line,text
+73c,12,public float Progress;
+73c,13,public float Rate;
+73c,19,public float Progress;
+73c,20,public string Id;
+73c,23,[SerializeField] private AnimationClip _clip;
+73c,24,"[SerializeField, Min(0)] private float _duration = 1f;"
+73c,25,"[SerializeField, Range(0, 1)] private float _from;"
+73c,26,"[SerializeField, Range(0, 1)] private float _to = 1f;"
+73c,27,"[SerializeField] private Knot[] _rates = { new Knot { Rate = 1 }, new Knot { Progress = 1, Rate = 1 } };"
+73c,28,[SerializeField] private Cue[] _markers = Array.Empty<Cue>();
+77a,442,private int _schemaVersion;
+77a,445,private AnimationClip _clip;
+77a,448,private SourceRange _sourceRange;
+77a,451,private AnimationSemanticData _semantics;
+77a,454,private AnimationMarkerTrack[] _markerTracks;
+77a,457,private RigCompatibilityData _rigCompatibility;
+77a,460,private AnimationAnalysisData _analysis;
+77a,477,private ActionIdentity _identity;
+77a,480,private float _duration;
+77a,483,private AnimationBinding _animation;
+77a,486,private MotionBinding _motion;
+77a,489,private ActionTimeline _timeline;
+77a,501,public AnimationClipDefinitionSO Source;
+77a,503,public PlaybackRangeOverride Range;
+77a,505,public AnimationTimingPolicy Timing;
+77a,507,public AnimSpeedCurve RateCurve;
+77a,509,public TransitionBinding Transition;
+77a,511,public AnimationLayerBinding Layer;
+77a,513,public AnimationCompletionPolicy Completion;
+77a,515,public MirrorBinding Mirror;
+77a,517,public SyncBinding Sync;
+77a,519,public ContactBinding Contact;
+77b,256,[SerializeField] private string _stableId;
+77b,257,[SerializeField] private int _schemaVersion;
+77b,259,[SerializeField] private float _duration;
+77b,260,[SerializeField] private ActionLifecycleData _lifecycle;
+77b,262,[SerializeField] private AnimationBinding _animation;
+77b,263,[SerializeField] private MotionBinding _motion;
+77b,265,[SerializeField] private ActionTimelineData _timeline;
+77b,266,[SerializeField] private ActionControlData _control;
+77b,280,[SerializeField] private string _stableId;
+77b,281,[SerializeField] private int _schemaVersion;
+77b,283,[SerializeField] private AnimationClip _clip;
+77b,284,[SerializeField] private AnimationSegment _sourceRange;
+77b,286,[SerializeField] private RigCompatibilityData _rig;
+77b,287,[SerializeField] private AnimationSemanticData _semantics;
+77b,288,[SerializeField] private AnimationMarkerTrack[] _markerTracks;
+77b,290,[SerializeField] private AnimationAnalysisData _analysis;
+77b,304,public AnimationClipDefinitionSO Source;
+77b,306,public SegmentOverride Range;
+77b,308,public AnimationTimingPolicy Timing;
+77b,309,public AnimationRateCurve AnimSpeedCurve;
+77b,311,public AnimationLayerBinding Layer;
+77b,312,public TransitionBinding Transition;
+77b,314,public AnimationCompletionPolicy Completion;
+77b,315,public AnimationMirrorBinding Mirror;

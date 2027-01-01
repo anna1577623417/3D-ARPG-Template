@@ -64,3 +64,9 @@ Codex 与 Claude Code 在确定 ADS 需求、字段、技术方案或优化前�
 [本批入口](KB09/README.md) · [Agent 回查说明](KB09/AIReading.md) · [问题检索](KB09/QuestionRoutes.csv) · [跨批证据](KB09/EvidenceIndex.csv) · [增量 ZIP](ADS-KB81-90.zip) · [含意图补编的 01～90 文字合订 ZIP](ADS-KB01-90-Text.zip)
 
 从二次输入追查派生、取消、准入、动作交接、命中回执与撤权。先查问题，再回读原问、原字段和数学推导。369 条跨批证据与首两批 59 条需求定位分列，存在来源重叠。11 个问题的术语检索只验证可定位性。30 个场景尚待实测，下一批建议继续研究 T00～T02。
+
+## ADS 91～100 · 从研究进入工程的条件
+
+[本批入口](KB10/README.md) · [基线与开工条件](KB10/Baseline.md) · [只读适配候选](KB10/Adapter.md) · [新读者抽查](KB10/Reader.md) · [跨批证据](KB10/EvidenceIndex.csv) · [增量 ZIP](ADS-KB91-100.zip) · [含意图补编的 01～100 文字合订 ZIP](ADS-KB01-100-Text.zip)
+
+一名不带主会话历史的读者回查了四个问题，发现控制施加条件仍有歧义。建议保留 Unity 6000.7.0b11，先确认 T01 同版回归和 T02 只读边界。旧 SO 仅供兼容核对。字段与算法仍须回读原件，静态算例与旧实验均不计作新工程验收。

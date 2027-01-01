@@ -1,0 +1,30 @@
+[
+  {
+    "slot": "_punch",
+    "definition": "Assets/Arpg/Content/Characters/RobotExpressive/SO_Punch.asset",
+    "definitionGuid": "6bde763bb4a533ab3b6e2406baf3f4a8",
+    "definitionLocalId": "11400000",
+    "clipObject": {
+      "guid": "c5db79dfe93337168a2ad9d9a5f80569",
+      "localId": "-4423720484003256081"
+    },
+    "roundTripViaDouble": "-4423720484003256320",
+    "delta": -239,
+    "domainId": null,
+    "productionKey": null
+  },
+  {
+    "slot": "_jab",
+    "definition": "Assets/Arpg/Content/Characters/RobotExpressive/SO_QuickJab.asset",
+    "definitionGuid": "85e36b44ef112de6ca990588a410c62a",
+    "definitionLocalId": "11400000",
+    "clipObject": {
+      "guid": "c5db79dfe93337168a2ad9d9a5f80569",
+      "localId": "-4423720484003256081"
+    },
+    "roundTripViaDouble": "-4423720484003256320",
+    "delta": -239,
+    "domainId": null,
+    "productionKey": null
+  }
+]
