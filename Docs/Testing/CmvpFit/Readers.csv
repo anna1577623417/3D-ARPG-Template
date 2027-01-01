@@ -1,0 +1,11 @@
+file,lines,role
+Assets/Arpg/Code/Editor/Animation/ActionClipDefinitionEditor.cs,10|11|107|173,Inspector 默认写入和预览，143 行提交标记修改
+Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs,131|139,全身与遮罩播放，展开定义
+Assets/Arpg/Code/Runtime/Presentation/Animation/KV/ActionClipDefinition.cs,7,原序列化字段与预览映射
+Assets/Arpg/Sandbox/AnimationLab/AnimationLabDriver.cs,15|16,场景中两份 SO 引用
+Assets/Arpg/Sandbox/AnimationLab/CharacterPreview.cs,13|14|43|44|72|124,选择动作，转发 ActionPlayer
+Assets/Arpg/Tests/EditMode/Animation/ClipPreviewSessionTests.cs,39|50|51|61|62|79|80|81|82|86|96|112|113|114|118|134|156|185|201|231|243|257|264|265,测试读取或预览回归
+Assets/Arpg/Tests/PlayMode/Animation/ClipPlaybackTests.cs,533|557|760|804|806,构造临时草稿，保存与重载
+Assets/Arpg/Tests/PlayMode/Animation/LocomotionFeedbackTests.cs,27,测试读取或预览回归
+Assets/Arpg/Tests/PlayMode/Animation/MovementTests.cs,1609|1865,测试读取或预览回归
+Assets/Arpg/Tests/PlayMode/Animation/RobotExpressiveTests.cs,69|147|195|249|300|301,测试读取或预览回归

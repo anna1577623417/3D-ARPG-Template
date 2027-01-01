@@ -225,3 +225,7 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 [基线与证据](../Testing/CmvpPhaseA/README.md) · [复验命令](../Testing/CmvpPhaseA/VerifyArpg.md) · [后续任务](../Testing/CmvpPhaseA/Next.md)。独立验收工具候选，未批准正式 AD 资产迁移。
 
 [P01 开发记录 · Starter 跑步出拳连续性与采集开销](../DevLogs/CMVP-P01.md) · [增量实测证据](../Testing/CmvpPhaseA/P01Evidence.zip)。待人工复核。
+
+### CMVP P02 · 时间与资产边界
+
+[Move 01～10 开发记录](../DevLogs/CMVP-P02.md) · [Move 11～20 计划及模型档位](../Testing/CmvpFit/Next.md)。隔离验证完成，正式迁移待审。
