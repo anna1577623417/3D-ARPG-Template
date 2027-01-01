@@ -78,7 +78,8 @@ python3 "$tools/verify_cmvp.py" "$o" --sha "$sha" --contract "$contract" --recor
 if [[ ${CMVP_FIT:-0} == 1 ]]; then
     fit="$tools/CmvpFit"
     ledger=fit-status.tsv
-    for file in CmvpActionDraft CmvpClipSource; do
+    export CMVP_RANGE_TRACE="$o/RangeReplay.csv"
+    for file in CmvpActionDraft CmvpClipSource CmvpPlaybackRange; do
         target="Assets/Arpg/Code/Runtime/Presentation/Animation/KV/$file.cs"
         test ! -e "$target"
         cp "$fit/$file.cs" "$target"
@@ -90,8 +91,6 @@ if [[ ${CMVP_FIT:-0} == 1 ]]; then
         cp "$fit/$class.cs" "$target"
         suite "Fit$mode" "$mode" -testFilter "Arpg.Tests.Animation.$class"
     done
-fi
-if [[ ${CMVP_FIT:-0} == 1 ]]; then
     cd "$repo"
-    python3 -B "$tools/check_cmvp_fit.py" "$sha" --project "$p" --reports "$o" | tee "$o/fit-check.log"
+    python3 -B "$tools/check_cmvp_fit.py" "$sha" --project "$p" --reports "$o" --ranges | tee "$o/fit-check.log"
 fi

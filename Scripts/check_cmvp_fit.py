@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 import argparse
 import csv
+import math
 import re
 import subprocess
 import sys
@@ -44,15 +45,58 @@ def check_inputs(read):
         require(read(path) == git("show", BASE + ":" + path), f"clip source drift {path}")
 
 
-def check_cases(folder):
+RANGES = {
+    "EditMode": ["SourceAndActionIntervalsComposeOnce", "SharedSourcePreservesBothOldMaps",
+                 "UnlockedTimingNeverFallsBackToFit", "RecoverBrokenPairAfterReload"],
+    "PlayMode": ["CompareTwoMigratedActionsAgainstOriginalPlayback"],
+}
+
+
+def check_trace(rows):
+    require(len(rows) == 128, "expected 64 steps for each action")
+    length = float(rows[63]["old_source_s"])
+    require(math.isfinite(length) and length > 0, "invalid source length")
+    for index, (name, duration) in enumerate((("Punch", .8333334), ("QuickJab", .35))):
+        arm = []
+        previous = -1
+        for step, row in enumerate(rows[64 * index:64 * (index + 1)], 1):
+            require(row["action"] == name and int(row["step"]) == step, "missing or reordered pose")
+
+            def number(field):
+                v = float(row[field])
+                require(math.isfinite(v) and v >= 0, "invalid " + field)
+                return v
+
+            require(abs(number("duration_s") - duration) < 1e-7 and
+                    abs(number("elapsed_s") - duration * step / 64) < 1e-7, "wrong action time")
+            old = number("old_source_s")
+            require(old > previous and abs(old - number("new_source_s")) < 1e-7, "source mismatch")
+            progress = step / 64
+            fraction = progress if index == 0 else .1 + .55 * (2 * progress + progress**2) / 3
+            require(abs(old / length - fraction) < 1e-7, "wrong reference trajectory")
+            previous = old
+            arm.append(number("arm_motion_deg"))
+            require(number("max_angle_deg") < .1 and number("max_position_m") < .0001,
+                    "pose mismatch")
+        require(max(arm) > 1, "static reference")
+        print(f"PASS {name}: 64 steps, peak arm rotation {max(arm):.3f} degrees")
+
+
+def check_cases(folder, ranges=False):
     steps = (folder / "fit-status.tsv").read_text().splitlines()
     require([line.split("\t")[:2] for line in steps] == [["Fit" + m, "0"] for m in CASES],
             "incomplete or failed Fit run")
     for mode, names in CASES.items():
+        if ranges:
+            names = names + RANGES[mode]
         prefix = "Arpg.Tests.Animation.CmvpFit" + mode + "Tests."
         actual = audit.unity_cases(folder / ("Fit" + mode + ".xml"), mode)
         require(actual == Counter(prefix + n for n in names), f"{mode} case mismatch {list(actual)}")
         print(f"PASS Fit {mode} {len(names)}")
+
+    if ranges:
+        with (folder / "RangeReplay.csv").open(newline="") as f:
+            check_trace(list(csv.DictReader(f)))
 
 
 def main():
@@ -60,6 +104,7 @@ def main():
     parser.add_argument("revision")
     parser.add_argument("--project", type=Path)
     parser.add_argument("--reports", type=Path)
+    parser.add_argument("--ranges", action="store_true", help="require the Move 11–20 tests and trace")
     args = parser.parse_args()
     rev = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
     check_inputs(lambda path: git("show", rev + ":" + path))
@@ -69,7 +114,7 @@ def main():
         print("PASS exported inputs after tests")
     if args.reports:
         print(verify(args.reports, rev, Path(__file__).with_name("CmvpBaseline.json"), True))
-        check_cases(args.reports)
+        check_cases(args.reports, args.ranges)
 
 
 if __name__ == "__main__":

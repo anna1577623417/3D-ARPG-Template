@@ -22,6 +22,89 @@ namespace Arpg.Tests.Animation
         }
 
         [UnityTest]
+        public IEnumerator CompareTwoMigratedActionsAgainstOriginalPlayback()
+        {
+            const string folder = "Assets/Arpg/Content/Characters/RobotExpressive/";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "PF_RobotExpressive.prefab");
+            var source = ScriptableObject.CreateInstance<CmvpClipSource>();
+            source.StableId = "test.shared";
+            var a = ScriptableObject.CreateInstance<CmvpActionDraft>();
+            var b = ScriptableObject.CreateInstance<CmvpActionDraft>();
+            a.StableId = "test.punch";
+            b.StableId = "test.jab";
+            var original = Object.Instantiate(prefab);
+            var candidate = Object.Instantiate(prefab);
+            int graphs = UnityEditor.Playables.Utility.GetAllGraphs().Length;
+            try
+            {
+                var first = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(folder + "SO_Punch.asset");
+                var second = AssetDatabase.LoadAssetAtPath<ActionClipDefinition>(folder + "SO_QuickJab.asset");
+                source.Clip = first.Clip;
+                a.ImportTiming(first, source);
+                b.ImportTiming(second, source);
+                var plans = CmvpActionDraft.CompilePair(a, b);
+                foreach (var model in new[] { original, candidate })
+                    model.GetComponent<Animator>().cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                var left = original.GetComponent<CharacterActionPlayer>();
+                var right = candidate.GetComponent<CharacterActionPlayer>();
+                var controls = original.GetComponentsInChildren<Transform>(true);
+                var targets = candidate.GetComponentsInChildren<Transform>(true);
+                Assert.That(controls.Length, Is.EqualTo(targets.Length));
+                int arm = Array.FindIndex(controls, t => t.name == "UpperArm.R");
+                Assert.That(arm, Is.Positive);
+                using var csv = System.IO.File.CreateText(Environment.GetEnvironmentVariable("CMVP_RANGE_TRACE"));
+                csv.WriteLine("action,step,duration_s,elapsed_s,old_source_s,new_source_s,arm_motion_deg,max_angle_deg,max_position_m");
+                void Compare(string name, ActionClipDefinition old, CmvpFitPlan plan)
+                {
+                    var map = old.CreatePreviewMap();
+                    long x = left.StartAction(old);
+                    long y = Start(right, plan);
+                    var origin = controls[arm].localRotation;
+                    float peak = 0;
+                    for (int step = 1; step <= 64; step++)
+                    {
+                        Assert.That(left.Advance(x, old.Duration / 64d), Is.True);
+                        Assert.That(right.Advance(y, plan.Duration / 64), Is.True);
+                        double elapsed = right.GetComponent<ActionKineVanceBinding>().Current.ElapsedSeconds;
+                        Assert.That(elapsed, Is.EqualTo(step * old.Duration / 64d).Within(1e-7));
+                        double prior = map.SampleSeconds(step / 64d);
+                        double after = plan.Sample(elapsed);
+                        Assert.That(after, Is.EqualTo(prior).Within(1e-7));
+                        float angle = 0, distance = 0;
+                        for (int i = 1; i < controls.Length; i++)
+                        {
+                            var l = controls[i];
+                            var r = targets[i];
+                            Assert.That(r.name, Is.EqualTo(l.name));
+                            angle = Mathf.Max(angle, Quaternion.Angle(l.localRotation, r.localRotation));
+                            distance = Mathf.Max(distance, Vector3.Distance(l.localPosition, r.localPosition));
+                        }
+                        float motion = Quaternion.Angle(origin, controls[arm].localRotation);
+                        peak = Mathf.Max(peak, motion);
+                        Assert.That(angle, Is.LessThan(.1f));
+                        Assert.That(distance, Is.LessThan(.0001f));
+                        csv.WriteLine(FormattableString.Invariant($"{name},{step},{plan.Duration:R},{elapsed:R},{prior:R},{after:R},{motion:R},{angle:R},{distance:R}"));
+                    }
+                    Assert.That(peak, Is.GreaterThan(1));
+                    Assert.That(left.GetComponent<Animator>().hasBoundPlayables, Is.False);
+                    Assert.That(right.GetComponent<Animator>().hasBoundPlayables, Is.False);
+                }
+                Compare("Punch", first, plans.First);
+                Compare("QuickJab", second, plans.Second);
+                yield return null;
+                Assert.That(UnityEditor.Playables.Utility.GetAllGraphs().Length, Is.EqualTo(graphs));
+            }
+            finally
+            {
+                Object.Destroy(original);
+                Object.Destroy(candidate);
+                Object.Destroy(a);
+                Object.Destroy(b);
+                Object.Destroy(source);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator SingleClockDrivesTwoDurations()
         {
             int graphs = UnityEditor.Playables.Utility.GetAllGraphs().Length;

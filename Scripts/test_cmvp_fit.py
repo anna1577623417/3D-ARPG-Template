@@ -39,15 +39,28 @@ if __name__ == "__main__":
 
     if len(sys.argv) == 2:
         src = Path(sys.argv[1])
-        check_cases(src)
+        ranges = (src / "RangeReplay.csv").exists()
+        check_cases(src, ranges)
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
             for name in ("fit-status.tsv", "FitEditMode.xml", "FitPlayMode.xml"):
                 shutil.copyfile(src / name, folder / name)
+            if ranges:
+                trace = folder / "RangeReplay.csv"
+                lines = (src / trace.name).read_text().splitlines()
+                for label, col, invalid in (("time", 3, "nan"), ("pose", 7, "30"),
+                                            ("order", 1, "2"), ("source", 5, "0")):
+                    trial = lines.copy()
+                    fields = trial[1].split(",")
+                    fields[col] = invalid
+                    trial[1] = ",".join(fields)
+                    trace.write_text("\n".join(trial))
+                    reject(label, lambda: check_cases(folder, True))
+                shutil.copyfile(src / trace.name, trace)
             xml = folder / "FitPlayMode.xml"
             original = xml.read_bytes()
             xml.write_bytes(original.replace(b"SingleClockDrivesTwoDurations", b"Unrelated"))
-            reject("wrong playback case", lambda: check_cases(folder))
+            reject("wrong playback case", lambda: check_cases(folder, ranges))
             xml.write_bytes(original)
             (folder / "fit-status.tsv").write_text("FitEditMode\t0\nFitPlayMode\t1\n")
-            reject("failed playback exit", lambda: check_cases(folder))
+            reject("failed playback exit", lambda: check_cases(folder, ranges))

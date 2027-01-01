@@ -16,6 +16,7 @@ namespace Arpg.Presentation.Animation
         public CmvpClipSource Source;
         public float Duration = 1;
         public bool Fit = true;
+        public double PlaybackFrom, PlaybackTo = 1; // Relative to Source, not the raw clip.
         public Point[] Rates = { new Point(0, 1), new Point(1, 1) };
         public float TrackProgress = .5f;
 
@@ -27,13 +28,45 @@ namespace Arpg.Presentation.Animation
             return new CmvpFitPlan(old.Clip, old.Duration, old.From, old.To, null, old.ReadRates());
         }
 
-        public CmvpFitPlan Compile()
+        public void ImportTiming(ActionClipDefinition old, CmvpClipSource source)
+        {
+            RequireFit();
+            var plan = ReadSettings(old);
+            if (!source || source.Clip != plan.Clip)
+                throw new ArgumentException("Incompatible source clip.");
+            var local = new CmvpPlaybackRange(source.From, source.To).Localize(plan.From, plan.To);
+            var rates = Array.ConvertAll(plan.CopyRates(), r => new Point((float)r.Progress, (float)r.Rate));
+            Source = source;
+            Duration = old.Duration;
+            PlaybackFrom = local.From;
+            PlaybackTo = local.To;
+            Rates = rates;
+        }
+
+        // Validate both drafts before exposing either plan. IDs are scoped to this rehearsal pair.
+        public static (CmvpFitPlan First, CmvpFitPlan Second) CompilePair(CmvpActionDraft a, CmvpActionDraft b)
+        {
+            if (!a || !b || !a.Source || a.Source != b.Source ||
+                string.IsNullOrWhiteSpace(a.Source.StableId) ||
+                string.IsNullOrWhiteSpace(a.StableId) || string.IsNullOrWhiteSpace(b.StableId) ||
+                a.StableId == b.StableId)
+                throw new ArgumentException("Expected distinct action IDs and one identified shared source.");
+            return (a.Compile(), b.Compile());
+        }
+
+        private void RequireFit()
         {
             if (!Fit) throw new NotSupportedException("Unlocked timing requires a separate decision.");
+        }
+
+        public CmvpFitPlan Compile()
+        {
+            RequireFit();
             if (!Source || !Source.Clip || Source.Clip.empty || Source.Clip.isLooping ||
                 Source.Clip.legacy || Source.Clip.events.Length != 0)
                 throw new ArgumentException("Expected a bound, non-looping action without native events.");
-            return new CmvpFitPlan(Source.Clip, Duration, Source.From, Source.To, TrackProgress,
+            var segment = new CmvpPlaybackRange(Source.From, Source.To).Resolve(PlaybackFrom, PlaybackTo);
+            return new CmvpFitPlan(Source.Clip, Duration, segment.From, segment.To, TrackProgress,
                 Array.ConvertAll(Rates, p => ((double)p.Progress, (double)p.Rate)));
         }
     }
