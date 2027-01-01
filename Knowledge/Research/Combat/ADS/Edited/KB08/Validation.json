@@ -1,0 +1,40 @@
+{
+  "base": "d508c4f10f44c653a0d50ba033a878c76bee02e1",
+  "main": "7fe2936261d2579fd385d0b2602628ab102c31c2",
+  "adsSHA256": "2671586296e77d6d3785a0a5d5a7dfa29408ac700859ca3c39f00c6dc1b39cdf",
+  "priorSHA256": "6136c4dfbd1596ac0a7137b8ac2f5bfc234e65b01cedf7d438549b8699236d2e",
+  "moves": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "evidence": 47,
+  "sources": 33,
+  "declarations": 82,
+  "designComparisons": 15,
+  "sourceAndExcerptHash": "PASS",
+  "fieldLines": "PASS",
+  "references": "PASS",
+  "assemblyBaseline": "PASS: 12 asmdefs, 16 project edges, hashes unchanged",
+  "historicalCsvRows": 62,
+  "historicalCsvMaxErrorSeconds": {
+    "Linear": 3.1333333333333336e-08,
+    "Ramp": 3.9175e-08
+  },
+  "gridArithmeticRows": 12,
+  "testDefinitionsLocated": 32,
+  "acceptanceScenarios": 30,
+  "unity": "NOT RUN",
+  "dotnet": "NOT RUN",
+  "assetImport": "NOT RUN",
+  "acceptance": "NOT RUN",
+  "scope": "Static sources, historical CSV consistency and arithmetic only. No approvals or runtime inference.",
+  "next": "KB81"
+}

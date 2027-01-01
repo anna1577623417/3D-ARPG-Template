@@ -1,0 +1,13 @@
+﻿ref,line,durationInput,progressInput,durationBinary64,progressBinary64,hz,expectedTick,derivedTick,evidence
+76d,29,.6,.6,0.6,0.6,50,18,18,calculation only
+76d,30,(double).6f,.6,0.6000000238418579,0.6,50,19,19,calculation only
+76d,31,.6,(double).6f,0.6,0.6000000238418579,50,19,19,calculation only
+76d,32,(double).4666667f,.25,0.46666669845581055,0.25,60,8,8,calculation only
+76d,33,(double).4666667f,.75,0.46666669845581055,0.75,60,22,22,calculation only
+76d,34,14d / 30,.25,0.4666666666666667,0.25,60,7,7,calculation only
+76d,35,1,0,1.0,0.0,30,0,0,calculation only
+76d,36,(double).6f,1,0.6000000238418579,1.0,60,37,37,calculation only
+76e,587,.6,.6,0.6,0.6,50,18,18,calculation only
+76e,588,(double).6f,.6,0.6000000238418579,0.6,50,19,19,calculation only
+76e,589,.6,(double).6f,0.6,0.6000000238418579,50,19,19,calculation only
+76e,590,(double).6f,(double).6f,0.6000000238418579,0.6000000238418579,50,19,19,calculation only

@@ -1,0 +1,83 @@
+﻿ref,question,line,owner,visibility,sourceType,member,status
+77a,Q042,442,AnimationClipDefinitionSO,private,int,_schemaVersion,Proposed
+77a,Q042,445,AnimationClipDefinitionSO,private,AnimationClip,_clip,Proposed
+77a,Q042,448,AnimationClipDefinitionSO,private,SourceRange,_sourceRange,Proposed
+77a,Q042,451,AnimationClipDefinitionSO,private,AnimationSemanticData,_semantics,Proposed
+77a,Q042,454,AnimationClipDefinitionSO,private,AnimationMarkerTrack[],_markerTracks,Proposed
+77a,Q042,457,AnimationClipDefinitionSO,private,RigCompatibilityData,_rigCompatibility,Proposed
+77a,Q042,460,AnimationClipDefinitionSO,private,AnimationAnalysisData,_analysis,Proposed
+77a,Q042,477,ActionDefinitionSO,private,ActionIdentity,_identity,Proposed
+77a,Q042,480,ActionDefinitionSO,private,float,_duration,Proposed
+77a,Q042,483,ActionDefinitionSO,private,AnimationBinding,_animation,Proposed
+77a,Q042,486,ActionDefinitionSO,private,MotionBinding,_motion,Proposed
+77a,Q042,489,ActionDefinitionSO,private,ActionTimeline,_timeline,Proposed
+77a,Q042,501,AnimationBinding,public,AnimationClipDefinitionSO,Source,Proposed
+77a,Q042,503,AnimationBinding,public,PlaybackRangeOverride,Range,Proposed
+77a,Q042,505,AnimationBinding,public,AnimationTimingPolicy,Timing,Proposed
+77a,Q042,507,AnimationBinding,public,AnimSpeedCurve,RateCurve,Proposed
+77a,Q042,509,AnimationBinding,public,TransitionBinding,Transition,Proposed
+77a,Q042,511,AnimationBinding,public,AnimationLayerBinding,Layer,Proposed
+77a,Q042,513,AnimationBinding,public,AnimationCompletionPolicy,Completion,Proposed
+77a,Q042,515,AnimationBinding,public,MirrorBinding,Mirror,Proposed
+77a,Q042,517,AnimationBinding,public,SyncBinding,Sync,Proposed
+77a,Q042,519,AnimationBinding,public,ContactBinding,Contact,Proposed
+77b,Q047,256,ActionDefinitionSO,private,string,_stableId,Proposed
+77b,Q047,257,ActionDefinitionSO,private,int,_schemaVersion,Proposed
+77b,Q047,259,ActionDefinitionSO,private,float,_duration,Proposed
+77b,Q047,260,ActionDefinitionSO,private,ActionLifecycleData,_lifecycle,Proposed
+77b,Q047,262,ActionDefinitionSO,private,AnimationBinding,_animation,Proposed
+77b,Q047,263,ActionDefinitionSO,private,MotionBinding,_motion,Proposed
+77b,Q047,265,ActionDefinitionSO,private,ActionTimelineData,_timeline,Proposed
+77b,Q047,266,ActionDefinitionSO,private,ActionControlData,_control,Proposed
+77b,Q047,280,AnimationClipDefinitionSO,private,string,_stableId,Proposed
+77b,Q047,281,AnimationClipDefinitionSO,private,int,_schemaVersion,Proposed
+77b,Q047,283,AnimationClipDefinitionSO,private,AnimationClip,_clip,Proposed
+77b,Q047,284,AnimationClipDefinitionSO,private,AnimationSegment,_sourceRange,Proposed
+77b,Q047,286,AnimationClipDefinitionSO,private,RigCompatibilityData,_rig,Proposed
+77b,Q047,287,AnimationClipDefinitionSO,private,AnimationSemanticData,_semantics,Proposed
+77b,Q047,288,AnimationClipDefinitionSO,private,AnimationMarkerTrack[],_markerTracks,Proposed
+77b,Q047,290,AnimationClipDefinitionSO,private,AnimationAnalysisData,_analysis,Proposed
+77b,Q047,304,AnimationBinding,public,AnimationClipDefinitionSO,Source,Proposed
+77b,Q047,306,AnimationBinding,public,SegmentOverride,Range,Proposed
+77b,Q047,308,AnimationBinding,public,AnimationTimingPolicy,Timing,Proposed
+77b,Q047,309,AnimationBinding,public,AnimationRateCurve,AnimSpeedCurve,Proposed
+77b,Q047,311,AnimationBinding,public,AnimationLayerBinding,Layer,Proposed
+77b,Q047,312,AnimationBinding,public,TransitionBinding,Transition,Proposed
+77b,Q047,314,AnimationBinding,public,AnimationCompletionPolicy,Completion,Proposed
+77b,Q047,315,AnimationBinding,public,AnimationMirrorBinding,Mirror,Proposed
+77b,Q047,326,CompiledActionPlan,public,ActionDefinitionId,DefinitionId,Proposed
+77b,Q047,327,CompiledActionPlan,public,ContentFingerprint,Fingerprint,Proposed
+77b,Q047,329,CompiledActionPlan,public,AnimationPlan,Animation,Proposed
+77b,Q047,330,CompiledActionPlan,public,CompiledMotionPlan,Motion,Proposed
+77b,Q047,331,CompiledActionPlan,public,CompiledControlPlan,Control,Proposed
+77b,Q047,333,CompiledActionPlan,public,ReadOnlySpan<CompiledSegment>,Segments,Proposed
+77b,Q047,336,CompiledActionPlan,private,readonly CompiledSegment[],_segments,Proposed
+77b,Q047,364,ActionRequest,public,readonly ActionDefinitionId,Definition,Proposed
+77b,Q047,365,ActionRequest,public,readonly ActorRef,Actor,Proposed
+77b,Q047,366,ActionRequest,public,readonly ActorRef,Target,Proposed
+77b,Q047,367,ActionRequest,public,readonly ActionSourceRef,Source,Proposed
+77c,Q045,318,ActionRequest,public,readonly ActionDefinitionSO,Definition,Proposed
+77c,Q045,319,ActionRequest,public,readonly EntityRef,Actor,Proposed
+77c,Q045,320,ActionRequest,public,readonly EntityRef,Target,Proposed
+77c,Q045,321,ActionRequest,public,readonly ActionRequestCause,Cause,Proposed
+77d,Q046,427,CompiledActionPlan,public,ActionDefinitionId,DefinitionId,Proposed
+77d,Q046,429,CompiledActionPlan,public,ContentFingerprint,Fingerprint,Proposed
+77d,Q046,431,CompiledActionPlan,public,int,CompilerVersion,Proposed
+77d,Q046,433,CompiledActionPlan,public,ActionLifecycleKind,Lifecycle,Proposed
+77d,Q046,435,CompiledActionPlan,public,AnimationPlan,Animation,Proposed
+77d,Q046,437,CompiledActionPlan,public,CompiledMotionPlan,Motion,Proposed
+77d,Q046,439,CompiledActionPlan,public,CompiledControlPlan,Control,Proposed
+77d,Q046,441,CompiledActionPlan,public,ReadOnlySpan<CompiledSegment>,Segments,Proposed
+77d,Q046,444,CompiledActionPlan,private,readonly CompiledSegment[],_segments,Proposed
+77d,Q046,1041,CompileDiagnostic,public,readonly DiagnosticCode,Code,Proposed
+77d,Q046,1042,CompileDiagnostic,public,readonly DiagnosticSeverity,Severity,Proposed
+77d,Q046,1044,CompileDiagnostic,public,readonly AssetIdentity,Asset,Proposed
+77d,Q046,1045,CompileDiagnostic,public,readonly ulong,TrackId,Proposed
+77d,Q046,1046,CompileDiagnostic,public,readonly ulong,ElementId,Proposed
+77d,Q046,1048,CompileDiagnostic,public,readonly string,Message,Proposed
+77d,Q046,1049,CompileDiagnostic,public,readonly string,SuggestedFix,Proposed
+77e,Q044,322,SelectionKey,public,readonly string,ResourceId,Proposed
+77e,Q044,323,SelectionKey,public,readonly string,ModuleId,Proposed
+77e,Q044,324,SelectionKey,public,readonly string,TrackId,Proposed
+77e,Q044,325,SelectionKey,public,readonly string,ElementId,Proposed
+77e,Q044,326,SelectionKey,public,readonly string,PropertyPath,Proposed

@@ -1,0 +1,16 @@
+﻿refs,owner,earlier,counterpart,question,guard
+77a 77b,AnimationClipDefinitionSO,_sourceRange:SourceRange,_sourceRange:AnimationSegment,确认原片域和边界包含规则,相同数值仅解释一次
+77a 77b,AnimationClipDefinitionSO,_rigCompatibility,_rig,核对骨架和版本,同名资产换骨架须重验
+77a 77b,ActionDefinitionSO,_identity,_stableId / _schemaVersion,旧身份能否无损拆分,改名不换动作
+77a 77b,ActionDefinitionSO,_timeline:ActionTimeline,_timeline:ActionTimelineData,晚稿另列_lifecycle和_control,缺省不得由简稿推断
+77a 77b,AnimationBinding,Range:PlaybackRangeOverride,Range:SegmentOverride,来源和基准未定,禁止二次裁剪
+77a 77b,AnimationBinding,RateCurve:AnimSpeedCurve,AnimSpeedCurve:AnimationRateCurve,相对或绝对及插值版本,检查半程和累计面积
+77a 77b,AnimationBinding,Mirror:MirrorBinding,Mirror:AnimationMirrorBinding,左右脚及挂点约定,镜像两次应回原语义
+77a 77b,AnimationBinding,Sync / Contact,未列出,省略原因待查,保留旧扩展不静默丢弃
+77c 77b,ActionRequest,Definition:ActionDefinitionSO,Definition:ActionDefinitionId,实际解析及快照时间,缺定义不能先终止旧动作
+77c 77b,ActionRequest,Actor / Target:EntityRef,Actor / Target:ActorRef,无目标与失效目标区分,复用实体索引不能命中旧目标
+77c 77b,ActionRequest,Cause,Source,原因和来源能否同时恢复,追踪到原发起者
+77d 77b,CompiledActionPlan,CompilerVersion / Lifecycle,未列出,失效依据和生命周期去向,重新编译时旧实例保持旧值
+77d 77b,CompiledActionPlan,_segments / Segments,同形,构造者对数组的可变别名,修改构造输入不改已发布计划
+77e 77d,SelectionKey / CompileDiagnostic,TrackId / ElementId:string,TrackId / ElementId:ulong,跨视图定位须可逆,两个模块同号时不误选
+76a 76b,InverseTimeResult,IsUnique / Earliest / Latest,显式 IsReachable,多解与超界不同,不可达不得落到零

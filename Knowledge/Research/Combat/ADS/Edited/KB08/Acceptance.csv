@@ -1,0 +1,31 @@
+﻿id,refs,relatedTask,setup,expected,relatedTestOnly,status
+KB71-01,71a 71b 71c 71d 71e,T00,旧卡要求换引擎,保持锁定并登记修订,,NOT RUN
+KB71-02,71a 71b 71c 71d 71e,T00,工程快照变化,重验引用与包差异,,NOT RUN
+KB71-03,71a 71b 71c 71d 71e,T00,仅有旧日志,同版门禁不判通过,,NOT RUN
+KB72-01,72a 72b 72c 72d,T02,角色共用定义,取消彼此隔离,PT418,NOT RUN
+KB72-02,72a 72b 72c 72d,T02,同一片段两份时长,各按自己的进度求值,PT418 PT609,NOT RUN
+KB72-03,72a 72b 72c 72d,T02,KV独立播放,正式AD不被要求参与,,NOT RUN
+KB73-01,73a 73b 73c 73d 73e 73f,T02,保存并卸载旧定义,重读后引用和中点不变,PT529,NOT RUN
+KB73-02,73a 73b 73c 73d 73e 73f,T02,旧QuickJab二次裁剪,拒绝把使用范围再套一次,,NOT RUN
+KB73-03,73a 73b 73c 73d 73e 73f,T02,同一源有不同接触数据,不自动合并,,NOT RUN
+KB74-01,74a 74b 74c 74d 74e,T02,归档名称正确内容改变,摘要不符停止用于复演,,NOT RUN
+KB74-02,74a 74b 74c 74d 74e,T02,模型相同meta不同,另验Avatar及挂点,,NOT RUN
+KB74-03,74a 74b 74c 74d 74e,T02,缺Starter,允许旧回归，角色验收保留未验,,NOT RUN
+KB75-01,75a 75b 75c 75d,T03,2秒变1秒,相对曲线形状不变，倍率翻倍,PT609,NOT RUN
+KB75-02,75a 75b 75c 75d,T03,独立投射物,只改发射时刻不改寿命,,NOT RUN
+KB75-03,75a 75b 75c 75d,T03,绝对倍率1播1秒,源只走1秒，不暗中归一,,NOT RUN
+KB76-01,76a 76b 76c 76d 76e 76f,T03,平台恰在端点,拒绝擅自选取唯一值,ET225 ET253,NOT RUN
+KB76-02,76a 76b 76c 76d 76e 76f,T03,两端落为同一float,原子拒绝窗口写入,ET132 ET183,NOT RUN
+KB76-03,76a 76b 76c 76d 76e 76f,T03,0.6秒和0.6f,保留第18与19步差异,ET37 PT591,NOT RUN
+KB77-01,77a 77b 77c 77d 77e,T05,同步字段不见,列为待审而非删除,,NOT RUN
+KB77-02,77a 77b 77c 77d 77e,T05,重排后定位同号元素,诊断定位原对象或明确过期,,NOT RUN
+KB77-03,77a 77b 77c 77d 77e,T05,修改输入数组,已发布计划不变,,NOT RUN
+KB78-01,78a 78b 78c 78d 78e,T06,旧动作在播，新曲线全零,旧执行号和姿态保留,PT3037,NOT RUN
+KB78-02,78a 78b 78c 78d 78e,T06,批内取消并起新动作,中止旧批余项,PT2415,NOT RUN
+KB78-03,78a 78b 78c 78d 78e,T06,Finished同步接招,旧回调不覆盖继任姿态,PT670 PT2256,NOT RUN
+KB79-01,79a 79b 79c 79d 79e 79f,T10,来回拖动,只采样不消费正式事件,ET282 PT1925,NOT RUN
+KB79-02,79a 79b 79c 79d 79e 79f,T10,遮罩前未采样移动,拒绝启动,RT183,NOT RUN
+KB79-03,79a 79b 79c 79d 79e 79f,T10,预览重复打开与关闭,释放预览作用域,ET295,NOT RUN
+KB80-01,80a,T11,自然完成,末标记先于完成通知,PT2045,NOT RUN
+KB80-02,80a,T11,取消或完成回移动,恢复受继任者门禁保护,MT1605,NOT RUN
+KB80-03,80a,T11,攻击已结算后被打断,不重复扣血也不任意撤回,,NOT RUN

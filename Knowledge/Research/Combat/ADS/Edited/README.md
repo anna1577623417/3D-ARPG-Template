@@ -52,3 +52,9 @@ Codex 与 Claude Code 在确定 ADS 需求、字段、技术方案或优化前�
 [本批入口](KB07/README.md) · [施工条件](KB07/Readiness.md) · [原文证据](KB07/Evidence.csv) · [设计演变](KB07/Changes.csv) · [增量 ZIP](ADS-KB61-70.zip) · [含意图补编的 01～70 文字合订 ZIP](ADS-KB01-70-Text.zip)
 
 补查 30 个路径，恢复片段复制、节点内预览、KCC 责任边界及非线性时间算例。Agent 拟定方案前先回读原问、原字段与推导。旧 SO 仅作兼容性对照。下一批可写 T00～T02 的开工蓝图，待明确版本修订、适配范围和真实回归后进入代码。本批无 Unity 执行结果。
+
+## ADS 71～80 · 共用刺拳的时间、绑定与换招
+
+[研究入口](KB08/README.md) · [时间反查](KB08/Timing.md) · [字段差异](KB08/Reconciliation.csv) · [执行边界](KB08/Execution.md) · [增量 ZIP](ADS-KB71-80.zip) · [含意图补编的 01～80 文字合订 ZIP](ADS-KB01-80-Text.zip)
+
+先回读原问、字段与推导。编辑器已有单值反查与停顿拒绝，正式 ADS 仍需表达可达性、区间与轨道策略。角色入口和底层替换权限不同。历史数据复算与本次运行分开记录。本批只研究，未启动 Unity。下一批建议研究请求到战斗回执的完整路径。
