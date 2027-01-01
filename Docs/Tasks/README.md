@@ -229,3 +229,7 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 ### CMVP P02 · 时间与资产边界
 
 [Move 01～10 开发记录](../DevLogs/CMVP-P02.md) · [Move 11～20 计划及模型档位](../Testing/CmvpFit/Next.md)。隔离验证完成，正式迁移待审。
+
+### CMVP P02 · 共享源与双层裁剪
+
+[Move 11～20 开发记录](../DevLogs/CMVP-P02-Ranges.md) · [字段决议与复验](../Testing/CmvpFit/RangeDecision.md) · [下一批十项与档位](../Testing/CmvpFit/AfterRanges.md)。正式迁移待审。
