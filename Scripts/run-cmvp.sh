@@ -23,7 +23,7 @@ run(){
     local step=$1 rc=0
     shift
     "$@" >"$o/$step.log" 2>&1 || rc=$?
-    printf '%s\t%s\t%s\n' "$step" "$rc" "$(date -u +%FT%TZ)" | tee -a "$o/status.tsv"
+    printf '%s\t%s\t%s\n' "$step" "$rc" "$(date -u +%FT%TZ)" | tee -a "$o/${ledger:-status.tsv}"
     return "$rc"
 }
 (
@@ -73,3 +73,25 @@ cp "$tools/CmvpScaffoldTests.cs" "$target"
 export CMVP_PROFILE="$o/Profile.csv" CMVP_TRACE="$o/Trace.csv"
 suite Scaffold PlayMode -testFilter Arpg.Tests.Animation.CmvpScaffoldTests
 python3 "$tools/verify_cmvp.py" "$o" --sha "$sha" --contract "$contract" --record
+
+# Optional P02 candidate. Only the exported copy receives these types.
+if [[ ${CMVP_FIT:-0} == 1 ]]; then
+    fit="$tools/CmvpFit"
+    ledger=fit-status.tsv
+    for file in CmvpActionDraft CmvpClipSource; do
+        target="Assets/Arpg/Code/Runtime/Presentation/Animation/KV/$file.cs"
+        test ! -e "$target"
+        cp "$fit/$file.cs" "$target"
+    done
+    for mode in EditMode PlayMode; do
+        class="CmvpFit${mode}Tests"
+        target="Assets/Arpg/Tests/$mode/Animation/$class.cs"
+        test ! -e "$target"
+        cp "$fit/$class.cs" "$target"
+        suite "Fit$mode" "$mode" -testFilter "Arpg.Tests.Animation.$class"
+    done
+fi
+if [[ ${CMVP_FIT:-0} == 1 ]]; then
+    cd "$repo"
+    python3 -B "$tools/check_cmvp_fit.py" "$sha" --project "$p" --reports "$o" | tee "$o/fit-check.log"
+fi
