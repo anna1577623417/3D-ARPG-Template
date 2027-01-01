@@ -1,5 +1,6 @@
 """Run the CMVP CLI controls on disposable copies of a complete evidence set."""
 import argparse
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -77,6 +78,24 @@ def main():
         file.write_text("\n".join(lines) + "\n")
         data["sha256"][file.name] = sha256(file.read_bytes()).hexdigest()
 
+    def alter_profile(field, value):
+        def change(data, folder):
+            path = folder / "Profile.csv"
+            with path.open(newline="") as f:
+                rows = list(csv.DictReader(f))
+            rows[0][field] = value
+            with path.open("w", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+            data["sha256"][path.name] = sha256(path.read_bytes()).hexdigest()
+        return change
+
+    if "replay_ms" in (args.evidence / "Profile.csv").read_text().splitlines()[0]:
+        check("nonfinite timing", alter_profile("replay_ms", "nan"))
+        check("false total", alter_profile("elapsed_ms", "9999"))
+        check("negative format cost", alter_profile("format_ms", "-1"))
+        check("trace rows when disabled", alter_profile("rows", "46"))
     check("graph survives retirement", leak)
     check("wrong editor", mutate_file("Version.log", b"6000.7", b"6000.0"))
     check("missing profile arm", mutate_file("Profile.csv", b",True,", b",False,"))

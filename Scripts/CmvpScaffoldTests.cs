@@ -2,7 +2,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
+using System.Text;
 using Arpg.Gameplay.Action;
 using Arpg.Integration.ActionAnimation;
 using NUnit.Framework;
@@ -16,6 +18,24 @@ namespace Arpg.Tests.Animation
     {
         private delegate (double At, Func<long, bool> Decide) PressProvider(ActionWindowProbe windows);
 
+        private struct TraceRow
+        {
+            public double Press;
+            public string Action, Operation, Cue;
+            public ActionClock.Snapshot Clock;
+            public float Height, Weight;
+            public bool Attack, Input, Pending, Bound;
+
+            public void AppendTo(StringBuilder csv)
+            {
+                csv.AppendFormat(CultureInfo.InvariantCulture,
+                    "{0:R},{1},{2},{3},{4:R},{5:R},{6:R},{7},{8},{9:R},{10:R},{11},{12},{13},{14}",
+                    Press, Action, Operation, Clock.Id, Clock.ElapsedSeconds, Clock.DurationSeconds,
+                    Clock.Progress, Clock.Status, Cue, Height, Weight, Attack, Input, Pending, Bound);
+                csv.AppendLine();
+            }
+        }
+
         [UnityTest]
         public IEnumerator ClipPress_ChangesOwnerOnlyInsideInputWindow()
         {
@@ -24,8 +44,11 @@ namespace Arpg.Tests.Animation
             Assert.That(clip, Is.Not.Null);
             string path = Environment.GetEnvironmentVariable("CMVP_TRACE");
             using var evidence = string.IsNullOrEmpty(path) ? null : File.CreateText(path);
-            TextWriter trace = evidence;
-            trace?.WriteLine("press_progress,action,observation,owner,elapsed_s,duration_s,progress,status,marker,position_y,action_layer_weight,attack,input,pending,bound");
+            evidence?.WriteLine("press_progress,action,observation,owner,elapsed_s,duration_s,progress,status,marker,position_y,action_layer_weight,attack,input,pending,bound");
+            var rows = new TraceRow[46];
+            var csv = new StringBuilder(8192);
+            bool capture = evidence != null;
+            int count = 0;
 
             int graphs = UnityEditor.Playables.Utility.GetAllGraphs().Length;
             var actor = new GameObject("CMVP Phase A", typeof(Animator));
@@ -43,10 +66,22 @@ namespace Arpg.Tests.Animation
 
                 void Observe(string operation, string cue = "")
                 {
-                    if (trace == null) return;
-                    var s = binding.Current;
-                    trace.WriteLine(FormattableString.Invariant(
-                        $"{press:R},{action},{operation},{s.Id},{s.ElapsedSeconds:R},{s.DurationSeconds:R},{s.Progress:R},{s.Status},{cue},{marker.localPosition.y:R},{player.ActionLayerWeight:R},{windows.Attack},{windows.Input},{windows.Pending},{animator.hasBoundPlayables}"));
+                    if (!capture) return;
+                    if (count == rows.Length) throw new InvalidOperationException("Unexpected extra CMVP observation.");
+                    rows[count++] = new TraceRow
+                    {
+                        Press = press, Action = action, Operation = operation, Cue = cue,
+                        Clock = binding.Current, Height = marker.localPosition.y, Weight = player.ActionLayerWeight,
+                        Attack = windows.Attack, Input = windows.Input, Pending = windows.Pending,
+                        Bound = animator.hasBoundPlayables
+                    };
+                }
+
+                string FormatTrace()
+                {
+                    csv.Clear();
+                    for (int i = 0; i < count; i++) rows[i].AppendTo(csv);
+                    return csv.ToString();
                 }
 
                 player.Marker += (id, cue) =>
@@ -131,36 +166,54 @@ namespace Arpg.Tests.Animation
 
                 void Replay()
                 {
+                    count = 0;
                     Exercise(w => (.6, w.TryPress), true);
                     Exercise(w => (.7, w.TryPress), true);
                     Exercise(w => (.8, w.TryPress), false);
                 }
 
                 Replay();
-                evidence?.Flush();
+                if (capture)
+                {
+                    Assert.That(count, Is.EqualTo(rows.Length));
+                    evidence.Write(FormatTrace());
+                    evidence.Flush();
+                }
                 yield return null;
                 Assert.That(UnityEditor.Playables.Utility.GetAllGraphs().Length, Is.EqualTo(graphs));
                 var profile = Environment.GetEnvironmentVariable("CMVP_PROFILE");
                 if (!string.IsNullOrEmpty(profile))
                 {
                     using var costs = File.CreateText(profile);
-                    costs.WriteLine("pair,trace,actions,elapsed_ms,before,at_stop,next_frame");
+                    costs.WriteLine("pair,trace,actions,elapsed_ms,replay_ms,format_ms,write_ms,rows,before,at_stop,next_frame");
                     using var stream = new FileStream(profile + ".tmp", FileMode.CreateNew, FileAccess.Write,
                         FileShare.None, 4096, FileOptions.DeleteOnClose);
                     using var sink = new StreamWriter(stream);
                     var watch = new System.Diagnostics.Stopwatch();
                     // Each replay starts five actions. Include CSV formatting, buffering and flush;
                     // exclude setup/teardown and keep assertions identical in both arms.
-                    for (int pair = 0; pair <= 10; pair++)
+                    for (int pair = 0; pair <= 40; pair++)
                     {
                         for (int pass = 0; pass < 2; pass++)
                         {
-                            bool capture = (pair + pass) % 2 == 0;
-                            trace = capture ? sink : null;
+                            capture = (pair + pass) % 2 == 0;
                             watch.Restart();
                             Replay();
-                            trace?.Flush();
+                            double replay = watch.Elapsed.TotalMilliseconds;
+                            double formatted = replay;
+                            if (capture)
+                            {
+                                string batch = FormatTrace();
+                                formatted = watch.Elapsed.TotalMilliseconds;
+                                sink.Write(batch);
+                                sink.Flush();
+                            }
                             watch.Stop();
+                            double elapsed = watch.Elapsed.TotalMilliseconds;
+                            if (!capture) replay = formatted = elapsed;
+                            double format = formatted - replay;
+                            double write = elapsed - formatted;
+                            Assert.That(count, Is.EqualTo(capture ? rows.Length : 0));
                             // Unbinding is immediate. Unity retires destroyed graphs at frame end.
                             Assert.That(animator.hasBoundPlayables, Is.False);
                             int stopping = UnityEditor.Playables.Utility.GetAllGraphs().Length;
@@ -168,7 +221,7 @@ namespace Arpg.Tests.Animation
                             int retired = UnityEditor.Playables.Utility.GetAllGraphs().Length;
                             if (pair > 0)
                                 costs.WriteLine(FormattableString.Invariant(
-                                    $"{pair},{capture},5,{watch.Elapsed.TotalMilliseconds:R},{graphs},{stopping},{retired}"));
+                                    $"{pair},{capture},5,{elapsed:R},{replay:R},{format:R},{write:R},{count},{graphs},{stopping},{retired}"));
                             Assert.That(retired, Is.EqualTo(graphs));
                         }
                     }
