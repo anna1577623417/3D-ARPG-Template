@@ -4,6 +4,10 @@
 
 [按步骤复验](VerifyArpg.md) · [证据包](Evidence.zip) · [16 条用户路径](Features.csv) · [84 项历史合同](Acceptance.csv) · [问题清单](Issues.csv) · [后续十个 Move](Next.md)
 
+## P01 增量记录
+
+[开发记录与复测结论](../../DevLogs/CMVP-P01.md) · [新增证据](P01Evidence.zip)。本次已增加独立 Starter 同相位纯跑对照、蒙皮连续性检查和 40 对分段计时。下文保留首次基线和 10 对历史观测，新增结果单列。正式批准数未变。
+
 ## 代码和设计分别锁定
 
 | 对象 | 身份与约束 |

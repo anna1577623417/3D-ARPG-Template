@@ -3,8 +3,8 @@ A-01,Open,ADS research,EV02/EV03,缺 28+40 条逐项文本，EV04 末尾截断�
 A-02,Open,ADS + KV,P02,存量 SO 同时保存 Clip 时长曲线与 Marker，AD 取得时长权威后可能重复变速,审定迁移与兼容读方案，以两份 AD 共用一份 ACD 验证
 A-03,Open,ADS,P03/P04,现有 TryPress 只测准入，测试代码主动 Cancel 加 StartClip,沿正式命令走唯一消费，过期与二次触发必须拒绝
 A-04,Open,Editor,P05,Phase A 对 Undo 有 P1 表述，EV04 列 P0-A D2,功能口径待裁决，先保留 Undo 和 Redo 验收
-A-05,Open,Integration,P06/P07,无图形采集和人验，公共 AnimationLab 仍引用 RobotExpressive 与 QuickJab,隔离持证 Starter 与已选 Punch 做真实移动和收拳叠层验证，不改公共样本
+A-05,Open,Integration,P06/P07,Starter 双角色 438 步对照与历史片复核通过，公共 AnimationLab 保留原资产,人工复核收拳与接续观感，区分图形验收和数值证据
 A-06,Open,Build,AB12,本批没有 Player 许可范围或构建,仅在获准 Player 阶段执行，不用 PlayMode 代替
 A-07,Open,Review,P01,历史基线与当前候选合同独立，尚无人审,P00 冻结 subject 和用例名清单，复核采样时点与所有反例
 A-08,Open,Tooling,P01,Editor 自动重载发出 UAL0013 静态字段预警,评估禁用域重载时的重入及静态状态，不在本分支改 Runtime
-A-09,Investigating,Tooling,P01 性能复核,开关采集 p95 相差约 26% 且样本波动大,分离格式化与落盘，按同一夹具增加重复采样
+A-09,Investigating,Tooling,P01 性能复核,历史约 26%，本次 40 对分项复测总耗时 p95 增加 7.69%，存在长尾,复核写入离群值与宿主调度，保留两次数据
