@@ -7,7 +7,7 @@ status: Proposed
 source_agent: ChatGPT
 created: 2026-12-03
 updated: 2026-12-03
-implementation_status: NotStarted
+implementation_status: Blocked
 ---
 
 # KNOW-001 · Knowledge 知识库与 Unity 基础设施集成
@@ -34,4 +34,6 @@ implementation_status: NotStarted
 - 代码变更按需执行真实 Unity 6.7 回归；仅知识变更记录实际知识检查结果，Unity 不适用时说明。
 - 独立 PR，真实提交、验证报告、阻塞与用户审批事项。不得自动合并 main、升级引擎、改仓库可见性或安全策略。
 
-此任务尚未执行。无需等待所有基础设施问题关闭才开始只读盘点。
+## 迁移前审查完成
+
+2026-12-08 完成五周期审查，覆盖 151 个旧路径、164 组路径与 Blob 以及 4 项已有索引或状态冲突。实际迁移等待负责人审批文件映射、索引合并及公开范围。[审查报告、迁移清单与静态验证](../../DevLogs/Infrastructure/KNOW-001/README.md)

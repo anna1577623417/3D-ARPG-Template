@@ -1,0 +1,73 @@
+{
+  "docs_count_by_source": {
+    "PR1": 31,
+    "PR2": 1,
+    "PR3": 42,
+    "PR23": 150
+  },
+  "unique_paths": 151,
+  "unique_path_blob_pairs": 164,
+  "paths_with_multiple_blobs": [
+    "Docs/ADR/001-foundation.md",
+    "Docs/Blueprints/Code/INDEX.md",
+    "Docs/CI.md",
+    "Docs/Collaboration.md",
+    "Docs/README.md",
+    "Docs/Research/DirectoryAndNamingResearch.md",
+    "Docs/Specs/INF-001.md",
+    "Docs/Standards/DirectoryAndNamingStandard.md",
+    "Docs/Standards/UnityProjectDirectoryTree.md",
+    "Docs/Status.md",
+    "Docs/Tasks/INF-001.md",
+    "Docs/Tasks/README.md",
+    "Docs/Templates/CodeBlueprint.md"
+  ],
+  "planned_targets": 150,
+  "multiple_sources_same_target": {
+    "Knowledge/INDEX.md": [
+      "Docs/INDEX.md",
+      "Docs/README.md"
+    ]
+  },
+  "collisions_main": [
+    "Knowledge/Blueprints/Code/README.md",
+    "Knowledge/INDEX.md",
+    "Knowledge/STATUS.md",
+    "Knowledge/Tasks/README.md"
+  ],
+  "collisions_pr6": [
+    "Knowledge/Blueprints/Code/README.md",
+    "Knowledge/INDEX.md",
+    "Knowledge/STATUS.md",
+    "Knowledge/Tasks/README.md"
+  ],
+  "rows_by_kind_and_resolution": {
+    "literal_docs_path:missing": 74,
+    "literal_docs_path:resolved": 36,
+    "relative_markdown:resolved": 253
+  },
+  "entry_reference_count": {
+    ".agents/skills/unity-directory-governance/SKILL.md": 45,
+    ".claude/skills/unity-directory-governance/SKILL.md": 45,
+    "AGENTS.md": 24,
+    "CLAUDE.md": 24,
+    "README.md": 12
+  },
+  "missing_resolved_paths": [
+    "Docs/Architecture/",
+    "Docs/Blueprints/Assets/",
+    "Docs/Blueprints/Authoring/",
+    "Docs/Blueprints/Code/<Module>/",
+    "Docs/Blueprints/Code/Motion/",
+    "Docs/Blueprints/Integration/",
+    "Docs/Blueprints/TechArt/",
+    "Docs/Collaboration.md",
+    "Docs/Concepts/",
+    "Docs/Decisions/",
+    "Docs/Discussions/",
+    "Docs/INDEX.md",
+    "Docs/README.md",
+    "Docs/Research/<Topic>/",
+    "Docs/Standards/DirectoryAndNamingStandard.md"
+  ]
+}

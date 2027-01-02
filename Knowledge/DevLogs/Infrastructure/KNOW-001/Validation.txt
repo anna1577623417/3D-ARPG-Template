@@ -1,0 +1,5 @@
+PASS: 164 distinct path/blob records reconcile exactly against four immutable Git trees
+PASS: 150 proposed destinations, one explicit index consolidation, no case-fold collision
+PASS: virtual tree resolves the detected relative destinations; omission probe flags missing Unity ADR
+PASS: front-door path findings are present; no direct Docs path match in audited workflow/script sources
+Scope: inline relative Markdown only; literal path findings include future-layout examples. Anchor, wiki link, live Agent discovery and future moved files were not tested.
