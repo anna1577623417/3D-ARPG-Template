@@ -32,6 +32,7 @@ def controls(source):
                 shutil.copyfile(source / file, path)
 
         for label, file, xpath, attr, value in (
+            ("bad aggregate", "OwnerFault.xml", ".", "result", "Passed"),
             ("wrong target", "OwnerFault.xml", ".//test-case", "fullname", "Other"),
             ("unexpected error", "OwnerFault.xml", ".//test-case/failure/message", None, "compile failed"),
             ("wrong platform", "OwnerFault.xml", ".//property[@name='platform']", "value", "EditMode"),

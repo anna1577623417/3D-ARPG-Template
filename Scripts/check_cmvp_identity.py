@@ -17,7 +17,7 @@ CASES = Counter(PREFIX + s for s in (
 
 
 def check_failure(root):
-    require(root.tag == "test-run" and root.get("result") == "Failed", "no failing control")
+    require(root.tag == "test-run" and root.get("result") == "Failed(Child)", "no failing control")
     audit.counts_match(root, dict(total=1, testcasecount=1, passed=0, failed=1,
                                  skipped=0, inconclusive=0))
     platforms = root.findall("test-suite/properties/property[@name='platform']")
