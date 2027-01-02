@@ -38,6 +38,11 @@ def check_samples(rows):
 
 
 def check(folder, sha):
+    if not (folder / "manifest.json").exists():
+        for step in (folder / "status.tsv").read_text().splitlines():
+            name, code, _ = step.split("\t")
+            require(code == "0", f"baseline incomplete: {name} exit {code}")
+        raise ValueError("baseline manifest missing")
     verify(folder, sha, Path(__file__).with_name("CmvpBaseline.json"), True)
     check_cases(folder, True)
     steps = [r.split("\t") for r in (folder / "author-status.tsv").read_text().splitlines()]
@@ -58,4 +63,7 @@ def check(folder, sha):
 
 
 if __name__ == "__main__":
-    check(Path(sys.argv[1]), sys.argv[2])
+    try:
+        check(Path(sys.argv[1]), sys.argv[2])
+    except (OSError, ValueError, LookupError, StopIteration, csv.Error) as error:
+        sys.exit(f"FAIL author evidence: {error}")
