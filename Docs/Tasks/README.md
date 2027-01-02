@@ -245,3 +245,7 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 ### CMVP · 动作制作到执行
 
 [Move 41～50 开发记录与下一批](../DevLogs/CMVP-Author.md) · [制作实验](../Testing/CmvpFit/Authoring.md)。独立 .NET 已验证，Unity 授权受阻，原编号补跑。
+
+### CMVP · 可撤销时长编辑
+
+[Move 51～60 及 44～49 补验](../DevLogs/CMVP-Duration.md) · [预览对照方法](../Testing/CmvpFit/DurationEdit.md)。隔离样例通过，正式编辑器及人工验收待办。
