@@ -253,3 +253,5 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 ### CMVP · 组合裁剪与预览一致性
 
 [Move 61～70 及下一批](../DevLogs/CMVP-Timing.md) · [联合采样实验](../Testing/CmvpFit/Timing.md)。已验证隔离草稿、乱序查看与双角色播放。正式编辑器、代际保护和人工验收待办。
+
+[CMVP · ADS 到 KV 的输入、角色与表现请求验证](../DevLogs/CMVP-Response.md)

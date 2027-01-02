@@ -26,3 +26,9 @@ bash Scripts/run-cmvp-response.sh 7fe2936261d2579fd385d0b2602628ab102c31c2 "$OUT
 ```
 
 检查 exit.txt、Response.xml、Response.csv 和 Response.csv.events。Editor.log 仅留本地。该命令不替代全量回归。
+
+## 2027-01-02 UTC 实测
+
+被测 main 7fe2936261d2579fd385d0b2602628ab102c31c2，脚手架 58640db2eb701276e10094038ded2e64418f0bd8。Unity 6000.7.0b11 单项 PlayMode 1/1，退出 0。上表全部断言通过。执行 1 输出 Audio.Swing、Cancelled。执行 2 输出 Audio.Swing、VFX.Trail、Completed。7 个节点高度依次为 4、0.5、0.75、4、0.5、1.125、4。Roslyn 编译通过。本次未重跑全量回归。
+
+[脱敏结果](../Testing/CmvpFit/ResponseEvidence.zip) 内含 NUnit XML、退出码、测试输入脚本摘要与两份轨迹。XML 移除机器环境、路径、输出及设置。下一步将同一路径接入已有输入窗口对照，验证窗口内外请求，不扩展完整事件系统。
