@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse
 import csv
 import math
+import json
 import re
 import subprocess
 import sys
@@ -56,8 +57,9 @@ def check_trace(rows):
     require(len(rows) == 128, "expected 64 steps for each action")
     length = float(rows[63]["old_source_s"])
     require(math.isfinite(length) and length > 0, "invalid source length")
+    summary = {}
     for index, (name, duration) in enumerate((("Punch", .8333334), ("QuickJab", .35))):
-        arm = []
+        peaks = {}
         previous = -1
         for step, row in enumerate(rows[64 * index:64 * (index + 1)], 1):
             require(row["action"] == name and int(row["step"]) == step, "missing or reordered pose")
@@ -75,11 +77,17 @@ def check_trace(rows):
             fraction = progress if index == 0 else .1 + .55 * (2 * progress + progress**2) / 3
             require(abs(old / length - fraction) < 1e-7, "wrong reference trajectory")
             previous = old
-            arm.append(number("arm_motion_deg"))
+            for key, value in (("arm_motion_deg", number("arm_motion_deg")),
+                               ("source_error_s", abs(old - number("new_source_s"))),
+                               ("max_angle_deg", number("max_angle_deg")),
+                               ("max_position_m", number("max_position_m"))):
+                if key not in peaks or value > peaks[key]["value"]:
+                    peaks[key] = dict(value=value, step=step, elapsed_s=number("elapsed_s"))
             require(number("max_angle_deg") < .1 and number("max_position_m") < .0001,
                     "pose mismatch")
-        require(max(arm) > 1, "static reference")
-        print(f"PASS {name}: 64 steps, peak arm rotation {max(arm):.3f} degrees")
+        require(peaks["arm_motion_deg"]["value"] > 1, "static reference")
+        summary[name] = peaks
+    return summary
 
 
 def check_cases(folder, ranges=False):
@@ -96,7 +104,11 @@ def check_cases(folder, ranges=False):
 
     if ranges:
         with (folder / "RangeReplay.csv").open(newline="") as f:
-            check_trace(list(csv.DictReader(f)))
+            reader = csv.DictReader(f)
+            require(reader.fieldnames == "action step duration_s elapsed_s old_source_s new_source_s arm_motion_deg max_angle_deg max_position_m".split(), "wrong trace header")
+            summary = check_trace(list(reader))
+            print(json.dumps(summary, sort_keys=True))
+            return summary
 
 
 def main():
@@ -105,7 +117,10 @@ def main():
     parser.add_argument("--project", type=Path)
     parser.add_argument("--reports", type=Path)
     parser.add_argument("--ranges", action="store_true", help="require the Move 11–20 tests and trace")
+    parser.add_argument("--summary", type=Path, help="new path for verified range peaks")
     args = parser.parse_args()
+    if args.summary and not (args.reports and args.ranges):
+        parser.error("--summary requires --reports and --ranges")
     rev = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
     check_inputs(lambda path: git("show", rev + ":" + path))
     print("PASS tracked inputs", rev)
@@ -114,7 +129,12 @@ def main():
         print("PASS exported inputs after tests")
     if args.reports:
         print(verify(args.reports, rev, Path(__file__).with_name("CmvpBaseline.json"), True))
-        check_cases(args.reports, args.ranges)
+        summary = check_cases(args.reports, args.ranges)
+        if args.summary:
+            with args.summary.open("x") as output:
+                json.dump(dict(subject=rev, peaks=summary, traceSha256=sha256(
+                    (args.reports / "RangeReplay.csv").read_bytes()).hexdigest()), output, indent=2)
+                output.write("\n")
 
 
 if __name__ == "__main__":

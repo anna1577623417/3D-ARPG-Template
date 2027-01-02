@@ -92,5 +92,5 @@ if [[ ${CMVP_FIT:-0} == 1 ]]; then
         suite "Fit$mode" "$mode" -testFilter "Arpg.Tests.Animation.$class"
     done
     cd "$repo"
-    python3 -B "$tools/check_cmvp_fit.py" "$sha" --project "$p" --reports "$o" --ranges | tee "$o/fit-check.log"
+    python3 -B "$tools/check_cmvp_fit.py" "$sha" --project "$p" --reports "$o" --ranges --summary "$o/RangeSummary.json" | tee "$o/fit-check.log"
 fi

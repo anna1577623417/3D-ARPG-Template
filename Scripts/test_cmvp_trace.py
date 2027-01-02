@@ -23,6 +23,18 @@ class TraceGateTests(unittest.TestCase):
         with redirect_stdout(StringIO()):
             check_trace(fixture())
 
+    def test_peak_is_local_to_action_and_reports_first_tie(self):
+        rows = fixture()
+        rows[3]["max_angle_deg"] = rows[6]["max_angle_deg"] = .04
+        rows[67]["max_position_m"] = .00005
+        rows[70]["new_source_s"] += 5e-8
+        summary = check_trace(rows)
+        self.assertEqual(summary["Punch"]["max_angle_deg"]["step"], 4)
+        self.assertEqual(summary["QuickJab"]["max_position_m"]["step"], 4)
+        self.assertEqual(summary["QuickJab"]["source_error_s"]["step"], 7)
+        self.assertEqual(summary["QuickJab"]["source_error_s"]["elapsed_s"], .35 * 7 / 64)
+        self.assertEqual(summary["Punch"]["max_position_m"]["value"], 0)
+
     def test_reject_corrupt_numeric_fields(self):
         for field, value in (("elapsed_s", "nan"), ("old_source_s", .9), ("new_source_s", .3),
                              ("max_angle_deg", .1), ("max_position_m", .0001), ("step", 42)):
