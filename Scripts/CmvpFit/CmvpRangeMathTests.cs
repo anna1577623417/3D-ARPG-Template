@@ -11,6 +11,52 @@ namespace Arpg.Tests.Animation
     public sealed class CmvpRangeMathTests
     {
         [Test]
+        public void TwoLiveClocksCanReadOneMapWhileAReplacementIsAuthored()
+        {
+            var knots = new[] { (0d, 1d), (1d, 1d) };
+            var old = new ActionClipTimeMap(1, .25, .75, knots);
+            var a = new Arpg.Gameplay.Action.ActionClock();
+            var b = new Arpg.Gameplay.Action.ActionClock();
+            long first = a.Start(2).Id, other = b.Start(2).Id;
+            Assert.That(a.TryAdvance(first, .5, out var left), Is.True);
+            Assert.That(b.TryAdvance(other, 1.5, out var right), Is.True);
+            Assert.That(old.SampleSeconds(left.Progress), Is.EqualTo(.375));
+            Assert.That(old.SampleSeconds(right.Progress), Is.EqualTo(.625));
+
+            knots[0] = (0d, 0d);
+            var edited = new ActionClipTimeMap(1, .25, .75, knots);
+            long changed = b.Replace(other, 1, out var retired).Id;
+            Assert.That(retired.Progress, Is.EqualTo(.75));
+            Assert.That(b.TryAdvance(other, .25, out _), Is.False);
+            Assert.That(a.TryAdvance(first, .5, out left), Is.True);
+            Assert.That(b.TryAdvance(changed, .5, out right), Is.True);
+            Assert.That(old.SampleSeconds(left.Progress), Is.EqualTo(.5));
+            Assert.That(edited.SampleSeconds(right.Progress), Is.EqualTo(.375));
+            Assert.Throws<ArgumentException>(() => edited = new ActionClipTimeMap(1, .75, .75, knots));
+            Assert.That(b.TryAdvance(changed, .25, out right), Is.True);
+            Assert.That(edited.SampleSeconds(right.Progress), Is.EqualTo(.53125));
+        }
+
+        [Test]
+        public void ResolvedTailUsesSourceCoordinatesAcrossRestart()
+        {
+            var range = new CmvpPlaybackRange(.25, .75).Resolve(.5, 1);
+            var map = new ActionClipTimeMap(1, range.From, range.To, new[] { (0d, 1d), (1d, 1d) });
+            var clock = new Arpg.Gameplay.Action.ActionClock();
+            long first = clock.Start(2).Id;
+            Assert.That(clock.TryAdvance(first, 2, out _), Is.True);
+            long next = clock.Start(1).Id;
+            Assert.That(clock.TryCancel(first, out _), Is.False);
+            Assert.That(map.SampleSeconds(clock.Current.Progress), Is.EqualTo(.5));
+            for (int i = 1; i <= 64; ++i)
+            {
+                Assert.That(clock.TryAdvance(next, 1d / 64, out var now), Is.True);
+                Assert.That(map.SampleSeconds(now.Progress), Is.EqualTo(.5 + i / 256d));
+            }
+            Assert.That(clock.TryAdvance(next, 0, out _), Is.False);
+        }
+
+        [Test]
         public void ComposeAndInvertWithinSource()
         {
             var s = new CmvpPlaybackRange(.2 / 2.4, 2 / 2.4);

@@ -75,7 +75,7 @@ suite Scaffold PlayMode -testFilter Arpg.Tests.Animation.CmvpScaffoldTests
 python3 "$tools/verify_cmvp.py" "$o" --sha "$sha" --contract "$contract" --record
 
 # Optional P02 candidate. Only the exported copy receives these types.
-if [[ ${CMVP_FIT:-0} == 1 ]]; then
+if [[ ${CMVP_FIT:-0} == 1 || ${CMVP_AUTHOR:-0} == 1 ]]; then
     fit="$tools/CmvpFit"
     ledger=fit-status.tsv
     export CMVP_RANGE_TRACE="$o/RangeReplay.csv"
@@ -93,6 +93,28 @@ if [[ ${CMVP_FIT:-0} == 1 ]]; then
     done
     cd "$repo"
     python3 -B "$tools/check_cmvp_fit.py" "$sha" --project "$p" --reports "$o" --ranges --summary "$o/RangeSummary.json" | tee "$o/fit-check.log"
+fi
+
+if [[ ${CMVP_AUTHOR:-0} == 1 ]]; then
+    cd "$p"
+    ledger=author-status.tsv
+    export CMVP_AUTHOR_TRACE="$o/Author.csv"
+    test ! -e Assets/CmvpAuthorProbe
+    test ! -e Assets/CmvpAuthorProbe.meta
+    export CMVP_AUTHOR_EXPORT=1
+    for mode in EditMode PlayMode; do
+        class="CmvpAuthor${mode}Tests"
+        target="Assets/Arpg/Tests/$mode/Animation/$class.cs"
+        test ! -e "$target"
+        cp "$fit/$class.cs" "$target"
+        suite "Author$mode" "$mode" -testFilter "Arpg.Tests.Animation.$class"
+    done
+    # Retain the files only in the disposable export until its EXIT trap runs.
+    for asset in Source Full Tail; do
+        test -s "Assets/CmvpAuthorProbe/$asset.asset"
+    done
+    cd "$repo"
+    python3 -B "$tools/check_cmvp_author.py" "$o" "$sha" | tee "$o/author-check.log"
 fi
 
 # Only the throwaway export is mutated. A failure must be the intended assertion.

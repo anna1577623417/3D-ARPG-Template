@@ -46,12 +46,16 @@ namespace Arpg.Presentation.Animation
         // Validate both drafts before exposing either plan. IDs are scoped to this rehearsal pair.
         public static (CmvpFitPlan First, CmvpFitPlan Second) CompilePair(CmvpActionDraft a, CmvpActionDraft b)
         {
-            if (!a || !b || !a.Source || a.Source != b.Source ||
-                string.IsNullOrWhiteSpace(a.Source.StableId) ||
-                string.IsNullOrWhiteSpace(a.StableId) || string.IsNullOrWhiteSpace(b.StableId) ||
+            if (!a || !b) throw new ArgumentException("Missing action.", !a ? "First" : "Second");
+            if (!a.Source || !b.Source || a.Source != b.Source)
+                throw new ArgumentException("Expected one shared source.", !a.Source ? "First.Source" : "Second.Source");
+            if (string.IsNullOrWhiteSpace(a.Source.StableId))
+                throw new ArgumentException("Missing source identity.", "Source.StableId");
+            if (string.IsNullOrWhiteSpace(a.StableId) || string.IsNullOrWhiteSpace(b.StableId) ||
                 a.StableId == b.StableId)
-                throw new ArgumentException("Expected distinct action IDs and one identified shared source.");
-            return (a.Compile(), b.Compile());
+                throw new ArgumentException("Expected distinct action IDs.",
+                    string.IsNullOrWhiteSpace(a.StableId) ? "First.StableId" : "Second.StableId");
+            return (a.Compile("First."), b.Compile("Second."));
         }
 
         private void RequireFit()
@@ -59,15 +63,31 @@ namespace Arpg.Presentation.Animation
             if (!Fit) throw new NotSupportedException("Unlocked timing requires a separate decision.");
         }
 
-        public CmvpFitPlan Compile()
+        public CmvpFitPlan Compile() => Compile("");
+
+        private CmvpFitPlan Compile(string path)
         {
             RequireFit();
-            if (!Source || !Source.Clip || Source.Clip.empty || Source.Clip.isLooping ||
+            if (!Source) throw new ArgumentException("Missing source.", path + nameof(Source));
+            if (!Source.Clip || Source.Clip.empty || Source.Clip.isLooping ||
                 Source.Clip.legacy || Source.Clip.events.Length != 0)
-                throw new ArgumentException("Expected a bound, non-looping action without native events.");
-            var segment = new CmvpPlaybackRange(Source.From, Source.To).Resolve(PlaybackFrom, PlaybackTo);
-            return new CmvpFitPlan(Source.Clip, Duration, segment.From, segment.To, TrackProgress,
-                Array.ConvertAll(Rates, p => ((double)p.Progress, (double)p.Rate)));
+                throw new ArgumentException("Expected a bound, non-looping action without native events.", path + "Source.Clip");
+            if (!(Duration > 0 && Duration < float.PositiveInfinity))
+                throw new ArgumentException("Expected finite positive seconds.", path + nameof(Duration));
+            if (!(TrackProgress >= 0 && TrackProgress <= 1))
+                throw new ArgumentException("Expected normalized progress.", path + nameof(TrackProgress));
+            CmvpPlaybackRange source, segment;
+            try { source = new CmvpPlaybackRange(Source.From, Source.To); }
+            catch (ArgumentException e) { throw new ArgumentException(e.Message, path + "Source.From/To", e); }
+            try { segment = source.Resolve(PlaybackFrom, PlaybackTo); }
+            catch (ArgumentException e) { throw new ArgumentException(e.Message, path + "PlaybackFrom/PlaybackTo", e); }
+            if (Rates == null) throw new ArgumentException("Missing rates.", path + nameof(Rates));
+            try
+            {
+                return new CmvpFitPlan(Source.Clip, Duration, segment.From, segment.To, TrackProgress,
+                    Array.ConvertAll(Rates, p => ((double)p.Progress, (double)p.Rate)));
+            }
+            catch (ArgumentException e) { throw new ArgumentException(e.Message, path + nameof(Rates), e); }
         }
     }
 
