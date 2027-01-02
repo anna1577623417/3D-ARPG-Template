@@ -233,3 +233,7 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 ### CMVP P02 · 共享源与双层裁剪
 
 [Move 11～20 开发记录](../DevLogs/CMVP-P02-Ranges.md) · [字段决议与复验](../Testing/CmvpFit/RangeDecision.md) · [下一批十项与档位](../Testing/CmvpFit/AfterRanges.md)。正式迁移待审。
+
+### CMVP P02 · 双区间复验与执行身份
+
+[Move 21～30 开发记录](../DevLogs/CMVP-P02-Review.md) · [执行身份与退出](../Testing/CmvpFit/IdentityReview.md) · [Move 31～40 与档位](../Testing/CmvpFit/NextReview.md)。隔离实测通过，采集开销待复测，P03 待审。
