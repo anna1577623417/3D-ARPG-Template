@@ -16,5 +16,5 @@ csc=(dotnet "$sdk/8.0.416/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -l
 attr="$f/com.unity.test-framework/UnityEngine.TestRunner/NUnitExtensions/Attributes"
 "${csc[@]}" "${ref[@]}" -out:"$m/UnityEngine.TestRunner.dll" "$attr"/{UnityCombinatorialStrategy,UnityTestAttribute}.cs
 mapfile -d '' runtime < <(find "$m/Assets" -name '*.cs' -print0)
-"${csc[@]}" "${ref[@]}" -out:"$m/Probe.dll" -r:"$m/UnityEngine.TestRunner.dll" "${runtime[@]}" Scripts/CmvpFit/*.cs
+"${csc[@]}" "${ref[@]}" -out:"$m/Probe.dll" -r:"$m/UnityEngine.TestRunner.dll" "${runtime[@]}" Scripts/CmvpFit/*.cs Scripts/CmvpIdentityTests.cs
 echo 'PASS Roslyn compile only'

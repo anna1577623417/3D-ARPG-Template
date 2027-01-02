@@ -94,3 +94,35 @@ if [[ ${CMVP_FIT:-0} == 1 ]]; then
     cd "$repo"
     python3 -B "$tools/check_cmvp_fit.py" "$sha" --project "$p" --reports "$o" --ranges --summary "$o/RangeSummary.json" | tee "$o/fit-check.log"
 fi
+
+# Only the throwaway export is mutated. A failure must be the intended assertion.
+if [[ ${CMVP_IDENTITY:-0} == 1 ]]; then
+    cd "$p"
+    ledger=identity-status.tsv
+    target=Assets/Arpg/Tests/PlayMode/Animation/CmvpIdentityTests.cs
+    test ! -e "$target"
+    cp "$tools/CmvpIdentityTests.cs" "$target"
+    filter=Arpg.Tests.Animation.CmvpIdentityTests
+    suite Identity PlayMode -testFilter "$filter"
+    owner=Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs
+    cp "$owner" "$m/owner"
+    python3 - "$owner" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+src = p.read_bytes()
+guard = b"if (retainPose && _activeId == 0 && !_resumeMovement)"
+if src.count(guard) != 1:
+    sys.exit("unexpected owner guard")
+p.write_bytes(src.replace(guard, b"if (retainPose && !_resumeMovement)"))
+PY
+    rc=0
+    unity OwnerFault -runTests -testPlatform PlayMode -testResults "$o/OwnerFault.xml" \
+        -testFilter "$filter.CompletionPreservesSuccessor" || rc=$?
+    cp "$m/owner" "$owner"
+    git -C "$repo" show "$sha:$owner" | cmp - "$owner"
+    suite IdentityRestored PlayMode -testFilter "$filter"
+    test "$rc" = 2
+    cd "$repo"
+    python3 -B "$tools/check_cmvp_identity.py" "$o" "$sha" | tee "$o/identity-check.log"
+fi
