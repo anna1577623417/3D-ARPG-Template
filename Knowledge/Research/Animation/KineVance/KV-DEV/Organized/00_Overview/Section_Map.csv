@@ -1,0 +1,1826 @@
+Source,Start,End,OriginalHeading,Destination,Review
+ACD.md,1,2,思考了 1m 48s,01_ACD/ACD-00_System_Introduction.md,章首衔接或界面信息
+ACD.md,3,18,AD × KV 专题研究：AnimationProfile 动画描述资产与系统边界,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,19,36,一、现有 KV 动画系统的实际资产与功能,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,37,67,1\. 已经存在的 AnimationProfile 雏形,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,68,97,2\. 现有资产已经通过复用场景的验证,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,98,101,32/32,01_ACD/ACD-00_System_Introduction.md,章首衔接或界面信息
+ACD.md,102,105,35/35,01_ACD/ACD-00_System_Introduction.md,章首衔接或界面信息
+ACD.md,106,111,20/20,01_ACD/ACD-00_System_Introduction.md,章首衔接或界面信息
+ACD.md,112,153,二、回顾 KV 与 AD 原来的研究决议,01_ACD/ACD-00_System_Introduction.md,原决议见账本，章内归并解释
+ACD.md,154,206,三、重新认识动画资产的六个层次,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,207,272,四、AnimationProfile 与 AnimationBinding 的本质区别,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,273,314,五、AnimationProfile 候选数据架构 V0.1,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,315,338,5.1 动画语义分类,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,339,355,5.2 可选的步态分析数据,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,356,386,步态分析数据示意,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,387,410,六、一个必须重视的问题：时间映射,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,411,452,KV 动画时间映射实验台,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,453,456,0.400s,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,457,460,0.570s,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,461,464,1.200s,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,465,468,35.0%,01_ACD/ACD-00_System_Introduction.md,章首衔接或界面信息
+ACD.md,469,489,这对 AnimationProfile 的设计有什么影响？,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,490,495,七、AnimationMarker 与 ADTL 的关系,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,496,524,同一动作的双时间域,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,525,530,八、AnimationProfile 与三轴 MotionProfile,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,531,574,原始动画轨迹提取示意,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,575,614,九、面向未来 Motion Matching 的资产设计,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,615,618,十、未来 AD 编辑器应该如何使用 AnimationProfile？,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,619,684,AD · Animation Binding,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,685,711,十一、现有 ActionClipDefinition 应该如何演进？,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,712,717,十二、AnimationProfile 后续研究路线,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,718,719,1 / 12,01_ACD/ACD-00_System_Introduction.md,章首衔接或界面信息
+ACD.md,720,769,8.3%,01_ACD/ACD-00_System_Introduction.md,章首衔接或界面信息
+ACD.md,770,790,十三、本轮候选研究决议,01_ACD/ACD-00_System_Introduction.md,原决议见账本，章内归并解释
+ACD.md,791,815,十四、当前研究的限制与下一步,01_ACD/ACD-00_System_Introduction.md,按同主题重新编排
+ACD.md,816,817,思考了 29s,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,818,835,ACD-01 · 动画资产分类与静态数据结构研究,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,836,837,2 / 12,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,838,847,16.7%,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,848,849,第一部分：我们当前究竟遇到了什么问题？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,850,917,问题 01：现有 ACD 是一个动作播放配置，而不是完整的动画描述资产,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,918,927,解决思路,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,928,933,问题 02：一个 AnimationClip 是否只能对应一个 ACD？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,934,959,同一动画素材的多种片段定义,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,960,1001,解决思路,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1002,1023,问题 03：ACD 是否应该支持循环动画？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1024,1061,解决思路：将循环属性设计成播放策略,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1062,1084,问题 04：高级动画分析数据存放在哪里？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1085,1117,解决思路：区分人工配置和派生分析数据,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1118,1125,同一个 Clip 的分析数据可以共享吗？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1126,1149,问题 05：ACD 不应该强制采用统一的巨型数据结构,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1150,1193,解决思路：核心数据与可选能力模块分离,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1194,1249,ACD 能力配置示意,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1250,1251,第二部分：ACD 正式资产体系设计,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1252,1282,6\. 哪些对象应该成为独立资产？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1283,1290,7\. 完整静态资产关系,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1291,1321,8\. ACD V1 候选结构,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1322,1336,8.1 AnimationSegment,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1337,1362,8.2 AnimationSemanticData,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1363,1386,8.3 PlaybackDefaults,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1387,1388,第三部分：静态数据设计中的关键工程问题,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1389,1438,9\. 多层参数覆盖如何处理？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1439,1465,10\. ACD 的 Marker 到底采用哪一种时间坐标？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1466,1487,现有 SO_QuickJab 时间域复现,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1488,1491,50.0%,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,1492,1520,32.92%,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,1521,1574,11\. 动画素材缺失高级数据时怎么办？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1575,1625,12\. 大规模动画导入时如何避免资产失控？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1626,1627,第四部分：静态数据与运行时状态的边界,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1628,1641,13\. ACD 可以保存当前播放时间吗？,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1642,1647,20%,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,1648,1653,60%,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,1654,1678,90%,01_ACD/ACD-01_Asset_Model.md,章首衔接或界面信息
+ACD.md,1679,1686,第五部分：本轮候选决议,01_ACD/ACD-01_Asset_Model.md,原决议见账本，章内归并解释
+ACD.md,1687,1701,ACD-R013—R022：资产与职责,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1702,1716,ACD-R023—R032：高级功能与分析数据,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1717,1733,ACD-R033—R042：解析、迁移与工程治理,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1734,1737,12,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1738,1741,30,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1742,1743,42,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1744,1760,第六部分：后续研究路线,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1761,1766,本轮证据与研究限制,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1767,1782,下一轮 · ACD-02 研究导论,01_ACD/ACD-01_Asset_Model.md,按同主题重新编排
+ACD.md,1783,1802,ACD-02 · AD 与 ACD 解耦、动画绑定及配置权威研究,01_ACD/ACD-02_Consumer_Binding.md,章首衔接或界面信息
+ACD.md,1803,1852,一、重新理解 AD 与 ACD 的关系,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1853,1862,二、问题一：为什么 Duration 和 SpeedCurve 必须继续属于 AD？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1863,1868,0.8s,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1869,1874,1.8s,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1875,1898,0.4s,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1899,1918,解决思路,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1919,1926,交互实验：同一 ACD，不同 AD 的动作节奏,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1927,1942,1.00s,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1943,1946,0.400s,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1947,1950,0.210s,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1951,1954,14.0%,01_ACD/ACD-02_Consumer_Binding.md,章首衔接或界面信息
+ACD.md,1955,1960,1.69×,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,1961,2004,三、问题二：AD 持有动画速率曲线，是否依旧与动画系统耦合？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2005,2010,四、问题三：动画裁剪区间应该属于 AD 还是 ACD？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2011,2016,4.1 素材级裁剪,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2017,2022,4.2 使用级裁剪,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2023,2038,双层裁剪机制,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2039,2080,五、问题四：ACD 与 AD 字段的完整归属审查,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2081,2100,六、问题五：ACD 的 Marker 与 ADTL 如何进一步解耦？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2101,2124,素材时间轴与动作时间轴,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2125,2132,七、ACD 的正式迭代方向,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2133,2198,7.1 ACD V2 候选结构,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2199,2228,7.2 ACD 是否还能脱离 AD 独立播放？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2229,2294,八、AD 的静态数据结构如何调整？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2295,2318,九、问题六：AD 引用 ACD，程序集是否仍然存在依赖？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2319,2372,十、未来 AD 与 KV 的运行时调用方式,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2373,2412,十一、MotionProfile 是否也应该通过 ACD 引用？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2413,2434,十二、现有 KV 源码应该如何迁移？,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2435,2450,建议施工阶段,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2451,2456,十三、本轮研究决议,01_ACD/ACD-02_Consumer_Binding.md,原决议见账本，章内归并解释
+ACD.md,2457,2471,ACD-R043—R052 · AD 与 ACD 职责解耦,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2472,2486,ACD-R053—R062 · 数据所有权,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2487,2501,ACD-R063—R072 · 运行时与迁移,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2502,2512,对此前决议的修正,01_ACD/ACD-02_Consumer_Binding.md,原决议见账本，章内归并解释
+ACD.md,2513,2516,42,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2517,2520,30,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2521,2522,72,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2523,2526,十四、研究进度与后续路线调整,01_ACD/ACD-02_Consumer_Binding.md,按同主题重新编排
+ACD.md,2527,2528,3 / 12,01_ACD/ACD-02_Consumer_Binding.md,章首衔接或界面信息
+ACD.md,2529,2567,25%,01_ACD/ACD-02_Consumer_Binding.md,章首衔接或界面信息
+ACD.md,2568,2569,思考了 2m 56s,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,2570,2593,ACD-03 · 多时间域、动画裁剪、变速与 TimeWarp 深度研究,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2594,2595,4 / 12,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,2596,2609,33.3%,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,2610,2630,一、我们究竟遇到了哪些问题？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2631,2641,第二部分：现有 KV 时间系统源码审查,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2642,2705,2.1 当前已有能力与缺口,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2706,2707,第三部分：多时间域研究,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2708,2764,三、问题一：一个动作究竟存在多少种时间？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2765,2793,解决思路：禁止使用含义模糊的时间字段,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2794,2795,第四部分：动画裁剪与速率映射,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2796,2819,四、问题二：为什么动画不能直接按照 Duration 除以 ClipLength 播放？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2820,2844,4.1 继承现有 KV 的积分归一化方案,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2845,2846,4.2 快慢刀实际时间映射实验,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2847,2878,TimeWarp · 快慢刀实验台,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2879,2882,0.400s,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2883,2886,0.905s,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2887,2890,42.06%,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,2891,2894,5.23×,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2895,2921,五、问题三：相对速率曲线与绝对倍率曲线不能混用,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2922,2938,解决思路,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2939,2940,第五部分：动态攻速与时间权威,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2941,2964,六、问题四：动作执行到一半，攻速突然发生变化怎么办？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2965,2976,解决思路：不修改 AD.Duration，而是改变 ActionClock 的推进速度,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2977,2992,动作中途攻速翻倍,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,2993,3002,与当前源码的差异,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3003,3021,七、问题五：视觉冻结与动作暂停是不是一回事？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3022,3025,不同冻结方式的时间推进,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3026,3049,进一步的工程问题：哪些东西应该继续运行？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3050,3051,第六部分：从整体 TimeWarp 到分阶段 TimeWarp,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3052,3070,八、问题六：只有一条速率曲线，能否精确对齐前摇、激活和后摇？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3071,3074,解决思路：引入 Phase TimeWarp,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3075,3100,分阶段时间映射,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3101,3119,8.1 但分段 TimeWarp 又会产生新的问题,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3120,3150,九、问题七：是否需要更多动画时间策略？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3151,3152,第七部分：动画时间反向映射,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3153,3174,十、问题八：ACD 的 Marker 如何显示在 AD 时间轴上？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3175,3186,解决思路：为 AnimationTimeMap 建立逆向查询能力,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3187,3196,Marker 反向映射实验,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3197,3200,50.00%,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,3201,3206,61.80%,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,3207,3232,10.1 零速率区间造成逆映射不唯一,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3233,3234,第八部分：TimeWarp 与三轴 MotionProfile 的同步,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3235,3252,十一、问题九：动画变速之后，MotionProfile 应不应该一起变速？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3253,3264,11.1 MotionProfile 应当支持不同时间域,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3265,3280,动作位移与动画变速对照,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3281,3284,0.52m,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3285,3288,0.00m,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3289,3302,11.2 哪些动作应该采用哪种时间策略？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3303,3327,11.3 三轴位移曲线的求值方式,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3328,3329,第九部分：时间推进与事件一致性,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3330,3363,十二、问题十：低帧率时，为什么会漏掉攻击判定？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3364,3373,十三、问题十一：动作被取消后，旧动画还在淡出怎么办？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3374,3397,逻辑生命周期与动画淡出生命周期,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3398,3399,第十部分：ACD 与 AD 的时间数据结构迭代,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3400,3443,十四、ACD V3 候选结构,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3444,3499,十五、AD 的时间配置候选结构,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3500,3537,十六、AnimationTimeMap 的能力演进,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3538,3539,第十一部分：AD Studio 时间编辑器设计,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3540,3581,十七、未来可视化编辑需要解决什么问题？,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3582,3585,0.744s,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3586,3606,50.22%,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,3607,3608,第十二部分：工程验收方案,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3609,3635,十八、不能仅凭动画看起来正确，就认为时间系统已经正确,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3636,3637,第十三部分：本轮候选研究决议,01_ACD/ACD-03_TimeMap_TimeWarp.md,原决议见账本，章内归并解释
+ACD.md,3638,3652,ACD-R073—R082 · 时间域与权威,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3653,3667,ACD-R083—R092 · TimeWarp 与动画节奏,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3668,3684,ACD-R093—R102 · 逆映射、运动与事件,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3685,3688,72,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3689,3692,30,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3693,3696,102,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3697,3700,第十四部分：研究路线与下一轮导论,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3701,3702,4 / 12,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,3703,3730,33.3%,01_ACD/ACD-03_TimeMap_TimeWarp.md,章首衔接或界面信息
+ACD.md,3731,3757,下一轮：ACD-04 · AnimationMarker 与 ADTL 深度协作,01_ACD/ACD-03_TimeMap_TimeWarp.md,按同主题重新编排
+ACD.md,3758,3759,思考了 19s,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,3760,3775,ACD-04 · AnimationMarker 与 ADTL 深度协作研究,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3776,3777,5 / 12,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,3778,3793,41.7%,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,3794,3810,一、本轮需要解决的问题,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3811,3820,第二部分：现有 KV 事件系统源码审查,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3821,3895,2.1 当前存在两套不同的 Marker 机制,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3896,3897,第三部分：Marker 的本质与职责,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3898,3939,三、问题一：Marker 是否就是 AnimationEvent？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3940,3966,四、建议建立四种不同的时间轴数据,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3967,3968,第四部分：Marker Point 与 Marker Window,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3969,3974,五、问题二：为什么单个时间点不够？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3975,3982,ACD_WalkForward · 足部语义轨道,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,3983,4000,5.1 MarkerPoint,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4001,4036,5.2 MarkerWindow,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4037,4053,5.3 MarkerWindow 不等于两个独立 MarkerPoint,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4054,4055,第五部分：Marker 身份与语义系统,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4056,4073,六、问题三：使用字符串、枚举、Tag 还是 GUID？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4074,4115,解决思路：将身份与语义分离,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4116,4148,七、问题四：同一段动画出现多个相同 Marker 怎么办？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4149,4150,第六部分：Marker Anchor 与 ADTL,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4151,4158,八、问题五：ADTL 如何引用 ACD 中的 Marker？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4159,4184,8.1 三种基础锚定方式,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4185,4200,九、Marker Offset 应该采用什么时间单位？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4201,4232,ADTL Marker Anchor 实验台,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4233,4236,61.80%,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,4237,4240,56.80%,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,4241,4244,0.618s,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4245,4256,0.568s,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4257,4268,十、自动适配与手动配置应当如何共存？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4269,4274,Manual,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4275,4282,SnapToMarker,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4283,4292,FollowMarker,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4293,4294,第七部分：替换 ACD 后的动作自动适配,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4295,4315,十一、问题六：能否替换动画而不重新制作整个 AD？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4316,4337,ACD 素材替换实验,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4338,4388,十二、需要建立 Animation Semantic Contract,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4389,4390,第八部分：事件派发与运行时架构,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4391,4436,十三、问题七：是否需要一个统一的 EventDispatcher？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4437,4448,十四、问题八：事件应该采用什么触发区间？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4449,4464,Marker Crossing 实验台,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4465,4478,4,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4479,4480,第九部分：持续事件与生命周期清理,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4481,4497,十五、问题九：为什么开启刀光之后，角色被打断，刀光可能永远不关闭？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4498,4549,解决思路：从成对事件升级为有生命周期的 Window,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4550,4551,第十部分：循环动画与混合事件去重,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4552,4557,十六、问题十：Walk 和 Run 混合时为什么会发出两次脚步声？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4558,4587,16.1 四种事件仲裁方案,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4588,4602,十七、循环 Marker 应使用展开时间,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4603,4608,循环 Marker 跨越实验,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4609,4612,2,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4613,4616,35%,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,4617,4624,3,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4625,4626,第十一部分：Marker 自动提取与人工修正,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4627,4660,十八、哪些 Marker 可以自动分析？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4661,4679,自动更新流程,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4680,4681,第十二部分：ACD Marker 静态数据结构,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4682,4733,十九、ACD V4 候选模型,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4734,4777,二十、ADTL 的 TimeAnchor 候选结构,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4778,4779,第十三部分：ACD Editor 与 AD Studio 协同设计,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4780,4799,二十一、未来的动画语义编辑器应该是什么样的？,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4800,4803,0.630s,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4804,4813,42%,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,4814,4815,第十四部分：工程验收,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4816,4842,二十二、Marker 专项测试清单,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4843,4844,第十五部分：本轮候选研究决议,01_ACD/ACD-04_Markers_ADTL.md,原决议见账本，章内归并解释
+ACD.md,4845,4859,ACD-R103—R112 · Marker 数据与职责,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4860,4874,ACD-R113—R122 · ADTL 锚定与自动适配,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4875,4891,ACD-R123—R132 · 事件执行与工具链,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4892,4895,102,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4896,4899,30,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4900,4901,132,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4902,4905,第十六部分：ACD 研究总进度,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4906,4907,5 / 12,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,4908,4935,41.7%,01_ACD/ACD-04_Markers_ADTL.md,章首衔接或界面信息
+ACD.md,4936,4962,下一轮 · ACD-05：Root Motion 提取与 XYZ 三轴运动分析,01_ACD/ACD-04_Markers_ADTL.md,按同主题重新编排
+ACD.md,4963,4964,思考了 34s,01_ACD/ACD-05_Motion_Analysis.md,章首衔接或界面信息
+ACD.md,4965,4985,ACD-05 · Root Motion 提取与 XYZ 三轴运动分析,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,4986,4987,6 / 12,01_ACD/ACD-05_Motion_Analysis.md,章首衔接或界面信息
+ACD.md,4988,4999,50%,01_ACD/ACD-05_Motion_Analysis.md,章首衔接或界面信息
+ACD.md,5000,5035,一、策划向能力预览,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5036,5037,第二部分：现有工程问题与技术基础,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5038,5063,二、当前 KV 是否已经具备完整的 Root Motion 能力？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5064,5065,第三部分：Root Motion 的数据所有权,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5066,5103,三、问题一：Root Motion、MotionProfile 与 KCC 有什么区别？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5104,5109,解决思路,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5110,5136,四、问题二：为什么不能直接依赖 Unity Root Motion？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5137,5138,第四部分：Root Motion 提取工具链,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5139,5152,五、问题三：如何准确获取动画的原始运动？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5153,5185,5.1 推荐提取方式,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5186,5206,5.2 完整提取流程,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5207,5208,第五部分：XYZ 三轴位移曲线,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5209,5223,六、问题四：为什么需要分别编辑三个轴？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5224,5255,6.1 策划交互实验：三轴运动编辑,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5256,5259,0.35m,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5260,5263,1.80m,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5264,5279,1.06m,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5280,5299,七、问题五：累计位移曲线应该如何保存？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5300,5323,一个重要细节：净位移不等于峰值，也不等于总路程,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5324,5325,第六部分：曲线拟合与关键点精简,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5326,5357,八、问题六：为什么之前提取的曲线明明很平滑，运动还是不自然？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5358,5366,8.1 位置、速度、加速度是三种不同的观察对象,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5367,5378,为什么位置曲线平滑还不够？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5379,5403,九、不同曲线算法应该服务不同的动作需求,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5404,5414,十、建议建立四级拟合策略,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5415,5416,曲线精简实验,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5417,5422,Key Reduction · 关键点精简,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5423,5426,31,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5427,5430,7,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5431,5436,77%,01_ACD/ACD-05_Motion_Analysis.md,章首衔接或界面信息
+ACD.md,5437,5459,十一、如何判断拟合后的曲线合格？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5460,5461,第七部分：Root Rotation 与空间坐标,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5462,5485,十二、问题七：旋转运动应该如何提取？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5486,5497,旋转数据建议,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5498,5528,十三、问题八：位移曲线应该采用哪个坐标系？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5529,5530,第八部分：In-place 动画与运动分离,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5531,5536,十四、问题九：如何避免角色实体移动一次，模型又移动一次？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5537,5564,解决思路,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5565,5566,第九部分：MotionProfile 与 AD 的正式协作,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5567,5612,十五、MotionProfile 是否只能手工制作？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5613,5641,十六、策划如何选择不同运动方式？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5642,5643,第十部分：ACD V5 静态结构迭代,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5644,5725,十七、ACD Motion Analysis 候选数据结构,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5726,5729,第十一部分：策划向能力总结,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5730,5733,DCS-ACD05 · 战斗动作运动设计能力,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5734,5739,动作运动提取、编辑与复用,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5740,5743,12,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5744,5747,3,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5748,5755,DC-01 · 从动画自动提取运动,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5756,5763,DC-02 · 自动生成 MotionProfile,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5764,5771,DC-03 · 独立调整攻击突进距离,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5772,5779,DC-04 · 制作复杂三轴空中动作,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5780,5787,DC-05 · 精细控制起步、加速、制动,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5788,5795,DC-06 · 支持快慢刀与运动同步,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5796,5805,DC-07 · 制作转身与旋转型攻击,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5806,5813,DC-08 · 制作不同方向的位移型闪避,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5814,5821,DC-09 · 自定义空中动作的重力行为,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5822,5831,DC-10 · 动画运动受环境约束,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5832,5839,DC-11 · 可视化预览运动轨迹,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5840,5847,DC-12 · 大规模动画运动资源复用,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5848,5849,第十二部分：策划制作案例,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5850,5899,十八、使用同一 ACD 制作四种战斗技能,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5900,5901,第十三部分：策划向验收标准,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5902,5909,十九、不是程序说功能完成，而是策划能够完成指定任务,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5910,5967,0/12,01_ACD/ACD-05_Motion_Analysis.md,章首衔接或界面信息
+ACD.md,5968,5969,第十四部分：施工优先级,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,5970,6011,二十、哪些功能应该先做？,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6012,6013,第十五部分：本轮候选研究决议,01_ACD/ACD-05_Motion_Analysis.md,原决议见账本，章内归并解释
+ACD.md,6014,6028,ACD-R133—R142 · 运动数据与职责,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6029,6043,ACD-R143—R152 · 三轴曲线与运动质量,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6044,6060,ACD-R153—R162 · 资产工具与策划生产,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6061,6064,132,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6065,6068,30,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6069,6070,162,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6071,6074,第十六部分：ACD 总体研究进度,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6075,6076,6 / 12,01_ACD/ACD-05_Motion_Analysis.md,章首衔接或界面信息
+ACD.md,6077,6102,50%,01_ACD/ACD-05_Motion_Analysis.md,章首衔接或界面信息
+ACD.md,6103,6119,下一轮 · ACD-06：步态、支撑脚与足部接触,01_ACD/ACD-05_Motion_Analysis.md,按同主题重新编排
+ACD.md,6120,6135,从本轮开始，我们的技术研究将同时维护两类成果：,03_Historical_Development/Interlude_Research_and_Delivery.md,章首衔接或界面信息
+ACD.md,6136,6201,一、目前哪些内容可以直接开发？,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6202,6232,二、不能将所有研究成果都归入 KV,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6233,6244,三、建议立即建立 ACD 正式迭代专项,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6245,6257,四、具体开发批次,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6258,6293,特别注意：不要等待 ADS 全部开发完成,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6294,6335,五、研究主线是否需要暂停？,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6336,6343,六、第一阶段的策划交付目标,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6344,6367,0/10,03_Historical_Development/Interlude_Research_and_Delivery.md,章首衔接或界面信息
+ACD.md,6368,6385,七、哪些研究决议现在应该冻结？,03_Historical_Development/Interlude_Research_and_Delivery.md,原决议见账本，章内归并解释
+ACD.md,6386,6425,八、总体建议,03_Historical_Development/Interlude_Research_and_Delivery.md,按同主题重新编排
+ACD.md,6426,6427,思考了 2m 14s,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,章首衔接或界面信息
+ACD.md,6428,6443,ACD-DEV-00 · 第一轮技术决议确定与施工范围冻结,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6444,6462,一、决议状态管理,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6463,6483,二、首先确定十项最高级架构决议,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6484,6487,三、192 项决议筛选总览,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6488,6493,136 项,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6494,6499,45 项,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6500,6505,6 项,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6506,6513,5 项,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6514,6699,ACD Decision Ledger V1.0,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6700,6709,四、ACD-00 / ACD-01：资产基础决议确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6710,6728,4.1 确定 ACD 的正式定位,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6729,6786,4.2 确定 ACD 的数据组织方式,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6787,6800,4.3 正式取消五项旧决议,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6801,6816,4.4 ACD 不强制一对一包装 AnimationClip,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6817,6826,五、ACD-02：AD 与 ACD 解耦决议确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6827,6849,5.1 正式冻结字段归属,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6850,6888,5.2 确定 ACD 的长期结构,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6889,6926,5.3 确定双入口、单运行时架构,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6927,6936,六、ACD-03：时间映射决议确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,6937,6959,6.1 冻结现有积分归一化方案,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6960,6981,6.2 冻结正反向时间映射契约,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6982,6994,6.3 暂缓 Phase TimeWarp,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,6995,7002,七、ACD-04：Marker 与 ADTL 决议确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,7003,7034,7.1 正式确定 Marker 不是 Gameplay Event,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7035,7059,7.2 正式确定 Marker 数据结构,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7060,7076,7.3 ADTL 锚定暂不进入本期施工,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7077,7088,八、ACD-05：Root Motion 与三轴运动决议确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,7089,7103,8.1 正式冻结运动权威,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7104,7119,8.2 接受以下后续开发方向,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7120,7129,8.3 暂缓垂直运动策略,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7130,7139,九、ACD-06：步态与足部接触决议确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,7140,7191,9.1 本期最重要的开发内容：GaitData 迁移,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7192,7204,9.2 接受后续步态建设方向,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7205,7216,9.3 暂缓三项高级步态方案,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7217,7246,十、最终确定的 KV 与其他系统职责边界,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7247,7248,十一、第一期正式施工白名单,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7249,7316,KV-ACD-V2 Foundation,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7317,7335,第一阶段施工禁止事项,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7336,7392,十二、现有资产迁移决议,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,7393,7394,十三、策划向能力目录同步确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7395,7419,DCS-ACD-F01 · 第一阶段策划交付能力,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7420,7449,第一阶段完成后的实际制作场景,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7450,7455,十四、本期工程验收标准冻结,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7456,7511,0/12,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,章首衔接或界面信息
+ACD.md,7512,7545,十五、后续施工与研究路线确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,按同主题重新编排
+ACD.md,7546,7549,十六、本轮最终决议,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,7550,7597,第一轮架构决议确定,03_Historical_Development/ACD-DEV-00_Decision_Freeze_V1.0.md,原决议见账本，章内归并解释
+ACD.md,7598,7611,ACD-DEV-01 · 正式技术路线选型与核心决议确定,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,章首衔接或界面信息
+ACD.md,7612,7613,一、三种架构路线的比较与选型,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7614,7625,方案 A · 传统动画配置模式,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7626,7637,方案 B · 全能 ACD 模式,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7638,7651,方案 C · 分层资产与独立消费者模式,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7652,7657,二、正式确定的系统分层,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7658,7663,Source Asset,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7664,7669,ACD,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7670,7675,Consumer Binding,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7676,7681,AnimationPlan,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7682,7687,PlaybackInstance,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7688,7695,Pose Processing,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7696,7701,三、我选择的24项核心架构决议,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,原决议见账本，章内归并解释
+ACD.md,7702,7712,第一组：动画资产与数据归属,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7713,7754,选择理由,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7755,7765,第二组：动画时间与运行时执行,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7766,7795,选择理由,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7796,7806,第三组：Marker、分析数据与运动,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7807,7822,选择理由,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7823,7837,第四组：Locomotion、扩展与工程治理,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7838,7841,四、关键技术方案的进一步取舍,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7842,7882,4.1 ACD 采用模块组合，而不是继承体系,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7883,7894,4.2 采用两级裁剪，但不允许无限嵌套,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7895,7922,两级裁剪 · 正式选型示例,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7923,7930,30.0% — 70.0%,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,章首衔接或界面信息
+ACD.md,7931,7956,4.3 Marker 采用稳定 ID + 语义字符串,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7957,7976,4.4 动画分析数据采用独立存储优先,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,7977,8000,五、未来各个系统应该如何使用 ACD？,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8001,8004,六、第一阶段我会选择开发哪些能力？,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8005,8021,第一批 · KV-ACD Foundation,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8022,8040,第二批 · KV Motion Analysis,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8041,8055,第三批 · KV Gait Analysis,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8056,8076,七、暂时不建议确定的技术方案,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8077,8105,八、正式选型后的 ACD 最小结构,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8106,8130,独立播放配置,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8131,8145,关于现有 KV 的处理,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8146,8147,九、策划向能力总结,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8148,8217,DCS-BASE · 选型完成后的系统能力地图,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8218,8219,十、当前决议最终确认表,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,原决议见账本，章内归并解释
+ACD.md,8220,8225,ACD V1.1 · 推荐确认清单,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8226,8261,16/16,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,章首衔接或界面信息
+ACD.md,8262,8319,十一、最终推荐路线,03_Historical_Development/ACD-DEV-01_Technical_Selection_V1.1.md,按同主题重新编排
+ACD.md,8320,8367,思考了 9s,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,章首衔接或界面信息
+ACD.md,8368,8399,一、现有工程的施工基础,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8400,8419,二、确定施工后的目标架构,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8420,8428,三、正式工作包与施工顺序,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8429,8475,四、F00 · 工程审计与基准建立,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8476,8565,五、F01 · ACD 核心数据结构升级,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8566,8674,六、F02 · PlaybackRequest 动画使用契约,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8675,8748,七、F03 · Marker 基础设施,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8749,8838,八、F04 · TimeMap 正反向映射,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8839,8889,九、F05 · 最小 AnimationPlan,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8890,8961,十、F06 · GaitData 迁移,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,8962,9012,十一、F07 · 第一阶段可视化编辑器,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,9013,9088,十二、正式资产迁移方案,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,9089,9101,十三、工程验收矩阵,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,9102,9140,十四、策划向能力总结,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,9141,9215,十五、可直接交付 Codex 的第一阶段开发指令,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,9216,9221,十六、后续系统建设路线,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,9222,9261,十七、当前研究与施工进度,03_Historical_Development/ACD-DEV-02_Foundation_Spec.md,按同主题重新编排
+ACD.md,9262,9263,思考了 34s,01_ACD/ACD-07_Locomotion_Semantics.md,章首衔接或界面信息
+ACD.md,9264,9281,ACD-07 · Start、Stop、Pivot 与高级移动响应研究,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9282,9283,8 / 12,01_ACD/ACD-07_Locomotion_Semantics.md,章首衔接或界面信息
+ACD.md,9284,9299,66.7%,01_ACD/ACD-07_Locomotion_Semantics.md,章首衔接或界面信息
+ACD.md,9300,9316,一、本轮策划问题盘点,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9317,9318,第二部分：现有 KV 实验与技术证据,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9319,9326,二、目前我们的转向研究实际完成了什么？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9327,9328,2.1 真实反向移动实验结果,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9329,9365,前跑 → 后跑的姿态跳变,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9366,9367,2.2 八方向动画混合实验,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9368,9393,连续方向扫描中的姿态峰值,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9394,9395,第三部分：高级 Locomotion 的整体技术路线,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9396,9426,三、参考 Lyra 与 GASP 的设计,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9427,9428,第四部分：输入、移动与朝向解耦,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9429,9456,四、为什么旧工程容易出现 A/D 狂按疯狂摆头？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9457,9474,五、角色存在三种典型朝向策略,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9475,9492,正式研究方向：FacingPolicy,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9493,9522,六、A/D 狂按究竟应该怎样处理？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9523,9533,建议引入四种稳定机制,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9534,9551,短反向输入实验台,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9552,9555,33%,01_ACD/ACD-07_Locomotion_Semantics.md,章首衔接或界面信息
+ACD.md,9556,9561,暂不进入,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9562,9563,第五部分：Start 起步动画研究,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9564,9586,七、什么是真正的起步动作？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9587,9617,八、起步动画资源如何选择？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9618,9619,第六部分：Stop 与 Distance Matching,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9620,9631,九、为什么急停动画不能只按照固定时间播放？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9632,9645,十、Distance Matching 的核心数学,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9646,9659,简化制动距离模型,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9660,9661,十一、策划交互实验：制动距离与动画适配,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9662,9677,Stop Animation · 制动适配实验台,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9678,9681,1.04m,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9682,9685,0.417s,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9686,9689,1.50m,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9690,9693,0.69×,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9694,9724,十二、Distance Matching 并非万能,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9725,9726,第七部分：Pivot 与方向变化研究,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9727,9747,十三、什么才是真正的 Pivot？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9748,9772,十四、如何判断是否应该触发 Pivot？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9773,9789,有符号方向角,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9790,9791,十五、转向分类实验台,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9792,9815,Locomotion · 转向分类器,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9816,9821,Moving Pivot,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9822,9823,第八部分：支撑脚与转向素材选择,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9824,9839,十六、同样是180°转身，为什么还需要多个动画？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9840,9858,建议 ACD 保存的 Pivot 分析信息,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9859,9900,十七、规则选择器与 Motion Matching 的关系,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9901,9902,第九部分：转向过程的中断与重入,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9903,9928,十八、Pivot 播放过程中，玩家再次改变方向怎么办？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9929,9930,第十部分：角色移动能力模块化,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9931,9982,十九、单一 LocomotionProfile 为什么不够？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,9983,10001,二十、缺少专用动画时如何回退？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10002,10003,第十一部分：ACD 静态数据迭代,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10004,10045,二十一、ACD 是否应该直接保存完整 Locomotion 规则？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10046,10062,字段职责确定,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10063,10064,第十二部分：建议建立的运行时模块,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10065,10104,二十二、Locomotion V2 应如何组织？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10105,10106,第十三部分：策划向能力总结,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10107,10112,DCS-ACD07 · 高级移动响应与动作衔接能力,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10113,10116,高级 Locomotion 制作能力,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10117,10120,12,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10121,10139,3,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10140,10141,二十三、实际战斗策划制作案例,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10142,10169,案例 A：轻型刺客,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10170,10217,案例 B：重甲战士,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10218,10219,第十四部分：可视化编辑与诊断工具,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10220,10243,二十四、未来应该提供什么样的 Locomotion Debugger？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10244,10247,4.2m/s,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10248,10251,-175°,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10252,10255,0.32,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10256,10305,0.84m,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10306,10307,第十五部分：工程与策划验收,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10308,10313,二十五、专项测试清单,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10314,10377,0/14,01_ACD/ACD-07_Locomotion_Semantics.md,章首衔接或界面信息
+ACD.md,10378,10379,第十六部分：施工优先级与技术选型,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10380,10395,二十六、本轮功能是否应该现在交给 KV 开发？,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10396,10405,三种动画选择技术的最终取舍,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10406,10409,第十七部分：本轮候选技术决议,01_ACD/ACD-07_Locomotion_Semantics.md,原决议见账本，章内归并解释
+ACD.md,10410,10424,ACD-R193—R202 · 起停转向与输入职责,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10425,10439,ACD-R203—R212 · 动画素材与时间策略,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10440,10456,ACD-R213—R222 · 运行时、角色配置与验收,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10457,10460,192,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10461,10464,30,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10465,10466,222,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10467,10470,第十八部分：ACD 总体研究进度,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10471,10472,8 / 12,01_ACD/ACD-07_Locomotion_Semantics.md,章首衔接或界面信息
+ACD.md,10473,10498,66.7%,01_ACD/ACD-07_Locomotion_Semantics.md,章首衔接或界面信息
+ACD.md,10499,10524,下一轮 · ACD-08：GASP 动画资产与骨骼重定向工具链,01_ACD/ACD-07_Locomotion_Semantics.md,按同主题重新编排
+ACD.md,10525,10526,思考了 59s,03_Historical_Development/KV-DBG-00_Diagnostics.md,章首衔接或界面信息
+ACD.md,10527,10551,KV-DBG-00 · 动画诊断、离线回放与实验档案系统,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10552,10591,一、当前视频的实际分析,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10592,10612,二、现有 Git 实验体系已经具备哪些基础？,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10613,10614,第三部分：商业级动画系统如何处理 Debug？,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10615,10627,三、值得参考的工业级工具,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10628,10629,第四部分：KV Debug 系统整体架构,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10630,10659,四、四种输出共用一个数据来源,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10660,10661,第五部分：预览视频应该显示哪些 Debug 信息？,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10662,10706,五、手机竖屏 Debug HUD 设计,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10707,10725,六、Debug HUD 的信息分级,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10726,10727,第六部分：Debug Log 数据字典,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10728,10756,七、哪些信息需要被完整记录？,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10757,10791,八、特别需要增加动画选择原因,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10792,10793,第七部分：Debug Log 不应该只是 Debug.Log,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10794,10818,九、将运行记录拆分成四种类型,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10819,10835,十、日志格式选型,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10836,10837,第八部分：最重要的逐帧对应协议,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10838,10880,十一、视频帧号不等于 Unity Runtime 帧号,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10881,10900,十二、建立 FrameMap.csv,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10901,10902,交互实验：视频与真实采样时间,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10903,10918,KV Frame Synchronization Lab,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10919,10922,2.333s,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10923,10926,1.167s,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10927,10930,35,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10931,10934,0.50×,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10935,10936,第九部分：实际日志内容设计,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10937,10996,十三、一次动画采样记录,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,10997,11022,十四、一次状态切换事件,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11023,11045,十五、完整事件分类,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11046,11047,第十部分：骨骼级 Debug,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11048,11081,十六、不能每次都记录完整蒙皮网格,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11082,11083,第十一部分：离线回放与实机录制的区别,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11084,11106,十七、建议支持三种录制方式,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11107,11125,十八、采集时点必须准确,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11126,11127,第十二部分：Git 存档规范,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11128,11182,十九、每次实验建立一个不可变档案,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11183,11210,二十、Manifest 是整个实验的身份证,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11211,11212,第十三部分：如何防止 Git 越来越大？,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11213,11216,二十一、制定分级存档策略,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11217,11236,KV 骨骼采样数据容量估算,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11237,11240,0.96 MiB,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11241,11259,96.1 MiB,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11260,11261,第十四部分：建立真正的 AI 动画分析能力,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11262,11313,二十二、让 Codex 不必完整观看每段视频,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11314,11315,第十五部分：正式开发路线,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11316,11332,二十三、建立 KV-DBG 独立研究主线,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11333,11368,二十四、第一批可以交给 Codex 的任务,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11369,11370,第十六部分：策划向能力总结,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11371,11387,DCS-DBG00 · 动画诊断与实验管理能力,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11388,11416,第十七部分：本轮新增候选技术决议,03_Historical_Development/KV-DBG-00_Diagnostics.md,原决议见账本，章内归并解释
+ACD.md,11417,11426,最终目标,03_Historical_Development/KV-DBG-00_Diagnostics.md,按同主题重新编排
+ACD.md,11427,11428,思考了 43s,01_ACD/ACD-08_Import_Retargeting.md,章首衔接或界面信息
+ACD.md,11429,11434,ACD-08 · 动画资产导入、骨骼重定向与自动化生产工具链,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11435,11436,9 / 12,01_ACD/ACD-08_Import_Retargeting.md,章首衔接或界面信息
+ACD.md,11437,11477,75%,01_ACD/ACD-08_Import_Retargeting.md,章首衔接或界面信息
+ACD.md,11478,11495,一、首先区分五个容易混淆的技术概念,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11496,11513,二、值得研究的基础资料,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11514,11552,三、GASP 素材的授权准入,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11553,11554,第三部分：动画素材的四种使用路线,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11555,11613,四、是否所有动画都需要重新烘焙？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11614,11615,第四部分：骨架结构分析,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11616,11657,五、Skeleton 不只是骨骼名称集合,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11658,11673,六、为什么同一套动画放到另一个模型上会扭曲？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11674,11675,第五部分：Bone Mapping 骨骼语义映射,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11676,11698,七、建立 KV Skeleton Profile,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11699,11718,八、不同骨架的命名映射示例,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11719,11736,九、自动骨骼识别应该如何开发？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11737,11738,第六部分：骨骼重定向的数学基础,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11739,11768,十、参考姿态修正,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11769,11786,十一、为什么还需要 IK？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11787,11788,第七部分：Unity Humanoid 与 Generic 技术选型,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11789,11811,十二、Humanoid 是否适合 KV？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11812,11846,十三、Copy From Other Avatar 容易产生的误解,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11847,11848,第八部分：Root Motion 与运动数据保真,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11849,11868,十四、移植动画最容易丢失的不是姿态，而是运动语义,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11869,11887,十五、不同动画类别的导入策略,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11888,11897,十六、厘米、米与骨架比例问题,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11898,11913,ACD · 单位与运动尺度分析,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11914,11919,1.500m,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11920,11921,第九部分：动画烘焙的三种形态,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11922,11938,十七、我们所说的 Baking 究竟是哪一种？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11939,11963,十八、重定向后的动画如何烘焙？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11964,11965,第十部分：FBX Parser 与外部分析工具,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11966,11996,十九、有没有必要自己解析 FBX？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,11997,12012,二十、双阶段分析机制,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12013,12014,第十一部分：动画资产自动分类,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12015,12047,二十一、1800段动画应该怎样建立图鉴？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12048,12064,二十二、自动运动分类可以分析什么？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12065,12066,第十二部分：Motion Atlas 动作图鉴 V2,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12067,12134,二十三、将图鉴从视频集合升级为资产数据库,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12135,12136,第十三部分：ACD 自动生成流水线,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12137,12204,二十四、导入工具应该怎样组织？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12205,12238,二十五、自动生成的 ACD 应包含什么？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12239,12240,第十四部分：增量烘焙与资产版本管理,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12241,12265,二十六、修改一个 FBX 是否需要重新烘焙1800段动画？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12266,12289,二十七、生成数据与人工数据分层,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12290,12291,第十五部分：重定向质量评价,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12292,12309,二十八、重定向成功不能只看 Avatar 是否显示绿色,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12310,12332,二十九、关键质量指标,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12333,12351,三十、异常姿态检测,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12352,12353,第十六部分：与 KV-DBG 实验档案系统结合,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12354,12377,三十一、每段动画都应该有可追溯的生产档案,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12378,12414,三十二、三视图重定向对照视频,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12415,12416,第十七部分：为未来 Motion Matching 准备资产,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12417,12422,三十三、不要为1800段动画同时保存所有分析数据,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12423,12440,ACD · 批量动画分析容量估算,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12441,12444,"108,000",01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12445,12448,13.18 MiB,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12449,12452,173.0 MiB,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12453,12470,"14,400",01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12471,12472,第十八部分：正式资产制作工具,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12473,12489,三十四、KV Asset Studio 应该提供哪些页面？,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12490,12509,三十五、策划最终的操作流程,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12510,12511,第十九部分：首批动画移植实验,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12512,12542,三十六、建议先选择18段黄金测试素材,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12543,12544,第二十部分：工程施工优先级,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12545,12569,三十七、推荐技术路线,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12570,12571,第二十一部分：策划向能力总结,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12572,12592,DCS-ACD08 · 动画资源生产与跨骨架复用能力,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12593,12598,第二十二部分：工程验收矩阵,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12599,12674,0/18,01_ACD/ACD-08_Import_Retargeting.md,章首衔接或界面信息
+ACD.md,12675,12676,第二十三部分：新增候选技术决议,01_ACD/ACD-08_Import_Retargeting.md,原决议见账本，章内归并解释
+ACD.md,12677,12691,ACD-R223—R232 · 素材与骨架,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12692,12706,ACD-R233—R242 · 重定向与动画分析,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12707,12723,ACD-R243—R252 · 自动化与资产管理,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12724,12727,222,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12728,12731,30,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12732,12733,252,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12734,12737,第二十四部分：ACD 总体研究进度,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12738,12739,9 / 12,01_ACD/ACD-08_Import_Retargeting.md,章首衔接或界面信息
+ACD.md,12740,12765,75%,01_ACD/ACD-08_Import_Retargeting.md,章首衔接或界面信息
+ACD.md,12766,12792,下一章 · ACD-09：ACD Editor 与可视化动画生产工作台,01_ACD/ACD-08_Import_Retargeting.md,按同主题重新编排
+ACD.md,12793,12794,思考了 39s,01_ACD/ACD-09_Editor_Authoring.md,章首衔接或界面信息
+ACD.md,12795,12800,ACD-09 · ACD Editor 与可视化动画生产工作台,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12801,12802,10 / 12,01_ACD/ACD-09_Editor_Authoring.md,章首衔接或界面信息
+ACD.md,12803,12816,83.3%,01_ACD/ACD-09_Editor_Authoring.md,章首衔接或界面信息
+ACD.md,12817,12856,一、现有 ACD 编辑器的真实情况,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12857,12872,二、成熟动画编辑器值得借鉴什么？,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12873,12874,第三部分：ACD Asset Studio 整体设计,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12875,12932,三、编辑器应该按照制作工作流组织,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12933,12934,第四部分：完整动画编辑器布局,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12935,12968,四、ACD Editor 的候选界面,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12969,12970,第五部分：Timeline 时间轴系统,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12971,12990,五、ACD 时间轴不能只有一种时间,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,12991,13014,六、时间轴应该支持双时间标尺,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13015,13024,ACD · 双时间轴映射实验,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13025,13028,0.300s,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13029,13032,0.900s,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13033,13036,41.7%,01_ACD/ACD-09_Editor_Authoring.md,章首衔接或界面信息
+ACD.md,13037,13044,2.00×,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13045,13063,七、建议支持的时间轴操作,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13064,13065,第六部分：Timeline 编辑器的实现原理,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13066,13089,八、时间坐标与屏幕坐标转换,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13090,13108,九、Timeline 的数据职责,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13109,13110,第七部分：Marker 与 Window 可视化编辑,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13111,13127,十、语义标记不能只是 Unity AnimationEvent,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13128,13148,十一、Marker 必须具有稳定身份,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13149,13168,十二、裁剪时如何处理原本存在的 Marker？,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13169,13170,第八部分：Curve Editor 曲线编辑器,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13171,13189,十三、不要把所有曲线都看成 AnimationCurve,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13190,13207,十四、XYZ 三轴 Motion Curve,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13208,13228,十五、曲线编辑应该具备哪些基础能力？,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13229,13230,第九部分：动画速率与实际动作节奏,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13231,13234,十六、制作攻击动作的慢前摇、快挥刀、长收势,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13235,13273,Action Rhythm Lab · 攻击节奏实验,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13274,13275,第十部分：Character Preview 角色动画预览,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13276,13298,十七、现有预览系统已经有很好的隔离基础,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13299,13313,十八、预览需要支持四种求值模式,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13314,13337,十九、模型预览的空间功能,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13338,13339,第十一部分：Root Motion 空间预览,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13340,13357,二十、运动轨迹与动画姿态需要同步显示,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13358,13359,第十二部分：Contact Editor 足部接触编辑,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13360,13388,二十一、自动分析与人工修正应该同时存在,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13389,13390,第十三部分：与 Locomotion Studio 联动,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13391,13412,二十二、ACD Editor 不应该负责决定角色何时 Pivot,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13413,13414,第十四部分：与 KV-DBG 诊断档案联动,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13415,13439,二十三、预览器与历史实机数据建立一一对应,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13440,13471,二十四、三路姿态对照,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13472,13490,二十五、预览画面的 Debug Overlay,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13491,13492,第十五部分：批量资产编辑与自动分析,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13493,13517,二十六、如何管理1800段动画？,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13518,13519,第十六部分：编辑事务与 Undo/Redo,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13520,13547,二十七、商业级编辑器必须支持安全修改,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13548,13563,二十八、编辑器的几种数据状态,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13564,13565,第十七部分：预览性能与缓存,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13566,13603,二十九、编辑器 Repaint 不应自动触发动画求值,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13604,13619,三十、哪些数据应该缓存？,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13620,13621,第十八部分：Unity 编辑器技术选型,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13622,13637,三十一、IMGUI 还是 UI Toolkit？,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13638,13671,三十二、编辑器模块组织,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13672,13673,第十九部分：策划实际制作案例,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13674,13689,三十三、案例 A：制作一段具有快慢刀节奏的攻击,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13690,13702,三十四、案例 B：制作一个新的 Pivot 动画,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13703,13714,三十五、案例 C：修复历史实机中的硬切,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13715,13716,第二十部分：正式开发优先级,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13717,13735,三十六、第一版不要试图做成完整动画 DCC 软件,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13736,13737,第二十一部分：策划向能力总结,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13738,13760,DCS-ACD09 · 可视化动画生产能力,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13761,13766,第二十二部分：工程验收矩阵,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13767,13842,0/18,01_ACD/ACD-09_Editor_Authoring.md,章首衔接或界面信息
+ACD.md,13843,13844,第二十三部分：新增候选技术决议,01_ACD/ACD-09_Editor_Authoring.md,原决议见账本，章内归并解释
+ACD.md,13845,13859,ACD-R253—R262 · 编辑器基础与时间轴,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13860,13874,ACD-R263—R272 · 曲线、分析与预览,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13875,13891,ACD-R273—R282 · 诊断与生产流程,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13892,13895,252,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13896,13899,30,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13900,13901,282,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13902,13905,第二十四部分：ACD 总体研究进度,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13906,13907,10 / 12,01_ACD/ACD-09_Editor_Authoring.md,章首衔接或界面信息
+ACD.md,13908,13933,83.3%,01_ACD/ACD-09_Editor_Authoring.md,章首衔接或界面信息
+ACD.md,13934,13964,下一章 · ACD-10：Motion Matching 动画数据基础,01_ACD/ACD-09_Editor_Authoring.md,按同主题重新编排
+ACD.md,13965,13966,思考了 1m 33s,01_ACD/ACD-10_Motion_Matching_Data.md,章首衔接或界面信息
+ACD.md,13967,13972,ACD-10 · Motion Matching 动画数据基础,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,13973,13974,11 / 12,01_ACD/ACD-10_Motion_Matching_Data.md,章首衔接或界面信息
+ACD.md,13975,13990,91.7%,01_ACD/ACD-10_Motion_Matching_Data.md,章首衔接或界面信息
+ACD.md,13991,14011,一、MM 并不等于一个更高级的动画状态机,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14012,14026,二、公开研究资料,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14027,14028,第三部分：Motion Matching 的完整数据链路,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14029,14060,三、未来 KV 的 MM 架构应该是什么样的？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14061,14106,四、MM 的核心其实是一个最近邻搜索问题,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14107,14108,第四部分：Motion Database 数据库结构,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14109,14144,五、数据库中存储的并不是1800个动画文件本身,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14145,14171,六、一个候选采样点应该包含什么？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14172,14173,第五部分：Feature Schema 特征模式,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14174,14187,七、为什么不直接比较所有骨骼？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14188,14213,八、KV 第一版 Feature Schema 候选,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14214,14230,27,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14231,14246,九、不同动作类型需要不同的 Schema,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14247,14248,第六部分：参考坐标空间,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14249,14278,十、位置特征必须消除不相关的世界信息,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14279,14320,十一、速度特征是一个非常容易实现错误的地方,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14321,14322,第七部分：Trajectory Feature 未来运动轨迹,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14323,14344,十二、为什么 MM 必须知道未来？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14345,14360,十三、未来轨迹应该取几个采样点？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14361,14390,十四、自由移动与锁敌移动必须区别处理,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14391,14392,第八部分：运行时轨迹预测的数据边界,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14393,14423,十五、不能直接把玩家输入方向当作未来轨迹,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14424,14425,第九部分：Feature Normalization 特征归一化,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14426,14440,十六、为什么不能直接计算全部特征的欧氏距离？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14441,14442,十七、三种候选归一化策略,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14443,14458,方案 A：固定物理误差尺度,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14459,14471,方案 B：Z-score,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14472,14488,方案 C：按特征通道归一化,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14489,14505,十八、归一化与权重不是一回事,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14506,14507,十九、交互实验：特征权重怎样改变动画选择？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14508,14551,KV · Motion Search Cost Lab,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14552,14568,Pivot Left,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14569,14570,第十部分：Temporal Sampling 特征烘焙采样,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14571,14589,二十、动画文件帧率与数据库采样率应该分离,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14590,14614,二十一、速度如何通过离线采样获得？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14615,14616,第十一部分：Searchable Range 合法搜索区间,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14617,14641,二十二、不是每个动画时刻都可以直接进入,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14642,14665,二十三、素材末尾没有足够的未来轨迹怎么办？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14666,14667,第十二部分：Motion Mirroring 动画镜像,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14668,14691,二十四、是否能通过镜像减少动画制作成本？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14692,14725,二十五、镜像并不是把整个模型的Scale X改为-1,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14726,14754,二十六、镜像候选与镜像播放必须配套,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14755,14756,第十三部分：数据库组织与检索范围,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14757,14783,二十七、1800段动画不应该放进一个无条件搜索的大数据库,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14784,14809,二十八、采用分组搜索的意义,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14810,14811,第十四部分：数据规模与性能研究,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14812,14813,二十九、1800段动画实际需要多少特征数据？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14814,14839,KV · Motion Database 容量实验,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14840,14843,"108,000",01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14844,14847,11.12 MiB,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14848,14851,2.92M,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14852,14867,29.16M,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14868,14888,三十、搜索优化应该怎样分阶段进行？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14889,14890,第十五部分：Dataset Coverage 数据集覆盖率,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14891,14923,三十一、动画数量并不代表运动覆盖率,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14924,14960,三十二、使用独立查询集检测数据库盲区,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14961,14962,第十六部分：Motion Database Editor,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14963,14974,三十三、MM 数据生产应该纳入统一 Asset Studio,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14975,14978,25,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,14979,15043,"1,248",01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15044,15045,第十七部分：与 KV-DBG 的诊断协议结合,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15046,15072,三十四、未来 MM 选择动画时应该记录什么？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15073,15106,三十五、MM 搜索诊断日志示例,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15107,15129,三十六、AI 如何利用这套数据库诊断能力？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15130,15131,第十八部分：ACD 与 MM 的最终职责边界,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15132,15160,三十七、哪些内容应该保存在 ACD？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15161,15162,第十九部分：批量特征烘焙流水线,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15163,15230,三十八、从 ACD 到 Motion Database 的正式过程,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15231,15257,三十九、增量烘焙有哪些特殊问题？,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15258,15259,第二十部分：技术来源与商业授权,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15260,15284,四十、值得研究的开源 Motion Matching 项目,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15285,15286,第二十一部分：第一批 MM 数据实验,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15287,15305,四十一、不需要等1800段动画到手,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15306,15325,四十二、第一段真正值得制作的 MM 演示,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15326,15327,第二十二部分：策划向能力总结,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15328,15346,DCS-ACD10 · 运动检索数据生产能力,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15347,15354,最终策划验收目标,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15355,15360,第二十三部分：工程验收矩阵,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15361,15436,0/18,01_ACD/ACD-10_Motion_Matching_Data.md,章首衔接或界面信息
+ACD.md,15437,15438,第二十四部分：新增候选技术决议,01_ACD/ACD-10_Motion_Matching_Data.md,原决议见账本，章内归并解释
+ACD.md,15439,15453,ACD-R283—R292 · 数据库与特征,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15454,15468,ACD-R293—R302 · 轨迹、采样及候选合法性,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15469,15485,ACD-R303—R312 · 生产、性能与诊断,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15486,15489,282,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15490,15493,30,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15494,15497,312,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15498,15501,第二十五部分：ACD 总体研究进度,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15502,15503,11 / 12,01_ACD/ACD-10_Motion_Matching_Data.md,章首衔接或界面信息
+ACD.md,15504,15529,91.7%,01_ACD/ACD-10_Motion_Matching_Data.md,章首衔接或界面信息
+ACD.md,15530,15559,下一章 · ACD-11：数据编译、缓存、版本管理与架构收官,01_ACD/ACD-10_Motion_Matching_Data.md,按同主题重新编排
+ACD.md,15560,15561,思考了 1m 26s,01_ACD/ACD-11_Compile_Cache_Migration.md,章首衔接或界面信息
+ACD.md,15562,15567,ACD-11 · 数据编译、缓存、版本迁移与架构收官,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15568,15569,12 / 12,01_ACD/ACD-11_Compile_Cache_Migration.md,章首衔接或界面信息
+ACD.md,15570,15595,100%,01_ACD/ACD-11_Compile_Cache_Migration.md,章首衔接或界面信息
+ACD.md,15596,15633,一、ACD 不应该直接成为 Runtime 的全部数据结构,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15634,15667,二、现有 KV 已经具有编译体系的雏形,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15668,15669,第三部分：Asset Compilation 资产编译,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15670,15704,三、什么是动画资产编译？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15705,15730,四、不是所有数据都应该离线编译,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15731,15732,第四部分：Immutable Runtime Data 不可变运行数据,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15733,15760,五、为什么不能直接将当前播放状态保存在 ACD 中？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15761,15799,六、现有 MarkerCursor 应怎样进一步演进？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15800,15803,七、共享编译数据可以节省多少内存？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15804,15819,ACD · 共享数据容量实验,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15820,15823,1.575 MiB,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15824,15827,0.028 MiB,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15828,15835,98.2%,01_ACD/ACD-11_Compile_Cache_Migration.md,章首衔接或界面信息
+ACD.md,15836,15837,第五部分：ACD Resolver 与 AnimationPlan,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15838,15858,八、建立统一播放解析器,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15859,15878,候选 AnimationPlan 内容,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15879,15914,九、先验证，再改变当前播放状态,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15915,15916,第六部分：Dependency Graph 资产依赖图,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15917,15958,十、修改一个动画，究竟会影响哪些数据？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15959,15978,十一、精细化失效规则,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15979,15980,十二、增量烘焙交互实验,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15981,15986,ACD Dependency Inspector,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15987,15990,4,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,15991,16038,6,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16039,16040,第七部分：Fingerprint 内容指纹,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16041,16068,十三、怎样判断缓存是否仍然有效？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16069,16091,十四、稳定身份与内容版本必须分离,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16092,16113,十五、缓存应当采用内容寻址思想,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16114,16115,第八部分：确定性编译与增量烘焙,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16116,16140,十六、Codex 多次运行相同任务，应当产生怎样的结果？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16141,16172,十七、Bake Queue 应该具备任务依赖与失败恢复,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16173,16174,第九部分：多级缓存管理,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16175,16191,十八、不要建立一个负责所有数据的全局 CacheManager,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16192,16209,十九、不同数据使用不同缓存策略,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16210,16211,第十部分：大规模动画资源加载,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16212,16232,二十、拥有1800段动画，不代表需要同时加载1800段动画,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16233,16272,二十一、资源分组应该按照实际使用关系组织,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16273,16303,二十二、KV 是否应该直接依赖 Addressables？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16304,16327,二十三、动画资源租约 Resource Lease,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16328,16343,二十四、异步加载时的高频请求问题,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16344,16345,第十一部分：Schema Versioning 数据版本管理,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16346,16380,二十五、为什么 ScriptableObject 也需要版本迁移？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16381,16398,二十六、应该采用逐版本迁移,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16399,16400,第十二部分：现有 ACD 的实际迁移案例,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16401,16438,二十七、旧版 Marker 不能直接复制到新版素材时间,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16439,16454,二十八、正确的迁移应该区分 Marker 语义,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16455,16482,二十九、ACD 迁移施工顺序,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16483,16484,第十三部分：版本更新与运行时数据发布,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16485,16509,三十、运行中的角色应该什么时候使用新 ACD？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16510,16511,第十四部分：编译结果的文件组织,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16512,16552,三十一、第一版是否需要自定义二进制资源格式？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16553,16554,第十五部分：Unity 资产与 Git 版本管理,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16555,16571,三十二、哪些数据应该存档，哪些应该重新生成？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16572,16610,三十三、建议的工程目录结构,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16611,16612,第十六部分：与 KV-DBG 实验档案联动,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16613,16640,三十四、每一次编译都应具有可追溯信息,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16641,16661,三十五、从实验视频反向追溯完整生产链,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16662,16663,第十七部分：Validation Pipeline 自动化质量门槛,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16664,16678,三十六、动画资产应该在什么时候验证？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16679,16695,三十七、建立标准化诊断结果,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16696,16697,第十八部分：性能验证实验,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16698,16731,三十八、编译与缓存必须有实际收益证据,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16732,16733,第十九部分：ACD Compiler Studio,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16734,16747,三十九、策划如何知道当前资产是否可以正式使用？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16748,16751,V2,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16752,16801,Rev. 008,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16802,16803,第二十部分：ACD 最终架构收敛,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16804,16829,四十、统一 ACD、LMX、DBG 三条研究线,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16830,16850,四十一、哪些模块应该拥有时间、运动及状态权威？,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16851,16852,第二十一部分：正式技术建设基线,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16853,16877,四十二、ACD Architecture Baseline V2.0 · 候选收敛,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16878,16879,第二十二部分：施工路线收敛,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16880,16939,四十三、下一步不要立即开发完整 Motion Matching,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16940,16956,四十四、最优先的可见成果,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16957,16958,第二十三部分：策划向能力总结,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16959,16981,DCS-ACD11 · 动画资产编译与长期维护能力,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,16982,17006,第二十四部分：工程验收矩阵,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17007,17008,第二十五部分：本轮新增候选技术决议,01_ACD/ACD-11_Compile_Cache_Migration.md,原决议见账本，章内归并解释
+ACD.md,17009,17023,ACD-R313—R322 · 编译及运行数据,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17024,17038,ACD-R323—R332 · 缓存与资源,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17039,17055,ACD-R333—R342 · 迁移及工程交付,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17056,17059,312,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17060,17063,30,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17064,17067,342,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17068,17071,第二十六部分：ACD 研究正式收官,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17072,17073,12 / 12,01_ACD/ACD-11_Compile_Cache_Migration.md,章首衔接或界面信息
+ACD.md,17074,17099,100%,01_ACD/ACD-11_Compile_Cache_Migration.md,章首衔接或界面信息
+ACD.md,17100,17127,四十五、KV 各研究专项当前状态,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17128,17131,342,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17132,17135,366,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17136,17139,20,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17140,17168,第二十七部分：下一阶段研究建议,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+ACD.md,17169,17201,ACD 主线最终结论,01_ACD/ACD-11_Compile_Cache_Migration.md,按同主题重新编排
+LMX.md,1,2,思考了 56s,02_LMX/LMX-00_Animation_Architecture.md,章首衔接或界面信息
+LMX.md,3,12,LMX-00 · Animancer 移动动画架构与源码研究,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,13,14,1 / 12,02_LMX/LMX-00_Animation_Architecture.md,章首衔接或界面信息
+LMX.md,15,26,8.3%,02_LMX/LMX-00_Animation_Architecture.md,章首衔接或界面信息
+LMX.md,27,72,一、Animancer 究竟有没有独立的 Locomotion 系统？,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,73,98,二、源码研究：Animancer 的六大基础设施,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,99,100,三、第一项技术：可组合的 Animation Node,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,101,116,3.1 Animancer 不只播放 Clip,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,117,138,对 KV 的架构启发,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,139,170,四、第二项技术：Mixer 的定义与运行状态分离,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,171,208,4.1 策划实际配置案例,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,209,220,五、第三项技术：Linear Mixer 的真实工作原理,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,221,224,Linear Mixer · 权重计算实验,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,225,258,3.0 m/s,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,259,268,六、第四项技术：Animancer 的时间同步算法,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,269,281,6.1 为什么播放倍率相同还会不同步？,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,282,296,6.2 基于权重计算共同频率,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,297,304,Time Synchronization 实验台,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,305,308,50%,02_LMX/LMX-00_Animation_Architecture.md,章首衔接或界面信息
+LMX.md,309,334,50%,02_LMX/LMX-00_Animation_Architecture.md,章首衔接或界面信息
+LMX.md,335,349,6.3 但 KV 应该直接采用这一算法吗？,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,350,361,七、第五项技术：重新播放、继续播放与过渡中断,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,362,377,7.1 同一个动画为什么可能需要两个运行实例？,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,378,392,7.2 KV 应当明确的播放语义,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,393,418,八、第六项技术：移动速度平滑不等于 Mixer 参数平滑,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,419,436,8.1 动画参数到底应该依据什么速度？,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,437,455,九、与现有 KV 实际实现对照,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,456,475,9.1 当前方向混合存在的具体问题,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,476,487,9.2 当前 KV 有必要推倒重做吗？,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,488,514,十、重新理解视频中的急停重启问题,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,515,534,10.1 过渡中断数学原型,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,535,568,Stop → Run · 过渡中断实验台,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,569,628,十一、商业级 KV 的资产体系需要如何演进？,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,629,654,十二、KV 与 Animancer 的技术路线差异,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,655,675,十三、商业插件必须注意的源码许可边界,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,676,677,十四、策划向能力总结,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,678,699,DCS-LMX00 · 通用移动动画与过渡基础设施,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,700,709,十五、建议立即开展的受控实验,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,710,749,0/8,02_LMX/LMX-00_Animation_Architecture.md,章首衔接或界面信息
+LMX.md,750,753,十六、本轮新增候选决议,02_LMX/LMX-00_Animation_Architecture.md,原决议见账本，章内归并解释
+LMX.md,754,770,LMX-R013—R024 · 产品与基础架构,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,771,789,LMX-R025—R036 · 同步、过渡与商业工程,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,790,793,12,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,794,797,24,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,798,801,36,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,802,827,十七、后续 KV-LMX 研究路线,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,828,866,下一轮：LMX-01 · 通用 Mixer 系统精讲,02_LMX/LMX-00_Animation_Architecture.md,按同主题重新编排
+LMX.md,867,868,思考了 37s,02_LMX/LMX-02_Parameters.md,章首衔接或界面信息
+LMX.md,869,882,LMX-02 · Parameter System 与动态参数控制,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,883,884,3 / 12,02_LMX/LMX-02_Parameters.md,章首衔接或界面信息
+LMX.md,885,896,25%,02_LMX/LMX-02_Parameters.md,章首衔接或界面信息
+LMX.md,897,917,一、Parameter System 应该解决哪些实际问题？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,918,919,第二部分：公开技术资料与实际工程证据,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,920,938,二、工业界已经有哪些成熟的处理方式？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,939,988,三、现有 KV 参数驱动能力审查,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,989,990,第三部分：Parameter System 的基础模型,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,991,1017,四、什么是动画参数？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1018,1059,五、参数需要区分五个层次,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1060,1061,第四部分：Parameter System 的架构设计,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1062,1103,六、参数定义与实例分离,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1104,1137,七、是否应该为每个参数创建 ScriptableObject？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1138,1139,第五部分：六种参数处理算法,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1140,1153,八、方案 A：Instant，即时更新,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1154,1173,九、方案 B：Rate Limit，变化速率限制,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1174,1191,非对称速率控制,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1192,1211,十、方案 C：Exponential Damping，指数阻尼,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1212,1259,使用半衰期作为编辑参数,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1260,1293,十一、方案 D：Critical Damping，临界阻尼,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1294,1306,KV 的建议,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1307,1337,十二、方案 E：有限时间过渡,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1338,1363,十三、方案 F：One Euro Filter，自适应滤波,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1364,1365,第六部分：算法交互对照实验,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1366,1369,十四、不同平滑方式究竟差多少？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1370,1427,KV Parameter Benchmark · 阶跃响应,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1428,1429,第七部分：方向参数的特殊处理,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1430,1475,十五、为什么不能直接对 Velocity Vector 进行普通平滑？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1476,1499,十六、A/D 反向时，哪种方法最好？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1500,1501,第八部分：参数平滑与权重平滑的独立选型,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1502,1526,十七、参数连续不代表动画连续,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1527,1548,正式建议的处理管线,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1549,1550,第九部分：为什么多重平滑会损害操作手感？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1551,1582,十八、响应预算叠加,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1583,1584,第十部分：参数所有权与更新时序,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1585,1621,十九、不能允许所有系统任意修改同一个参数,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1622,1629,本期选型：单写入者优先,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1630,1653,二十、更新时序设计,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1654,1680,二十一、参数一帧只能推进一次吗？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1681,1682,第十一部分：重新研究视频中的急停重启问题,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1683,1711,二十二、现在可以提出更加精确的排查假设,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1712,1730,二十三、最有价值的实验对照,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1731,1732,第十二部分：Parameter Debugger 可视化设计,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1733,1758,二十四、策划应该如何定位参数问题？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1759,1762,6.0m/s,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1763,1766,4.2m/s,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1767,1770,4.2m/s,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1771,1800,3.6m/s,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1801,1802,第十三部分：技术选型与施工优先级,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1803,1825,二十五、我建议 KV 采用哪些参数处理技术？,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1826,1837,推荐默认策略,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1838,1839,第十四部分：策划向能力总结,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1840,1856,DCS-LMX02 · 动画参数与动态表现控制,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1857,1888,二十六、实际制作案例：奔跑转弯时的身体倾斜,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1889,1894,第十五部分：工程与策划验收标准,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1895,1948,0/12,02_LMX/LMX-02_Parameters.md,章首衔接或界面信息
+LMX.md,1949,1950,第十六部分：本轮候选技术决议,02_LMX/LMX-02_Parameters.md,原决议见账本，章内归并解释
+LMX.md,1951,1965,LMX-R067—R076 · 参数基础架构,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1966,1980,LMX-R077—R086 · 动态参数算法,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1981,1997,LMX-R087—R096 · 方向、时序与工程验收,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,1998,2001,66,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,2002,2005,30,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,2006,2007,96,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,2008,2011,第十七部分：后续系统研究进度,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,2012,2013,3 / 12,02_LMX/LMX-02_Parameters.md,章首衔接或界面信息
+LMX.md,2014,2039,25%,02_LMX/LMX-02_Parameters.md,章首衔接或界面信息
+LMX.md,2040,2062,下一轮：LMX-03 · 时间同步与步态语义同步,02_LMX/LMX-02_Parameters.md,按同主题重新编排
+LMX.md,2063,2064,思考了 53s,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,2065,2078,LMX-03 · 时间同步与步态语义同步,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2079,2080,4 / 12,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,2081,2094,33.3%,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,2095,2112,一、本轮要解决的实际问题,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2113,2132,二、公开技术研究与业界依据,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2133,2134,第二部分：现有 KV 的真实能力审查,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2135,2172,三、KV 已经实现了什么？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2173,2178,四、真实起步实验给出的重要启示,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2179,2194,不同起步相位的腿部姿态变化峰值,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2195,2221,五、补充一篇非常重要的学术论文,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2222,2223,第三部分：动画同步的五个技术层次,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2224,2249,六、普通时间同步与语义同步有什么区别？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2250,2251,第四部分：现有 GaitCycle 的数学模型,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2252,2276,七、逻辑步态相位与素材时间,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2277,2280,现有 GaitCycle · 真实历史标记映射,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2281,2304,0.25,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2305,2316,八、当前两锚点映射有哪些不足？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2317,2330,典型行走与奔跑的接触结构,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2331,2332,第五部分：高级 Semantic Phase Mapping,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2333,2350,九、从双锚点扩展到通用多锚点映射,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2351,2358,Piecewise Semantic Phase Mapping,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2359,2362,43.8%,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,2363,2366,33.8%,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,2367,2381,9.1 多锚点映射的限制,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2382,2396,十、同步模式的最终推荐,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2397,2398,第六部分：Shared Phase Clock,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2399,2412,十一、谁应该推进步态相位？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2413,2418,Φ = 12.35,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2419,2424,0.33,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2425,2430,0.57,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2431,2446,0.42,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2447,2448,第七部分：Cadence Solver 步频求解,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2449,2469,十二、步态时钟应该以什么速度推进？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2470,2486,十三、方案 A：加权动画频率,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2487,2507,十四、方案 B：加权步幅与实际速度,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2508,2509,十五、步频选型交互实验,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2510,2529,KV Cadence Solver · 步频实验台,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2530,2533,2.80m,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2534,2537,1.071Hz,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2538,2541,0.933s,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2542,2557,129 步/分钟,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2558,2567,我的技术选型,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2568,2569,第八部分：Idle 不应该与 Gait 共用同一个时钟,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2570,2592,十六、为什么之前的视频中待机呼吸会停止？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2593,2594,第九部分：Sync Group 通用同步组织,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2595,2637,十七、为什么需要 Sync Group，而不是每个 Mixer 一个时钟？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2638,2654,十八、Leader 驱动还是统一时钟驱动？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2655,2668,同步角色建议,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2669,2670,第十部分：Phase Entry 与重新起步,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2671,2693,十九、完全停止后，应该从哪个相位重新开始 Run？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2694,2713,二十、建立有限候选入口选择器,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2714,2751,有限相位入口选择器,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2752,2769,二十一、不同中断场景的时钟策略,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2770,2771,第十一部分：脚步事件与同步组仲裁,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2772,2817,二十二、为什么会重复播放脚步音效？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2818,2819,第十二部分：非人形与不规则步态研究,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2820,2864,二十三、商业级 KV 不能只服务于双足人形角色,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2865,2866,第十三部分：KV Runtime 架构候选,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2867,2894,二十四、同步系统应该如何接入现有 Mixer？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2895,2916,候选数据结构,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2917,2940,二十五、同步时钟的更新规则,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2941,2942,第十四部分：策划工具设计,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2943,2977,二十六、Sync Group Editor 应该让策划看到什么？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2978,2979,第十五部分：技术路线选择,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,2980,3002,二十七、哪些能力值得优先开发？,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3003,3004,第十六部分：策划向能力总结,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3005,3021,DCS-LMX03 · 动画同步与步态控制,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3022,3037,二十八、实际制作案例,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3038,3043,第十七部分：工程与策划验收标准,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3044,3109,0/14,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,3110,3111,第十八部分：本轮候选技术决议,02_LMX/LMX-03_Time_Gait_Sync.md,原决议见账本，章内归并解释
+LMX.md,3112,3126,LMX-R097—R106 · 同步基础,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3127,3141,LMX-R107—R116 · 相位时钟与步频,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3142,3158,LMX-R117—R126 · 入口、事件与扩展,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3159,3162,96,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3163,3166,30,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3167,3168,126,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3169,3172,第十九部分：LMX 总体研究进度,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3173,3174,4 / 12,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,3175,3200,33.3%,02_LMX/LMX-03_Time_Gait_Sync.md,章首衔接或界面信息
+LMX.md,3201,3227,下一章 · LMX-04：Transition Library 与高级动画过渡配置,02_LMX/LMX-03_Time_Gait_Sync.md,按同主题重新编排
+LMX.md,3228,3229,思考了 47s,02_LMX/LMX-04_Transition_Library.md,章首衔接或界面信息
+LMX.md,3230,3235,LMX-04 · Transition Library 与高级动画过渡系统,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3236,3237,5 / 12,02_LMX/LMX-04_Transition_Library.md,章首衔接或界面信息
+LMX.md,3238,3249,41.7%,02_LMX/LMX-04_Transition_Library.md,章首衔接或界面信息
+LMX.md,3250,3281,一、为什么仅仅配置 FadeDuration 不够？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3282,3296,二、本轮需要解决的策划问题,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3297,3298,第二部分：公开技术资料与现有工程审查,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3299,3318,三、工业界的动画过渡是怎样设计的？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3319,3355,四、现有 KV 已经具备哪些过渡能力？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3356,3373,当前不足,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3374,3375,第三部分：Transition 的核心技术模型,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3376,3434,五、一次完整的动画过渡应该包含什么？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3435,3436,第四部分：Fade Duration 与 Fade Curve,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3437,3454,六、过渡时间究竟应该使用什么单位？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3455,3468,Fade Duration · 不同过渡时长语义,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3469,3480,120.0ms,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3481,3488,七、不同 Fade Curve 对实际动画有什么影响？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3489,3528,Fade Curve · 五种动画权重曲线,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3529,3551,八、为什么曲线平滑不等于骨骼平滑？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3552,3553,第五部分：Entry Policy · 目标动画入口策略,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3554,3578,九、为什么目标动画不一定应该从第0秒播放？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3579,3612,十、入口时间必须区分时间域,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3613,3614,第六部分：Transition Identity · 过渡身份,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3615,3650,十一、为什么不能只根据 AnimationClip 判断两个动画是否相同？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3651,3652,第七部分：1800 段动画如何配置过渡？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3653,3658,十二、完整 Transition Matrix 的规模问题,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3659,3664,动画数量与过渡配置规模,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3665,3668,"3,238,200",02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3669,3700,"3,240,000",02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3701,3746,十三、稀疏过渡规则的分层设计,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3747,3767,示例规则库,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3768,3771,十四、交互实验：Transition Resolver,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3772,3817,KV Transition Library · 规则解析实验台,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3818,3821,180ms,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3822,3827,FixedOffset 0.25,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3828,3829,第八部分：如何解决规则冲突？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3830,3858,十五、规则优先级不能依赖资源加载顺序,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3859,3897,十六、覆盖规则应当采用整条替换，还是字段级覆盖？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3898,3899,第九部分：SourceTimePolicy · 旧动画如何退出？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3900,3930,十七、旧动画在淡出期间是否继续播放？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3931,3932,第十部分：Blend Profile 与分骨骼过渡,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3933,3959,十八、为什么不同身体区域可能需要不同的过渡速度？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3960,3971,KV 是否应该立即开发分骨骼 Blend Profile？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3972,3973,第十一部分：Transition Library 的独立数据结构,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3974,3991,十九、KV 未来资产之间应该是什么关系？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,3992,4009,推荐的资产职责,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4010,4058,二十、最小配置契约示意,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4059,4060,第十二部分：Transition Library 如何与 ADS 协作？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4061,4095,二十一、KV 不能代替 ADS 的取消窗口,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4096,4097,第十三部分：从真实游戏中寻找过渡需求,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4098,4124,二十二、实际游戏值得观察哪些衔接？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4125,4126,第十四部分：策划可视化编辑器,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4127,4189,二十三、未来 Transition Studio 应该具备什么？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4190,4191,第十五部分：技术选型与施工优先级,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4192,4218,二十四、哪些能力应该优先确定？,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4219,4220,第十六部分：策划向能力总结,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4221,4237,DCS-LMX04 · 高级动画过渡制作能力,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4238,4254,二十五、实际策划制作案例：三种战斗风格,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4255,4260,第十七部分：工程与策划验收标准,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4261,4320,0/14,02_LMX/LMX-04_Transition_Library.md,章首衔接或界面信息
+LMX.md,4321,4322,第十八部分：本轮候选技术决议,02_LMX/LMX-04_Transition_Library.md,原决议见账本，章内归并解释
+LMX.md,4323,4337,LMX-R127—R136 · 过渡基础架构,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4338,4352,LMX-R137—R146 · 入口与稀疏规则库,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4353,4369,LMX-R147—R156 · 生命周期、工具与验收,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4370,4373,126,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4374,4377,30,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4378,4379,156,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4380,4443,第十九部分：KV 商业插件能力架构更新,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4444,4447,第二十部分：研究进度与下一章节,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4448,4449,5 / 12,02_LMX/LMX-04_Transition_Library.md,章首衔接或界面信息
+LMX.md,4450,4475,41.7%,02_LMX/LMX-04_Transition_Library.md,章首衔接或界面信息
+LMX.md,4476,4505,下一章 · LMX-05：过渡中断、重播与运行时生命周期,02_LMX/LMX-04_Transition_Library.md,按同主题重新编排
+LMX.md,4506,4507,思考了 57s,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,4508,4513,LMX-05 · 动画中断、运行时生命周期与可见性优化,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4514,4515,6 / 12,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,4516,4533,50%,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,4534,4554,一、云端 KV 目前已经研究到什么程度？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4555,4558,130/130,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,4559,4562,32/32,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,4563,4572,20/20,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,4573,4589,二、云端实验成果汇总,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4590,4591,第三部分：工业界技术参考,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4592,4593,三、Unity 和 UE 如何处理动画可见性优化？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4594,4609,3.1 Unity Animator Culling,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4610,4626,3.2 UE Visibility Based Anim Tick,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4627,4650,3.3 UE Animation Budget Allocator,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4651,4652,第四部分：动画中断的分类,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4653,4675,四、不能将所有中断都叫作 Stop,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4676,4723,五、建立四种相互独立的生命周期,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4724,4725,第五部分：动画过渡中断,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4726,4749,六、A → B → C → D 的连续过渡问题,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4750,4762,七、现有实现值得保留的一个重要策略,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4763,4764,交互实验：连续中断后的来源生命周期,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4765,4782,高频动画中断 · 节点生命周期,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4783,4802,5,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4803,4804,第六部分：Playback Handle 与播放实例身份,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4805,4821,八、同一个 ACD 不等于同一次动画播放,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4822,4847,候选句柄模型,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4848,4872,九、回调重入是非常重要的商业级能力,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4873,4874,第七部分：Visibility Optimization 的核心设计,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4875,4904,十、不可见时究竟可以停止什么？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4905,4929,十一、推荐建立 Pose Demand,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4930,4944,实际场景判定,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4945,4946,第八部分：云端离屏实验分析,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4947,4952,十二、离屏期间继续推进逻辑时间,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4953,4956,隐藏期间跳过姿态求值,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4957,4960,96,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4961,4964,72,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4965,4982,25%,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,4983,4984,第九部分：可见性检测策略,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,4985,5007,十三、Renderer.isVisible 是否足够？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5008,5015,十四、提前采样是否值得采用？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5016,5019,1 次,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5020,5023,3 次,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5024,5039,2 次,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5040,5041,第十部分：Grace Period · 延迟停采,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5042,5064,十五、为什么不应该一出视野就立即停止求值？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5065,5086,十六、宽限应该按帧配置还是按时间配置？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5087,5088,第十一部分：离屏恢复的真正难题,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5089,5112,十七、为什么恢复时不一定需要 CrossFade？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5113,5118,十八、直接同步、全身恢复与双腿恢复,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5119,5122,99.07°,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5123,5140,107.05°,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5141,5154,十九、支撑腿应该优先保持正确状态,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5155,5160,推荐恢复策略,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5161,5162,第十二部分：正式恢复策略选型,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5163,5195,二十、Visibility Recovery Resolver,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5196,5209,二十一、恢复过程不能补播所有隐藏姿态,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5210,5211,第十三部分：Evaluation 优化与重复求值,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5212,5231,二十二、云端最新 MOVE-71—75 到底解决了什么？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5232,5256,云端实验结果,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5257,5283,二十三、推荐采用 Dirty Tracking，而不是简单检查速度是否变化,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5284,5318,二十四、建立明确的动画更新事务,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5319,5320,第十四部分：性能优化到底还能深入到什么程度？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5321,5340,二十五、当前多角色实验数据,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5341,5365,二十六、为什么不能只优化平均帧耗时？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5366,5367,第十五部分：动画预算系统的未来设计,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5368,5385,二十七、从可见性优化升级为 Animation LOD,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5386,5401,二十八、候选性能预算估算工具,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5402,5425,KV Animation Budget · 成本估算台,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5426,5429,2.95ms,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5430,5449,1.25ms,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5450,5451,第十六部分：高级中断技术 Inertialization,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5452,5483,二十九、还有没有比不断混合旧动画更好的方式？,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5484,5485,第十七部分：KV 运行时架构更新,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5486,5521,三十、我建议逐步形成以下运行时结构,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5522,5523,第十八部分：下一阶段云端开发选型,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5524,5531,三十一、我认为现在应该停止无休止增加隔离实验,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5532,5548,建议新增正式施工专项：KV-EVAL Foundation,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5549,5569,三十二、正式选型判定,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5570,5571,第十九部分：策划向能力总结,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5572,5588,DCS-LMX05 · 动画生命周期与性能控制,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5589,5605,三十三、商业插件用户的实际制作案例,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5606,5613,第二十部分：未来 Runtime Debugger,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5614,5617,48,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5618,5621,21,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5622,5625,23,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5626,5647,4,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5648,5653,第二十一部分：工程验收标准,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5654,5731,0/18,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,5732,5733,第二十二部分：本轮候选技术决议,02_LMX/LMX-05_Interruption_Lifecycle.md,原决议见账本，章内归并解释
+LMX.md,5734,5748,LMX-R157—R166 · 生命周期与中断,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5749,5763,LMX-R167—R176 · 可见性与恢复,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5764,5780,LMX-R177—R186 · 求值优化与工程质量,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5781,5784,156,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5785,5788,30,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5789,5790,186,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5791,5794,第二十三部分：研究总体进度,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5795,5796,6 / 12,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,5797,5822,50%,02_LMX/LMX-05_Interruption_Lifecycle.md,章首衔接或界面信息
+LMX.md,5823,5841,下一章 · LMX-06：Start、Stop、Restart 专用动画处理,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5842,5863,本轮最终判断,02_LMX/LMX-05_Interruption_Lifecycle.md,按同主题重新编排
+LMX.md,5864,5865,思考了 50s,02_LMX/LMX-06_Start_Stop_Restart.md,章首衔接或界面信息
+LMX.md,5866,5871,LMX-06 · Start、Run、Stop、Restart 与连续移动动画,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,5872,5873,7 / 12,02_LMX/LMX-06_Start_Stop_Restart.md,章首衔接或界面信息
+LMX.md,5874,5885,58.3%,02_LMX/LMX-06_Start_Stop_Restart.md,章首衔接或界面信息
+LMX.md,5886,5908,一、我们最终希望实现怎样的 Locomotion？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,5909,5910,第二部分：值得直接观看的 Locomotion 动画演示,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,5911,5962,二、公开技术演示与实际游戏参考,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,5963,5978,三、再补充三个值得长期研究的技术来源,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,5979,5980,第三部分：现有 KV 移动表现的实际问题,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,5981,6005,四、云端已经验证了什么？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6006,6029,五、为什么单纯混合走跑动画有上限？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6030,6031,第四部分：Locomotion 应该具备专门的动画控制模块,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6032,6075,六、Locomotion Presentation Controller,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6076,6085,七、完整的移动动画状态关系,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6086,6087,第五部分：Start Animation · 起步动画,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6088,6105,八、一次完整的起步包含哪些运动阶段？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6106,6126,九、Start 需要多少段动画？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6127,6144,十、起步速度如何匹配真实移动？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6145,6170,三种候选控制方式,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6171,6172,第六部分：加速度匹配实验,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6173,6174,十一、为什么相同终点速度不代表相同起步表现？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6175,6198,Start Animation · 起步距离对照,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6199,6202,0.240m,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6203,6218,0.133m,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6219,6220,第七部分：Start → Run 的真正衔接,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6221,6244,十二、起步播放完成后，不应该无条件从 Run 第0帧开始,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6245,6268,十三、判断 Start 是否可以退出,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6269,6270,第八部分：Run Cycle · 持续运动,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6271,6288,十四、持续奔跑不只是循环播放 Run,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6289,6304,当前步态上下文,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6305,6306,第九部分：Stop Animation · 制动与停止,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6307,6324,十五、停止动作到底需要表现什么？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6325,6344,十六、Stop 需要提前选择吗？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6345,6346,十七、制动距离交互实验,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6347,6362,Stop Animation · 真实制动与素材运动,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6363,6366,1.00m,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6367,6378,0.50s,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6379,6380,第十部分：Stop → Restart · 急停重启,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6381,6456,十八、这可能是我们当前最值得做的视频实验,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6457,6474,十九、Restart 没有专用素材怎么办？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6475,6476,第十一部分：完整连续移动交互原型,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6477,6480,二十、同样的输入，为什么会产生不同的移动动画序列？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6481,6494,Locomotion Transition Lab,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6495,6498,3.04m/s,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6499,6504,Restart,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6505,6506,第十二部分：Start、Stop、Pivot 的中断承诺,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6507,6535,二十一、为什么不能每帧重新选择起步动画？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6536,6537,第十三部分：为下一章预先区分 Turn 与 Pivot,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6538,6562,二十二、这两种动作并不相同,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6563,6564,第十四部分：ACD 与移动动画素材的结合,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6565,6589,二十三、ACD 应该提供什么数据？,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6590,6610,二十四、角色能力配置与素材分析分离,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6611,6612,第十五部分：真正值得制作的 Locomotion Demo,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6613,6626,二十五、建议云端下一阶段以完整动态演示为目标,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6627,6645,二十六、建议制作的十二段演示,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6646,6649,A · 基础版,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6650,6653,B · 专用动画版,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6654,6659,C · 高级版,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6660,6661,第十六部分：Locomotion 品质验收标准,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6662,6680,二十七、流畅不能只通过肉眼判断,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6681,6699,二十八、实际策划验收任务,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6700,6701,第十七部分：策划向能力总结,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6702,6718,DCS-LMX06 · 高级起停与连续移动表现,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6719,6730,实际制作案例,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6731,6732,第十八部分：本轮技术选型,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6733,6754,二十九、施工顺序建议,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6755,6756,第十九部分：本轮新增候选决议,02_LMX/LMX-06_Start_Stop_Restart.md,原决议见账本，章内归并解释
+LMX.md,6757,6771,LMX-R187—R196 · 移动表现基础,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6772,6786,LMX-R197—R206 · 起步与停止,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6787,6803,LMX-R207—R216 · 连续过渡与验收,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6804,6807,186,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6808,6811,30,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6812,6813,216,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6814,6847,第二十部分：后续研究路线,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6848,6874,下一章 · LMX-07：高级转向与 Pivot 系统,02_LMX/LMX-06_Start_Stop_Restart.md,按同主题重新编排
+LMX.md,6875,6876,思考了 56s,02_LMX/LMX-07_Turn_Pivot.md,章首衔接或界面信息
+LMX.md,6877,6882,LMX-07 · 高级转向、Pivot 与方向适配系统,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,6883,6884,8 / 12,02_LMX/LMX-07_Turn_Pivot.md,章首衔接或界面信息
+LMX.md,6885,6898,66.7%,02_LMX/LMX-07_Turn_Pivot.md,章首衔接或界面信息
+LMX.md,6899,6930,一、首先区分六种不同的转向动画,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,6931,6976,二、值得观看的高级转向技术演示,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,6977,6993,三、人体运动科学能为 Pivot 提供什么依据？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,6994,6995,第四部分：为什么旧项目的转向容易出现问题？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,6996,7033,四、首先解决五种方向之间的关系,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7034,7060,五、四种基础朝向模式,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7061,7062,第五部分：转向角度与运动趋势计算,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7063,7092,六、系统究竟应该计算哪个转向角？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7093,7094,七、交互实验：自由移动与锁敌移动,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7095,7114,KV Turn Classification Lab,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7115,7118,150°,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7119,7128,Pivot,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7129,7130,第六部分：Moving Turn · 连续弧线转向,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7131,7152,八、普通奔跑中的转向如何自然实现？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7153,7158,Level 1：直跑动画 + 程序化转向,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7159,7174,Level 2：专用转弯循环 + 姿态适配,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7175,7194,九、转弯速度、半径与角速度之间的关系,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7195,7206,Moving Turn · 转弯运动模型,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7207,7210,114.6°/s,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7211,7214,8.00m/s²,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7215,7218,0.79s,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7219,7222,39.2°,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7223,7230,对 KV 的技术启发,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7231,7232,第七部分：Quick Turn 与 Pivot,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7233,7252,十、Pivot 到底需要表达什么？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7253,7288,十一、180°反向为什么不能只做旋转？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7289,7294,十二、不同转向角度下的速度变化需求,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7295,7310,Quick Turn / Pivot · 改向需求实验,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7311,7314,7.39m/s,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7315,7324,616ms,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7325,7326,第八部分：Pivot 动画变体与支撑脚选择,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7327,7353,十三、为什么需要左右脚 Pivot？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7354,7375,十四、推荐 Pivot 素材组织,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7376,7395,十五、Pivot 需要多少种动画？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7396,7397,第九部分：Pivot Selector 技术设计,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7398,7405,十六、从规则判断升级为有限候选选择,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7406,7419,第一层：硬性过滤,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7420,7446,第二层：连续代价评分,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7447,7448,十七、交互实验：Pivot 候选选择器,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7449,7498,Pivot Candidate Resolver,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7499,7506,Pivot135_L,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7507,7508,第十部分：Turn In Place 与 Root Yaw Offset,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7509,7524,十八、原地转身为什么容易产生滑步？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7525,7546,十九、KV 如何独立设计 Root Yaw Offset？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7547,7548,交互演示：Root Yaw Offset 的消除过程,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7549,7562,Root Yaw Offset · 原地转身模型,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7563,7566,90°,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7567,7570,31.7°,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7571,7574,-58.3°,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7575,7603,二十、真实转身曲线应该从哪里来？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7604,7605,第十一部分：Orientation Warping · 动画方向适配,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7606,7636,二十一、只有四方向素材如何实现任意方向移动？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7637,7658,二十二、KV 的独立实现思路,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7659,7684,二十三、方向适配能节省多少素材？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7685,7686,第十二部分：A/D 狂按与方向稳定性,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7687,7705,二十四、为什么旧项目容易出现疯狂摆头？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7706,7725,二十五、我建议建立三个方向层次,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7726,7760,二十六、Hysteresis · 转向迟滞机制,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7761,7782,二十七、恰好180°时如何判断左转还是右转？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7783,7784,第十三部分：Pivot 如何处理新的移动请求？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7785,7806,二十八、转向中断应当根据运动阶段处理,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7807,7808,第十四部分：与 KV 已有实验对照,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7809,7836,二十九、现有技术是否已经解决高级 Pivot？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7837,7848,三十、可以直接比较的三段现有回放,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7849,7850,第十五部分：KV 高级转向系统架构,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7851,7875,三十一、完整技术链路,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7876,7921,三十二、推荐运行时上下文,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7922,7923,第十六部分：不同角色的转向能力配置,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7924,7962,三十三、Locomotion Profile 应该允许怎样的自由度？,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7963,7964,第十七部分：面向策划的高级转向编辑器,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,7965,8016,三十四、Turn Studio 设计,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8017,8018,第十八部分：下一批真正值得制作的转向 Demo,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8019,8043,三十五、KV Advanced Locomotion Showcase · Turn Edition,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8044,8045,第十九部分：工程验收,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8046,8051,三十六、测试矩阵,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8052,8115,0/14,02_LMX/LMX-07_Turn_Pivot.md,章首衔接或界面信息
+LMX.md,8116,8117,第二十部分：策划向能力总结,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8118,8138,DCS-LMX07 · 高级转向与运动改向制作能力,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8139,8140,第二十一部分：技术选型与施工优先级,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8141,8165,三十七、我建议选择的正式技术路线,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8166,8167,第二十二部分：本轮新增候选技术决议,02_LMX/LMX-07_Turn_Pivot.md,原决议见账本，章内归并解释
+LMX.md,8168,8182,LMX-R217—R226 · 转向基础模型,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8183,8197,LMX-R227—R236 · Pivot 与候选选择,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8198,8214,LMX-R237—R246 · 方向适配、操作与工具,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8215,8218,216,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8219,8222,30,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8223,8224,246,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8225,8254,第二十三部分：总体研究进度,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8255,8293,下一章 · LMX-08：Distance Matching 距离匹配,02_LMX/LMX-07_Turn_Pivot.md,按同主题重新编排
+LMX.md,8294,8295,思考了 57s,02_LMX/LMX-08_Distance_Matching.md,章首衔接或界面信息
+LMX.md,8296,8301,LMX-08 · Distance Matching 距离匹配与运动驱动动画,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8302,8303,9 / 12,02_LMX/LMX-08_Distance_Matching.md,章首衔接或界面信息
+LMX.md,8304,8319,75%,02_LMX/LMX-08_Distance_Matching.md,章首衔接或界面信息
+LMX.md,8320,8337,一、Distance Matching 到底改变了什么？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8338,8352,二、本轮需要解决的实际问题,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8353,8354,第二部分：公开技术资料与游戏演示,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8355,8374,三、UE 已经提供了哪些距离匹配能力？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8375,8416,四、建议观看的 Locomotion 技术演示,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8417,8418,第三部分：Distance Matching 与现有 KV 的关系,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8419,8465,五、我们是否需要重新开发动画播放器？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8466,8467,第四部分：从 XYZ 三轴 MotionProfile 到距离曲线,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8468,8512,六、Distance Curve 究竟是什么？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8513,8526,七、累计路程不等于起点与终点之间的距离,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8527,8539,八、建议使用累计采样构建距离曲线,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8540,8561,推荐的数据派生关系,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8562,8563,第五部分：Distance-to-Time 的数学原理,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8564,8591,九、如何根据距离反求动画时间？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8592,8593,十、交互实验：距离反查动画时间,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8594,8601,KV Distance Time Map · 反向查找实验,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8602,8605,0.344s,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8606,8617,57.4%,02_LMX/LMX-08_Distance_Matching.md,章首衔接或界面信息
+LMX.md,8618,8619,第六部分：距离曲线最容易出现的三个问题,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8620,8648,十一、问题一：曲线有平台区间怎么办？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8649,8668,十二、问题二：非单调距离不能直接反查,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8669,8695,十三、问题三：曲线拟合破坏单调性,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8696,8697,第七部分：Start Distance Matching,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8698,8711,十四、起步动画如何跟随实际加速？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8712,8734,十五、增量式距离匹配,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8735,8736,第八部分：Stop Distance Matching,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8737,8773,十六、为什么 Stop 应该按剩余距离驱动？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8774,8775,十七、停止距离动态实验,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8776,8791,Stop Distance Matching Lab,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8792,8795,4.00m/s,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8796,8799,1.000m,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8800,8807,0.050s,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8808,8828,十八、真实游戏中的停止距离怎么预测？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8829,8830,第九部分：播放速率限制,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8831,8855,十九、Distance Matching 最容易造成什么新问题？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8856,8857,二十、交互实验：匹配精度与动画品质的取舍,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8858,8875,Distance Matching · Play Rate Clamp,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8876,8879,9.00×,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8880,8883,1.50×,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8884,8887,0.225s,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8888,8909,125ms,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8910,8911,第十部分：Pivot Distance Matching,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8912,8930,二十一、Pivot 为什么不能只使用一条 Stop 曲线？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8931,8950,二十二、将距离匹配推广为分阶段运动映射,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8951,8952,第十一部分：Landing Distance Matching,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8953,8982,二十三、落地动画为什么不应该只根据 Grounded 播放？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,8983,9006,二十四、不同高度的跳跃如何共享落地素材？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9007,9008,第十二部分：Distance Matching 与其他高级动画技术的关系,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9009,9030,二十五、这几个技术到底有什么区别？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9031,9032,第十三部分：Motion/KCC 运动反馈,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9033,9057,二十六、距离匹配到底应该使用哪一种位移？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9058,9083,二十七、碰墙后动画应该如何恢复？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9084,9085,第十四部分：Distance Matching 与事件系统,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9086,9113,二十八、距离匹配导致时间跳跃，Marker 怎么处理？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9114,9115,第十五部分：ACD 数据结构与 KV 独立实现,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9116,9156,二十九、建议新增 DistanceAnalysis 数据,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9157,9178,三十、推荐的运行时映射接口,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9179,9200,三十一、KV 整体接入架构,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9201,9202,第十六部分：Distance Studio 策划工具,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9203,9212,三十二、策划不应该手动计算距离与素材时间,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9213,9216,0.60s,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9217,9262,1.20m,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9263,9264,第十七部分：下一阶段应该制作的动画 Demo,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9265,9308,三十三、KV Locomotion Showcase · Distance Edition,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9309,9310,第十八部分：技术选型与施工优先级,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9311,9336,三十四、哪些距离匹配能力应该最先开发？,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9337,9338,第十九部分：策划向能力总结,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9339,9357,DCS-LMX08 · 运动距离驱动动画能力,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9358,9371,实际角色制作案例,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9372,9377,第二十部分：工程验收标准,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9378,9449,0/16,02_LMX/LMX-08_Distance_Matching.md,章首衔接或界面信息
+LMX.md,9450,9451,第二十一部分：本轮候选技术决议,02_LMX/LMX-08_Distance_Matching.md,原决议见账本，章内归并解释
+LMX.md,9452,9466,LMX-R247—R256 · 距离数据与映射,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9467,9481,LMX-R257—R266 · 运动驱动与阶段交接,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9482,9498,LMX-R267—R276 · 工程集成与制作工具,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9499,9502,246,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9503,9506,30,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9507,9508,276,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9509,9546,第二十二部分：高级 Locomotion 技术建设全景,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9547,9550,第二十三部分：总体研究进度,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9551,9552,9 / 12,02_LMX/LMX-08_Distance_Matching.md,章首衔接或界面信息
+LMX.md,9553,9578,75%,02_LMX/LMX-08_Distance_Matching.md,章首衔接或界面信息
+LMX.md,9579,9611,下一章 · LMX-09：Pose Matching 与 Inertialization,02_LMX/LMX-08_Distance_Matching.md,按同主题重新编排
+LMX.md,9612,9613,思考了 1m 27s,02_LMX/LMX-09_Pose_Matching_Inertialization.md,章首衔接或界面信息
+LMX.md,9614,9619,LMX-09 · Pose Matching 与 Inertialization 高级姿态过渡,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9620,9621,10 / 12,02_LMX/LMX-09_Pose_Matching_Inertialization.md,章首衔接或界面信息
+LMX.md,9622,9637,83.3%,02_LMX/LMX-09_Pose_Matching_Inertialization.md,章首衔接或界面信息
+LMX.md,9638,9662,一、三种动画衔接技术的根本区别,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9663,9685,二、值得直接观看的游戏技术演示,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9686,9715,三、现有 KV 已经具备哪些基础？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9716,9717,第四部分：Pose Matching 姿态匹配,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9718,9743,四、什么叫两个姿态相似？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9744,9765,五、为什么不能直接比较世界坐标？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9766,9794,六、Pose Feature 与 Pose Snapshot 应该分离,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9795,9796,第五部分：Pose Distance 姿态距离算法,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9797,9827,七、如何计算两个姿态之间的差异？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9828,9850,八、旋转差异如何计算？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9851,9852,第六部分：Velocity Matching 运动趋势匹配,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9853,9883,九、为什么相同姿态不代表相同运动？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9884,9887,十、交互实验：姿态距离与速度距离,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9888,9925,KV Pose Entry Search,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9926,9935,Phase 0.25,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9936,9937,第七部分：三种连续性的区别,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9938,9959,十一、动画流畅究竟意味着什么？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9960,9961,第八部分：Inertialization 惯性过渡,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,9962,10005,十二、传统 CrossFade 的根本成本,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10006,10037,十三、最基础的数学模型,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10038,10039,第九部分：三种惯性补偿算法,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10040,10080,十四、方案 A：三次多项式衰减,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10081,10099,十五、方案 B：临界阻尼弹簧,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10100,10115,十六、方案 C：五次多项式衰减,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10116,10117,十七、惯性补偿交互实验,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10118,10155,Inertialization · 骨骼位置补偿实验,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10156,10157,第十部分：旋转惯性补偿,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10158,10201,十八、如何处理骨骼旋转？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10202,10203,第十一部分：Pose History 姿态历史系统,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10204,10229,十九、为什么需要独立的姿态历史？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10230,10253,姿态历史应该记录在哪一层？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10254,10271,二十、姿态历史与可见性优化的边界,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10272,10273,第十二部分：Repeated Interruption 高频过渡中断,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10274,10307,二十一、正在惯性过渡时又播放另一个动画怎么办？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10308,10309,第十三部分：Dead Blending · 旧姿态运动外推,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10310,10344,二十二、另一条值得研究的技术路线,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10345,10354,二十三、是否应该将 Dead Blending 作为 KV 核心能力？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10355,10356,第十四部分：Pose Matching 与 Inertialization 联合选型,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10357,10390,二十四、最佳匹配姿态不一定是最容易过渡的姿态,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10391,10392,第十五部分：完整 Locomotion 连续动画案例,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10393,10466,二十五、这些技术如何真正用于 Start、Run、Turn、Pivot、Stop？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10467,10468,第十六部分：Unity 中的实际技术实现路线,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10469,10500,二十六、PlayableGraph 如何执行骨骼惯性补偿？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10501,10537,二十七、建议的数据契约,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10538,10539,第十七部分：为未来 Motion Matching 打基础,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10540,10559,二十八、有限入口搜索与完整 MM 有什么区别？,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10560,10561,假设未来确实获得1800段合法动画素材,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10562,10581,Pose Feature Database · 数据规模估算,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10582,10585,"81,000",02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10586,10589,7.42 MiB,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10590,10593,"1,944,000",02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10594,10603,"14,400",02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10604,10605,第十八部分：策划可视化编辑工具,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10606,10654,二十九、KV Pose Transition Studio,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10655,10656,第十九部分：真正值得制作的动态演示,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10657,10694,三十、KV Locomotion Showcase · Continuous Transition Edition,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10695,10696,第二十部分：正式技术选型,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10697,10722,三十一、建议施工优先级,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10723,10724,第二十一部分：策划向能力总结,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10725,10741,DCS-LMX09 · 智能姿态匹配与惯性过渡,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10742,10747,实际制作工作流,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10748,10753,第二十二部分：工程验收标准,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10754,10825,0/16,02_LMX/LMX-09_Pose_Matching_Inertialization.md,章首衔接或界面信息
+LMX.md,10826,10827,第二十三部分：本轮候选技术决议,02_LMX/LMX-09_Pose_Matching_Inertialization.md,原决议见账本，章内归并解释
+LMX.md,10828,10842,LMX-R277—R286 · 姿态分析与特征匹配,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10843,10857,LMX-R287—R296 · 惯性过渡与姿态历史,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10858,10874,LMX-R297—R306 · 集成、优化与策划工具,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10875,10878,276,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10879,10882,30,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10883,10884,306,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10885,10888,第二十四部分：总体研究进度,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10889,10890,10 / 12,02_LMX/LMX-09_Pose_Matching_Inertialization.md,章首衔接或界面信息
+LMX.md,10891,10916,83.3%,02_LMX/LMX-09_Pose_Matching_Inertialization.md,章首衔接或界面信息
+LMX.md,10917,10944,下一章 · LMX-10：Stride Warping、Foot Lock 与空间姿态修正,02_LMX/LMX-09_Pose_Matching_Inertialization.md,按同主题重新编排
+LMX.md,10945,10946,思考了 1m 25s,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,章首衔接或界面信息
+LMX.md,10947,10952,LMX-10 · Stride Warping、Foot Lock 与空间姿态修正,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,10953,10954,11 / 12,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,章首衔接或界面信息
+LMX.md,10955,10978,91.7%,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,章首衔接或界面信息
+LMX.md,10979,10995,一、六种空间姿态修正技术的职责,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,10996,11031,二、值得研究的公开技术资料与动态演示,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11032,11057,三、现有 KV 的足部处理能力到底达到什么程度？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11058,11059,第三部分：Stride Warping 步幅适配,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11060,11088,四、为什么正确的播放速度仍然可能造成滑步？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11089,11109,五、步频与步幅的数学关系,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11110,11111,交互实验：步频与步幅的联合适配,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11112,11131,KV · Stride Adaptation Lab,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11132,11135,1.25×,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11136,11139,1.25×,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11140,11151,0.00m/s,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11152,11179,六、Stride Warping 到底怎样修改骨骼？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11180,11181,第四部分：Foot Contact 与 Foot Lock,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11182,11202,七、什么时候脚才应该被锁定？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11203,11222,八、完整的足部接触周期,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11223,11248,九、Foot Lock 的运行时生命周期,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11249,11250,第五部分：空间锚点与脚底锁定,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11251,11272,十、Foot Lock 最基本的实现原理,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11273,11294,十一、移动平台上的 Foot Lock 如何处理？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11295,11296,第六部分：Contact Arbitration 接触仲裁,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11297,11319,十二、多段动画混合时，究竟听谁的接触标记？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11320,11321,接触仲裁示意,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11322,11343,Foot Contact Arbitration,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11344,11351,保持自由,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11352,11353,第七部分：Two Bone IK 两段骨骼求解,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11354,11373,十三、IK 为什么能够让脚到达指定位置？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11374,11383,十四、IK 最重要的限制：可达范围,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11384,11385,交互实验：Two Bone IK,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11386,11405,KV · Two Bone IK Solver,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11406,11409,0.762m,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11410,11413,64.4°,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11414,11417,0.90m,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11418,11427,0.0cm,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11428,11429,第八部分：Pelvis Adjustment 骨盆适配,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11430,11461,十五、为什么只修正双脚还不够？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11462,11463,第九部分：Foot Placement 与真实地形,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11464,11491,十六、脚应该怎样适应斜坡？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11492,11511,十七、楼梯表现为什么尤其困难？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11512,11513,第十部分：Step Prediction 下一步落脚预测,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11514,11542,十八、为什么仅修正当前脚下位置是不够的？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11543,11561,十九、摆动脚轨迹应该怎样修正？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11562,11563,第十一部分：Orientation Warping 与 Foot Lock 的冲突,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11564,11583,二十、方向适配不能破坏已有支撑,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11584,11619,二十一、不要让所有模块直接操作骨骼,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11620,11621,第十二部分：Pose Processing Pipeline,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11622,11685,二十二、KV 最终动画执行顺序应该是什么？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11686,11687,第十三部分：与 ADS 战斗动作的协作,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11688,11720,二十三、不能让 Foot Lock 破坏攻击动作,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11721,11722,第十四部分：Unity 实现路线,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11723,11749,二十四、使用 Unity Animation Rigging，还是自行开发 IK？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11750,11783,二十五、建议的插件模块划分,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11784,11817,二十六、候选数据契约,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11818,11819,第十五部分：真正值得制作的 Locomotion Showcase,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11820,11827,二十七、连续运动动画综合 Demo,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11828,11860,二十八、建议制作八段实际演示,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11861,11862,第十六部分：高级动画品质评价,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11863,11899,二十九、Foot Slip Accumulator 还需要怎样扩展？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11900,11901,第十七部分：策划可视化编辑能力,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11902,11915,三十、KV Locomotion Pose Studio,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11916,11919,1.18×,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11920,11944,-4.2cm,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11945,11946,第十八部分：技术选型与施工优先级,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11947,11973,三十一、哪些技术应该优先开发？,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11974,11975,第十九部分：策划向能力总结,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11976,11998,DCS-LMX10 · 空间姿态修正与地形移动能力,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,11999,12004,第二十部分：工程验收标准,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12005,12080,0/18,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,章首衔接或界面信息
+LMX.md,12081,12082,第二十一部分：本轮候选技术决议,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,原决议见账本，章内归并解释
+LMX.md,12083,12097,LMX-R307—R316 · 步幅与接触,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12098,12112,LMX-R317—R326 · IK 与空间约束,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12113,12129,LMX-R327—R336 · 系统集成与工具,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12130,12133,306,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12134,12137,30,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12138,12139,336,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12140,12177,第二十二部分：高级 Locomotion 技术全景,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12178,12181,第二十三部分：研究总体进度,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12182,12183,11 / 12,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,章首衔接或界面信息
+LMX.md,12184,12209,91.7%,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,章首衔接或界面信息
+LMX.md,12210,12241,下一章 · LMX-11：综合架构、编辑器与商业插件交付能力,02_LMX/LMX-10_Stride_Warping_Foot_Lock.md,按同主题重新编排
+LMX.md,12242,12243,思考了 49s,02_LMX/LMX-11_Product_Architecture.md,章首衔接或界面信息
+LMX.md,12244,12249,LMX-11 · 综合架构、可视化编辑器与商业插件交付,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12250,12251,12 / 12,02_LMX/LMX-11_Product_Architecture.md,章首衔接或界面信息
+LMX.md,12252,12269,100%,02_LMX/LMX-11_Product_Architecture.md,章首衔接或界面信息
+LMX.md,12270,12289,一、重新确定 KineVance 的产品定位,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12290,12318,二、先核查现有工程，避免重复建设,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12319,12342,三、技术能力成熟度盘点,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12343,12365,四、从成熟动画系统中借鉴哪些产品能力？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12366,12367,第二部分：KV 最终产品架构,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12368,12443,五、KineVance Architecture Baseline V2.0,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12444,12460,六、哪些东西属于 KV，哪些不属于？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12461,12462,第三部分：资产组织最终收敛,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12463,12482,七、不要再为每一项技术都创建一个 ScriptableObject,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12483,12514,八、ACD 的最终职责,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12515,12533,九、手工数据与生成数据必须分离,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12534,12535,第四部分：LocomotionProfile 的最终形态,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12536,12603,十、怎样才能真正配置一个角色的 Locomotion？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12604,12605,十一、角色能力应当具有明显差异,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12606,12651,Locomotion Profile · 角色差异化配置,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12652,12653,第五部分：策划可视化编辑器,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12654,12668,十二、KV 不应该有十几个彼此独立的 Studio,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12669,12688,十三、Locomotion Studio 应该长什么样？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12689,12733,十四、编辑器真正需要解决的是连续操作预览,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12734,12735,第六部分：KV Runtime Debugger,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12736,12757,十五、建立可回溯的动画调试器,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12758,12769,十六、动画时间轴回溯原型,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12770,12773,Stop,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12774,12777,2.72m/s,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12778,12781,110ms,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12782,12793,92%,02_LMX/LMX-11_Product_Architecture.md,章首衔接或界面信息
+LMX.md,12794,12795,第七部分：Runtime API 设计,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12796,12801,十七、普通用户的使用成本必须足够低,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12802,12813,Level 1 · 直接播放,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12814,12827,Level 2 · 数据驱动播放,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12828,12848,Level 3 · 高级移动表现,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12849,12850,第八部分：真正的 Locomotion 演示目标,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12851,12860,十八、我们究竟应该制作怎样的 Demo？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12861,12902,十九、最终展示的六条连续动画链路,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12903,12919,二十、建议参考的实际动态演示,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12920,12921,第九部分：动画素材建设路线,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12922,12952,二十一、不必等1800段动画全部准备好才开发,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12953,12973,二十二、素材准入检查,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,12974,12975,第十部分：技术决议收敛,02_LMX/LMX-11_Product_Architecture.md,原决议见账本，章内归并解释
+LMX.md,12976,13008,二十三、336条候选决议如何转化为工程？,02_LMX/LMX-11_Product_Architecture.md,原决议见账本，章内归并解释
+LMX.md,13009,13010,第十一部分：正式开发路线,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13011,13078,二十四、不要按照研究章节顺序直接开发,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13079,13100,二十五、我最建议优先达到 M2,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13101,13102,第十二部分：与 Motion Matching 的关系,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13103,13120,二十六、完成这些技术之后，还需要 MM 吗？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13121,13122,第十三部分：商业级品质验收,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13123,13137,二十七、不能只以测试通过数量作为完成标准,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13138,13157,二十八、建立第一版量化品质指标,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13158,13159,第十四部分：产品交付形态,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13160,13191,二十九、KV 第一版应该包含什么？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13192,13215,三十、技术研究与独立开发的来源管理,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13216,13217,第十五部分：策划向能力总结,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13218,13236,DCS-LMX11 · 商业级动画制作工作流,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13237,13246,最终策划验收任务,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13247,13252,第十六部分：整个 LMX 专项的最终验收清单,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13253,13340,0/21,02_LMX/LMX-11_Product_Architecture.md,章首衔接或界面信息
+LMX.md,13341,13342,第十七部分：本轮新增技术决议,02_LMX/LMX-11_Product_Architecture.md,原决议见账本，章内归并解释
+LMX.md,13343,13357,LMX-R337—R346 · 产品架构与资产,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13358,13372,LMX-R347—R356 · 编辑器与开发路线,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13373,13389,LMX-R357—R366 · 质量与商业交付,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13390,13393,336,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13394,13397,30,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13398,13399,366,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13400,13403,第十八部分：LMX 研究正式收官,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13404,13405,12 / 12,02_LMX/LMX-11_Product_Architecture.md,章首衔接或界面信息
+LMX.md,13406,13435,100%,02_LMX/LMX-11_Product_Architecture.md,章首衔接或界面信息
+LMX.md,13436,13439,三十一、下一阶段应该研究什么？,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13440,13457,KV-DEV · KineVance 正式开发专项,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排
+LMX.md,13458,13468,最终结论,02_LMX/LMX-11_Product_Architecture.md,按同主题重新编排

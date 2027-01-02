@@ -1,0 +1,147 @@
+Chapter,Source,Line,RelatedRange,Status,CandidateRefs,OriginalClaim
+ACD-03,ACD,2637,ACD-R073…R102,高置信恢复候选,REF-016,| ActionClipTimeMap.cs  | 裁剪、分段线性速率积分、精确端点映射    |
+ACD-05,ACD,5114,ACD-R133…R162,高置信恢复候选,REF-132,Unity 官方文档说明，Humanoid 的根运动涉及 Body Transform 与 Root Transform 的计算；Generic 动画则使用指定的根节点作为运动来源。Rotation、Position Y、Position XZ 的导入设置也会影响运动提取结果。Unity Manual +2
+ACD-05,ACD,5166,ACD-R133…R162,多个可能来源,REF-158 REF-162 REF-168,Unity 提供 `Animator.deltaPosition`、`Animator.deltaRotation` 以及 `OnAnimatorMove` 等接口，可以作为专用提取工具的候选基础。Unity 脚本 API +2
+ACD-05,ACD,5352,ACD-R133…R162,多个可能来源,REF-084 REF-085,三次样条可以构造为 C2 连续，而 PCHIP 主要提供 C1 连续和保形能力，避免单调数据在插值时产生额外的过冲。SciPy v1.18.0 Manual +2
+ACD-05,ACD,5559,ACD-R133…R162,高置信恢复候选,REF-132,Bake Into Pose 会改变运动与姿态之间的归属，需要针对具体骨架和导入设置验证。Unity Manual +1
+ACD-07,ACD,9406,ACD-R193…R222,多个可能来源,REF-041 REF-044,Lyra 在起步阶段使用距离匹配，进入稳定跑步阶段时逐渐结合步幅调整。GASP 则通过角色当前及预测运动状态检索动画，并且专门考虑 Pivot 动画被过早替换的问题。Epic Developer Community +2
+ACD-07,ACD,9606,ACD-R193…R222,高置信恢复候选,REF-044,GASP 官方文档中也专门考虑了这一问题，避免 Motion Matching 把尚未完成的 Pivot 错误地替换为起步片段。Epic Developer Community
+ACD-07,ACD,9658,ACD-R193…R222,高置信恢复候选,REF-097,Epic 的 Distance Matching 官方技术路线同样利用距离曲线驱动起步、急停及 Pivot 等非循环运动动画。Epic Developer Community
+KV-DBG-00,ACD,10624,DBG-R001…R020,多个可能来源,REF-150 REF-104,UE 的 Rewind Debugger 能够录制实际 Gameplay，并在结束后检查状态切换、动画变量及姿态混合。Animation Insights 则支持选择需要追踪的对象，以减少记录开销。Epic Developer Community +2
+KV-DBG-00,ACD,11124,DBG-R001…R020,多个可能来源,REF-170 REF-179 REF-183,Unity 的 Recorder 和 FrameTimingManager 可以帮助进行视频及性能采集，但性能数据本身可能延迟返回，也不应直接与读取它的当前帧强行绑定。5.1.0-pre.1 +2
+KV-DBG-00,ACD,11254,DBG-R001…R020,多个可能来源,REF-088 REF-178,GitHub 普通 Git 会阻止超过100MiB的单个文件上传，而 Git LFS 也存在存储及流量成本。GitHub Docs +2
+ACD-08,ACD,11500,ACD-R223…R252,高置信恢复候选,REF-134,| Unity Humanoid Rig 导入                                             | Avatar、Humanoid、Generic 和骨骼导入配置 |
+ACD-08,ACD,11501,ACD-R223…R252,多个可能来源,REF-044 REF-181,| GASP 官方技术文档                                                       | 动画资产组织及导出工作流                    |
+ACD-08,ACD,11502,ACD-R223…R252,高置信恢复候选,REF-193,| Retargeting Motion to New Characters，1998                         | 经典动作重定向研究                       |
+ACD-08,ACD,11503,ACD-R223…R252,高置信恢复候选,REF-186,| Constraint-based Motion Adaptation，1998                           | 通过运动约束保持动作语义                    |
+ACD-08,ACD,11504,ACD-R223…R252,高置信恢复候选,REF-187,| Using an Intermediate Skeleton and IK for Motion Retargeting，2000 | 中间骨架和逆向运动学适配                    |
+ACD-08,ACD,11506,ACD-R223…R252,多个可能来源,REF-193 REF-186 REF-187 REF-134 REF-044,Unity 手册 +4
+ACD-08,ACD,11533,ACD-R223…R252,高置信恢复候选,REF-181,Epic 官方技术文档确实提供了 Animation Sequence 导出功能，但技术上能够导出，不等于法律上允许在其他引擎中使用。Epic Developer Community
+ACD-08,ACD,11535,ACD-R223…R252,多个可能来源,REF-086 REF-087,另一方面，Fab Standard License 的公开说明允许使用兼容的其他工具，并限制独立素材的再次分发；Epic Content License Agreement 则另有 UE-Only Content 的限制。fab.com +1
+ACD-08,ACD,11793,ACD-R223…R252,多个可能来源,REF-134 REF-174,Unity Avatar 提供了不同人形骨架之间的语义映射，使动画可以在不同模型之间进行重定向。对于具有同一骨骼结构的分离式 FBX 文件，也可以复用已配置的源 Avatar。Unity 手册 +1
+ACD-08,ACD,11797,ACD-R223…R252,多个可能来源,REF-134 REF-167,Unity 官方导入文档列出了可能出现的骨骼长度不一致、中间骨骼旋转被丢弃、平移或缩放动画丢弃等情况。Unity Manual
+ACD-08,ACD,11865,ACD-R223…R252,高置信恢复候选,REF-132,Unity 官方文档明确区分了 Root Transform Rotation、Y、XZ，以及 Bake Into Pose 等导入选项。Unity 手册 +1
+ACD-08,ACD,11977,ACD-R223…R252,高置信恢复候选,REF-146,例如 [ufbx](〈URL〉) 提供 FBX 动画求值及烘焙功能，可以用于离线文件分析。其官方文档特别指出，FBX 动画求值存在多层动画、复杂变换等问题，建议通过已有求值接口处理。ufbx
+ACD-08,ACD,12189,ACD-R223…R252,多个可能来源,REF-137 REF-139,Unity 的 `AssetPostprocessor` 提供模型和动画导入前后处理入口，可用于应用导入规范和生成待分析任务。Unity 脚本 API +2
+ACD-09,ACD,12823,ACD-R253…R282,高置信恢复候选,REF-017,| ActionClipDefinitionEditor.cs | 默认 Inspector、预览按钮、动作进度滑块、素材时间显示      |
+ACD-09,ACD,12824,ACD-R253…R282,高置信恢复候选,REF-001,| ActionClipDefinition.cs       | Clip、Duration、裁剪范围、Rate Knots、Marker |
+ACD-09,ACD,12825,ACD-R253…R282,高置信恢复候选,REF-016,| ActionClipTimeMap.cs          | 分段线性速率积分、合法性验证、动作进度到素材秒数的映射          |
+ACD-09,ACD,12861,ACD-R253…R282,高置信恢复候选,REF-181,| UE Animation Sequence Editor   | 动画资产、模型预览、曲线及时间轴组织      |
+ACD-09,ACD,12862,ACD-R253…R282,高置信恢复候选,REF-182,| UE Animation Notifies          | 点标记、持续区间、同步标记           |
+ACD-09,ACD,12863,ACD-R253…R282,高置信恢复候选,REF-104,| UE Animation Insights          | 动画运行记录与时间轴回溯            |
+ACD-09,ACD,12864,ACD-R253…R282,高置信恢复候选,REF-157,| Unity AnimationMode            | 编辑模式下的 PlayableGraph 采样 |
+ACD-09,ACD,12865,ACD-R253…R282,高置信恢复候选,REF-135,| Unity UI Toolkit Editor Window | 自定义编辑器窗口及交互控件           |
+ACD-09,ACD,12867,ACD-R253…R282,多个可能来源,REF-181 REF-182 REF-104 REF-157 REF-135,Epic Developer Community +4
+ACD-09,ACD,13544,ACD-R253…R282,多个可能来源,REF-161 REF-173,Unity 的 `SerializedObject`、`SerializedProperty` 与 `Undo.RecordObject()` 提供了资产修改和撤销的基础机制。Unity Docs +2
+ACD-09,ACD,13630,ACD-R253…R282,多个可能来源,REF-135 REF-166,Unity 官方提供基于 UI Toolkit 的 EditorWindow、自定义控件及指针捕获等机制，可以用于开发具有拖动交互的时间轴。docs.unity.cn +2
+ACD-10,ACD,14004,ACD-R283…R312,高置信恢复候选,REF-044,实际上，Epic 的 GASP 官方文档明确说明，它使用 Chooser 先选择适合当前运动条件的 Pose Search Database，再进行 Motion Matching；同时保留起步、停止、Pivot、原地转向等运动条件判断。Epic Developer Community
+ACD-10,ACD,14016,ACD-R283…R312,高置信恢复候选,REF-048,| Motion Matching and the Road to Next-Gen Animation · GDC 2016 | 当前姿态与未来运动需求联合检索                |
+ACD-10,ACD,14017,ACD-R283…R312,高置信恢复候选,REF-055,| Motion Matching in The Last of Us Part II · GDC 2021          | 实际商业游戏的生产实践                    |
+ACD-10,ACD,14018,ACD-R283…R312,多个可能来源,REF-169 REF-082,| Introducing Learned Motion Matching · Ubisoft La Forge        | MM 基本算法及学习式压缩方向                |
+ACD-10,ACD,14019,ACD-R283…R312,高置信恢复候选,REF-098,| Epic Motion Matching 官方文档                                     | Schema、采样、数据库、归一化              |
+ACD-10,ACD,14020,ACD-R283…R312,高置信恢复候选,REF-044,| GASP 官方技术文档                                                   | 搜索范围选择、Pose History、Trajectory |
+ACD-10,ACD,14021,ACD-R283…R312,高置信恢复候选,REF-099,| Motion Matching Debugging                                     | 候选评分与特征代价分解                    |
+ACD-10,ACD,14023,ACD-R283…R312,多个可能来源,REF-048 REF-055 REF-169 REF-098 REF-044 REF-099,gdcvault.com +5
+ACD-10,ACD,14182,ACD-R283…R312,多个可能来源,REF-169 REF-025,Ubisoft 的公开 Motion Matching 技术文章展示了一组紧凑的移动特征：足部位置、足部速度、髋部速度以及未来根轨迹和朝向。ubisoft.com
+ACD-10,ACD,14243,ACD-R283…R312,高置信恢复候选,REF-098,Epic 官方文档也允许 Pose Search Schema 根据具体任务选择骨骼和特征通道，例如普通移动关注足部，攀爬则可以关注手部。Epic Developer Community
+ACD-10,ACD,14487,ACD-R283…R312,高置信恢复候选,REF-098,Epic 的 Pose Search 文档同样提供多种数据预处理与按偏差归一化的配置。Epic Developer Community
+ACD-10,ACD,14690,ACD-R283…R312,高置信恢复候选,REF-098,Epic Pose Search Schema 已经提供 Mirror Data Table 的配置能力，说明镜像可以作为动画检索资源的一部分。Epic Developer Community
+ACD-10,ACD,14804,ACD-R283…R312,高置信恢复候选,REF-044,这与 GASP 使用 Chooser 缩小活动数据库范围的技术方向一致。Epic Developer Community
+ACD-10,ACD,15069,ACD-R283…R312,高置信恢复候选,REF-099,Epic 的 MM 调试文档提供 Active Pose、Continuing Pose、Pose Candidates 以及通道代价拆分等观察方式。Epic Developer Community
+ACD-10,ACD,15264,ACD-R283…R312,高置信恢复候选,REF-025,Daniel Holden 的公开 C++ Motion Matching 示例
+ACD-10,ACD,15277,ACD-R283…R312,高置信恢复候选,REF-025,GitHub +1
+ACD-11,ACD,15640,ACD-R313…R342,高置信恢复候选,REF-001,| ActionClipDefinition.cs | 序列化动画配置及基础验证        | 素材与消费者数据分离   |
+ACD-11,ACD,15641,ACD-R313…R342,高置信恢复候选,REF-070,| ActionClipTimeMap.cs    | 速率积分、累计面积、二分查找      | 编译结果共享、反向映射  |
+ACD-11,ACD,16377,ACD-R313…R342,高置信恢复候选,REF-159,Unity 的 `FormerlySerializedAs` 可以辅助字段重命名，但复杂的数据拆分、时间域转换及跨资产引用迁移仍然需要专门编写迁移逻辑。docs.unity3d.com
+LMX-00,LMX,33,LMX-R013…R036,高置信恢复候选,REF-148,其官方 3D Game Kit 示例，通过 `LocomotionState` 将 Mixer、角色移动参数、快速转身动画以及脚步反馈组织起来。这个状态属于示例业务代码，而不是动画播放器的核心逻辑。kybernetik.com.au +1
+LMX-00,LMX,211,LMX-R013…R036,多个可能来源,REF-109,在上传包的 `LinearMixerState.cs` 中，Animancer 根据当前参数找到相邻两个采样阈值，再对两者进行线性插值。
+LMX-00,LMX,263,LMX-R013…R036,多个可能来源,REF-108,我实际读取了 `ManualMixerState.cs` 中的 `ApplySynchronizeChildren()` 方法。
+LMX-00,LMX,329,LMX-R013…R036,高置信恢复候选,REF-108,Animancer 官方文档也说明，同步通过改变内部 Playable 的有效速度实现，并不直接覆盖用户设置的基础 Speed。kybernetik.com.au
+LMX-00,LMX,360,LMX-R013…R036,高置信恢复候选,REF-147,而 `FadeMode.FromStart` 则允许为仍有权重的动画创建或取得另一个无权重状态，使同一个 Clip 可以从头播放，同时旧实例继续淡出。官方文档明确介绍了这一行为。kybernetik.com.au +1
+LMX-02,LMX,926,LMX-R067…R096,高置信恢复候选,REF-141,| Unity Mathf.SmoothDamp                    | 带速度状态的平滑响应      |
+LMX-02,LMX,927,LMX-R067…R096,高置信恢复候选,REF-078,| Frame Rate Independent Damping Using Lerp | 指数衰减与帧率无关的插值    |
+LMX-02,LMX,928,LMX-R067…R096,高置信恢复候选,REF-095,| Unreal Engine Blend Spaces                | 混合空间输入平滑、样本权重平滑 |
+LMX-02,LMX,929,LMX-R067…R096,高置信恢复候选,REF-110,| Animancer Parameters                      | 通用参数绑定与平滑参数组件   |
+LMX-02,LMX,931,LMX-R067…R096,高置信恢复候选,REF-095,其中 UE 的 BlendSpace 有一项特别值得我们注意的设计：它既支持输入轴平滑，也支持直接平滑动画样本权重。这两者是不同的机制。Epic Developer Community +2
+LMX-02,LMX,933,LMX-R067…R096,高置信恢复候选,REF-110,Animancer 的公开文档则提供命名参数、多个消费者绑定同一参数以及平滑参数的机制。kybernetik.com.au
+LMX-02,LMX,1210,LMX-R067…R096,高置信恢复候选,REF-078,Rory Driscoll 的公开技术文章系统介绍了这种与时间步长关联的阻尼插值方法。CodeItNow
+LMX-02,LMX,1338,LMX-R067…R096,高置信恢复候选,REF-079,### 十三、方案 F：One Euro Filter，自适应滤波
+LMX-02,LMX,1346,LMX-R067…R096,多个可能来源,REF-079 REF-093,该方法使用根据输入变化速度动态调整截止频率的一阶低通滤波器，试图同时降低静止时的抖动和快速运动时的延迟。doi.org +1
+LMX-02,LMX,1472,LMX-R067…R096,高置信恢复候选,REF-095,UE 官方 BlendSpace 文档同样指出，直接调整样本权重可以避免必须经过混合空间中的中间状态，并建议通常不要再同时叠加输入平滑。Epic Developer Community +1
+LMX-03,LMX,2119,LMX-R097…R126,高置信恢复候选,REF-133,| Unity Animation Blend Trees                      | 动画归一化时间与左右脚落点对齐             |
+LMX-03,LMX,2120,LMX-R097…R126,高置信恢复候选,REF-096,| UE Animation Sync Groups                         | Leader/Follower、同步标记、起停动画协调 |
+LMX-03,LMX,2121,LMX-R097…R126,高置信恢复候选,REF-108,| Animancer Synchronization                        | 普通归一化时间同步与基础播放速率分离          |
+LMX-03,LMX,2122,LMX-R097…R126,高置信恢复候选,REF-073,| Johansen · Locomotion System，2009                | 步态周期分析、足部接触、不同移动样本的协调       |
+LMX-03,LMX,2123,LMX-R097…R126,高置信恢复候选,REF-080,| Holden 等 · Phase-Functioned Neural Networks，2017 | 周期相位作为高级角色运动生成的输入条件         |
+LMX-03,LMX,2125,LMX-R097…R126,多个可能来源,REF-133 REF-096,Unity 官方文档强调，走跑动画应当尽可能在相同的归一化时间对应相同的左右脚接触时刻。UE 则进一步提供基于共同语义标记的同步机制。Manual: Animation Blend Trees +1
+LMX-03,LMX,2127,LMX-R097…R126,高置信恢复候选,REF-108,Animancer 的公开文档区分了普通时间同步与足部相位同步，并说明前者通过调整内部 Playable 的有效速度实现。kybernetik.com.au
+LMX-03,LMX,2129,LMX-R097…R126,多个可能来源,REF-073 REF-080,Johansen 的研究覆盖了速度、方向以及足部落地、离地时间的自动分析。Holden 等人的 PFNN 则将相位引入神经网络角色运动控制。runevision +1
+LMX-03,LMX,2203,LMX-R097…R126,多个可能来源,REF-030 REF-031,这项研究指出，正确的动画混合不仅涉及时间对应关系，还涉及局部坐标对齐与运动约束。Registration Curves 可以建立不同动画之间的对应帧关系，并记录相应的空间对齐信息。graphics.cs.wisc.edu +1
+LMX-03,LMX,2216,LMX-R097…R126,多个可能来源,REF-108 REF-032,另外，Animancer 的公开同步文档还引用了《DOOM》的 GDC 技术演讲，作为 Foot Phase Synchronization 的参考。
+LMX-03,LMX,2218,LMX-R097…R126,多个可能来源,REF-032 REF-108,[Bringing Hell to Life: AI and Full Body Animation in DOOM · GDC 2017](〈URL〉)。Mixer Synchronization +1
+LMX-03,LMX,2634,LMX-R097…R126,高置信恢复候选,REF-096,UE 的 Sync Group 已经提供了按组组织动画、选择 Leader/Follower 和 Marker-based Sync 的公开技术方案。其文档也指出，当主动画变化时，播放速率可能发生突变。Epic Developer Community
+LMX-03,LMX,2778,LMX-R097…R126,高置信恢复候选,REF-096,UE 同步组具有 Leader/Follower 的事件控制机制，默认情况下由 Leader 触发相应的通知，Follower 可通过配置参与。Epic Developer Community
+LMX-04,LMX,3311,LMX-R127…R156,多个可能来源,REF-172 REF-101 REF-102,Unity 的过渡模型已经考虑目标状态的入口偏移和过渡中断；UE 则提供普通混合、惯性混合及自定义混合，并允许针对不同骨骼设置过渡配置。Manual: Animation transitions +2
+LMX-04,LMX,3313,LMX-R127…R156,多个可能来源,REF-111 REF-180,Animancer 的公开文档中，Transition Library 可以覆盖特定动画组合的淡变时长和入口时间。值得注意的是，组合级入口时间覆盖是在 v8.3 增加的能力，不能将其误认为此前研究的 v8.0.0 已经具有的功能。kybernetik.com.au +1
+LMX-04,LMX,3315,LMX-R127…R156,高置信恢复候选,REF-030,而 Kovar 与 Gleicher 的 Registration Curves 研究进一步表明，高质量动画混合需要考虑对应姿态之间的时间与空间关系，而不是仅仅对骨骼姿态进行加权。research.cs.wisc.edu
+LMX-04,LMX,3956,LMX-R127…R156,高置信恢复候选,REF-102,Epic 的公开技术文档明确提供了这种区分：Blend Mask 控制影响范围，Blend Profile 可以让不同骨骼以不同速率完成混合。Epic Developer Community
+LMX-05,LMX,4594,LMX-R157…R186,高置信恢复候选,REF-140,### 3.1 Unity Animator Culling
+LMX-05,LMX,4621,LMX-R157…R186,高置信恢复候选,REF-164,此外还有播放 Montage 时继续刷新骨骼的模式。Epic Developer Community
+LMX-05,LMX,4631,LMX-R157…R186,高置信恢复候选,REF-151,它根据角色的重要程度和动画计算预算，动态调整动画更新频率与质量，而不是仅仅判断角色是否位于视野内。Epic Developer Community
+LMX-05,LMX,5230,LMX-R157…R186,高置信恢复候选,REF-142,而 Unity 的 `PlayableGraph.Evaluate()` 会求值图中的输出及相连的 Playable，因此零时间增量并不代表零计算成本。Unity Docs
+LMX-05,LMX,5456,LMX-R157…R186,高置信恢复候选,REF-092,《Gears of War 4》的开发团队在 GDC 2018 分享了 Inertialization 动画过渡技术。
+LMX-05,LMX,5458,LMX-R157…R186,高置信恢复候选,REF-092,传统 CrossFade 需要继续计算旧动画和新动画，而 Inertialization 将部分过渡处理转化为姿态差异的衰减补偿，从而减少持续求值旧动画的必要性。gdcvault.com
+LMX-05,LMX,5518,LMX-R157…R186,高置信恢复候选,REF-160,因为 Unity 的 `DestroySubgraph()` 会递归销毁对应输入子图，错误地共享和释放图节点可能产生隐蔽的所有权问题。Unity Docs
+LMX-06,LMX,5967,LMX-R187…R216,高置信恢复候选,REF-055,| Motion Matching in The Last of Us Part II · GDC | Naughty Dog 的工业级连续移动动画系统 |
+LMX-06,LMX,5968,LMX-R187…R216,高置信恢复候选,REF-073,| Locomotion System Demo · Rune Johansen          | 不依赖大量专用素材，通过混合和程序化修正改善移动 |
+LMX-06,LMX,5969,LMX-R187…R216,高置信恢复候选,REF-188,| Balance Control During Gait Initiation · 2017   | 人体从静止进入运动时的重心、支撑面及预备姿态变化 |
+LMX-06,LMX,5971,LMX-R187…R216,多个可能来源,REF-055 REF-073 REF-188,gdcvault.com +2
+LMX-06,LMX,6515,LMX-R187…R216,高置信恢复候选,REF-044,GASP 官方文档中就提到，系统会避免将 Pivot 后半段误识别为 Start，从而防止不合理的中断。Epic Developer Community
+LMX-07,LMX,6983,LMX-R217…R246,高置信恢复候选,REF-189,| Turning Strategies During Human Walking，1999                                 | 转向策略与当前支撑腿有关          |
+LMX-07,LMX,6984,LMX-R217…R246,高置信恢复候选,REF-190,| A Three-dimensional Biomechanical Comparison Between Turning Strategies，2005 | 跨步转向与支撑脚旋转具有不同的稳定性要求  |
+LMX-07,LMX,6985,LMX-R217…R246,高置信恢复候选,REF-191,| Individual Muscle Contributions to Circular Turning Mechanics，2015           | 弧线转向涉及重心侧向加速与骨盆旋转     |
+LMX-07,LMX,6986,LMX-R217…R246,高置信恢复候选,REF-192,| Consequences of Changing Planned Foot Placement，2024                         | 临时修改落脚位置可能影响身体平衡与前进趋势 |
+LMX-07,LMX,6988,LMX-R217…R246,高置信恢复候选,REF-189,其中第一篇尤其有价值。研究者观察到，人类会根据转向时前方支撑腿的不同，采用跨步转向或围绕支撑腿旋转等策略。pubmed.ncbi.nlm.nih.gov
+LMX-07,LMX,7057,LMX-R217…R246,高置信恢复候选,REF-044,GASP 官方文档也明确讨论了这一类运动中切换朝向模式的场景，并指出可以使用 Spin Transition 表现这种变化；文档中的示例暂以重新面向的起步动画替代专用 Spin 素材。Epic Developer Community
+LMX-07,LMX,7523,LMX-R217…R246,高置信恢复候选,REF-041,Lyra 的公开方案中，实体跟随控制器朝向，而 Idle 时根骨骼通过反向旋转维持原有表现；随后通过原地转身动画逐渐消除偏移。Epic Developer Community
+LMX-07,LMX,7635,LMX-R217…R246,高置信恢复候选,REF-103,Epic 的 Pose Warping 技术文档介绍了相关节点如何根据素材运动方向与角色实际运动方向调整姿态，并利用脊柱和足部骨骼配置保持合理的朝向及脚部位置。Epic Developer Community +1
+LMX-07,LMX,7803,LMX-R217…R246,高置信恢复候选,REF-044,GASP 已明确针对这一情况加入了判断，同时为自由移动与侧移配置不同的 Pivot 分类条件。Epic Developer Community
+LMX-08,LMX,8363,LMX-R247…R276,高置信恢复候选,REF-107,| Distance Match to Target          | 根据距离目标还有多远，查找对应素材时间 |
+LMX-08,LMX,8364,LMX-R247…R276,高置信恢复候选,REF-152,| Advance Time By Distance Matching | 根据本次实际移动距离，推进动画     |
+LMX-08,LMX,8365,LMX-R247…R276,多个可能来源,REF-097,| Set Playrate to Match Speed       | 根据移动速度调整动画播放倍率      |
+LMX-08,LMX,8367,LMX-R247…R276,多个可能来源,REF-097 REF-107 REF-152,Epic Developer Community +2
+LMX-08,LMX,8854,LMX-R247…R276,高置信恢复候选,REF-152,Epic 的增量距离匹配 API 同样提供有效播放倍率限制。Epic Developer Community
+LMX-09,LMX,9669,LMX-R277…R306,高置信恢复候选,REF-092,| Gears of War · Inertialization，GDC 2018           | The Coalition 如何减少传统过渡对旧动画的持续求值，保持运动趋势    |
+LMX-09,LMX,9670,LMX-R277…R306,高置信恢复候选,REF-055,| The Last of Us Part II · Motion Matching，GDC 2021 | 大规模动画检索的生产实践，以及算法引入后遇到的制作问题               |
+LMX-09,LMX,9671,LMX-R277…R306,高置信恢复候选,REF-030,| Registration Curves，2003                          | 不同动作之间的时间对应、空间对齐及混合                       |
+LMX-09,LMX,9672,LMX-R277…R306,高置信恢复候选,REF-154,| Inertialization Transition Cost，Daniel Holden     | 姿态距离不一定能准确代表过渡难度                          |
+LMX-09,LMX,9673,LMX-R277…R306,高置信恢复候选,REF-153,| Dead Blending，Daniel Holden                       | 通过外推旧姿态的运动趋势，再与新动画混合                      |
+LMX-09,LMX,9676,LMX-R277…R306,多个可能来源,REF-092 REF-055 REF-030 REF-101 REF-154 REF-153,gdcvault.com +5
+LMX-09,LMX,9682,LMX-R277…R306,高置信恢复候选,REF-101,值得注意的是，Epic 的公开文档目前仍将 Dead Blending 节点标注为实验性功能，并指出频繁中断惯性混合也可能降低动画品质。Epic Developer Community
+LMX-09,LMX,9791,LMX-R277…R306,高置信恢复候选,REF-098,UE 的 Pose Search 同样允许通过 Schema 和不同特征通道组织姿态、骨骼速度与运动轨迹信息。Epic Developer Community +1
+LMX-09,LMX,9980,LMX-R277…R306,高置信恢复候选,REF-092,Gears of War 团队在 GDC 2018 公开介绍了这种高性能过渡方法，并讨论了向量和四元数的处理。gdcvault.com
+LMX-09,LMX,10079,LMX-R277…R306,高置信恢复候选,REF-154,Daniel Holden 的公开技术文章也给出了三次惯性补偿及其过渡代价分析，可以用于交叉验证数学结果。theorangeduck.com
+LMX-09,LMX,10314,LMX-R277…R306,高置信恢复候选,REF-153,Dead Blending 则尝试利用源姿态的位置、速度等历史数据，预测它短时间内可能如何继续运动，再与目标动画进行混合。theorangeduck.com
+LMX-09,LMX,10359,LMX-R277…R306,高置信恢复候选,REF-154,Daniel Holden 的 Inertialization Transition Cost 研究提出了一个非常值得借鉴的方向：根据惯性补偿过程中产生的偏移量评价过渡难度，而不仅仅独立比较位置和速度差。作者也指出其近似方法存在局限。theorangeduck.com
+LMX-09,LMX,10471,LMX-R277…R306,多个可能来源,REF-136 REF-143 REF-144,Unity 提供 `AnimationScriptPlayable`、`IAnimationJob` 和 `AnimationStream`，允许开发者在动画处理过程中读取和修改骨骼姿态。docs.unity.cn +2
+LMX-09,LMX,10653,LMX-R277…R306,高置信恢复候选,REF-099,UE 的 Motion Matching 调试工具也提供候选代价分解、姿态和轨迹可视化。Epic Developer Community 这说明搜索算法的可解释性本身就是重要的生产能力，而不仅是内部算法细节。
+LMX-10,LMX,11002,LMX-R307…R336,高置信恢复候选,REF-103,重点观察 Stride Warping、Orientation Warping 和 Slope Warping 如何改变原始动画姿态。Epic 将移动速度及足部骨骼配置用于动态步幅适配。Epic Developer Community +1
+LMX-10,LMX,11008,LMX-R307…R336,高置信恢复候选,REF-041,Lyra 在起步阶段使用 Distance Matching，接近持续跑步时逐渐引入 Stride Warping。这正好对应我们 LMX-08 与本章的技术衔接。Epic Developer Community
+LMX-10,LMX,11010,LMX-R307…R336,高置信恢复候选,REF-073,03 · Rune Skovbo Johansen：半程序化角色移动，2009
+LMX-10,LMX,11014,LMX-R307…R336,高置信恢复候选,REF-073,这是特别值得 Unity 开发者研究的资料，涵盖运动分析、自动足部接触识别、动画混合及不平坦地形上的程序化移动。runevision
+LMX-10,LMX,11020,LMX-R307…R336,多个可能来源,REF-074 REF-075,Kovar、Schreiner 与 Gleicher 的经典研究。虽然主要面向动作捕捉编辑，而非完整实时游戏控制器，但对于理解足部约束及脚滑修正非常有价值。graphics.cs.wisc.edu +1
+LMX-10,LMX,11038,LMX-R307…R336,高置信恢复候选,REF-027,| GaitCycle.cs               | 左右脚落地、离地及周期支撑区间查询     |
+LMX-10,LMX,11219,LMX-R307…R336,高置信恢复候选,REF-075,Kovar 等人的脚滑修正研究也专门讨论了脚跟、前脚掌之间的约束转换，以及逐帧独立 IK 容易造成的连续性问题。research.cs.wisc.edu
+LMX-10,LMX,11541,LMX-R307…R336,高置信恢复候选,REF-073,Rune Johansen 的公开 Locomotion 研究中，脚步位置和足部轨迹就是非常重要的半程序化动画组成部分，其研究主页提供了 Footbase 与足部轨迹的演示。runevision.com
+LMX-10,LMX,11729,LMX-R307…R336,高置信恢复候选,REF-090,其 `RigBuilder` API 也支持向外部 PlayableGraph 构建 Rig 节点，以及在手动求值前同步约束数据。1.3.0 +1
+LMX-10,LMX,11731,LMX-R307…R336,多个可能来源,REF-136 REF-144,而 Unity 原生的 `AnimationScriptPlayable` 与 `AnimationStream` 则允许我们通过自定义 Animation Job 读写动画流中的姿态。Unity Docs +1
+LMX-11,LMX,12353,LMX-R337…R366,高置信恢复候选,REF-073,| Rune Johansen Locomotion | 半程序化步态、足部轨迹及地形适配                 |
+LMX-11,LMX,12356,LMX-R337…R366,多个可能来源,REF-149 REF-111,Animancer 已经提供在非 PlayMode 下预览动画过渡的工具，也能够通过 Transition Library 编辑动画之间的过渡配置。kybernetik.com.au +1
+LMX-11,LMX,12358,LMX-R337…R366,高置信恢复候选,REF-150,UE 的 Rewind Debugger 则允许开发者录制 Gameplay 片段，再通过时间轴回溯变量、过渡和姿态选择结果。Epic Developer Community +1
+LMX-11,LMX,12730,LMX-R337…R366,多个可能来源,REF-157 REF-136,Unity 2022.3 已提供 `AnimationMode.SamplePlayableGraph()` 以及 `AnimationScriptPlayable` 等底层入口，可以作为编辑预览及姿态扩展的候选技术基础。Unity 脚本 API +1
+LMX-11,LMX,12786,LMX-R337…R366,多个可能来源,REF-150 REF-104,UE 已经证明动画录制回溯具有实际制作价值，其 Animation Insights 还能跟踪混合数据和动画运行状态。Epic Developer Community +1
+LMX-11,LMX,12909,LMX-R337…R366,高置信恢复候选,REF-073,| Rune Johansen Locomotion 视频合集 | 半程序化动画、连续方向及地形适配        |
+LMX-11,LMX,12910,LMX-R337…R366,高置信恢复候选,REF-041,| Lyra Starts & Stops 技术演示      | 不依赖完整 MM 的高级起停          |
+LMX-11,LMX,12911,LMX-R337…R366,多个可能来源,REF-100,| Epic：将 Lyra 动画系统适配至其他游戏       | 真实素材迁移及动画品质取舍           |
+LMX-11,LMX,12912,LMX-R337…R366,高置信恢复候选,REF-044,| GASP 官方项目与技术说明                | Motion Matching 与高级连续移动 |
+LMX-11,LMX,12914,LMX-R337…R366,多个可能来源,REF-073 REF-041 REF-100 REF-044,runevision +3
