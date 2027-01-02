@@ -1,0 +1,16 @@
+{
+  "archive_name": "KineVance Research Book v1.0.0",
+  "built_on": "2026-12-05",
+  "original_transcript": "KV动画系统.md",
+  "original_transcript_sha256": "d9ec520d827ec38d12fb34c68c0351ad67a7a7fe37ba3cb2e01758dee1d423c4",
+  "original_transcript_lines": 10942,
+  "raw_qa_chunks": 22,
+  "source_reports": 17,
+  "chapters": 27,
+  "sidebars": 10,
+  "source_files": 28,
+  "authoring_status": "needs_review",
+  "unity_test_status": "not_run",
+  "notes": "Public edition based on P01; five private source entries excluded; see SourceGaps.md",
+  "version": "1.0.0"
+}

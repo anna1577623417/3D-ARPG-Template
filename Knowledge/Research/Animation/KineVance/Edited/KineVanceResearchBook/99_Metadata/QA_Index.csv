@@ -1,0 +1,23 @@
+﻿turn_id,source_start_line,source_end_line,question_excerpt,boundary_status,extract_path,referencing_chapters
+KV-QA-001,1,273,如何反向animancer得到一个自己的动画开发插件，使用rae github项目,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-001.md,01.01
+KV-QA-002,274,1105,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-002.md,01.01;01.03
+KV-QA-003,1106,1228,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-003.md,01.02;01.03;02.01;07.01;07.02
+KV-QA-004,1229,1518,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-004.md,02.02
+KV-QA-005,1519,2187,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-005.md,02.02;02.03
+KV-QA-006,2188,2808,继续规划源码挖掘，并且在盘点和论述中引用更多的技术选型的好处，并结合场景画面说明，并保持目前必要的代码结构图，数学讲解等,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-006.md,02.04
+KV-QA-007,2809,3770,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-007.md,02.05;02.06
+KV-QA-008,3771,4228,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-008.md,03.01
+KV-QA-009,4229,4242,我建议下一轮只启动四个专业角色围绕 ADR-019：2D BlendSpace 的数学模型与运行时实现 进行争论。,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-009.md,02.04
+KV-QA-010,4243,4575,(本段用户问题缺失，仅有助手续篇标记),assistant_continuation_question_missing,80_Conversation/TurnFiles/KV-QA-010.md,02.04
+KV-QA-011,4576,5419,(本段用户问题缺失，仅有助手续篇标记),assistant_continuation_question_missing,80_Conversation/TurnFiles/KV-QA-011.md,02.05
+KV-QA-012,5420,5926,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-012.md,02.06;03.04
+KV-QA-013,5927,6796,再者，aninmancer或者我们改造的插件如何看待我arpg项目中的Actiondata的duration（不一定等于clipLength），可选自动匹配调整动画速率（等比例缩放，不缩放可能导致播放不完整或者静止后摇和滑步），还支持剪辑clip(调整clip的start和end片段，并与duration和animspeed机制平行) 也就是说早期我的…,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-013.md,03.02;04.02
+KV-QA-014,6797,7291,此外，我在原系统中还存在MP用曲线调控动画速率，例如（倍率）0.8一段，1.2一段（分段函数，每段都是直线，实现先慢后快的节奏，并使用积分智能调整因为动画曲线导致的动画提前播完或者意外的播放不完整，因为播放速率与动画clip完整度存在映射关系，动画曲线不总是让动画播放完整，例如0.8s按照一定倍率（1.5）播放完1.2倍的动画，这个倍率是经过比利锁缩放…,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-014.md,03.03
+KV-QA-015,7292,7968,采用这个机制，不过到时这个机制放在MP还是AD上， 进一步精讲这个机制的可行性和优点 以及如何了理解 此外还有另一个问题，动画系统（我们的插件，下一个回答命名我们的插件，如何简历一套可以向外部提供api的机制，例如之前提到的AD关于duration，基础playbackspeed， clip range）,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-015.md,03.02;03.03;03.04
+KV-QA-016,7969,8558,对外暴露的api先确定设计思路，具体字段还有后期真正开发时做微调,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-016.md,03.05
+KV-QA-017,8559,9029,LOL存在这样否机智，撞墙+位移伤害技能，例如凯隐的Q向前冲刺然后旋转，两段伤害，如果第一段唯一贴墙并且墙很厚不能穿过去，就会撞墙，撞墙会使得一段立即结束然后立即接二段旋转斩，这样就达到了快速打出伤害效果，这种机制在3D游戏中如何做，是否还需要地形烘焙或者网格,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-017.md,03.06
+KV-QA-018,9030,9604,多个阶段语义在skillroute上实现过了，具体参考另一个gpt聊天项目（3D core drive） Skillroute包括skillsatge，每个stage持有一个ad，但是对于单阶段技能这样配置有些过于繁琐，并且之后有了Combat Flow Graph，我可以实现单键单阶段技能，连段 派生，多阶段技能（触发首段自动衔接的连段，一般连段需要…,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-018.md,04.01;04.02;05.01;05.04
+KV-QA-019,9605,9789,(本段用户问题缺失，仅有助手续篇标记),assistant_continuation_question_missing,80_Conversation/TurnFiles/KV-QA-019.md,04.03;05.01;05.03;05.04
+KV-QA-020,9790,10503,(本段用户问题缺失，仅有助手续篇标记),qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-020.md,02.01;05.02
+KV-QA-021,10504,10910,有没有motion match机制的研究，这个机制是为了解决什么问题，不改向的strafe移动时脚步问题吗 请你结合最新的状态机研究给出的一些结论，进一步完善kv的理论设计,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-021.md,06.01;07.03
+KV-QA-022,10911,10942,还是把MM机制的精讲写入技术文档，增加更多的技术细节和ai执行操作细节,qa_block_from_manual_source,80_Conversation/TurnFiles/KV-QA-022.md,06.02;07.03

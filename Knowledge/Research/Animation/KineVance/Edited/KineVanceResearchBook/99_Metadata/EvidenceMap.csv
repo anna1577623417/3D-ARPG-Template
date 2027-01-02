@@ -1,0 +1,73 @@
+claim_id,chapter_no,chapter_uid,source_type,source_path,source_locator,evidence_status,editorial_note
+KV-N-0016-R,01.01,KV-N-0016,technical_report,90_Sources/Reports/Animancer_v8_源码架构初审.md,6. 关于 REA 的可用性 / 7. 审计边界,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0016-T001,01.01,KV-N-0016,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1-273,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0016-T002,01.01,KV-N-0016,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 274-1105,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0001-R,01.02,KV-N-0001,technical_report,90_Sources/Reports/Animancer_v8_核心架构深度评审_ADR001-005.md,1. 已验证的调用与数据关系 / 2. 不应该简单沿用到我们产品里的耦合点,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0001-T003,01.02,KV-N-0001,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1106-1228,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0002-R,01.03,KV-N-0002,technical_report,90_Sources/Reports/Animancer_v8_核心架构深度评审_ADR001-005.md,Relevant sections listed in chapter,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0002-T002,01.03,KV-N-0002,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 274-1105,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0002-T003,01.03,KV-N-0002,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1106-1228,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0017-R,02.01,KV-N-0017,technical_report,90_Sources/Reports/KineVance_第十轮_源码生命周期性能商品化与验收方案.md,2. 四层生命周期：避免“复用”成为状态串扰,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0017-T003,02.01,KV-N-0017,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1106-1228,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0017-T020,02.01,KV-N-0017,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9790-10503,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0003-R,02.02,KV-N-0003,technical_report,90_Sources/Reports/Animancer_v8_第三轮_CrossFade_惯性过渡与中断_技术评审.md,2. 源码调用与确切定位,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0003-T004,02.02,KV-N-0003,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1229-1518,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0003-T005,02.02,KV-N-0003,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1519-2187,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0018-R,02.03,KV-N-0018,technical_report,90_Sources/Reports/Animancer_v8_第三轮_CrossFade_惯性过渡与中断_技术评审.md,4. 惯性过渡的数学：姿态差异的衰减,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0018-T005,02.03,KV-N-0018,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1519-2187,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0007-R,02.04,KV-N-0007,technical_report,90_Sources/Reports/ADR-019_2DBlendSpace_四角色架构评审.md,2. 术语：输入参数与动作语义 / 5. 独立数学参考实验,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0007-T006,02.04,KV-N-0007,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 2188-2808,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0007-T009,02.04,KV-N-0007,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 4229-4242,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0005-R,02.05,KV-N-0005,technical_report,90_Sources/Reports/Animancer_v8_专题01_高级Locomotion与动画分层设计.md,3. 需求二：根据左右脚相位选择 Walk→Stop→Idle / 4. 需求三：真实步频、步长与滑步诊断,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0005-T007,02.05,KV-N-0005,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 2809-3770,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0005-T011,02.05,KV-N-0005,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 4576-5419,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0008-R,02.06,KV-N-0008,technical_report,90_Sources/Reports/Animancer_v8_第六轮_Layer_WeightedMask_AnimationJobs_技术评审.md,3. 游戏场景 A：Walk/Run 时双手蓄力→全身释放,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0008-T007,02.06,KV-N-0008,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 2809-3770,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0008-T012,02.06,KV-N-0008,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 5420-5926,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0019-R,03.01,KV-N-0019,technical_report,90_Sources/Reports/Animancer_v8_专题01_高级Locomotion与动画分层设计.md,Relevant sections listed in chapter,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0019-T008,03.01,KV-N-0019,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 3771-4228,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0009-R,03.02,KV-N-0009,technical_report,90_Sources/Reports/Animancer_v8_专题03_ActionTimeline_攻速_取消与第七轮源码评审.md,1. 动画绑定应成为独立可编辑对象，不必一律是独立资产 / 2. 四种时间与严格映射,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0009-T013,03.02,KV-N-0009,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 5927-6796,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0009-T015,03.02,KV-N-0009,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 7292-7968,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0010-R,03.03,KV-N-0010,technical_report,90_Sources/Reports/Animancer_专题04_动画速率积分归一化与事件边界.md,1. 基准语义 / 3. 时间求值实现策略,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0010-T014,03.03,KV-N-0010,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 6797-7291,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0010-T015,03.03,KV-N-0010,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 7292-7968,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0011-R,03.04,KV-N-0011,technical_report,90_Sources/Reports/KineVance_ADR045-049_第八轮_时间_API_MotionProfile_KCC.md,2. 统一数学 / 6. 第八轮：运动管线,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0011-T012,03.04,KV-N-0011,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 5420-5926,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0011-T015,03.04,KV-N-0011,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 7292-7968,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0020-R,03.05,KV-N-0020,technical_report,90_Sources/Reports/KineVance_专题05_KCC_Flash_地形安全落点_设计评审.md,3. 连续位移 + Flash 的有序求值 / 4. TeleportLandingResolver 原则,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0020-T016,03.05,KV-N-0020,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 7969-8558,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0021-R,03.06,KV-N-0021,technical_report,90_Sources/Reports/KineVance_专题05_KCC_Flash_地形安全落点_设计评审.md,1. 核心 ADR 提案 / 6. 与 LoL 技能位移的关系,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0021-T017,03.06,KV-N-0021,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 8559-9029,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0012-R,04.01,KV-N-0012,technical_report,90_Sources/Reports/KineVance_第九轮_CFG协同与编辑器预览架构评审.md,2. 事件触发与流程事务,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0012-T018,04.01,KV-N-0012,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9030-9604,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0022-R,04.02,KV-N-0022,technical_report,90_Sources/Reports/Animancer_v8_专题03_ActionTimeline_攻速_取消与第七轮源码评审.md,2. 四种时间与严格映射 / 5. Cancel Window 设计,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0022-T013,04.02,KV-N-0022,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 5927-6796,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0022-T018,04.02,KV-N-0022,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9030-9604,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0023-R,04.03,KV-N-0023,technical_report,90_Sources/Reports/Animancer_v8_专题03_ActionTimeline_攻速_取消与第七轮源码评审.md,Relevant sections listed in chapter,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0023-T019,04.03,KV-N-0023,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9605-9789,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0024-R,05.01,KV-N-0024,technical_report,90_Sources/Reports/KineVance_第九轮_CFG协同与编辑器预览架构评审.md,3. Animancer 8.0 编辑器源码定位,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0024-T018,05.01,KV-N-0024,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9030-9604,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0024-T019,05.01,KV-N-0024,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9605-9789,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0013-R,05.02,KV-N-0013,technical_report,90_Sources/Reports/KineVance_正式模块_隔离预览场景与AnimationClip采样_设计说明.md,4. 预览角色必须直接进入 Preview Scene / 7. 为什么不能把所有东西都放在 EditorWindow,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0013-T020,05.02,KV-N-0013,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9790-10503,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0025-R,05.03,KV-N-0025,technical_report,90_Sources/Reports/KineVance_第九轮_CFG协同与编辑器预览架构评审.md,Relevant sections listed in chapter,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0025-T019,05.03,KV-N-0025,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9605-9789,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0026-R,05.04,KV-N-0026,technical_report,90_Sources/Reports/KineVance_第九轮_CFG协同与编辑器预览架构评审.md,Relevant sections listed in chapter,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0026-T018,05.04,KV-N-0026,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9030-9604,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0026-T019,05.04,KV-N-0026,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 9605-9789,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0027-R,06.01,KV-N-0027,technical_report,90_Sources/Reports/KineVance_专题07_MotionMatching与FSM统一动画架构_2026-11-29.md,3. Strafe 脚步异常的五类根因 / 4. 核心数学：Pose Search,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0027-T021,06.01,KV-N-0027,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 10504-10910,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0015-R,06.02,KV-N-0015,technical_report,90_Sources/Reports/KineVance_专题07_MotionMatching工程技术设计_v0.2_AI执行版.md,19. 本章约定：不是让 AI 自由发挥的需求清单 / 30. 给 AI 代理的正式任务提示模板（可直接复制）,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0015-T022,06.02,KV-N-0015,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 10911-10942,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0014-R,07.01,KV-N-0014,technical_report,90_Sources/Reports/KineVance_第十轮_源码生命周期性能商品化与验收方案.md,2. 四层生命周期：避免“复用”成为状态串扰 / 3. Owned Graph / Borrowed Graph 与稳定关闭,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0014-T003,07.01,KV-N-0014,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1106-1228,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0028-R,07.02,KV-N-0028,technical_report,90_Sources/Reports/KineVance_第十轮_源码生命周期性能商品化与验收方案.md,8. UPM 包结构：商业插件不能依赖 ARPG 工程,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0028-T003,07.02,KV-N-0028,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 1106-1228,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0029-R,07.03,KV-N-0029,technical_report,90_Sources/Reports/KineVance_第十轮_源码生命周期性能商品化与验收方案.md,7. Unity 6.6 的 PlayMode / Domain Reload 要作为默认测试 / 10. 自动化测试清单,source_derived,Source report is a research document; proposed design != tested fact
+KV-N-0029-T021,07.03,KV-N-0029,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 10504-10910,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0029-T022,07.03,KV-N-0029,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 10911-10942,manual_transcript,"User curated, some speaker boundaries incomplete"
+KV-N-0007-T010,02.04,KV-N-0007,manual_transcript,90_Sources/OriginalQA/KV动画系统.md,Lines 4243-4575,manual_transcript,Assistant continuation of ADR-019; source Q header lacks actual question
+KV-N-0016-A1,01.01,KV-N-0016,attachment,90_Sources/Attachments/1000037988.jpg,截图中的第一轮架构评审总纲,source_document,截屏支持历史讨论标题和任务背景
+KV-N-0010-A1,03.03,KV-N-0010,attachment,90_Sources/Attachments/1000037502.jpg,截图中的积分归一化与 Clip 采样位置公式,source_document,截屏为历史公式证据，未验证 Unity 行为
+KV-N-0011-A1,03.04,KV-N-0011,attachment,90_Sources/Attachments/XZY三轴MotionProfile位移曲线.txt,原始曲线笔记全文,source_document,保留输入文件原名与内容

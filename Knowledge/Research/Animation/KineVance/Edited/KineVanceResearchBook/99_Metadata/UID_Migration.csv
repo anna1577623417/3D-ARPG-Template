@@ -1,0 +1,16 @@
+﻿legacy_uid,legacy_title,new_target_or_redirect,migration_type
+KV-N-0001,01-01_初次源码审查与研究边界,01_Book/01_架构起点/01-02_Animancerv8源码研究的边界与证据.md,reused_matching_topic
+KV-N-0002,01-02_Graph所有权与播放状态架构,01_Book/01_架构起点/01-03_动画插件架构与Graph所有权.md,reused_matching_topic
+KV-N-0003,02-01_CrossFade与惯性过渡,01_Book/02_动画Runtime与姿态/02-02_CrossFade权重与连续中断.md,reused_matching_topic
+KV-N-0004,02-02_播放混合分层与事件总体选型,03_Decisions/Legacy/KV-N-0004_播放混合分层与事件总体选型.md,legacy_redirect_to_split_topics
+KV-N-0005,02-03_Mixer与动画同步,01_Book/02_动画Runtime与姿态/02-05_步态相位同步停止与脚滑诊断.md,reused_matching_topic
+KV-N-0006,02-04_高级Locomotion与脚步相位,03_Decisions/Legacy/KV-N-0006_高级Locomotion与脚步相位.md,legacy_redirect_to_split_topics
+KV-N-0007,02-05_2D BlendSpace数学与四角色评审,01_Book/02_动画Runtime与姿态/02-04_1DMixer与2DBlendSpace的算法.md,reused_matching_topic
+KV-N-0008,02-06_Layer、逐骨骼权重与Animation Jobs,01_Book/02_动画Runtime与姿态/02-06_动画LayerHips与逐骨骼Mask.md,reused_matching_topic
+KV-N-0009,03-01_ActionTimeline与AnimationBinding,01_Book/03_动作时间与角色运动/03-02_ActionDataAnimationBinding与外部API.md,reused_matching_topic
+KV-N-0010,03-02_积分TimeWarp与Animation Marker,01_Book/03_动作时间与角色运动/03-03_ActionClock积分TimeWarp与事件跨越.md,reused_matching_topic
+KV-N-0011,03-03_公开API、MotionProfile与KCC边界,01_Book/03_动作时间与角色运动/03-04_MotionProfileRootMotion与PhysXKCC.md,reused_matching_topic
+KV-N-0012,04-01_CFG协作与编辑器预览架构,01_Book/04_战斗动作协作/04-01_SkillRouteSkillStage与CFG的流程权威.md,reused_matching_topic
+KV-N-0013,04-02_隔离Preview Scene与Clip采样,01_Book/05_编辑器与可视化/05-02_隔离PreviewScene手动采样与资源释放.md,reused_matching_topic
+KV-N-0014,05-01_Graph生命周期、性能与UPM产品化,01_Book/07_工程化与执行/07-01_Graph生命周期池化DomainReload.md,reused_matching_topic
+KV-N-0015,06-01_Motion Matching工程技术设计与FSM协作,01_Book/06_MotionMatching高级算法/06-02_MM特征烘焙搜索与AI施工路线.md,reused_matching_topic
