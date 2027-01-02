@@ -241,3 +241,7 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 ### CMVP · 角色身份与动作退出
 
 [Move 31～40 开发记录](../DevLogs/CMVP-Identity.md) · [身份复验](../Testing/CmvpFit/IdentityChecks.md) · [下一批及档位](../Testing/CmvpFit/AfterIdentity.md)。代际保护缺口已复现，正式迁移待评审。
+
+### CMVP · 动作制作到执行
+
+[Move 41～50 开发记录与下一批](../DevLogs/CMVP-Author.md) · [制作实验](../Testing/CmvpFit/Authoring.md)。独立 .NET 已验证，Unity 授权受阻，原编号补跑。
