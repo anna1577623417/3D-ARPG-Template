@@ -75,6 +75,7 @@ suite Scaffold PlayMode -testFilter Arpg.Tests.Animation.CmvpScaffoldTests
 python3 "$tools/verify_cmvp.py" "$o" --sha "$sha" --contract "$contract" --record
 
 # Optional P02 candidate. Only the exported copy receives these types.
+if [[ ${CMVP_EDIT:-0} == 1 ]]; then export CMVP_AUTHOR=1; fi
 if [[ ${CMVP_FIT:-0} == 1 || ${CMVP_AUTHOR:-0} == 1 ]]; then
     fit="$tools/CmvpFit"
     ledger=fit-status.tsv
@@ -147,4 +148,23 @@ PY
     test "$rc" = 2
     cd "$repo"
     python3 -B "$tools/check_cmvp_identity.py" "$o" "$sha" | tee "$o/identity-check.log"
+fi
+
+if [[ ${CMVP_EDIT:-0} == 1 ]]; then
+    cd "$p"
+    ledger=edit-status.tsv
+    export CMVP_PREVIEW="$o/Preview.csv" CMVP_REPLAY="$o/Replay.csv"
+    test ! -e Assets/CmvpAuthorProbe/Adjusted.asset
+    editor=Assets/Arpg/Tests/EditMode/Animation/CmvpDraftEditor.cs
+    test ! -e "$editor"
+    cp "$fit/CmvpDraftEditor.cs" "$editor"
+    for mode in EditMode PlayMode; do
+        class="CmvpEdit${mode}Tests"
+        target="Assets/Arpg/Tests/$mode/Animation/$class.cs"
+        test ! -e "$target"
+        cp "$fit/$class.cs" "$target"
+        suite "Draft$mode" "$mode" -testFilter "Arpg.Tests.Animation.$class"
+    done
+    cd "$repo"
+    python3 -B "$tools/check_cmvp_edit.py" "$o" "$sha" | tee "$o/edit-check.log"
 fi
