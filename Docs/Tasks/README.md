@@ -249,3 +249,7 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 ### CMVP · 可撤销时长编辑
 
 [Move 51～60 及 44～49 补验](../DevLogs/CMVP-Duration.md) · [预览对照方法](../Testing/CmvpFit/DurationEdit.md)。隔离样例通过，正式编辑器及人工验收待办。
+
+### CMVP · 组合裁剪与预览一致性
+
+[Move 61～70 及下一批](../DevLogs/CMVP-Timing.md) · [联合采样实验](../Testing/CmvpFit/Timing.md)。已验证隔离草稿、乱序查看与双角色播放。正式编辑器、代际保护和人工验收待办。
