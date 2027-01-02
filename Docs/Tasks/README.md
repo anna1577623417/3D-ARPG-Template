@@ -219,3 +219,39 @@ Codex 基于 #98 968f266。仅在 AnimationLab 增加内部采样策略与配套
 用户授权 Codex 汇总 #98 以及后续 61～80 至 main 并打标签。以 864c4b5 为合并基线，在既有动画 PlayMode 测试验证三层和加法权重，隔离 Starter 联合演示，更新 27 章对照和版本说明。不得把测试原型标为产品能力。两轮修复上限，120 分钟。回退采用新 PR 撤销合并，不重写历史。
 
 [71～80 联调与研究书对照](../Testing/KvAnimationCheckpoint/README.md)
+
+### CMVP Phase A · ADS 验收与脚手架
+
+[基线与证据](../Testing/CmvpPhaseA/README.md) · [复验命令](../Testing/CmvpPhaseA/VerifyArpg.md) · [后续任务](../Testing/CmvpPhaseA/Next.md)。独立验收工具候选，未批准正式 AD 资产迁移。
+
+[P01 开发记录 · Starter 跑步出拳连续性与采集开销](../DevLogs/CMVP-P01.md) · [增量实测证据](../Testing/CmvpPhaseA/P01Evidence.zip)。待人工复核。
+
+### CMVP P02 · 时间与资产边界
+
+[Move 01～10 开发记录](../DevLogs/CMVP-P02.md) · [Move 11～20 计划及模型档位](../Testing/CmvpFit/Next.md)。隔离验证完成，正式迁移待审。
+
+### CMVP P02 · 共享源与双层裁剪
+
+[Move 11～20 开发记录](../DevLogs/CMVP-P02-Ranges.md) · [字段决议与复验](../Testing/CmvpFit/RangeDecision.md) · [下一批十项与档位](../Testing/CmvpFit/AfterRanges.md)。正式迁移待审。
+
+### CMVP P02 · 双区间复验与执行身份
+
+[Move 21～30 开发记录](../DevLogs/CMVP-P02-Review.md) · [执行身份与退出](../Testing/CmvpFit/IdentityReview.md) · [Move 31～40 与档位](../Testing/CmvpFit/NextReview.md)。隔离实测通过，采集开销待复测，P03 待审。
+
+### CMVP · 角色身份与动作退出
+
+[Move 31～40 开发记录](../DevLogs/CMVP-Identity.md) · [身份复验](../Testing/CmvpFit/IdentityChecks.md) · [下一批及档位](../Testing/CmvpFit/AfterIdentity.md)。代际保护缺口已复现，正式迁移待评审。
+
+### CMVP · 动作制作到执行
+
+[Move 41～50 开发记录与下一批](../DevLogs/CMVP-Author.md) · [制作实验](../Testing/CmvpFit/Authoring.md)。独立 .NET 已验证，Unity 授权受阻，原编号补跑。
+
+### CMVP · 可撤销时长编辑
+
+[Move 51～60 及 44～49 补验](../DevLogs/CMVP-Duration.md) · [预览对照方法](../Testing/CmvpFit/DurationEdit.md)。隔离样例通过，正式编辑器及人工验收待办。
+
+### CMVP · 组合裁剪与预览一致性
+
+[Move 61～70 及下一批](../DevLogs/CMVP-Timing.md) · [联合采样实验](../Testing/CmvpFit/Timing.md)。已验证隔离草稿、乱序查看与双角色播放。正式编辑器、代际保护和人工验收待办。
+
+[CMVP · ADS 到 KV 的输入、角色与表现请求验证](../DevLogs/CMVP-Response.md)

@@ -1,0 +1,7 @@
+key,topic,basis,zipPath,lineRanges,fileSHA256,excerptSHA256
+KB08/75a,2秒缩至1秒和锁图标,原问,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/040-R36-ACI-04-S01 · Duration Fit &amp; Timeline Scaling.md,9-10,993fb93c873fc4727025a3048eca69c646d5e6118d0d48a8c9fd1cf198481f54,55f981366a20fae4c98e25c320593d273f701014847ce3b7281a2338a780b127
+KB08/77b,终稿精简声明,原型,AD part 6/ADS-Part6-QA-Experiments/01_历史问答/047-R41-Final Engineering Blueprint.md,"254-270,276-319,324-340,362-368",ca068456ec238d73d8a099ace14bbb7589acc46b0887d190c90920af44c151b2,2d0979b2e2144dd633620717f7e6683eed644f3cc688c00a8e3015fa36f21244
+KB08/73a,旧Cue按消费语义区分，四阶段,研究,"AD part 6/ADS-Part6-QA-Experiments/01_历史问答/039-ACI04-ACI-04-06 · Asset Production, Dependency &amp; Migration.md",919-995,a565c90943483271df30e70680eb3e6e47c648805507372f6b1cc0a33eaa6672,85f3d3ddb2666d237e18227c51db79195ec85b491728faed817a14440c988516
+KB09/88b,晚窗延续资格不能绕过当前闪避,候选,AD part 2/AD-02.7 · 补充研究：AD Cancel 与 CFG Transition 的职责边界.md,275-329,6309d8a47a4caacb2699823465ef3cd65ba91ad9a6bebc77738ba0d76b58dbe8,0873267cb2a314329215aaa3feabc2ec782c22a9b0837aaaed10e74ce2cff345
+KB10/91a,T00,候选,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R41/ZIP内原件/ADS-R41-Handoff/Tasks/T00.md,1-8,043e05691477ba9f4ce836d036fb918b406796e2fa8f2753798d552371317b0f,52e0c2bfef111d7dc7dcf4f5164c1db0ae355623f36847121e74732a3224745c
+KB10/91b,T01,冲突,AD part 6/ADS-Part6-QA-Experiments/03_独立技术文档/R41/ZIP内原件/ADS-R41-Handoff/Tasks/T01.md,1-8,1a8e19a0d5fd95555c50c19a927d2f897afdc3a904463453d5d495c6da713436,6a691132716f6aed2a75ece8f20703ced94220f75fc3146ec9c433e5a0262082

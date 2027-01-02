@@ -1,0 +1,17 @@
+id,relatedBundle,ownerPhase,specification,implementation,integration,conformance,formalAcceptance,comparisonResult,comparisonCases,gap
+AAM-01,AB02,P02,Proposed,Partial,Unwired,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPlaybackTests.ActionDefinition_WhenSavedAndReloaded_BindsCropRateAndMarkerOrder,共用 ACD 的两份 AD 不存在，不能用现有 SO 代替
+AAM-02,AB06,P02,Proposed,Partial,Mocked,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.CmvpScaffoldTests.ClipPress_ChangesOwnerOnlyInsideInputWindow,只测公开 StartClip 两档时长。未修改 AD 或验证 Fit 开关
+AAM-03,AB05,P02,Proposed,Partial,Unwired,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ActionTimeTests.InvalidConfig_RejectsZeroCurveDuplicateKnotsAndUnorderedMarkers,旧映射拒绝错误值，新 AD 编译和上次有效版本回退待做
+AAM-04,AB04,P05,Proposed,Partial,Unwired,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPreviewSessionTests.Preview_WhenRepeatedAndRejected_ReleasesScenesAndPreservesActiveScene,已有预览清场，AD 拖动静默和人工路径待验
+AAM-05,AB07,P04,Proposed,Partial,Mocked,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.CmvpScaffoldTests.ClipPress_ChangesOwnerOnlyInsideInputWindow,驱动旧 KV，未接入 AD 计划和正式 Begin
+AAM-06,AB06,P03,Proposed,Partial,Mocked,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(1)|Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(120)|Arpg.Tests.Animation.ClipPlaybackTests.Windows_WhenStepSkipsEdges_IntegrateCoverageIncludingOverlap(7),已有窗口采样，待对照正式 AD 跨界表，含 30/60/120 Hz
+AAM-07,AB08,P03,Proposed,Partial,Unwired,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPlaybackTests.ScriptedAction_WhenPausedAndResumed_KeepsPoseAndMarkerOrder,已有姿态暂停恢复，缺正式 AD 生命周期追踪
+AAM-08,AB08,P04,Proposed,Partial,Mocked,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.CmvpScaffoldTests.ClipPress_ChangesOwnerOnlyInsideInputWindow,测试决定后主动取消再启动，未消费正式派生请求
+AAM-09,AB08,P04,Proposed,Partial,Mocked,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.CmvpScaffoldTests.ClipPress_ChangesOwnerOnlyInsideInputWindow,检测右开端点。过期缓冲及正式策略仍待接入
+AAM-10,AB08,P04,Proposed,Partial,Mocked,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_WhenActionIsCancelled_UsesLatestResolvedMovement,仅显式取消并恢复，不等于外部打断原因与 ASR
+AAM-11,AB08,P04,Proposed,Partial,Unwired,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPlaybackTests.StartAction_WhenReplayedFromCancelAndChainedOnFinish_IsolatesEachRun,保留重入断言，旧层淡出与正式 AD 交接待验
+AAM-12,AB05,P06,Proposed,Partial,Unwired,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPlaybackTests.SharedClip_CancellingOneActorDoesNotStopTheOther(False)|Arpg.Tests.Animation.ClipPlaybackTests.SharedClip_CancellingOneActorDoesNotStopTheOther(True),共享 Clip 已测，未使用两份 AD 或跨主体重生
+AAM-13,AB11,P06,Proposed,Partial,Mocked,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.CmvpScaffoldTests.ClipPress_ChangesOwnerOnlyInsideInputWindow,100 次测试动作，未含 100 轮 Disable/Destroy 和订阅计数
+AAM-14,AB07,P06,Proposed,Partial,Unwired,Unknown,NOT RUN,PASS,Arpg.Tests.Animation.ClipPlaybackTests.CharacterPreview_UpperBodyLeavesGaitUnchanged,基础步态控制。未录图形、变形网格或验收手感
+AAM-15,AB03,P05,Proposed,Unknown,Unwired,Unknown,NOT RUN,NOT RUN,,无 AD 编辑事务实测，Undo 范围需审查
+AAM-16,AB12,P07,Proposed,Unknown,Unwired,Unknown,NOT RUN,NOT RUN,,仅验收工具可重放。真实编辑到运行全程、视频和独立复核待补，Player 另列

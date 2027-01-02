@@ -1,0 +1,54 @@
+{
+  "revision": "CMVP-A-01",
+  "composition": "Editor PlayMode, isolated test copy only",
+  "assembly": "Arpg.PlayMode.Tests.Animation",
+  "fixture": "Scripts/CmvpScaffoldTests.cs",
+  "consumer": "CmvpScaffoldTests.ClipPress_ChangesOwnerOnlyInsideInputWindow",
+  "replaceAt": "before actor construction, after graph disposal, never mid-action",
+  "providers": [
+    {
+      "id": "TimedPress",
+      "kind": "TestDouble",
+      "owner": "ADS verification",
+      "contract": "AAM-08/09 candidate [0.60,0.80)",
+      "implementation": "Scripts/CmvpScaffoldTests.cs",
+      "symbol": "PressProvider",
+      "proof": "Trace.csv",
+      "excludes": "UIS, device, buffer expiry, ASR and CFG",
+      "exit": "At P04 replay the same boundary cases through the approved request consumer. At M3 replace scripted input at the composition root. Retain the doubles only for tests."
+    },
+    {
+      "id": "ObservedWindows",
+      "kind": "TestDouble",
+      "owner": "KV tests",
+      "contract": "AAM-05/06/08/09, test marker grammar",
+      "implementation": "Assets/Arpg/Tests/PlayMode/Animation/ActionWindowProbe.cs",
+      "symbol": "TryPress",
+      "proof": "Scaffold.xml",
+      "excludes": "hit detection, damage, committed transitions, ADS event compiler",
+      "exit": "P03 must provide an approved window plan and compare ordered events with this trace. Keep probe test-only. Dispose subscriptions before actor destruction."
+    },
+    {
+      "id": "ClipDriver",
+      "kind": "Scaffold",
+      "owner": "ADS verification",
+      "contract": "AAM-02/08/13 two durations, explicit cancellation and restart",
+      "implementation": "Scripts/CmvpScaffoldTests.cs",
+      "symbol": "Exercise",
+      "proof": "Profile.csv",
+      "excludes": "persistent AD pair, actual Fit setting and atomic Replace",
+      "exit": "P02–04 substitute the real AD adapter after shared-asset, stale-owner and teardown checks. Never bind both drivers. On regression revert only the adapter in the isolated test."
+    },
+    {
+      "id": "ExistingKVRouting",
+      "kind": "Real",
+      "owner": "Integration",
+      "contract": "existing CharacterActionPlayer API",
+      "implementation": "Assets/Arpg/Code/Runtime/Integration/Animation/CharacterActionPlayer.cs",
+      "symbol": "StartClip",
+      "proof": "Route.xml",
+      "excludes": "final ADS authority, real controller, Player",
+      "exit": "Reuse the existing graph, clock and binding. Stop and unbind through the owner. Re-run route before any approved migration."
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "revision": "CMVP-A-01",
+  "specification": "Proposed",
+  "approval": null,
+  "subject": "7fe2936261d2579fd385d0b2602628ab102c31c2",
+  "phaseSource": "127d9dd5f2ebea787597db19626a03d42fd02581",
+  "researchSource": "d59b6fb1b28c51820ae48039fef7dea03f7b1096",
+  "researchArchive": "Knowledge/Research/CMVP-SF-ADS-EV-Complete-RUPP-Archive.zip",
+  "researchSha256": "65d11e1458f1f27d11b1459d3b642680a3175c272e4015009fd70de4822b42da",
+  "adsSha256": "2671586296e77d6d3785a0a5d5a7dfa29408ac700859ca3c39f00c6dc1b39cdf",
+  "modules": [
+    {
+      "module": "UIS",
+      "target": "D2",
+      "minimum": "键鼠/Xbox、换绑、Hold/Toggle、缓冲",
+      "deferred": "多设备复杂分配",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L104"
+    },
+    {
+      "module": "Camera",
+      "target": "D2",
+      "minimum": "第三人称、避障、锁敌、切换",
+      "deferred": "Camera Studio",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L105"
+    },
+    {
+      "module": "CES",
+      "target": "D1",
+      "minimum": "身份、阵营、归属、generation",
+      "deferred": "复杂召唤关系",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L106"
+    },
+    {
+      "module": "ASR",
+      "target": "D1",
+      "minimum": "门禁、动作生命周期、取消、中断",
+      "deferred": "全层级保护",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L107"
+    },
+    {
+      "module": "ADS",
+      "target": "D2",
+      "minimum": "AD/ACD、时长 Fit、轨道、事件与真实编辑读回",
+      "deferred": "完整 Studio",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L108"
+    },
+    {
+      "module": "KV",
+      "target": "D2",
+      "minimum": "真实播放、变速、混合、过渡、分层",
+      "deferred": "MM、高级姿态优化",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L109"
+    },
+    {
+      "module": "LMX/Motion",
+      "target": "D2",
+      "minimum": "移动转向跳跃、动作位移和回执",
+      "deferred": "轨迹高阶匹配",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L110"
+    },
+    {
+      "module": "KCC",
+      "target": "D1",
+      "minimum": "接地碰撞滑动台阶",
+      "deferred": "全 Traversal",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L111"
+    },
+    {
+      "module": "CFG",
+      "target": "D1",
+      "minimum": "三段普攻、技能、派生窗",
+      "deferred": "全 Skill Flow",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L112"
+    },
+    {
+      "module": "AV",
+      "target": "D2",
+      "minimum": "Hurtbox、Static/Follow/Sweep、有效窗口与去重",
+      "deferred": "特殊几何",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L113"
+    },
+    {
+      "module": "Damage/Attribute",
+      "target": "D1",
+      "minimum": "生命体力冷却伤害",
+      "deferred": "完整数值事务",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L114"
+    },
+    {
+      "module": "Reaction/CFI",
+      "target": "D2",
+      "minimum": "受击、硬直、击退、死亡、局部 Hit Stop",
+      "deferred": "高级控制免疫",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L115"
+    },
+    {
+      "module": "EAI",
+      "target": "D1",
+      "minimum": "感知接近攻击恢复，真实战斗",
+      "deferred": "行为树编辑",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L116"
+    },
+    {
+      "module": "Combat UI",
+      "target": "D1",
+      "minimum": "生命体力冷却、敌人血条",
+      "deferred": "完整 UAF",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L117"
+    },
+    {
+      "module": "VFX",
+      "target": "D1",
+      "minimum": "攻击刀光、命中与技能",
+      "deferred": "VFX Studio",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L118"
+    },
+    {
+      "module": "SFX",
+      "target": "D1",
+      "minimum": "攻击、命中、脚步、受击",
+      "deferred": "GameAudio Studio",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L119"
+    },
+    {
+      "module": "Equipment",
+      "target": "D1",
+      "minimum": "武器装配、外观、锚点攻击关联",
+      "deferred": "AWF、高级换装",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L120"
+    },
+    {
+      "module": "Integration",
+      "target": "D2",
+      "minimum": "完整双方战斗、暂停/重试、Replay/Debug、Player",
+      "deferred": "完整关卡",
+      "ref": "CMVP-SF-05_ConstructionHandbook.md#L121"
+    }
+  ],
+  "ads": [
+    {
+      "capability": "AD/ACD 资产模型",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L148"
+    },
+    {
+      "capability": "资产迁移与引用安全",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L149"
+    },
+    {
+      "capability": "ActionClock",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L150"
+    },
+    {
+      "capability": "AnimSpeed Fit",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L151"
+    },
+    {
+      "capability": "编译及执行计划",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L152"
+    },
+    {
+      "capability": "事件与窗口",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L153"
+    },
+    {
+      "capability": "KV 播放接线",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L154"
+    },
+    {
+      "capability": "基础 AD Studio",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L155"
+    },
+    {
+      "capability": "ADTL 时间轴",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L156"
+    },
+    {
+      "capability": "Selection / Command",
+      "target": "D1",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L157"
+    },
+    {
+      "capability": "Undo / Redo",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L158"
+    },
+    {
+      "capability": "Preview",
+      "target": "D2",
+      "scope": "P0-A",
+      "ref": "ADS-EV-04.md#L159"
+    },
+    {
+      "capability": "Motion 工作区",
+      "target": "D1",
+      "scope": "P0-C",
+      "ref": "ADS-EV-04.md#L160"
+    },
+    {
+      "capability": "AV 工作区",
+      "target": "D1",
+      "scope": "P0-C",
+      "ref": "ADS-EV-04.md#L161"
+    },
+    {
+      "capability": "CFG / ASR 接线",
+      "target": "D1",
+      "scope": "P0-C",
+      "ref": "ADS-EV-04.md#L162"
+    },
+    {
+      "capability": "VFX / SFX 轨道",
+      "target": "D1",
+      "scope": "P0-C",
+      "ref": "ADS-EV-04.md#L163"
+    },
+    {
+      "capability": "Debug / Replay",
+      "target": "D1",
+      "scope": "P0-C",
+      "ref": "ADS-EV-04.md#L164"
+    },
+    {
+      "capability": "公共 NodeView",
+      "target": "按消费者需求",
+      "scope": "P1或CFG前置",
+      "ref": "ADS-EV-04.md#L165"
+    },
+    {
+      "capability": "高级时间表达式",
+      "target": "D0—D1",
+      "scope": "P1",
+      "ref": "ADS-EV-04.md#L166"
+    },
+    {
+      "capability": "完整多文档高级工作区",
+      "target": "D1—D2",
+      "scope": "P1",
+      "ref": "ADS-EV-04.md#L167"
+    },
+    {
+      "capability": "完整配对动作编辑",
+      "target": "D0",
+      "scope": "Deferred",
+      "ref": "ADS-EV-04.md#L168"
+    },
+    {
+      "capability": "插件级扩展平台",
+      "target": "D0",
+      "scope": "Deferred",
+      "ref": "ADS-EV-04.md#L169"
+    }
+  ],
+  "paths": [
+    {
+      "id": "AAM-01",
+      "drive": "创建 AD A/B、共用 ACD、保存重开",
+      "expect": "资产/引用稳定；各 AD 参数独立",
+      "proof": "EditMode+真实编辑",
+      "ref": "PhaseA.md#L106"
+    },
+    {
+      "id": "AAM-02",
+      "drive": "A=2 秒、B=1 秒 Fit",
+      "expect": "同归一化时刻源姿态对齐、时长分别正确、事件比例不变",
+      "proof": "纯逻辑+PlayMode",
+      "ref": "PhaseA.md#L107"
+    },
+    {
+      "id": "AAM-03",
+      "drive": "不合法的 AD、资源缺失",
+      "expect": "明确拒绝；没有 Begin/残留播放；新计划错误不冒充成功",
+      "proof": "EditMode+PlayMode",
+      "ref": "PhaseA.md#L108"
+    },
+    {
+      "id": "AAM-04",
+      "drive": "预览拖动穿过点和区间",
+      "expect": "姿态更新，运行时事件计数 0",
+      "proof": "编辑器图形+日志",
+      "ref": "PhaseA.md#L109"
+    },
+    {
+      "id": "AAM-05",
+      "drive": "正常播放",
+      "expect": "Begin/End 各一次、事件序列符合计划",
+      "proof": "PlayMode trace",
+      "ref": "PhaseA.md#L110"
+    },
+    {
+      "id": "AAM-06",
+      "drive": "30/60/120 Hz、不匀长帧",
+      "expect": "参考计算和实际跨界列表一致；长帧跨两端不漏",
+      "proof": ".NET/PlayMode",
+      "ref": "PhaseA.md#L111"
+    },
+    {
+      "id": "AAM-07",
+      "drive": "pause/resume",
+      "expect": "时钟按政策暂停，恢复不重发 Begin",
+      "proof": "PlayMode",
+      "ref": "PhaseA.md#L112"
+    },
+    {
+      "id": "AAM-08",
+      "drive": "中窗请求下一 AD",
+      "expect": "本次明确接受的请求恰消费一次；旧窗口失效，真实 B 播放",
+      "proof": "集成（测试驱动，不代表 CFG）",
+      "ref": "PhaseA.md#L113"
+    },
+    {
+      "id": "AAM-09",
+      "drive": "窗外/过期请求",
+      "expect": "明确拒绝，不提前换招，不复活过期命令",
+      "proof": "集成",
+      "ref": "PhaseA.md#L114"
+    },
+    {
+      "id": "AAM-10",
+      "drive": "中途外部中断",
+      "expect": "退出原因可查，旧发生不再交付，恢复或接续",
+      "proof": "集成（测试刺激，不代表 ASR）",
+      "ref": "PhaseA.md#L115"
+    },
+    {
+      "id": "AAM-11",
+      "drive": "播放结束接续且旧层淡出",
+      "expect": "旧回调不能清理新实例/恢复错误姿态",
+      "proof": "PlayMode",
+      "ref": "PhaseA.md#L116"
+    },
+    {
+      "id": "AAM-12",
+      "drive": "同一 AD 重播，两角色共享 ACD",
+      "expect": "执行 ID 与游标独立；正确事件各一次",
+      "proof": "PlayMode",
+      "ref": "PhaseA.md#L117"
+    },
+    {
+      "id": "AAM-13",
+      "drive": "Disable/Destroy/反复重启",
+      "expect": "有效订阅、图和动作句柄释放；100 次复演稳定",
+      "proof": "PlayMode+性能",
+      "ref": "PhaseA.md#L118"
+    },
+    {
+      "id": "AAM-14",
+      "drive": "移动中叠加上身动作",
+      "expect": "实际变形网格，双腿基础层与手部挥击/恢复可观察；人工判观感",
+      "proof": "图形/视频+数值",
+      "ref": "PhaseA.md#L119"
+    },
+    {
+      "id": "AAM-15",
+      "drive": "关闭重开/Undo/Redo",
+      "expect": "资产内容和预览一致，无不应有的资产改动",
+      "proof": "EditMode+人工",
+      "ref": "PhaseA.md#L120"
+    },
+    {
+      "id": "AAM-16",
+      "drive": "从空白资料到完整路径",
+      "expect": "一条命令/场景可复演，一份关联 trace、视频和实测结论",
+      "proof": "G4/G5",
+      "ref": "PhaseA.md#L121"
+    }
+  ],
+  "bundles": [
+    {
+      "id": "AB01",
+      "theme": "源码、版本、资产权威",
+      "contract": "EV01-AC01—16",
+      "ref": "ADS-EV-04.md#L529"
+    },
+    {
+      "id": "AB02",
+      "theme": "资产创建、编辑、保存",
+      "contract": "EV02",
+      "ref": "ADS-EV-04.md#L530"
+    },
+    {
+      "id": "AB03",
+      "theme": "时间轴、选择、Undo",
+      "contract": "EV02",
+      "ref": "ADS-EV-04.md#L531"
+    },
+    {
+      "id": "AB04",
+      "theme": "Preview 与资产隔离",
+      "contract": "EV02",
+      "ref": "ADS-EV-04.md#L532"
+    },
+    {
+      "id": "AB05",
+      "theme": "编译与实例隔离",
+      "contract": "EV03-AC01—04",
+      "ref": "ADS-EV-04.md#L533"
+    },
+    {
+      "id": "AB06",
+      "theme": "时间映射与窗口",
+      "contract": "EV03-AC05—12",
+      "ref": "ADS-EV-04.md#L534"
+    },
+    {
+      "id": "AB07",
+      "theme": "KV 播放与混合",
+      "contract": "EV03-AC13—17",
+      "ref": "ADS-EV-04.md#L535"
+    },
+    {
+      "id": "AB08",
+      "theme": "生命周期及转换",
+      "contract": "EV03-AC18—24",
+      "ref": "ADS-EV-04.md#L536"
+    },
+    {
+      "id": "AB09",
+      "theme": "Motion、AV、CFG、ASR",
+      "contract": "EV03-AC25—31",
+      "ref": "ADS-EV-04.md#L537"
+    },
+    {
+      "id": "AB10",
+      "theme": "表现与局部时间控制",
+      "contract": "EV03-AC32—36",
+      "ref": "ADS-EV-04.md#L538"
+    },
+    {
+      "id": "AB11",
+      "theme": "重生、释放与回归",
+      "contract": "EV03-AC37—39",
+      "ref": "ADS-EV-04.md#L539"
+    },
+    {
+      "id": "AB12",
+      "theme": "真实 Player 交付",
+      "contract": "EV03-AC40",
+      "ref": "ADS-EV-04.md#L540"
+    }
+  ],
+  "packages": [
+    {
+      "id": "W00",
+      "work": "当前源码、PR、任务与基线审计",
+      "heritage": "EV-01、ACD F00",
+      "ref": "ADS-EV-04.md#L399"
+    },
+    {
+      "id": "W01",
+      "work": "AD/ACD 资产与兼容迁移",
+      "heritage": "ACD Foundation",
+      "ref": "ADS-EV-04.md#L400"
+    },
+    {
+      "id": "W02",
+      "work": "编译、TimeMap、AnimSpeed Fit",
+      "heritage": "R25、R26、R40",
+      "ref": "ADS-EV-04.md#L401"
+    },
+    {
+      "id": "W03",
+      "work": "ActionClock、事件与窗口",
+      "heritage": "EV03-T03—04",
+      "ref": "ADS-EV-04.md#L402"
+    },
+    {
+      "id": "W04",
+      "work": "KV 播放、混合及生命周期",
+      "heritage": "EV03-T05—06",
+      "ref": "ADS-EV-04.md#L403"
+    },
+    {
+      "id": "W05",
+      "work": "最小 AD Studio、资产操作",
+      "heritage": "EV-02、R20—21",
+      "ref": "ADS-EV-04.md#L404"
+    },
+    {
+      "id": "W06",
+      "work": "ADTL、Preview、编辑事务",
+      "heritage": "EV-02、R25—26",
+      "ref": "ADS-EV-04.md#L405"
+    },
+    {
+      "id": "W07",
+      "work": "Motion/KCC、AV 真实接线",
+      "heritage": "EV03-T07—08",
+      "ref": "ADS-EV-04.md#L406"
+    },
+    {
+      "id": "W08",
+      "work": "CFG、ASR、取消与打断",
+      "heritage": "EV03-T06、08",
+      "ref": "ADS-EV-04.md#L407"
+    },
+    {
+      "id": "W09",
+      "work": "Hit Stop、VFX、SFX",
+      "heritage": "EV03-T09—10",
+      "ref": "ADS-EV-04.md#L408"
+    },
+    {
+      "id": "W10",
+      "work": "Debug、Replay、资源释放",
+      "heritage": "EV03-T11",
+      "ref": "ADS-EV-04.md#L409"
+    },
+    {
+      "id": "W11",
+      "work": "完整回归及交付",
+      "heritage": "EV03-T12、SF-05",
+      "ref": "ADS-EV-04.md#L410"
+    }
+  ],
+  "phaseDependencies": {
+    "P00": [],
+    "P01": [
+      "P00"
+    ],
+    "P02": [
+      "P01"
+    ],
+    "P03": [
+      "P02"
+    ],
+    "P04": [
+      "P03"
+    ],
+    "P05": [
+      "P02"
+    ],
+    "P06": [
+      "P04",
+      "P05"
+    ],
+    "P07": [
+      "P06"
+    ]
+  }
+}
